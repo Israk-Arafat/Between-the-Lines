@@ -9,7 +9,7 @@
     {
       "binding": "DB",
       "database_name": "between-the-lines",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "0d50f43e-6e2e-4273-88d4-269a7d9fbaef",
       "migrations_dir": "migrations"
     }
   ],

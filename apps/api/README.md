@@ -94,6 +94,23 @@ pnpm --filter @btl/api db:migrate:local   # .wrangler/state (gitignored)
 pnpm --filter @btl/api db:migrate:remote
 ```
 
+## Deployment
+
+**Live:** https://between-the-lines-api.nhnihal100200.workers.dev (deployed Tue Dec 1, 2026; remote
+D1 `between-the-lines`, `0d50f43e-6e2e-4273-88d4-269a7d9fbaef`).
+
+```powershell
+cd apps/api
+npx wrangler login                                    # once
+pnpm db:migrate:remote                                # before deploying a schema change
+pnpm run deploy
+# MODEL_API_KEY from the repo-root .env, without echoing it (wrangler trims the newline):
+((Select-String ..\..\.env -Pattern '^MODEL_API_KEY=').Line -replace '^MODEL_API_KEY=','') | npx wrangler secret put MODEL_API_KEY
+```
+
+Smoke test (free): `/health` → `{ ok: true, … }`, `/v1/budget` → `$9` cap, `/v1/tracks/x` → 404.
+Add the web demo's Pages origin to `ALLOWED_ORIGINS` in `wrangler.jsonc` when it exists.
+
 ## Configuration
 
 | Name               | Kind                                                | Purpose                                                                         |
