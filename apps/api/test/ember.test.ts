@@ -1,4 +1,4 @@
-import { costUsd } from "@btl/core";
+import { costUsd, promptCacheKey } from "@btl/core";
 import { describe, expect, it } from "vitest";
 import { createEmberClient, EmberError } from "../src/ember.ts";
 import { describeOutput, describeRequest, responsesBody } from "./fixtures.ts";
@@ -49,7 +49,7 @@ describe("createEmberClient", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-essential-v1",
+      prompt_cache_key: promptCacheKey("essential"),
       prompt_cache_retention: "24h",
       text: { format: { type: "json_schema", name: "describe" } },
     });

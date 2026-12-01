@@ -1,4 +1,10 @@
-import { costUsd, type DescribeOutput, type DescribeRequest, Track } from "@btl/core";
+import {
+  costUsd,
+  type DescribeOutput,
+  type DescribeRequest,
+  PROMPT_VERSION,
+  Track,
+} from "@btl/core";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.ts";
 import { EmberError, type EmberResult } from "../src/ember.ts";
@@ -74,7 +80,7 @@ describe("track cache", () => {
     expect(track).toMatchObject({
       videoId: "tears-of-steel",
       mode: "essential",
-      pipelineVersion: "v1",
+      pipelineVersion: PROMPT_VERSION,
       status: "partial",
     });
     expect(track.cues).toEqual([

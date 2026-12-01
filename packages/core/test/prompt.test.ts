@@ -79,7 +79,17 @@ describe("stable prefix", () => {
 
   it("carries the audio-description standards", () => {
     const prefix = STABLE_PREFIXES.essential;
-    for (const phrase of ["present tense", "we see", "the camera", "verbatim", "maxWords"]) {
+    for (const phrase of [
+      "present tense",
+      "we see",
+      "the camera",
+      "verbatim",
+      "maxWords",
+      "clearly legible",
+      "do not guess",
+      "is not the setting",
+      "A name heard in the dialogue does not say who it belongs to",
+    ]) {
       expect(prefix).toContain(phrase);
     }
   });
@@ -166,7 +176,7 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v1",
+      prompt_cache_key: "btl-describe-cinematic-v2",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });

@@ -1,3 +1,4 @@
+import { PROMPT_VERSION } from "@btl/core";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../src/app.ts";
 import { originMatcher } from "../src/cors.ts";
@@ -29,7 +30,11 @@ describe("GET /health", () => {
   it("reports the model and prompt version", async () => {
     const res = await app.request("/health", {}, { MODEL_API_KEY: "k", DB: NO_DB });
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true, model: "muse-ember-1.0", promptVersion: "v1" });
+    expect(await res.json()).toEqual({
+      ok: true,
+      model: "muse-ember-1.0",
+      promptVersion: PROMPT_VERSION,
+    });
   });
 });
 
