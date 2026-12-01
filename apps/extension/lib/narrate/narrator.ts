@@ -36,7 +36,7 @@ export interface NarrationLogEntry {
   gapSeconds: number;
   playbackRate: number;
   rate: number;
-  /** Words ÷ (2.5 × rate), wall seconds. */
+  /** `speechSeconds(text, rate)` before calibration, wall seconds. */
   estimatedSeconds: number;
   /** The voice calibration in effect (`Narrator.speechFactor`). */
   speechFactor: number;
@@ -47,7 +47,7 @@ export interface NarrationLogEntry {
   endMediaTime?: number;
   /** `endMediaTime − gapEnd`; past the gap's 0.2 s padding it is talk-over. */
   overrunSeconds?: number;
-  /** TTS speech that ran into the next line of dialogue. */
+  /** TTS speech (spoken or cut) that ran into the next line of dialogue. */
   talkOver?: boolean;
   reason?: InterruptReason;
   error?: string;
@@ -120,6 +120,8 @@ export const MIN_SPEECH_FACTOR = 1;
 export const MAX_SPEECH_FACTOR = 2;
 /** Shorter cues are too dominated by start-up latency to calibrate from. */
 const CALIBRATION_MIN_WORDS = 4;
+/** In-gap speech is cut this long before dialogue resumes, to cover tick and stop latency. */
+export const CUT_LEAD_SECONDS = 0.1;
 const MIN_HOLD_MS = 1500;
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -236,13 +238,14 @@ export class Narrator {
   }
 
   /**
-   * Cuts in-gap TTS speech still running when dialogue resumes (the gap's end plus its padding).
+   * Cuts in-gap TTS speech still running when dialogue resumes (the gap's end plus its padding,
+   * less `CUT_LEAD_SECONDS`).
    * Call on every tick; returns true if it cut.
    */
   enforceGapEnd(time: number): boolean {
     const entry = this.current?.entry;
     if (!entry || entry.repeat || entry.output !== "tts") return false;
-    if (time < entry.gapEnd + GAP_PADDING_SECONDS) return false;
+    if (time < entry.gapEnd + GAP_PADDING_SECONDS - CUT_LEAD_SECONDS) return false;
     this.interrupt("dialogue");
     return true;
   }
@@ -289,7 +292,7 @@ export class Narrator {
     entry.endMediaTime = round3(time);
     if (!entry.repeat) {
       entry.overrunSeconds = round3(time - entry.gapEnd);
-      if (outcome === "spoken" && entry.output === "tts") {
+      if (entry.output === "tts" && (outcome === "spoken" || detail.reason === "dialogue")) {
         entry.talkOver = entry.overrunSeconds > GAP_PADDING_SECONDS;
       }
     }

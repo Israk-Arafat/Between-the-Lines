@@ -30,9 +30,30 @@ export const HELPFUL_MAX_PLAYBACK_RATE = 1.5;
 /** After a seek, a cue that started at most this long before the new position is still pending. */
 export const SEEK_TOLERANCE_SECONDS = 0.35;
 
-/** Estimated speaking time at 2.5 words/s × `rate`. */
+/** Characters per second of a TTS voice at rate 1 (measured: Windows' default voice ≈ 14–16). */
+export const CHARS_PER_SECOND = 15;
+/** Pauses a voice makes inside a cue: after a sentence, a colon ("Text:"), a comma. */
+const SENTENCE_PAUSE_S = 0.5;
+const COLON_PAUSE_S = 1;
+const COMMA_PAUSE_S = 0.25;
+
+const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 0;
+
+/**
+ * Estimated speaking time: the word rule the gaps were budgeted with (2.5 words/s × `rate`), or a
+ * character-and-pause estimate when that is longer. Long words, numbers, on-screen "Text:" and
+ * several sentences take a real voice noticeably longer than their word count suggests.
+ */
 export function speechSeconds(text: string, rate: number): number {
-  return countWords(text) / (WORDS_PER_SECOND * rate);
+  const byWords = countWords(text) / WORDS_PER_SECOND;
+  const body = text.trim();
+  const inner = body.replace(/[.!?…]+["')\]]*$/, "");
+  const byShape =
+    body.length / CHARS_PER_SECOND +
+    count(inner, /[.!?;]+(?=\s)/g) * SENTENCE_PAUSE_S +
+    count(inner, /:(?=\s)/g) * COLON_PAUSE_S +
+    count(inner, /,(?=\s)/g) * COMMA_PAUSE_S;
+  return Math.max(byWords, byShape) / rate;
 }
 
 /**

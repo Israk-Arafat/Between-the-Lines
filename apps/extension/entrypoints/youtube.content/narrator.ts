@@ -4,6 +4,7 @@ import type { DescriptionCue, DescriptionState } from "@/lib/describe/session";
 import { onMessage, sendMessage } from "@/lib/messaging";
 import { Ducker } from "@/lib/narrate/ducker";
 import {
+  CUT_LEAD_SECONDS,
   type InterruptReason,
   type NarrationState,
   Narrator,
@@ -231,7 +232,9 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
     }
     const speaking = narrator.speaking;
     const deadline =
-      speaking && !speaking.repeat ? speaking.cue.end + GAP_PADDING_SECONDS - time : null;
+      speaking && !speaking.repeat
+        ? speaking.cue.end + GAP_PADDING_SECONDS - CUT_LEAD_SECONDS - time
+        : null;
     const next = Math.min(planner.nextStartIn(time) ?? Infinity, deadline ?? Infinity);
     clearTimeout(preciseTimer);
     if (next / playbackRate < PRECISE_WINDOW_S) {

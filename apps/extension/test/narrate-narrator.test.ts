@@ -202,8 +202,8 @@ describe("Narrator", () => {
     const { media, playback, spoken, narrator } = setup();
     playback.time = 10;
     narrator.speak(cue(10, 11.5));
-    expect(narrator.enforceGapEnd(11.6)).toBe(false); // inside the 0.2 s padding
-    expect(narrator.enforceGapEnd(11.71)).toBe(true);
+    expect(narrator.enforceGapEnd(11.55)).toBe(false); // inside the 0.2 s padding
+    expect(narrator.enforceGapEnd(11.6)).toBe(true); // 0.1 s early to cover stop latency
     expect(media.volume).toBe(0.6);
     spoken[0]?.emit({ type: "end" });
     expect(narrator.log).toHaveLength(1);

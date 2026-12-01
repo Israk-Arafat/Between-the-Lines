@@ -4,6 +4,7 @@ import {
   type NarrationCue,
   NarrationPlanner,
   type PlaybackInput,
+  speechSeconds,
 } from "../lib/narrate/timing.ts";
 
 const words = (n: number) => Array.from({ length: n }, (_, i) => `w${i}`).join(" ");
@@ -38,6 +39,21 @@ function play(planner: NarrationPlanner, from: number, to: number, extra = {}) {
   }
   return out;
 }
+
+describe("speechSeconds", () => {
+  it("uses the word rule, or characters and pauses when that is longer", () => {
+    // 8 words = 3.2 s by the word rule; 50 characters at 15/s is longer.
+    expect(speechSeconds("A huge rocket's engines ignite with bright flames.", 1)).toBeCloseTo(
+      50 / 15,
+      2,
+    );
+    // Colons and sentence breaks add pauses; the final period doesn't.
+    const text = "Text: 40 YEARS LATER. A ruined, dark interior with glowing portals.";
+    expect(speechSeconds(text, 1)).toBeCloseTo(text.length / 15 + 1 + 0.5 + 0.25, 2);
+    // Many short words: the word rule wins, scaled by the rate.
+    expect(speechSeconds("a b c d e f g h i j", 1.25)).toBeCloseTo(4 / 1.25, 5);
+  });
+});
 
 describe("fitsRemaining", () => {
   it("uses 2.5 words/s × rate against the time left plus the gap's trailing padding", () => {
