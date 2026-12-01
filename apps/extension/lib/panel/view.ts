@@ -303,7 +303,10 @@ export function videoCost(
   const mine = description ? results.filter((r) => r.videoId === description.videoId) : [];
   const summed = mine.reduce((sum, r) => sum + r.costUsd, 0);
   const cues = description?.cues ?? [];
-  const leads = mine.map((r) => r.leadSeconds).sort((a, b) => a - b);
+  const leads = mine
+    .filter((r) => !r.pauseCheck)
+    .map((r) => r.leadSeconds)
+    .sort((a, b) => a - b);
   const calls = description?.calls ?? 0;
   return {
     spentUsd: Math.max(description?.videoSpentUsd ?? 0, summed),

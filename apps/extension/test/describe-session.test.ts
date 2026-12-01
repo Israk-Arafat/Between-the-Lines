@@ -254,4 +254,30 @@ describe("DescriptionSession", () => {
     expect(session.bufferedKeyframes).toHaveLength(24);
     expect(session.bufferedKeyframes[0]?.timestamp).toBe(16);
   });
+
+  it("accounts smart pause checks and honours backoffs and the $0 cached track", () => {
+    const { session, epoch } = setup();
+    expect(session.beginPauseCheck()).toBeNull(); // cache lookup still running
+    session.applyTrack(ID, epoch, { ok: true, track: null });
+    const ticket = session.beginPauseCheck();
+    if (!ticket) throw new Error("expected a check");
+    expect(session.resolvePauseCheck(ticket, ok([], 0.0002))).toBe(true);
+    expect(session.state).toMatchObject({ calls: 1, videoSpentUsd: 0.0002, cues: [] });
+
+    const blocked = session.beginPauseCheck();
+    if (!blocked) throw new Error("expected a check");
+    session.resolvePauseCheck(blocked, {
+      ok: false,
+      error: { code: "rate_limited", httpStatus: 429, message: "slow down", retryAt: 1_060_000 },
+    });
+    expect(session.state?.status).toBe("rate-limited");
+    expect(session.beginPauseCheck()).toBeNull();
+
+    session.start("other", "essential");
+    expect(session.resolvePauseCheck(ticket, ok([]))).toBe(false); // stale
+
+    const cached = setup();
+    cached.session.applyTrack(ID, cached.epoch, { ok: true, track: track("complete", []) });
+    expect(cached.session.beginPauseCheck()).toBeNull();
+  });
 });

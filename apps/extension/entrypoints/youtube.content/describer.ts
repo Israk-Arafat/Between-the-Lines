@@ -1,3 +1,4 @@
+import type { Pause } from "@btl/core";
 import type { ContentScriptContext } from "wxt/utils/content-script-context";
 import type { CaptionState } from "@/lib/captions/store";
 import type { DescribeOutcome, LiveDescribeRequest, TrackOutcome } from "@/lib/describe/api";
@@ -22,8 +23,16 @@ export interface DescriberDeps {
   enabled?: () => boolean;
   /** Every description state change, in this script (the narrator). */
   onState?: (state: DescriptionState | null) => void;
+  /** Every keyframe; `first` is the first after a new video or seek (not a change). */
+  onKeyframe?: (keyframe: Keyframe, first: boolean) => void;
+  /** A regular describe call asked for a pause; `frameTime` is the keyframe it is about. */
+  onDescribePause?: (pause: Pause, frameTime: number) => void;
   debug: boolean;
 }
+
+/** A pause check's synthetic gap: zero words, so the model can only answer through `pause`. */
+const PAUSE_CHECK_GAP_SECONDS = 0.5;
+const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 const networkError = (error: unknown) => ({
   ok: false as const,
@@ -55,9 +64,10 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
   const sampler = createFrameSampler({
     video: deps.video,
     adShowing: deps.adShowing,
-    onKeyframe: (keyframe: Keyframe) => {
+    onKeyframe: (keyframe: Keyframe, first: boolean) => {
       session.addKeyframe(keyframe);
       log(`keyframe ${keyframe.timestamp.toFixed(1)}s ${keyframe.kind}`);
+      deps.onKeyframe?.(keyframe, first);
     },
     log,
     forceCapture: () => deps.debug && document.documentElement.dataset.btlFrameSource === "capture",
@@ -146,6 +156,71 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
         `$${response.costUsd.toFixed(6)}, lead ${event.leadSeconds}s`,
       response.cues.map((c) => `${c.gapId}: ${c.text}`),
     );
+    if (response.pause.needed) {
+      const frame = request.frames[response.pause.afterFrame] ?? request.frames.at(-1);
+      log(`describe asked for a pause after ${frame?.time}s: ${response.pause.text}`);
+      if (frame) deps.onDescribePause?.(response.pause, frame.time);
+    }
+  }
+
+  /**
+   * Smart pause: asks the model whether the change at `keyframe` needs a pause, with the
+   * keyframe before it for contrast and a zero-word gap (nothing is cached for later viewers).
+   * Null when calls are refused or the call failed.
+   */
+  async function checkPause(keyframe: Keyframe): Promise<Pause | null> {
+    const state = session.state;
+    const ticket = session.beginPauseCheck();
+    if (!state || !ticket) return null;
+    const t = keyframe.timestamp;
+    const before = session.bufferedKeyframes.filter((k) => k.timestamp < t).at(-1);
+    const captions = deps.captions();
+    const { registry, recentCues } = session.context;
+    const request: LiveDescribeRequest = {
+      videoId: state.videoId,
+      title: (captions?.title || document.title).slice(0, 300),
+      mode: state.mode,
+      registry,
+      recentCues,
+      captions: captions
+        ? captionContext(captions.cues, t - CAPTION_LOOKBACK_S, t + CAPTION_LOOKAHEAD_S)
+        : "",
+      gaps: [
+        {
+          id: `g${Math.round(t * 1000)}`,
+          start: round3(t),
+          end: round3(t + PAUSE_CHECK_GAP_SECONDS),
+          maxWords: 0,
+        },
+      ],
+      frames: [before, keyframe]
+        .filter((k): k is Keyframe => !!k)
+        .map((k) => ({ time: round3(k.timestamp), image: k.image })),
+    };
+    log(`pause check for ${t.toFixed(1)}s ${keyframe.kind}, ${request.frames.length} frames`);
+    const outcome: DescribeOutcome = await sendMessage("describe", request).catch(networkError);
+    if (!session.resolvePauseCheck(ticket, outcome)) return null;
+    if (!outcome.ok) {
+      log("pause check failed", outcome.error);
+      return null;
+    }
+    const { response, latencyMs } = outcome;
+    const event: DescribeResultEvent = {
+      videoId: ticket.videoId,
+      gapIds: [],
+      cueCount: 0,
+      costUsd: response.costUsd,
+      usage: response.usage,
+      latencyMs,
+      leadSeconds: 0,
+      pauseCheck: true,
+    };
+    sendMessage("describeResult", event).catch(() => {});
+    log(
+      `pause check ${response.pause.needed ? "YES" : "no"} in ${latencyMs} ms, ` +
+        `$${response.costUsd.toFixed(6)}${response.pause.needed ? `: ${response.pause.text}` : ""}`,
+    );
+    return response.pause;
   }
 
   const unwatchMode = describeModeItem.watch(() => {
@@ -194,5 +269,6 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
     get session() {
       return session;
     },
+    checkPause,
   };
 }

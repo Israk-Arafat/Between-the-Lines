@@ -214,16 +214,21 @@ export class SmartPauseTrigger {
     return this.ready(c.id, c.changeTime, pause.text, time, captions, "check");
   }
 
-  /** A pause the model asked for in a regular describe call; `frameTime` is its keyframe's time. */
+  /**
+   * A pause the model asked for in a regular describe call; `frameTime` is its keyframe's time.
+   * Ignored when a gap of ≥ 2 s follows that keyframe within 8 s: the gap can narrate it.
+   */
   onDescribePause(
     pause: Pause,
     frameTime: number,
     time: number,
     captions: readonly CaptionCue[],
+    gaps: readonly Gap[],
   ): boolean {
     const rules = this.rules();
     if (!rules || !pause.needed || !pause.text.trim()) return false;
     if (this.current?.status === "ready" || this.limited(time, rules)) return false;
+    if (upcomingGap(gaps, frameTime)) return false;
     // Supersedes a check in flight: its answer will be ignored.
     this.current = null;
     return this.ready(this.nextId++, frameTime, pause.text, time, captions, "describe");

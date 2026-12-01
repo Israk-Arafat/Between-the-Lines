@@ -64,6 +64,12 @@ export interface DescribeTicket {
   since: number;
 }
 
+/** Identifies a smart pause check, so an answer for another video or session is ignored. */
+export interface PauseCheckTicket {
+  videoId: string;
+  epoch: number;
+}
+
 export interface CaptionInput {
   videoId: string;
   gaps: readonly Gap[];
@@ -300,6 +306,46 @@ export class DescriptionSession {
     const state = this.current;
     if (!state || state.status === "checking-cache" || state.cache === "complete") return false;
     return this.now() >= this.blockedUntil;
+  }
+
+  /**
+   * Smart pause: a one-off describe call outside the gap schedule, asking whether a change needs a
+   * pause. Null when calls are refused (no video, cache lookup running, a complete cached track,
+   * which promises $0, or a backoff). Counts as a call for this video.
+   */
+  beginPauseCheck(): PauseCheckTicket | null {
+    const state = this.current;
+    if (!state || !this.canDescribe()) return null;
+    state.calls++;
+    this.emit();
+    return { videoId: state.videoId, epoch: this.epoch };
+  }
+
+  /** Applies a pause check's cost, registry and errors. Returns false for a stale ticket. */
+  resolvePauseCheck(ticket: PauseCheckTicket, outcome: DescribeOutcome): boolean {
+    const state = this.current;
+    if (!state || ticket.videoId !== state.videoId || ticket.epoch !== this.epoch) return false;
+    if (outcome.ok) {
+      const { response } = outcome;
+      this.registry = mergeRegistry(this.registry, response.registry);
+      this.spentUsd += response.costUsd;
+      state.spentUsd = this.spentUsd;
+      state.videoSpentUsd += response.costUsd;
+      this.emit();
+      return true;
+    }
+    const blocking = BLOCKING_STATUS[outcome.error.code];
+    if (blocking) {
+      state.lastError = outcome.error;
+      this.blockedUntil = outcome.error.retryAt ?? this.now() + 60_000;
+      this.refreshStatus(blocking);
+    }
+    return true;
+  }
+
+  /** Text said outside a gap (a smart pause), so later calls don't describe it again. */
+  noteSpoken(text: string): void {
+    this.recent = pushRecentCues(this.recent, [text]);
   }
 
   private refreshStatus(preferred?: DescriptionStatus): void {

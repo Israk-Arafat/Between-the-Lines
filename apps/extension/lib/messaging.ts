@@ -42,6 +42,8 @@ export interface DescribeResultEvent {
   latencyMs: number;
   /** Media seconds between the cues being ready and the first gap's start (negative = late). */
   leadSeconds: number;
+  /** A smart pause check (no gaps, no cues): counts toward cost, not lead time. */
+  pauseCheck?: boolean;
 }
 
 export type CaptureOutcome = { ok: true; image: string } | { ok: false; error: string };

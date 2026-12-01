@@ -12,7 +12,8 @@ const THUMB_SOURCE_H = 90;
 export interface FrameSamplerDeps {
   video: () => HTMLVideoElement | null;
   adShowing: () => boolean;
-  onKeyframe: (keyframe: Keyframe) => void;
+  /** `first`: the first keyframe after a reset (new video, seek), not a change on screen. */
+  onKeyframe: (keyframe: Keyframe, first: boolean) => void;
   log: (...args: unknown[]) => void;
   /** Debug: skip the canvas path and use captureVisibleTab. */
   forceCapture?: () => boolean;
@@ -49,6 +50,13 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
   let samples = 0;
   let keyframes = 0;
   let captureError: string | null = null;
+  let fresh = true;
+
+  const emit = (keyframe: Keyframe) => {
+    const first = fresh;
+    fresh = false;
+    deps.onKeyframe(keyframe, first);
+  };
 
   function thumbnailOf(image: CanvasImageSource): Thumbnail {
     if (!thumbCtx) throw new Error("2D canvas unavailable");
@@ -73,7 +81,7 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
     const image = await encodeKeyframe(video, rect);
     if (gen !== generation) return;
     keyframes++;
-    deps.onKeyframe({ timestamp: time, kind: event.kind, score: event.score, image });
+    emit({ timestamp: time, kind: event.kind, score: event.score, image });
   }
 
   async function fromCapture(video: HTMLVideoElement, time: number, gen: number) {
@@ -92,7 +100,7 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
     bitmap.close();
     if (!event || gen !== generation) return;
     keyframes++;
-    deps.onKeyframe({ timestamp: time, kind: event.kind, score: event.score, image: shot.image });
+    emit({ timestamp: time, kind: event.kind, score: event.score, image: shot.image });
   }
 
   return {
@@ -109,6 +117,7 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
     /** New video or a seek: the next sample starts a fresh keyframe. */
     reset() {
       generation++;
+      fresh = true;
       detector.reset();
     },
     /** Takes one sample if the video is playing; skips while the previous one is still encoding. */

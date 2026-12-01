@@ -154,10 +154,18 @@ describe("SmartPauseTrigger", () => {
   it("uses the pause output of a regular describe call, superseding a check", () => {
     const t = trigger();
     const check = t.onChange(cut(10), []);
-    expect(t.onDescribePause(pause("A new slide: Results."), 10.5, 11, [line(10, 12)])).toBe(true);
+    expect(t.onDescribePause(pause("A new slide: Results."), 10.5, 11, [line(10, 12)], [])).toBe(
+      true,
+    );
     expect(t.onCheckResult(check?.id ?? 0, pause(), 11.5, talk)).toBe(false);
     expect(t.tick(11.96)).toMatchObject({ text: "A new slide: Results.", source: "describe" });
-    expect(t.onDescribePause(NO, 12, 12, talk)).toBe(false);
+    expect(t.onDescribePause(NO, 12, 12, talk, [])).toBe(false);
+  });
+
+  it("ignores a describe call's pause when a gap can narrate it", () => {
+    const t = trigger();
+    expect(t.onDescribePause(pause(), 10, 11, talk, [gap(14, 18)])).toBe(false);
+    expect(t.candidate).toBeNull();
   });
 
   it("drops the pause when narration starts after the change", () => {
