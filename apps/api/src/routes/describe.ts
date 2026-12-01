@@ -8,9 +8,16 @@ import {
   type RegistryEntry,
   type Usage,
 } from "@btl/core";
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import type { ContentfulStatusCode } from "hono/utils/http-status";
+import {
+  estimateCallUsd,
+  type Reservation,
+  type SpendDenial,
+  type SpendGuard,
+  secondsUntilUtcMidnight,
+} from "../budget.ts";
 import { type EmberCall, type EmberClient, EmberError, type EmberResult } from "../ember.ts";
 import type { Env } from "../env.ts";
 import type { UsageRecord, UsageRecorder } from "../usage.ts";
@@ -23,15 +30,24 @@ export const RETRY_WORD_MARGIN = 2;
 export interface DescribeDeps {
   ember(env: Env): EmberClient;
   usageRecorder(env: Env): UsageRecorder;
+  spendGuard(env: Env): SpendGuard;
 }
 
 type ErrorCode =
   | "invalid_json"
   | "invalid_request"
   | "payload_too_large"
+  | SpendDenial
   | "upstream_truncated"
   | "upstream_error"
   | "upstream_timeout";
+
+/** The spend guard refused to reserve budget for a call. */
+class SpendDenied extends Error {
+  constructor(readonly reason: SpendDenial) {
+    super(reason);
+  }
+}
 
 const errorBody = (code: ErrorCode, message: string, issues?: unknown) => ({
   error: { code, message, ...(issues ? { issues } : {}) },
@@ -70,12 +86,18 @@ export function describeRoute(deps: DescribeDeps) {
       const req = parsed.data;
       const ember = deps.ember(c.env);
       const recorder = deps.usageRecorder(c.env);
+      const guard = deps.spendGuard(c.env);
       const calls: EmberCall[] = [];
 
+      /** Reserves budget, calls Ember, then settles the reservation to the billed cost. */
       const call = async (
         attempt: UsageRecord["attempt"],
         body: DescribeRequest,
       ): Promise<EmberResult> => {
+        const estimate = estimateCallUsd(body);
+        const reserved = await guard.reserve(req.installId, estimate);
+        if (!reserved.ok) throw new SpendDenied(reserved.reason);
+
         const base = {
           route: "describe",
           attempt,
@@ -83,13 +105,17 @@ export function describeRoute(deps: DescribeDeps) {
           installId: req.installId,
           mode: req.mode,
         } as const;
+        // Unknown failures keep the whole reservation; known outcomes settle to what was billed.
+        let billedUsd = estimate;
         try {
           const result = await ember.describe(body);
+          billedUsd = result.costUsd;
           calls.push(result);
           await record(recorder, { ...base, ok: true, ...callFields(result) });
           return result;
         } catch (err) {
           if (err instanceof EmberError) {
+            billedUsd = err.call?.costUsd ?? 0;
             if (err.call) calls.push(err.call);
             await record(recorder, {
               ...base,
@@ -99,6 +125,8 @@ export function describeRoute(deps: DescribeDeps) {
             });
           }
           throw err;
+        } finally {
+          await settle(guard, reserved.reservation, billedUsd);
         }
       };
 
@@ -106,6 +134,7 @@ export function describeRoute(deps: DescribeDeps) {
       try {
         first = await call("initial", req);
       } catch (err) {
+        if (err instanceof SpendDenied) return spendDenied(c, err.reason);
         if (!(err instanceof EmberError)) throw err;
         console.warn(`describe: Ember ${err.kind} for video ${req.videoId}`);
         return c.json(upstreamError(err), upstreamStatus(err));
@@ -123,8 +152,13 @@ export function describeRoute(deps: DescribeDeps) {
           cues = mergeCues(cues, enforceWordBudgets(retry.output, retryGaps).cues);
           registry.push(...retry.output.registry);
         } catch (err) {
-          if (!(err instanceof EmberError)) throw err;
-          console.warn(`describe: retry Ember ${err.kind} for video ${req.videoId}`);
+          if (err instanceof SpendDenied) {
+            console.warn(`describe: retry skipped (${err.reason}) for video ${req.videoId}`);
+          } else if (err instanceof EmberError) {
+            console.warn(`describe: retry Ember ${err.kind} for video ${req.videoId}`);
+          } else {
+            throw err;
+          }
         }
       }
 
@@ -197,6 +231,23 @@ async function record(recorder: UsageRecorder, entry: UsageRecord): Promise<void
   } catch (err) {
     console.error("describe: usage recorder failed", err instanceof Error ? err.message : err);
   }
+}
+
+/** A failed settle leaves the (larger) estimate charged, which errs on the side of the cap. */
+async function settle(guard: SpendGuard, reservation: Reservation, billedUsd: number) {
+  try {
+    await guard.settle(reservation, billedUsd);
+  } catch (err) {
+    console.error("describe: settling spend failed", err instanceof Error ? err.message : err);
+  }
+}
+
+function spendDenied(c: Context<{ Bindings: Env }>, reason: SpendDenial) {
+  if (reason === "budget_exhausted") {
+    return c.json(errorBody(reason, "The project's Ember budget is used up"), 402);
+  }
+  c.header("Retry-After", String(secondsUntilUtcMidnight(new Date())));
+  return c.json(errorBody(reason, "This install's daily describe quota is used up"), 429);
 }
 
 function upstreamStatus(err: EmberError): ContentfulStatusCode {
