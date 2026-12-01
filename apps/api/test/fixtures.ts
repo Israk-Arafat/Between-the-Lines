@@ -1,5 +1,12 @@
 import type { DescribeOutput, DescribeRequest } from "@btl/core";
 
+/** For tests that never touch D1; any use fails loudly. */
+export const NO_DB = new Proxy({} as D1Database, {
+  get() {
+    throw new Error("this test does not expect D1 to be used");
+  },
+});
+
 /** A schema-valid (not decodable) JPEG data URL; Ember is mocked in tests. */
 export const TINY_JPEG = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ==";
 

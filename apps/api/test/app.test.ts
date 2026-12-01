@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createApp } from "../src/app.ts";
 import { originMatcher } from "../src/cors.ts";
 import type { Env } from "../src/env.ts";
+import { NO_DB } from "./fixtures.ts";
 
 const app = createApp({
   ember: () => {
@@ -10,7 +11,7 @@ const app = createApp({
   usageRecorder: () => ({ record: async () => {} }),
 });
 
-const preflight = (origin: string, env: Env = { MODEL_API_KEY: "k" }) =>
+const preflight = (origin: string, env: Env = { MODEL_API_KEY: "k", DB: NO_DB }) =>
   app.request(
     "/v1/describe",
     {
@@ -26,7 +27,7 @@ const preflight = (origin: string, env: Env = { MODEL_API_KEY: "k" }) =>
 
 describe("GET /health", () => {
   it("reports the model and prompt version", async () => {
-    const res = await app.request("/health", {}, { MODEL_API_KEY: "k" });
+    const res = await app.request("/health", {}, { MODEL_API_KEY: "k", DB: NO_DB });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true, model: "muse-ember-1.0", promptVersion: "v1" });
   });
@@ -50,7 +51,11 @@ describe("CORS", () => {
   });
 
   it("uses ALLOWED_ORIGINS when set", async () => {
-    const env = { MODEL_API_KEY: "k", ALLOWED_ORIGINS: "https://*.btl.pages.dev, https://btl.app" };
+    const env = {
+      MODEL_API_KEY: "k",
+      DB: NO_DB,
+      ALLOWED_ORIGINS: "https://*.btl.pages.dev, https://btl.app",
+    };
     expect(
       (await preflight("https://preview.btl.pages.dev", env)).headers.get(
         "access-control-allow-origin",

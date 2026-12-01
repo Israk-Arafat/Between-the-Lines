@@ -11,9 +11,9 @@ import { createApp } from "../src/app.ts";
 import { type EmberCall, type EmberClient, EmberError, type EmberResult } from "../src/ember.ts";
 import type { Env } from "../src/env.ts";
 import type { UsageRecord } from "../src/usage.ts";
-import { describeOutput, describeRequest, TINY_JPEG } from "./fixtures.ts";
+import { describeOutput, describeRequest, NO_DB, TINY_JPEG } from "./fixtures.ts";
 
-const ENV: Env = { MODEL_API_KEY: "test-key" };
+const ENV: Env = { MODEL_API_KEY: "test-key", DB: NO_DB };
 
 function emberCall(usage: Usage, latencyMs = 1500): EmberCall {
   return { usage, reasoningTokens: 200, costUsd: costUsd(usage), latencyMs };

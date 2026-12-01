@@ -12,6 +12,7 @@
       "!**/.output",
       "!**/.wxt",
       "!**/.wrangler",
+      "!**/migrations/meta",
       "!**/worker-configuration.d.ts"
     ]
   },
