@@ -115,6 +115,26 @@ describe("side panel", () => {
     expect(within(list).getAllByRole("button")).toHaveLength(1);
   });
 
+  it("shows smart pauses in the cue list with how long the video was held", () => {
+    setup({
+      narration: narration({
+        log: [
+          logEntry({
+            gapId: "p9000",
+            text: "Slide: Results.",
+            outcome: "paused-description",
+            mediaTime: 9,
+            pauseSeconds: 3.2,
+            resumed: true,
+          }),
+        ],
+      }),
+    });
+    const list = screen.getByRole("list", { name: "Description and dialogue cues" });
+    const row = within(list).getByRole("button", { name: /Slide: Results\./ });
+    expect(row.textContent).toContain("Paused for description · 3.2 s");
+  });
+
   it("makes the cue list one tab stop on the current cue, with arrow keys inside", () => {
     setup();
     const list = screen.getByRole("list", { name: "Description and dialogue cues" });
