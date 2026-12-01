@@ -177,7 +177,12 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
       enabled: settings.enabled,
       output: settings.output,
       speaking: speaking
-        ? { gapId: speaking.cue.gapId, text: speaking.cue.text, repeat: speaking.repeat }
+        ? {
+            gapId: speaking.cue.gapId,
+            text: speaking.cue.text,
+            repeat: speaking.repeat,
+            ...(speaking.pause ? { pause: true } : {}),
+          }
         : null,
       ducked: !!ducker?.ducked,
       speechFactor: narrator.speechFactor,
@@ -285,7 +290,12 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
       },
       { capture: true },
     );
-  on("pause", () => interrupt("pause"));
+  /** Smart pause's own `video.pause()`: returns true for it, so narration isn't cancelled. */
+  let ownPause: (() => boolean) | null = null;
+  on("pause", () => {
+    if (ownPause?.()) return;
+    interrupt("pause");
+  });
   on("seeking", () => {
     interrupt("seek");
     const v = video();
@@ -326,9 +336,21 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
     get enabled() {
       return settings.enabled;
     },
+    get settings(): NarrationSettings {
+      return settings;
+    },
     get narrator() {
       return narrator;
     },
+    /** Writes to the page's polite live region (screen readers read it). */
+    announce(text: string) {
+      region.announce(text);
+    },
+    /** Lets smart pause claim the `pause` events it causes. */
+    setOwnPauseFilter(filter: () => boolean) {
+      ownPause = filter;
+    },
+    broadcast,
   };
 }
 
@@ -362,7 +384,7 @@ function createNarrateDebug() {
       const c = state.counts;
       box.textContent = [
         `BTL narrate · ${state.enabled ? "on" : "off"} · ${state.output}${state.ducked ? " · ducked" : ""}`,
-        `spoken ${c.spoken} · late ${c.skippedLate} · overlap ${c.skippedOverlap} · rate ${c.skippedRate} · interrupted ${c.interrupted} (cut ${c.cutAtDialogue}) · talk-over ${c.talkOver}/${c.measured} · ×${state.speechFactor}`,
+        `spoken ${c.spoken} · late ${c.skippedLate} · overlap ${c.skippedOverlap} · rate ${c.skippedRate} · interrupted ${c.interrupted} (cut ${c.cutAtDialogue}) · paused ${c.pauses} · talk-over ${c.talkOver}/${c.measured} · ×${state.speechFactor}`,
         state.speaking ? `▶ ${state.speaking.text}` : "",
         ...state.log
           .slice(-3)

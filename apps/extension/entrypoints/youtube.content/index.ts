@@ -6,6 +6,7 @@ import { onMessage, sendMessage } from "@/lib/messaging";
 import { createDebugOverlay } from "./debug-overlay";
 import { startDescriber } from "./describer";
 import { startNarrator } from "./narrator";
+import { startSmartPause } from "./smart-pause";
 import { readTranscriptPanel } from "./transcript-panel";
 
 /** How long to wait for the player's own caption fetch before turning captions on ourselves. */
@@ -35,10 +36,12 @@ export default defineContentScript({
     };
     const overlay = DEBUG ? createDebugOverlay() : null;
     let describer: ReturnType<typeof startDescriber> | null = null;
+    let smartPause: ReturnType<typeof startSmartPause> | null = null;
 
     const store = new CaptionStore((state) => {
       overlay?.render(state);
       describer?.onCaptions(state);
+      smartPause?.onCaptions(state);
       sendMessage("captionStateChanged", state).catch(() => {
         // No extension page is listening yet.
       });
@@ -211,6 +214,18 @@ export default defineContentScript({
       captions: () => store.state,
       enabled: () => narrator.enabled,
       onState: (state) => narrator.onDescription(state),
+      onKeyframe: (keyframe, first) => smartPause?.onKeyframe(keyframe, first),
+      onDescribePause: (pause, frameTime) => smartPause?.onDescribePause(pause, frameTime),
+      debug: DEBUG,
+    });
+    const { checkPause, session } = describer;
+    smartPause = startSmartPause(ctx, {
+      video: mainVideo,
+      adShowing,
+      captions: () => store.state,
+      narration: narrator,
+      checkPause,
+      noteSpoken: (text) => session.noteSpoken(text),
       debug: DEBUG,
     });
     onLocation();
