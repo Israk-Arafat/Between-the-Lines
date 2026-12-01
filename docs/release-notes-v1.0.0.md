@@ -14,7 +14,7 @@ lines of dialogue.
 Shortcuts: **Alt+Shift+D** turns descriptions on or off, **Alt+Shift+L** repeats the last one
 (Chrome reserves Alt+Shift+R). Change them at `chrome://extensions/shortcuts`.
 
-No install? Try the web demo: https://between-the-lines-ehy.pages.dev
+No install? Try the web demo: https://between-the-lines-app.pages.dev
 
 ## What's in 1.0.0
 
