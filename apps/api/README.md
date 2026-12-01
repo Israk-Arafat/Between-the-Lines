@@ -109,7 +109,8 @@ pnpm run deploy
 ```
 
 Smoke test (free): `/health` → `{ ok: true, … }`, `/v1/budget` → `$9` cap, `/v1/tracks/x` → 404.
-Add the web demo's Pages origin to `ALLOWED_ORIGINS` in `wrangler.jsonc` when it exists.
+`ALLOWED_ORIGINS` in `wrangler.jsonc` includes the web demo on Pages
+(`https://between-the-lines-ehy.pages.dev` and its preview subdomains).
 
 ## Configuration
 
