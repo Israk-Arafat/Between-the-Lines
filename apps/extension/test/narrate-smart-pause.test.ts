@@ -102,6 +102,19 @@ describe("SmartPauseTrigger", () => {
     expect(t.onChange(cut(12), [gap(25, 30)])).not.toBeNull();
   });
 
+  it("looks 10 s ahead for a gap in essential mode, 8 s in learning", () => {
+    expect(trigger().onChange(cut(12), [gap(21.5, 24)])).toBeNull();
+    expect(trigger("learning").onChange(cut(12), [gap(21.5, 24)])).not.toBeNull();
+    expect(trigger().onDescribePause(pause(), 12, 13, [], [gap(21.5, 24)])).toBe(false);
+  });
+
+  it("needs a cut-sized change in essential mode, not a cut back to a similar shot", () => {
+    const similar = { time: 12, kind: "cut" as const, score: 0.8 };
+    expect(trigger().onChange(similar, [])).toBeNull();
+    expect(trigger().onChange({ ...similar, score: 1 }, [])).not.toBeNull();
+    expect(trigger("learning").onChange(similar, [])).not.toBeNull();
+  });
+
   it("drops the pause when the model says no, or the call failed", () => {
     const t = trigger();
     const a = t.onChange(cut(12), []);

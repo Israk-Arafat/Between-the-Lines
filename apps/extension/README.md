@@ -505,10 +505,13 @@ change or a key step would go undescribed. Smart pause stops the video briefly t
 
 Rules (`smartPause` setting: `off`, `essential` (default) or `learning`):
 
-1. **Qualifying change:** a keyframe `cut` (not the first keyframe after a new video or seek); learning
-   mode also takes `drift` with score ≥ 0.6 (slides and code that change gradually).
-2. **No gap can narrate it:** no gap with ≥ 2 s left starts within the next 8 s, no pause check in the
-   last 10 s (6 s in learning) and no pause in the last **20 s** of video (**10 s** in learning).
+1. **Qualifying change:** a keyframe `cut` (not the first keyframe after a new video or seek); in
+   essential mode the cut must be cut-sized against the last keyframe (score ≥ 1, not a cut back to
+   a similar shot). Learning mode takes any cut and also `drift` with score ≥ 0.6 (slides and code
+   that change gradually).
+2. **No gap can narrate it:** no gap with ≥ 2 s left starts within the next **10 s** (8 s in
+   learning), no pause check in the last 10 s (6 s in learning) and no pause in the last **20 s** of
+   video (**10 s** in learning).
 3. **Ask Ember.** A pause check costs one describe call (≈ $0.0001–0.0004). `pause.needed: false` drops
    it. A regular describe call that sets `pause.needed` is used directly (no extra call) unless a gap
    follows its keyframe. Checks are refused during a backoff and for a complete cached track ($0 promise),

@@ -11,8 +11,12 @@ import type { SmartPauseMode } from "./settings.ts";
 /** What makes a change worth a pause in each smart pause mode. Times are media seconds. */
 export interface SmartPauseRules {
   kinds: readonly ChangeKind[];
+  /** A cut counts only from this score vs the last keyframe (1 = cut-sized, not a similar shot). */
+  minCutScore: number;
   /** Drift (gradual change) counts only from this score (1 = cut-sized). */
   minDriftScore: number;
+  /** A gap of ≥ 2 s starting within this many seconds narrates the change instead. */
+  lookaheadSeconds: number;
   /** At most one pause per this many seconds, so the video doesn't stutter. */
   minIntervalSeconds: number;
   /** At most one pause check (a describe call) per this many seconds, even when the answer was no. */
@@ -23,20 +27,24 @@ export const SMART_PAUSE_RULES: Readonly<Record<Exclude<SmartPauseMode, "off">, 
   {
     essential: {
       kinds: ["cut"],
+      minCutScore: 1,
       minDriftScore: Number.POSITIVE_INFINITY,
+      lookaheadSeconds: 10,
       minIntervalSeconds: 20,
       checkIntervalSeconds: 10,
     },
     // Slides and code often change gradually (typing, builds, scrolling): sizeable drift counts.
     learning: {
       kinds: ["cut", "drift"],
+      minCutScore: 0,
       minDriftScore: 0.6,
+      lookaheadSeconds: 8,
       minIntervalSeconds: 10,
       checkIntervalSeconds: 6,
     },
   };
 
-/** A gap of at least `PAUSE_MIN_GAP_SECONDS` starting within this many seconds narrates the change. */
+/** Default lookahead for {@link upcomingGap}; each mode sets its own in `SMART_PAUSE_RULES`. */
 export const PAUSE_LOOKAHEAD_SECONDS = 8;
 export const PAUSE_MIN_GAP_SECONDS = 2;
 /** A change older than this is no longer worth stopping the video for. */
@@ -46,7 +54,7 @@ export const MAX_LINE_WAIT_SECONDS = 6;
 /** Fire this early so tick and pause latency land on the boundary, not in the next word. */
 export const BOUNDARY_LEAD_SECONDS = 0.05;
 
-/** A gap the normal pipeline can narrate in: ≥ 2 s left, starting within the next 8 s. */
+/** A gap the normal pipeline can narrate in: ≥ 2 s left, starting within the next `lookahead` s. */
 export function upcomingGap(
   gaps: readonly Gap[],
   time: number,
@@ -139,8 +147,9 @@ export interface ChangeInput {
  * Decides when smart pause stops the video. Pure: feed it keyframe changes, the model's answers,
  * narration starts and ticks.
  *
- * 1. A qualifying change (`cut`; in learning mode also sizeable `drift`) with no gap of ≥ 2 s in
- *    the next 8 s asks for a pause check, unless one was made or a pause happened recently.
+ * 1. A qualifying change (a cut-sized `cut` in essential mode; in learning mode any `cut` and
+ *    sizeable `drift`) with no gap of ≥ 2 s in the next 10 s (8 s in learning) asks for a pause
+ *    check, unless one was made or a pause happened recently.
  * 2. When the model says a pause is needed (from the check, or from a regular describe call's
  *    `pause` output), the pause waits for the end of the current caption line.
  * 3. It is dropped if narration starts after the change, the change gets older than 15 s, the
@@ -187,10 +196,11 @@ export class SmartPauseTrigger {
     const rules = this.rules();
     if (!rules || this.current) return null;
     if (!rules.kinds.includes(change.kind)) return null;
+    if (change.kind === "cut" && change.score < rules.minCutScore) return null;
     if (change.kind === "drift" && change.score < rules.minDriftScore) return null;
     if (this.limited(change.time, rules)) return null;
     if (Math.abs(change.time - this.lastCheck) < rules.checkIntervalSeconds) return null;
-    if (upcomingGap(gaps, change.time)) return null;
+    if (upcomingGap(gaps, change.time, rules.lookaheadSeconds)) return null;
     const id = this.nextId++;
     this.current = { status: "checking", id, changeTime: change.time };
     this.lastCheck = change.time;
@@ -216,7 +226,8 @@ export class SmartPauseTrigger {
 
   /**
    * A pause the model asked for in a regular describe call; `frameTime` is its keyframe's time.
-   * Ignored when a gap of ≥ 2 s follows that keyframe within 8 s: the gap can narrate it.
+   * Ignored when a gap of ≥ 2 s follows that keyframe within the mode's lookahead: the gap can
+   * narrate it.
    */
   onDescribePause(
     pause: Pause,
@@ -228,7 +239,7 @@ export class SmartPauseTrigger {
     const rules = this.rules();
     if (!rules || !pause.needed || !pause.text.trim()) return false;
     if (this.current?.status === "ready" || this.limited(time, rules)) return false;
-    if (upcomingGap(gaps, frameTime)) return false;
+    if (upcomingGap(gaps, frameTime, rules.lookaheadSeconds)) return false;
     // Supersedes a check in flight: its answer will be ignored.
     this.current = null;
     return this.ready(this.nextId++, frameTime, pause.text, time, captions, "describe");
