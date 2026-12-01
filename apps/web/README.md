@@ -3,7 +3,10 @@
 The no-install demo of Between the Lines: a gallery of openly licensed films and NASA lessons, each
 with AI audio description that is spoken only in the pauses between lines of dialogue.
 
-**Live:** https://between-the-lines-ehy.pages.dev (Cloudflare Pages, deployed Tue Dec 1, 2026)
+**Live:** https://between-the-lines-app.pages.dev (Cloudflare Pages project `between-the-lines-app`,
+deployed Tue Dec 1, 2026). This is the canonical URL. The first deploy,
+`https://between-the-lines-ehy.pages.dev` (project `between-the-lines`, whose subdomain got a random
+suffix because `between-the-lines.pages.dev` was taken), still runs but is no longer updated.
 
 ## Pages
 
@@ -69,7 +72,7 @@ on the live site.
 pnpm --filter @btl/web dev        # http://localhost:5173 (the API allows localhost origins)
 pnpm --filter @btl/web build
 pnpm --filter @btl/web preview    # http://localhost:4173, then: pnpm --filter @btl/web a11y
-pnpm --filter @btl/web run deploy # vite build + wrangler pages deploy to project between-the-lines
+pnpm --filter @btl/web run deploy # vite build + wrangler pages deploy to project between-the-lines-app
 ```
 
 Pure logic (scheduling, ducking, transcript, library parsing, mode selection, SRT→WebVTT, routes)
