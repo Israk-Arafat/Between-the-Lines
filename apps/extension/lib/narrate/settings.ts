@@ -1,5 +1,13 @@
 import type { NarrationOutput } from "./narrator.ts";
 
+/**
+ * Smart pause: pause the video to describe an important visual that no dialogue gap can fit.
+ * `essential`: scene cuts, at most one pause per 20 s. `learning`: also slide and code changes,
+ * at most one per 10 s.
+ */
+export type SmartPauseMode = "off" | "essential" | "learning";
+export const SMART_PAUSE_MODES: readonly SmartPauseMode[] = ["off", "essential", "learning"];
+
 export interface NarrationSettings {
   /** Alt+Shift+D toggles it. Off: nothing is spoken and no live describe calls are made. */
   enabled: boolean;
@@ -12,6 +20,7 @@ export interface NarrationSettings {
   ducking: boolean;
   /** Video volume multiplier while speaking, 0–1. */
   duckLevel: number;
+  smartPause: SmartPauseMode;
 }
 
 export const DEFAULT_NARRATION_SETTINGS: NarrationSettings = {
@@ -21,6 +30,7 @@ export const DEFAULT_NARRATION_SETTINGS: NarrationSettings = {
   rate: 1,
   ducking: true,
   duckLevel: 0.35,
+  smartPause: "essential",
 };
 
 export const MIN_RATE = 1;
@@ -42,5 +52,8 @@ export function normalizeNarrationSettings(value: unknown): NarrationSettings {
     rate: clamp(v.rate, MIN_RATE, MAX_RATE, d.rate),
     ducking: typeof v.ducking === "boolean" ? v.ducking : d.ducking,
     duckLevel: clamp(v.duckLevel, 0, 1, d.duckLevel),
+    smartPause: SMART_PAUSE_MODES.includes(v.smartPause as SmartPauseMode)
+      ? (v.smartPause as SmartPauseMode)
+      : d.smartPause,
   };
 }

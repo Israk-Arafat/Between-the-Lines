@@ -148,6 +148,11 @@ describe("side panel", () => {
       target: { value: "learning" },
     });
     expect(api.saveMode).toHaveBeenCalledWith("learning");
+    fireEvent.change(screen.getByLabelText("Pause the video for important visuals"), {
+      target: { value: "off" },
+    });
+    expect(api.saveSettings).toHaveBeenCalledWith({ smartPause: "off" });
+    expect(store.getState().settings.smartPause).toBe("off");
     fireEvent.click(screen.getByRole("button", { name: "Change shortcuts in Chrome" }));
     expect(api.openShortcutSettings).toHaveBeenCalled();
   });

@@ -1,5 +1,5 @@
 import type { DescribeMode } from "@btl/core";
-import { MAX_RATE, MIN_RATE } from "../../../lib/narrate/settings.ts";
+import { MAX_RATE, MIN_RATE, type SmartPauseMode } from "../../../lib/narrate/settings.ts";
 import { usePanel } from "./context.tsx";
 import { Keys } from "./PanelHeader.tsx";
 import { Button } from "./ui/button.tsx";
@@ -11,6 +11,20 @@ const MODES: Array<{ value: DescribeMode; label: string; hint: string }> = [
   { value: "essential", label: "Essential", hint: "Only what you need to follow the story." },
   { value: "cinematic", label: "Cinematic", hint: "Adds mood, lighting and camera work." },
   { value: "learning", label: "Learning", hint: "Reads slides, code and on-screen text first." },
+];
+
+const SMART_PAUSE: Array<{ value: SmartPauseMode; label: string; hint: string }> = [
+  { value: "off", label: "Off", hint: "Never pauses the video." },
+  {
+    value: "essential",
+    label: "Essential",
+    hint: "Pauses briefly for a key scene change that no pause in dialogue can fit, at most every 20 seconds.",
+  },
+  {
+    value: "learning",
+    label: "Learning",
+    hint: "Also pauses for new slides and code changes in talk-heavy videos, at most every 10 seconds.",
+  },
 ];
 
 export function SettingsPanel() {
@@ -138,6 +152,26 @@ export function SettingsPanel() {
         </Select>
         <p id="mode-hint" className="text-xs text-slate-300">
           {modeHint} Changing it restarts the video's descriptions in the new style.
+        </p>
+      </div>
+
+      <div className="space-y-1">
+        <Label htmlFor="smart-pause">Pause the video for important visuals</Label>
+        <Select
+          id="smart-pause"
+          value={settings.smartPause}
+          aria-describedby="smart-pause-hint"
+          onChange={(e) => void update({ smartPause: e.target.value as SmartPauseMode })}
+        >
+          {SMART_PAUSE.map((m) => (
+            <option key={m.value} value={m.value}>
+              {m.label}
+            </option>
+          ))}
+        </Select>
+        <p id="smart-pause-hint" className="text-xs text-slate-300">
+          {SMART_PAUSE.find((m) => m.value === settings.smartPause)?.hint} Playback resumes by
+          itself; pressing play, seeking or any key cancels it.
         </p>
       </div>
 
