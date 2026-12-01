@@ -6,10 +6,19 @@ interface Props {
   update: (patch: Partial<Settings>) => void;
   voices: readonly SpeechSynthesisVoice[];
   voiceAvailable: boolean;
+  /** False for a video without dialogue, which has no captions to toggle. */
+  hasCaptions: boolean;
   onRepeat: () => void;
 }
 
-export function SettingsPanel({ settings, update, voices, voiceAvailable, onRepeat }: Props) {
+export function SettingsPanel({
+  settings,
+  update,
+  voices,
+  voiceAvailable,
+  hasCaptions,
+  onRepeat,
+}: Props) {
   const usingVoice = settings.output === "voice";
 
   return (
@@ -28,22 +37,24 @@ export function SettingsPanel({ settings, update, voices, voiceAvailable, onRepe
           />
           Audio description <kbd>D</kbd>
         </label>
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={settings.captions}
-            onChange={(e) => update({ captions: e.target.checked })}
-            aria-keyshortcuts="C Alt+Shift+C"
-          />
-          Captions <kbd>C</kbd>
-        </label>
+        {hasCaptions && (
+          <label className="check">
+            <input
+              type="checkbox"
+              checked={settings.captions}
+              onChange={(e) => update({ captions: e.target.checked })}
+              aria-keyshortcuts="C Alt+Shift+C"
+            />
+            Captions <kbd>C</kbd>
+          </label>
+        )}
         <label className="check">
           <input
             type="checkbox"
             checked={settings.ducking}
             onChange={(e) => update({ ducking: e.target.checked })}
           />
-          Lower the film to {Math.round(DUCK_LEVEL * 100)}% while describing
+          Lower the video to {Math.round(DUCK_LEVEL * 100)}% while describing
         </label>
       </div>
 

@@ -1,13 +1,22 @@
-import { type CaptionCue, type Track, toWebVtt } from "@btl/core";
+import { type CaptionCue, type DescribeMode, type Track, toWebVtt } from "@btl/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { loadCaptions, loadTrack, type TrackSource } from "../api.ts";
+import { loadCaptions, loadTrack, type TrackSource, useLibrary } from "../api.ts";
 import { Credit } from "../components/Credit.tsx";
 import { SettingsPanel } from "../components/SettingsPanel.tsx";
 import { Transcript } from "../components/Transcript.tsx";
-import { FILM } from "../config.ts";
+import {
+  captionsPath,
+  findVideo,
+  type LibraryTrack,
+  type LibraryVideo,
+  MODE_INFO,
+  plural,
+  selectTrack,
+} from "../lib/library.ts";
 import { Ducker, Narrator, type SpokenCue } from "../lib/narrator.ts";
 import { CueScheduler } from "../lib/scheduler.ts";
 import { buildTranscript, formatClock, formatUsd } from "../lib/transcript.ts";
+import { Link, navigate, watchHref } from "../router.tsx";
 import { usePrefersReducedMotion, useSettings, useVoices } from "../settings.ts";
 import { createScreenReaderPort, createVoicePort, speechSupported } from "../speech.ts";
 
@@ -23,13 +32,55 @@ function isTypingTarget(target: EventTarget | null): boolean {
   );
 }
 
-export function Player() {
+interface PlayerProps {
+  videoId: string;
+  /** From `?mode=`; a mode the video lacks falls back to essential. */
+  mode: string | null;
+}
+
+/** `/watch/:id`: one library video with its description track. */
+export function Player({ videoId, mode }: PlayerProps) {
+  const state = useLibrary();
+  const video = state.status === "ready" ? findVideo(state.library, videoId) : undefined;
+
+  // One heading element across loading and loaded states keeps focus after a route change.
+  return (
+    <div className="space-y-6">
+      <h1 tabIndex={-1} className="text-3xl font-bold">
+        {video ? (
+          <>
+            <cite className="not-italic">{video.title}</cite>, with audio description
+          </>
+        ) : state.status === "loading" ? (
+          "Loading the video…"
+        ) : (
+          "Video not found"
+        )}
+      </h1>
+      {video ? (
+        <VideoPlayer video={video} entry={selectTrack(video, mode)} />
+      ) : state.status === "error" ? (
+        <p role="alert" className="text-red-300">
+          Couldn't load the library: {state.error}. <Link to="/gallery">Back to the gallery</Link>
+        </p>
+      ) : state.status === "ready" ? (
+        <p>
+          There's no video called “{videoId}”. <Link to="/gallery">Browse the gallery</Link>.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrack }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [settings, update] = useSettings();
   const settingsRef = useRef(settings);
   const voices = useVoices();
   const reducedMotion = usePrefersReducedMotion();
   const voiceAvailable = useMemo(speechSupported, []);
+  const captionsUrl = captionsPath(video);
+  const hasCaptions = captionsUrl !== null;
 
   const [track, setTrack] = useState<Track | null>(null);
   const [source, setSource] = useState<TrackSource | null>(null);
@@ -43,28 +94,46 @@ export function Player() {
 
   const narratorRef = useRef<Narrator | null>(null);
   const duckerRef = useRef<Ducker | null>(null);
+  const modeChanged = useRef(false);
 
   useEffect(() => {
     settingsRef.current = settings;
   }, [settings]);
 
-  // Load the description track (API, else bundled copy) and the dialogue captions.
+  // The description track for the chosen mode (API, else bundled copy).
   useEffect(() => {
     let cancelled = false;
-    loadTrack()
+    narratorRef.current?.stop();
+    setTrack(null);
+    setLoadError(null);
+    loadTrack(video.id, entry)
       .then(({ track, source }) => {
         if (cancelled) return;
         setTrack(track);
         setSource(source);
+        if (modeChanged.current) {
+          modeChanged.current = false;
+          const label = MODE_INFO[entry.mode].label.toLowerCase();
+          setStatus(`${plural(track.cues.length, `${label} description`)} loaded`);
+        }
       })
       .catch((e: unknown) => !cancelled && setLoadError(String(e)));
-    loadCaptions()
+    return () => {
+      cancelled = true;
+    };
+  }, [video.id, entry]);
+
+  // Dialogue captions, for the transcript.
+  useEffect(() => {
+    if (!captionsUrl) return;
+    let cancelled = false;
+    loadCaptions(captionsUrl)
       .then((cues) => !cancelled && setDialogue(cues))
       .catch((e: unknown) => console.warn("Captions unavailable", e));
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [captionsUrl]);
 
   const announceCue = useCallback((text: string) => {
     // Clear first so a repeated description is announced again.
@@ -118,7 +187,7 @@ export function Player() {
   // Captions: keep the native track and our setting in sync both ways.
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !hasCaptions) return;
     const captions = Array.from(video.textTracks).find((t) => t.kind === "captions");
     if (captions) captions.mode = settings.captions ? "showing" : "hidden";
     const onChange = () => {
@@ -127,7 +196,7 @@ export function Player() {
     };
     video.textTracks.addEventListener("change", onChange);
     return () => video.textTracks.removeEventListener("change", onChange);
-  }, [settings.captions, update]);
+  }, [settings.captions, update, hasCaptions]);
 
   // Schedule description cues against playback.
   useEffect(() => {
@@ -174,14 +243,27 @@ export function Player() {
   }, [update]);
 
   const toggleCaptions = useCallback(() => {
+    if (!hasCaptions) {
+      setStatus("This video has no dialogue, so it has no captions");
+      return;
+    }
     const next = !settingsRef.current.captions;
     update({ captions: next });
     setStatus(`Captions ${next ? "on" : "off"}`);
-  }, [update]);
+  }, [update, hasCaptions]);
 
   const repeat = useCallback(() => {
     if (!narratorRef.current?.repeat()) setStatus("No description has played yet");
   }, []);
+
+  const changeMode = useCallback(
+    (mode: DescribeMode) => {
+      modeChanged.current = true;
+      navigate(watchHref(video.id, mode), { replace: true });
+      setStatus(`Loading ${MODE_INFO[mode].label.toLowerCase()} descriptions`);
+    },
+    [video.id],
+  );
 
   // Keyboard shortcuts: D, R, C (or with Alt+Shift, which also works inside form fields).
   useEffect(() => {
@@ -216,30 +298,43 @@ export function Player() {
     if (video) video.currentTime = seconds;
   }, []);
 
+  const modeLabel = MODE_INFO[entry.mode].label.toLowerCase();
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 tabIndex={-1} className="text-3xl font-bold">
-          <cite className="not-italic">Tears of Steel</cite>, with audio description
-        </h1>
-        <p className="mt-2 max-w-3xl text-slate-200">
-          Press play. Descriptions are spoken only in the pauses between lines of dialogue, and the
-          film is lowered while they play. Every description was written by Muse Ember.
+    <>
+      <div className="-mt-3 max-w-3xl space-y-2 text-slate-200">
+        <p className="text-sm text-slate-300">
+          {video.category} · {formatClock(video.durationSeconds)}
+          {!video.hasDialogue && (
+            <>
+              {" "}
+              <span className="badge-dialogue whitespace-nowrap text-xs">No dialogue</span>
+            </>
+          )}
+        </p>
+        <p>
+          {video.hasDialogue
+            ? "Press play. Descriptions are spoken only in the pauses between lines of dialogue, and the video is lowered while they play."
+            : "Press play. This video has no dialogue, so descriptions are spoken in short windows that leave room for the music and sound, and the video is lowered while they play."}{" "}
+          Every description was written by Muse Ember.
         </p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="space-y-6">
           <section aria-label="Video player">
+            {/* biome-ignore lint/a11y/useMediaCaption: videos without dialogue have no captions; the transcript lists every description. */}
             <video
               ref={videoRef}
-              className="aspect-[862/360] w-full rounded-lg bg-black"
+              className="aspect-video w-full rounded-lg bg-black"
               controls
               preload="metadata"
               playsInline
-              src={FILM.videoUrl}
+              src={video.videoUrl}
             >
-              <track kind="captions" src={FILM.captionsUrl} srcLang="en" label="English" />
+              {captionsUrl && (
+                <track kind="captions" src={captionsUrl} srcLang="en" label="English" />
+              )}
               {descriptionsVtt && (
                 <track
                   kind="descriptions"
@@ -249,12 +344,40 @@ export function Player() {
                 />
               )}
               Your browser can't play this video.{" "}
-              <a href={FILM.videoUrl}>Download Tears of Steel</a>.
+              <a href={video.videoUrl}>Download {video.title}</a>.
             </video>
-            <p className="mt-2 text-sm text-slate-300">
-              <Credit />
+            <p className="mt-2 text-sm text-slate-300" data-testid="credit">
+              <Credit video={video} />
             </p>
           </section>
+
+          {video.tracks.length > 1 && (
+            <section className="card">
+              <fieldset>
+                <legend className="text-xl font-semibold">Description style</legend>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  {video.tracks.map((t) => (
+                    <label key={t.mode} className="check items-start">
+                      <input
+                        type="radio"
+                        name="mode"
+                        value={t.mode}
+                        checked={t.mode === entry.mode}
+                        onChange={() => changeMode(t.mode)}
+                        className="mt-0.5 shrink-0"
+                      />
+                      <span>
+                        <span className="font-semibold">{MODE_INFO[t.mode].label}</span>
+                        <span className="block text-sm text-slate-300">
+                          {MODE_INFO[t.mode].summary} {plural(t.cueCount, "description")}.
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </section>
+          )}
 
           <section aria-labelledby="now-heading" className="card">
             <h2 id="now-heading" className="stat-label">
@@ -273,6 +396,7 @@ export function Player() {
             update={update}
             voices={voices}
             voiceAvailable={voiceAvailable}
+            hasCaptions={hasCaptions}
             onRepeat={repeat}
           />
 
@@ -289,10 +413,14 @@ export function Player() {
                 <kbd>R</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>
               </dt>
               <dd>Repeat the last description</dd>
-              <dt>
-                <kbd>C</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>
-              </dt>
-              <dd>Turn captions on or off</dd>
+              {hasCaptions && (
+                <>
+                  <dt>
+                    <kbd>C</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>
+                  </dt>
+                  <dd>Turn captions on or off</dd>
+                </>
+              )}
               <dt>
                 <kbd>Space</kbd>, arrows
               </dt>
@@ -329,7 +457,7 @@ export function Player() {
           ) : track ? (
             <>
               <p className="text-sm text-slate-300" data-testid="track-source">
-                {track.cues.length} descriptions,{" "}
+                {plural(track.cues.length, `${modeLabel} description`)},{" "}
                 {source === "api"
                   ? "loaded live from the Between the Lines API"
                   : "from the copy bundled with this page (the API is unreachable)"}
@@ -356,6 +484,6 @@ export function Player() {
       <div role="status" className="sr-only">
         {status}
       </div>
-    </div>
+    </>
   );
 }

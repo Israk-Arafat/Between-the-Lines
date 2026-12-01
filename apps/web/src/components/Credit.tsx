@@ -1,11 +1,18 @@
-import { FILM } from "../config.ts";
+import type { LibraryVideo } from "../lib/library.ts";
 
-/** The CC BY 3.0 credit the film's license requires wherever it is shown. */
-export function Credit() {
+/** The attribution a video's license requires wherever it is shown, with source and license links. */
+export function Credit({ video }: { video: LibraryVideo }) {
   return (
     <>
-      <cite>Tears of Steel</cite> © Blender Foundation |{" "}
-      <a href={FILM.creditUrl}>mango.blender.org</a> (<a href={FILM.licenseUrl}>CC BY 3.0</a>)
+      {video.attribution}.{" "}
+      <a href={video.sourcePage}>
+        Source<span className="sr-only"> of {video.title}</span>
+      </a>
+      {" · "}
+      <a href={video.license.url}>
+        {video.license.name}
+        <span className="sr-only"> license terms</span>
+      </a>
     </>
   );
 }

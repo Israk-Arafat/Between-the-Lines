@@ -89,4 +89,28 @@
   .badge-dialogue {
     @apply rounded bg-slate-700 px-1.5 py-0.5 font-semibold text-slate-100;
   }
+
+  .video-card {
+    @apply relative flex flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-900 hover:border-amber-300/70 focus-within:border-amber-300;
+  }
+
+  /* The title link covers the whole card, so the card is one click target and one tab stop. */
+  .stretched-link::after {
+    content: "";
+    @apply absolute inset-0 rounded-xl;
+  }
+
+  .stretched-link:focus-visible {
+    outline: none;
+  }
+
+  .stretched-link:focus-visible::after {
+    /* Inset, because the card clips overflow. */
+    outline: 3px solid var(--color-amber-300);
+    outline-offset: -3px;
+  }
+
+  .video-card:has(.stretched-link:hover) h3 {
+    @apply underline decoration-amber-300 underline-offset-4;
+  }
 }

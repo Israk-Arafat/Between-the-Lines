@@ -1,7 +1,8 @@
 import { BudgetCounter } from "../components/BudgetCounter.tsx";
 import { BATCH_RESULTS, PROFESSIONAL_COST_PER_MIN_USD } from "../config.ts";
+import { DEMO_VIDEO_ID } from "../lib/library.ts";
 import { formatUsd } from "../lib/transcript.ts";
-import { Link } from "../router.tsx";
+import { Link, watchHref } from "../router.tsx";
 
 const STEPS = [
   {
@@ -54,9 +55,14 @@ export function Landing() {
           More than {times.toLocaleString("en-US")} times cheaper, and once a video is described
           every later viewer gets the finished track for free.
         </p>
-        <Link to="watch" className="button-primary">
-          Watch the demo
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link to={watchHref(DEMO_VIDEO_ID)} className="button-primary">
+            Watch the demo
+          </Link>
+          <Link to="/gallery" className="button-secondary no-underline">
+            Browse the gallery
+          </Link>
+        </div>
       </section>
 
       <BudgetCounter />
