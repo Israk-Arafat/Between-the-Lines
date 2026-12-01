@@ -6,12 +6,15 @@
  *   pnpm --filter @btl/scripts batch --limit-seconds 120   # describe the first 2 minutes
  *   pnpm --filter @btl/scripts batch --api                 # full film through the deployed API
  *
- * Flags: [film-id] --mode essential|cinematic|learning, --dry-run, --limit-seconds N,
- * --max-cost USD (default 0.10), --api [local|deployed|URL] (default local `wrangler dev`),
- * --install-id ID.
+ *   pnpm --filter @btl/scripts batch all --dry-run --api  # whole library, with a total
+ *
+ * Flags: [film-id|all] --mode essential|cinematic|learning, --dry-run, --limit-seconds N,
+ * --max-cost USD (default 0.10, per video), --api [local|deployed|URL] (default local
+ * `wrangler dev`), --install-id ID (default batch-<film>-<mode>).
  *
  * Pipeline: ffmpeg samples 2 fps 64×36 gray thumbnails → core's ChangeDetector picks keyframes
- * (exactly as the extension does live) → subtitles → planGaps → long silences split at cuts →
+ * (exactly as the extension does live) → subtitles (none for a video without speech) → planGaps
+ * → long silences split at cuts into 6–12 s windows that may talk for 60% of their time →
  * selectKeyframesForGap → gaps packed into ordered calls (≤ 8 frames, ≤ 4 gaps) → POST
  * /v1/describe sequentially so the registry and recent cues carry forward → WebVTT + JSON in
  * media/, and the API's track is frozen as complete after a clean full-film run.
@@ -43,7 +46,7 @@ import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
 import { execa } from "execa";
 import pLimit from "p-limit";
 import sharp from "sharp";
-import { type Film, getFilm } from "./films.ts";
+import { type Film, getFilms } from "./films.ts";
 import {
   type BatchOptions,
   callKeyframes,
@@ -194,18 +197,51 @@ interface CallPlan {
   captions: string;
 }
 
+interface FilmResult {
+  id: string;
+  minutes: number;
+  estimateUsd: number;
+  spentUsd: number;
+  cues: number;
+  status: string;
+}
+
 async function main(opts: BatchOptions) {
-  const film = getFilm(opts.film);
+  const results: FilmResult[] = [];
+  for (const film of getFilms(opts.film)) {
+    results.push(await describeFilm(film, opts));
+    console.log("");
+  }
+  if (results.length < 2) return;
+  const sum = (pick: (r: FilmResult) => number) => results.reduce((s, r) => s + pick(r), 0);
+  console.log(`Library (${results.length} videos, mode ${opts.mode})`);
+  for (const r of results) {
+    console.log(
+      `  ${r.id.padEnd(26)} ${r.minutes.toFixed(1).padStart(5)} min  est ${usd(r.estimateUsd)}` +
+        (opts.dryRun ? "" : `  spent ${usd(r.spentUsd)}  cues ${r.cues}  ${r.status}`),
+    );
+  }
+  console.log(
+    `  total ${sum((r) => r.minutes).toFixed(1)} min, estimate ${usd(sum((r) => r.estimateUsd))}` +
+      (opts.dryRun ? "" : `, spent ${usd(sum((r) => r.spentUsd))}`),
+  );
+}
+
+async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult> {
   const video = videoPath(film.id);
   const subs = subtitlePath(film.id);
-  if (!existsSync(video) || !existsSync(subs)) {
+  const hasSpeech = film.subtitleUrls.length > 0;
+  if (!existsSync(video) || (hasSpeech && !existsSync(subs))) {
     throw new Error(`Missing media. Run: pnpm --filter @btl/scripts fetch-media ${film.id}`);
   }
+  // One install per film and mode keeps each run inside the API's $0.05/day install quota.
+  const installId = opts.installId ?? `batch-${film.id}-${opts.mode}`;
 
   const started = performance.now();
   const duration = await probeDuration(video);
   const until = Math.min(duration, opts.limitSeconds ?? duration);
-  const captions = parseSubtitles(await readFile(subs, "utf8"));
+  // A video without speech is one long silence, split into narration windows at its cuts.
+  const captions = hasSpeech ? parseSubtitles(await readFile(subs, "utf8")) : [];
   const keyframes = await detectKeyframes(video, until);
   const cuts = keyframes.filter((k) => k.kind === "cut").map((k) => k.timestamp);
 
@@ -244,7 +280,7 @@ async function main(opts: BatchOptions) {
   console.log(`${film.title} (${film.id}), mode ${opts.mode}, ${mmss(until)} of ${mmss(duration)}`);
   console.log(
     [
-      `captions ${captions.length}`,
+      hasSpeech ? `captions ${captions.length}` : "no speech",
       `keyframes ${keyframes.length} (${cuts.length} cuts)`,
       `gaps ${rawGaps.filter((g) => g.end <= until).length} → ${gaps.length} after splitting`,
       `with new keyframes ${planned.length} (${describedSeconds.toFixed(0)} s)`,
@@ -266,7 +302,14 @@ async function main(opts: BatchOptions) {
       console.log(`  call ${i + 1}: ${c.frames.length} frames; ${gapList}`);
     }
     console.log("Dry run: no Ember calls made.");
-    return;
+    return {
+      id: film.id,
+      minutes,
+      estimateUsd: estimate.cost,
+      spentUsd: 0,
+      cues: 0,
+      status: "dry run",
+    };
   }
 
   await checkApi(opts.api);
@@ -305,7 +348,7 @@ async function main(opts: BatchOptions) {
       captions: call.captions,
       gaps: call.planned.map((p) => p.gap),
       frames: call.frames.map((f) => ({ time: f.timestamp, image: images.get(f.timestamp) })),
-      installId: opts.installId,
+      installId,
     });
 
     const outcome = await postDescribe(opts.api, body);
@@ -405,6 +448,14 @@ async function main(opts: BatchOptions) {
   );
   console.log(`  cost ${usd(spent)} = ${usd(spent / minutes)} per minute of video`);
   console.log(`  track ${status}; wrote ${vttPath} (+ .json)`);
+  return {
+    id: film.id,
+    minutes,
+    estimateUsd: estimate.cost,
+    spentUsd: spent,
+    cues: cues.length,
+    status: aborted ? "aborted" : status,
+  };
 }
 
 main(parseBatchArgs(process.argv.slice(2))).catch((err) => {

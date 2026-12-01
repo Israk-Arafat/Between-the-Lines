@@ -22,7 +22,8 @@ export interface BatchOptions {
   limitSeconds?: number;
   maxCostUsd: number;
   api: string;
-  installId: string;
+  /** Defaults to `batch-<film>-<mode>` per video. */
+  installId?: string;
 }
 
 /**
@@ -59,8 +60,8 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
   const api =
     values.api === "deployed" ? DEPLOYED_API : values.api === "local" ? LOCAL_API : values.api;
 
-  const installId = values["install-id"] ?? `batch-${film}`;
-  if (!/^[A-Za-z0-9_-]{8,64}$/.test(installId)) {
+  const installId = values["install-id"];
+  if (installId !== undefined && !/^[A-Za-z0-9_-]{8,64}$/.test(installId)) {
     throw new Error("--install-id must be 8–64 letters, digits, _ or -");
   }
   return {
@@ -70,7 +71,7 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
     ...(limitSeconds === undefined ? {} : { limitSeconds }),
     maxCostUsd,
     api: api.replace(/\/+$/, ""),
-    installId,
+    ...(installId === undefined ? {} : { installId }),
   };
 }
 
@@ -93,9 +94,21 @@ export interface SplitOptions {
   maxSeconds: number;
   /** No piece is shorter than this. Must be at most half of `maxSeconds`. */
   minSeconds: number;
+  /**
+   * Share of a split piece the narrator may talk for. Long silences (an opening, a chase, a
+   * film with no dialogue at all) carry music and sound, so narration should not fill them.
+   */
+  talkShare: number;
+  /** Word cap for one split piece, whatever its length. */
+  maxWordsPerPiece: number;
 }
 
-export const DEFAULT_SPLIT: SplitOptions = { maxSeconds: 12, minSeconds: 4 };
+export const DEFAULT_SPLIT: SplitOptions = {
+  maxSeconds: 12,
+  minSeconds: 6,
+  talkShare: 0.6,
+  maxWordsPerPiece: 15,
+};
 
 /**
  * A piece that starts on a cut begins just before that keyframe, so keyframe selection (which
@@ -104,17 +117,19 @@ export const DEFAULT_SPLIT: SplitOptions = { maxSeconds: 12, minSeconds: 4 };
 const CUT_LEAD_SECONDS = 0.01;
 
 /**
- * Splits long silences (an opening sequence, an action scene, the credits) into pieces of at most
- * `maxSeconds`, so narration follows the picture instead of one long cue at the start. Pieces
- * prefer to start on a shot cut. Each piece gets its own id (`g<startMs>`, so the first keeps the
- * gap's id) and a word budget that leaves a short breath between pieces.
+ * Splits long silences (an opening sequence, an action scene, the credits, or a whole film
+ * without dialogue) into narration windows of `minSeconds`–`maxSeconds`, so narration follows the
+ * picture instead of one long cue at the start. Pieces prefer to start on a shot cut. Each piece
+ * gets its own id (`g<startMs>`, so the first keeps the gap's id) and a word budget for only
+ * `talkShare` of its time, capped at `maxWordsPerPiece`, so the film is never narrated wall to
+ * wall. Gaps up to `maxSeconds` keep their full budget: short gaps between lines are precious.
  */
 export function splitLongGaps(
   gaps: readonly Gap[],
   cutTimes: readonly number[],
   options: SplitOptions = DEFAULT_SPLIT,
 ): Gap[] {
-  const { maxSeconds, minSeconds } = options;
+  const { maxSeconds, minSeconds, talkShare, maxWordsPerPiece } = options;
   return gaps.flatMap((gap) => {
     if (gap.end - gap.start <= maxSeconds) return [gap];
     const bounds = [gap.start];
@@ -139,7 +154,7 @@ export function splitLongGaps(
         id: `g${Math.round(start * 1000)}`,
         start,
         end,
-        maxWords: Math.min(gap.maxWords, wordBudget(end - start)),
+        maxWords: Math.min(gap.maxWords, maxWordsPerPiece, wordBudget((end - start) * talkShare)),
       };
     });
   });

@@ -1,7 +1,8 @@
-import type { Gap, KeyframeRef } from "@btl/core";
+import { type Gap, type KeyframeRef, planGaps, wordBudget } from "@btl/core";
 import { describe, expect, it } from "vitest";
 import {
   captionContext,
+  DEFAULT_SPLIT,
   DEPLOYED_API,
   framesForGap,
   LOCAL_API,
@@ -28,7 +29,10 @@ describe("parseBatchArgs", () => {
       dryRun: false,
       maxCostUsd: 0.1,
       api: LOCAL_API,
-      installId: "batch-tears-of-steel",
+    });
+    expect(parseBatchArgs(["all", "--install-id", "batch-xyz"])).toMatchObject({
+      film: "all",
+      installId: "batch-xyz",
     });
   });
 
@@ -73,7 +77,8 @@ describe("splitLongGaps", () => {
       [16.734, 25],
     ]);
     expect(pieces[0]?.id).toBe("g200");
-    expect(pieces.map((p) => p.maxWords)).toEqual([19, 19, 19]);
+    // 8.27 s pieces may talk for 60% of their time: floor((4.96 − 0.4) × 2.5) = 11 words.
+    expect(pieces.map((p) => p.maxWords)).toEqual([11, 11, 11]);
   });
 
   it("starts pieces just before the cut nearest 3/4 of the window", () => {
@@ -86,6 +91,55 @@ describe("splitLongGaps", () => {
   it("never gives a piece more words than the original gap", () => {
     const pieces = splitLongGaps([gap(0, 30, 10)], []);
     expect(pieces.every((p) => p.maxWords <= 10)).toBe(true);
+  });
+
+  it("keeps a gap of exactly maxSeconds whole, with its full budget", () => {
+    const g = gap(3, 15, wordBudget(12));
+    expect(splitLongGaps([g], [9])).toEqual([g]);
+  });
+
+  describe("a film without dialogue", () => {
+    const duration = 120;
+    // A cut every 3.5 s, like an animated short.
+    const cuts = Array.from({ length: 34 }, (_, i) => 3.5 * (i + 1));
+    const [whole] = planGaps([], { duration });
+    const pieces = splitLongGaps(whole ? [whole] : [], cuts);
+
+    it("is one silence that becomes contiguous 6–12 s windows covering the film", () => {
+      expect(whole).toMatchObject({ start: 0.2, end: 119.8 });
+      expect(pieces[0]?.start).toBe(0.2);
+      expect(pieces.at(-1)?.end).toBe(119.8);
+      for (const [i, p] of pieces.entries()) {
+        expect(p.end - p.start).toBeGreaterThanOrEqual(DEFAULT_SPLIT.minSeconds - 1e-9);
+        expect(p.end - p.start).toBeLessThanOrEqual(DEFAULT_SPLIT.maxSeconds + 1e-9);
+        if (i > 0) expect(p.start).toBe(pieces[i - 1]?.end);
+      }
+      expect(new Set(pieces.map((p) => p.id)).size).toBe(pieces.length);
+    });
+
+    it("starts every later window just before a cut", () => {
+      for (const p of pieces.slice(1)) {
+        expect(cuts.some((t) => Math.abs(t - 0.01 - p.start) < 1e-6)).toBe(true);
+      }
+    });
+
+    it("leaves room for the soundtrack instead of talking wall to wall", () => {
+      for (const p of pieces) {
+        expect(p.maxWords).toBeLessThanOrEqual(DEFAULT_SPLIT.maxWordsPerPiece);
+        expect(p.maxWords).toBeLessThanOrEqual(wordBudget((p.end - p.start) * 0.6));
+        expect(p.maxWords).toBeGreaterThanOrEqual(8);
+      }
+      const words = pieces.reduce((s, p) => s + p.maxWords, 0);
+      expect(words).toBeLessThan(wordBudget(duration) * 0.6);
+    });
+  });
+
+  it("splits evenly at the cap when a long shot has no cuts", () => {
+    const pieces = splitLongGaps([gap(0, 60, 149)], []);
+    expect(pieces).toHaveLength(5);
+    expect(pieces.every((p) => p.end - p.start === 12)).toBe(true);
+    // 12 s × 60% = 7.2 s of talk would allow 17 words; the per-piece cap is 15.
+    expect(pieces.every((p) => p.maxWords === 15)).toBe(true);
   });
 });
 
