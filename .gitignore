@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.output/
+.wxt/
+.wrangler/
+coverage/
+*.log
+
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Spike scratch (downloaded frames, raw responses)
+scripts/.cache/
+
+.DS_Store
+Thumbs.db
