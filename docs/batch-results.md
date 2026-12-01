@@ -24,7 +24,8 @@ whose worst case would cross it), `--api [local|deployed|URL]`, `--install-id`. 
 
 How it works: ffmpeg samples 2 fps 64×36 gray thumbnails → core's `ChangeDetector` picks
 keyframes → `parseSubtitles` + `planGaps` → silences over 12 s are split into pieces of 4–12 s
-that start on a shot cut → `selectKeyframesForGap` (about one frame per 2.5 s, 2–8) → gaps packed
+that start on a shot cut (since T12a: 6–12 s pieces that may talk for 60% of their time, at most
+15 words; see [showcase.md](showcase.md)) → `selectKeyframesForGap` (about one frame per 2.5 s, 2–8) → gaps packed
 into ordered calls of up to 8 frames and 4 gaps → `POST /v1/describe` one call at a time so the
 registry and recent cues carry forward → `media/<id>.<mode>.vtt` + `.json`. After a clean
 full-film run the API track is frozen as `complete`.
