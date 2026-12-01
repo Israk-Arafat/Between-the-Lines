@@ -1,0 +1,444 @@
+{
+  "videoId": "tears-of-steel",
+  "mode": "essential",
+  "pipelineVersion": "v2",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g8990",
+      "start": 8.99,
+      "end": 16.99,
+      "text": "A large rocket's engines ignite and flame downward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g16990",
+      "start": 16.99,
+      "end": 22.8,
+      "text": "Flames engulf the rocket as it lifts over the city.",
+      "priority": "essential"
+    },
+    {
+      "id": "g45200",
+      "start": 45.2,
+      "end": 49.8,
+      "text": "Text: 40 years later.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53700",
+      "start": 53.7,
+      "end": 60.8,
+      "text": "Scientists work at glowing consoles. Text: Simulation ready...",
+      "priority": "essential"
+    },
+    {
+      "id": "g63200",
+      "start": 63.2,
+      "end": 73.99,
+      "text": "Text: Tears of Steel. A vast damaged city lies below a flying craft.",
+      "priority": "essential"
+    },
+    {
+      "id": "g73990",
+      "start": 73.99,
+      "end": 81.99,
+      "text": "Inside a tower, a person lies among cables. A newspaper reads: Roboticist creates killer robots.",
+      "priority": "essential"
+    },
+    {
+      "id": "g81990",
+      "start": 81.99,
+      "end": 92.49,
+      "text": "A large airborne craft bristling with lights and antenna towers moves through haze.",
+      "priority": "essential"
+    },
+    {
+      "id": "g92490",
+      "start": 92.49,
+      "end": 102.49,
+      "text": "A man aims a rifle. Through its scope, the airborne craft crosses over rooftops, lights blazing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g102490",
+      "start": 102.49,
+      "end": 109.645,
+      "text": "The craft looms closer through the scope, lights flaring.",
+      "priority": "essential"
+    },
+    {
+      "id": "g109645",
+      "start": 109.645,
+      "end": 116.8,
+      "text": "Through the scope, the craft sinks behind the rooftops and disappears.",
+      "priority": "essential"
+    },
+    {
+      "id": "g119200",
+      "start": 119.2,
+      "end": 130.8,
+      "text": "In the tower, an older man lies on a bed, then sits up, while the man with the rifle aims behind him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g133200",
+      "start": 133.2,
+      "end": 135.8,
+      "text": "Older man stands in the tower.",
+      "priority": "essential"
+    },
+    {
+      "id": "g138200",
+      "start": 138.2,
+      "end": 147.49,
+      "text": "The rifleman aims through his scope. The older man grips a rope and climbs down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g147490",
+      "start": 147.49,
+      "end": 158.49,
+      "text": "The older man descends on a rope before a huge organ in the ruined tower.",
+      "priority": "essential"
+    },
+    {
+      "id": "g158490",
+      "start": 158.49,
+      "end": 166.49,
+      "text": "The older man clutches his shoulder, turns and walks toward a glowing machine.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166490",
+      "start": 166.49,
+      "end": 175.49,
+      "text": "He walks on. A dim room with lamps, maps and a dark doorway.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175490",
+      "start": 175.49,
+      "end": 183.49,
+      "text": "The older man stands in a doorway beside a woman in a military jacket.",
+      "priority": "essential"
+    },
+    {
+      "id": "g183490",
+      "start": 183.49,
+      "end": 190.8,
+      "text": "He walks out of the ruined, overgrown house into the street.",
+      "priority": "essential"
+    },
+    {
+      "id": "g195200",
+      "start": 195.2,
+      "end": 196.8,
+      "text": "Eyepatched man grips him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g217200",
+      "start": 217.2,
+      "end": 222.8,
+      "text": "A man raises his arms in a glowing circular structure.",
+      "priority": "essential"
+    },
+    {
+      "id": "g227200",
+      "start": 227.2,
+      "end": 230.8,
+      "text": "A giant robot stands on a tree-lined street.",
+      "priority": "essential"
+    },
+    {
+      "id": "g238700",
+      "start": 238.7,
+      "end": 239.8,
+      "text": "Facing robot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g248200",
+      "start": 248.2,
+      "end": 257.99,
+      "text": "The eyepatched man gestures and shouts at the older man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g257990",
+      "start": 257.99,
+      "end": 269.49,
+      "text": "A translucent woman materializes on a canal bridge and becomes solid.",
+      "priority": "essential"
+    },
+    {
+      "id": "g269490",
+      "start": 269.49,
+      "end": 278.49,
+      "text": "A young man walks across a canal bridge lined with houses.",
+      "priority": "essential"
+    },
+    {
+      "id": "g278490",
+      "start": 278.49,
+      "end": 285.49,
+      "text": "He stops. A giant robot stands facing him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g285490",
+      "start": 285.49,
+      "end": 291.8,
+      "text": "Inside, the eyepatched man gestures at a desk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g295200",
+      "start": 295.2,
+      "end": 296.3,
+      "text": "Hand presses.",
+      "priority": "essential"
+    },
+    {
+      "id": "g301200",
+      "start": 301.2,
+      "end": 302.3,
+      "text": "Robot bows.",
+      "priority": "essential"
+    },
+    {
+      "id": "g305200",
+      "start": 305.2,
+      "end": 315.8,
+      "text": "A curly-haired man with glasses works at a desk amid holographic screens.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323200",
+      "start": 323.2,
+      "end": 324.8,
+      "text": "She stares, unsmiling.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g328200",
+      "start": 328.2,
+      "end": 338.8,
+      "text": "Through a scope, a giant robot rises over rooftops.",
+      "priority": "essential"
+    },
+    {
+      "id": "g350200",
+      "start": 350.2,
+      "end": 355.8,
+      "text": "On the bridge, she presses her robot hand to his face.",
+      "priority": "essential"
+    },
+    {
+      "id": "g368700",
+      "start": 368.7,
+      "end": 371.3,
+      "text": "He kisses robot hand.",
+      "priority": "essential"
+    },
+    {
+      "id": "g375200",
+      "start": 375.2,
+      "end": 378.8,
+      "text": "The curly-haired man with glasses stares, mouth open.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g397200",
+      "start": 397.2,
+      "end": 406.8,
+      "text": "In a lamplit office, the eyepatched man gestures and speaks, a woman standing behind him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g411200",
+      "start": 411.2,
+      "end": 418.8,
+      "text": "The woman touches his face, then turns translucent and dissolves.",
+      "priority": "essential"
+    },
+    {
+      "id": "g420700",
+      "start": 420.7,
+      "end": 421.8,
+      "text": "He grimaces.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g423200",
+      "start": 423.2,
+      "end": 427.8,
+      "text": "Dark interior with glowing white lines and drifting smoke.",
+      "priority": "essential"
+    },
+    {
+      "id": "g431200",
+      "start": 431.2,
+      "end": 440.99,
+      "text": "The eyepatched man looks up, holding a device. On a ship deck, a giant robot confronts a man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g440990",
+      "start": 440.99,
+      "end": 449.99,
+      "text": "A giant robot climbs a tower. A young man holds a small white robot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g449990",
+      "start": 449.99,
+      "end": 458.99,
+      "text": "The young man turns the small robot in his hands. Another person enters behind him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g458990",
+      "start": 458.99,
+      "end": 467.99,
+      "text": "The young man holds the small white robot close. Sparks burst, then robots advance through smoke.",
+      "priority": "essential"
+    },
+    {
+      "id": "g467990",
+      "start": 467.99,
+      "end": 478.99,
+      "text": "The young man in white hoodie aims a large weapon. Robots advance through church rubble.",
+      "priority": "essential"
+    },
+    {
+      "id": "g478990",
+      "start": 478.99,
+      "end": 487.99,
+      "text": "The young man lies on the floor, a weapon pointed at him. A dark industrial interior glows below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g487990",
+      "start": 487.99,
+      "end": 492.8,
+      "text": "The young man shouts, gripping a rope and rifle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g494200",
+      "start": 494.2,
+      "end": 501.8,
+      "text": "A man climbs a rope inside a ruined church, before a large pipe organ.",
+      "priority": "essential"
+    },
+    {
+      "id": "g508200",
+      "start": 508.2,
+      "end": 517.8,
+      "text": "On a canal bridge, a woman looks up at a giant robot beside her.",
+      "priority": "essential"
+    },
+    {
+      "id": "g520200",
+      "start": 520.2,
+      "end": 527.99,
+      "text": "A robot twists among rusted machinery, then dissolves in smoke.",
+      "priority": "essential"
+    },
+    {
+      "id": "g527990",
+      "start": 527.99,
+      "end": 533.8,
+      "text": "In darkness, a giant robot's lights flicker on as it looms forward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g539200",
+      "start": 539.2,
+      "end": 549,
+      "text": "Text: Overwrite complete. 100.00%. An older woman touches the giant robot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g549000",
+      "start": 549,
+      "end": 558.8,
+      "text": "An older man speaks, his face close. An eyepatched man gestures with both hands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g567200",
+      "start": 567.2,
+      "end": 575.49,
+      "text": "The scene shifts. A giant robot tumbles through smoke and foliage, crashing down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g575490",
+      "start": 575.49,
+      "end": 586.807,
+      "text": "On the debris-covered bridge, an older man gestures at the giant robot and steps back. Other robots lie still around them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g586807",
+      "start": 586.807,
+      "end": 594.99,
+      "text": "Credits roll over blue and orange robot graphics. Written and directed by Ian Hubert.",
+      "priority": "essential"
+    },
+    {
+      "id": "g594990",
+      "start": 594.99,
+      "end": 604.49,
+      "text": "Produced by Ton Roosendaal. Director of photography: Joris Kerbosch N.S.C.",
+      "priority": "essential"
+    },
+    {
+      "id": "g620990",
+      "start": 620.99,
+      "end": 629.49,
+      "text": "The blue robot graphic shatters into orange fragments.",
+      "priority": "essential"
+    },
+    {
+      "id": "g629490",
+      "start": 629.49,
+      "end": 641.094,
+      "text": "Credits continue over blue and orange graphics. Special thanks to Blender developers.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g687512",
+      "start": 687.512,
+      "end": 699.117,
+      "text": "Credits roll. Text: This film has been realised with the support from Blender Foundation.",
+      "priority": "essential"
+    },
+    {
+      "id": "g709490",
+      "start": 709.49,
+      "end": 716.49,
+      "text": "A pile of wrecked robot parts fills the frame.",
+      "priority": "essential"
+    },
+    {
+      "id": "g716490",
+      "start": 716.49,
+      "end": 725.21,
+      "text": "A young man sits on the wrecked robot parts, holding a rifle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g725210",
+      "start": 725.21,
+      "end": 733.93,
+      "text": "He lifts a bottle and drinks.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.012648808000000001,
+  "updatedAt": "2026-12-01T15:38:24.060Z"
+}
