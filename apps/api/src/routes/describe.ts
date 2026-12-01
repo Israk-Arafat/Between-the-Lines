@@ -20,6 +20,7 @@ import {
 } from "../budget.ts";
 import { type EmberCall, type EmberClient, EmberError, type EmberResult } from "../ember.ts";
 import type { Env } from "../env.ts";
+import { PIPELINE_VERSION, type TrackStore } from "../tracks.ts";
 import type { UsageRecord, UsageRecorder } from "../usage.ts";
 
 /** 8 frames × 120 KB of JPEG as base64 is ~1.31 MB; the rest of the body is small. */
@@ -31,6 +32,7 @@ export interface DescribeDeps {
   ember(env: Env): EmberClient;
   usageRecorder(env: Env): UsageRecorder;
   spendGuard(env: Env): SpendGuard;
+  trackStore(env: Env): TrackStore;
 }
 
 type ErrorCode =
@@ -169,11 +171,31 @@ export function describeRoute(deps: DescribeDeps) {
         usage: sumUsage(calls),
         costUsd: calls.reduce((sum, c) => sum + c.costUsd, 0),
       };
+      await appendTrack(deps.trackStore(c.env), req, response);
       return c.json(response);
     },
   );
 
   return route;
+}
+
+/** Caches the cues for later viewers; a cache failure never fails the describe call. */
+async function appendTrack(store: TrackStore, req: DescribeRequest, res: DescribeResponse) {
+  try {
+    await store.append(
+      { videoId: req.videoId, mode: req.mode, pipelineVersion: PIPELINE_VERSION },
+      res.cues.map(({ gapId, start, end, text, priority }) => ({
+        id: gapId,
+        start,
+        end,
+        text,
+        priority,
+      })),
+      res.costUsd,
+    );
+  } catch (err) {
+    console.error("describe: track append failed", err instanceof Error ? err.message : err);
+  }
 }
 
 function isFrameSizeIssue(issue: { path: PropertyKey[]; message: string; code: string }): boolean {
