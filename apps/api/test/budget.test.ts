@@ -1,4 +1,4 @@
-import { costUsd, type Usage } from "@btl/core";
+import { BudgetStatus, costUsd, type Usage } from "@btl/core";
 import { beforeEach, describe, expect, it } from "vitest";
 import { createApp } from "../src/app.ts";
 import {
@@ -247,5 +247,34 @@ describe("d1SpendGuard", () => {
 
   it("resets the quota at UTC midnight", () => {
     expect(secondsUntilUtcMidnight(new Date("2026-12-01T23:59:00Z"))).toBe(60);
+  });
+});
+
+describe("GET /v1/budget", () => {
+  const getBudget = async () => {
+    const res = await createApp().request("/v1/budget", {}, env);
+    expect(res.status).toBe(200);
+    return BudgetStatus.parse(await res.json());
+  };
+
+  it("starts empty with the $9 cap", async () => {
+    expect(await getBudget()).toEqual({
+      spentUsd: 0,
+      capUsd: 9,
+      calls: 0,
+      avgCostPerMin: 0,
+      minutesDescribed: 0,
+    });
+  });
+
+  it("reports spend, calls and cost per described minute from the ledger and tracks", async () => {
+    await appWith(ok()).post();
+
+    const status = await getBudget();
+    const minutes = 11 / 60; // the last cue ends at 0:11
+    expect(status.calls).toBe(1);
+    expect(status.spentUsd).toBeCloseTo(costUsd(USAGE), 12);
+    expect(status.minutesDescribed).toBeCloseTo(minutes, 12);
+    expect(status.avgCostPerMin).toBeCloseTo(costUsd(USAGE) / minutes, 12);
   });
 });

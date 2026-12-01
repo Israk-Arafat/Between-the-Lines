@@ -5,6 +5,7 @@ import { corsMiddleware } from "./cors.ts";
 import { createDb } from "./db/client.ts";
 import { createEmberClient } from "./ember.ts";
 import type { Env } from "./env.ts";
+import { budgetRoute } from "./routes/budget.ts";
 import { type DescribeDeps, describeRoute } from "./routes/describe.ts";
 import { type TracksDeps, tracksRoute } from "./routes/tracks.ts";
 import { d1TrackStore } from "./tracks.ts";
@@ -30,6 +31,7 @@ export function createApp(overrides: Partial<AppDeps> = {}) {
   );
   app.route("/v1/describe", describeRoute(deps));
   app.route("/v1/tracks", tracksRoute(deps));
+  app.route("/v1/budget", budgetRoute());
 
   app.notFound((c) => c.json({ error: { code: "not_found", message: "Not found" } }, 404));
   app.onError((err, c) => {
