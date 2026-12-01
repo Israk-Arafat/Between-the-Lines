@@ -7,6 +7,7 @@
     "spike": "tsx spike.ts",
     "fetch-media": "tsx fetch-media.ts",
     "batch": "tsx batch.ts",
+    "library": "tsx library.ts",
     "logo": "tsx logo.ts",
     "typecheck": "tsc --noEmit"
   },
