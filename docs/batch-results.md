@@ -58,18 +58,18 @@ the v1 track is no longer served.
 
 ## Sample cues (v2)
 
-| Time | Cue                                                                                                |
-| ---- | -------------------------------------------------------------------------------------------------- |
-| 0:08 | A large rocket's engines ignite and flame downward.                                                |
-| 0:45 | Text: 40 years later.                                                                              |
-| 0:53 | Scientists work at glowing consoles. Text: Simulation ready...                                     |
-| 1:49 | Through the scope, the craft sinks behind the rooftops and disappears.                             |
-| 2:27 | The older man descends on a rope before a huge organ in the ruined tower.                          |
-| 4:17 | A translucent woman materializes on a canal bridge and becomes solid.                              |
-| 5:28 | Through a scope, a giant robot rises over rooftops.                                                |
-| 6:51 | The woman touches his face, then turns translucent and dissolves.                                  |
-| 8:59 | Text: Overwrite complete. 100.00%. An older woman touches the giant robot.                         |
-| 9:46 | Credits roll over blue and orange robot graphics. Written and directed by Ian Hubert.              |
+| Time | Cue                                                                                   |
+| ---- | ------------------------------------------------------------------------------------- |
+| 0:08 | A large rocket's engines ignite and flame downward.                                   |
+| 0:45 | Text: 40 years later.                                                                 |
+| 0:53 | Scientists work at glowing consoles. Text: Simulation ready...                        |
+| 1:49 | Through the scope, the craft sinks behind the rooftops and disappears.                |
+| 2:27 | The older man descends on a rope before a huge organ in the ruined tower.             |
+| 4:17 | A translucent woman materializes on a canal bridge and becomes solid.                 |
+| 5:28 | Through a scope, a giant robot rises over rooftops.                                   |
+| 6:51 | The woman touches his face, then turns translucent and dissolves.                     |
+| 8:59 | Text: Overwrite complete. 100.00%. An older woman touches the giant robot.            |
+| 9:46 | Credits roll over blue and orange robot graphics. Written and directed by Ian Hubert. |
 
 ## Quality check (manual, against the keyframes)
 
@@ -78,12 +78,12 @@ on-screen text was read verbatim (the newspaper headline, "40 years later"). The
 were fixed in prompt `v2` (`packages/core/src/prompt.ts`, standards 4, 6 and 7, the registry
 rule, and two negative `essential` examples), then the film was re-run and the same spots checked.
 
-| Problem (v1)                                                                                                                                                                              | Before (v1)                                                                                                          | After (v2)                                                                                                                       |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| **Wrong identity (6:37).** A name heard in the captions was attached to a different woman. v2: a name is used only when the registry or a frame ties it to one person.                   | 6:37 "In a dim room, the eyepatched man watches while Celia stands behind him. …"                                    | 6:37 "In a lamplit office, the eyepatched man gestures and speaks, a woman standing behind him." No cue in v2 uses a dialogue name. |
-| **Invented on-screen text (6:37).** Dialogue was turned into a `Text:` line. v2: text only when legible in a frame, never built from dialogue.                                          | "… Text: Celia I love your robot hand."                                                                              | No `Text:`. Every v2 `Text:` was checked against its frame ("Simulation ready...", "Overwrite complete 100.00%").                |
-| **Inferred place.** "Amsterdam" came from the _De Amsterdammer_ newspaper masthead. v2: a name on a newspaper or poster is not the setting.                                             | 4:29 "…walks across an Amsterdam bridge." · 5:28 "A giant robot rises through Amsterdam rooftops, tearing tiles aside." | 4:29 "A young man walks across a canal bridge lined with houses." · 5:28 "Through a scope, a giant robot rises over rooftops."  |
-| **Misread small credits.** Small rolling credit text at 512 px was guessed. v2: skip small or blurry text rather than guess.                                                           | "Text: Cast, including Derek de Lint and Sergio Hasselbaank." · "Mango Artists, including … Francesco Sodi …"        | Only large, legible credits are read ("Produced by Ton Roosendaal", checked against the frame); the cast and artist lists are skipped. |
+| Problem (v1)                                                                                                                                                           | Before (v1)                                                                                                             | After (v2)                                                                                                                             |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Wrong identity (6:37).** A name heard in the captions was attached to a different woman. v2: a name is used only when the registry or a frame ties it to one person. | 6:37 "In a dim room, the eyepatched man watches while Celia stands behind him. …"                                       | 6:37 "In a lamplit office, the eyepatched man gestures and speaks, a woman standing behind him." No cue in v2 uses a dialogue name.    |
+| **Invented on-screen text (6:37).** Dialogue was turned into a `Text:` line. v2: text only when legible in a frame, never built from dialogue.                         | "… Text: Celia I love your robot hand."                                                                                 | No `Text:`. Every v2 `Text:` was checked against its frame ("Simulation ready...", "Overwrite complete 100.00%").                      |
+| **Inferred place.** "Amsterdam" came from the _De Amsterdammer_ newspaper masthead. v2: a name on a newspaper or poster is not the setting.                            | 4:29 "…walks across an Amsterdam bridge." · 5:28 "A giant robot rises through Amsterdam rooftops, tearing tiles aside." | 4:29 "A young man walks across a canal bridge lined with houses." · 5:28 "Through a scope, a giant robot rises over rooftops."         |
+| **Misread small credits.** Small rolling credit text at 512 px was guessed. v2: skip small or blurry text rather than guess.                                           | "Text: Cast, including Derek de Lint and Sergio Hasselbaank." · "Mango Artists, including … Francesco Sodi …"           | Only large, legible credits are read ("Produced by Ton Roosendaal", checked against the frame); the cast and artist lists are skipped. |
 
 v2 also reads the 8:59 screen more exactly: "Overwrite complete. 100.00%" (v1 said "Memory
 overwrite complete"). One small misspelling remains possible: the 120 s v2 run read the headline as
