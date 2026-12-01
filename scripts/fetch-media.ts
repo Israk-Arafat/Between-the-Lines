@@ -1,9 +1,10 @@
 /**
  * Downloads an openly licensed film and its English subtitles into the gitignored `media/` folder.
  *
- *   pnpm --filter @btl/scripts fetch-media [film-id]   # default: tears-of-steel
+ *   pnpm --filter @btl/scripts fetch-media [film-id|all]   # default: tears-of-steel
  *
- * Files: media/<id>.mp4, media/<id>.en.srt. Existing files are kept. Corporate web filters can
+ * Files: media/<id>.mp4, media/<id>.en.srt (none for videos without speech). Existing files are
+ * kept. Corporate web filters can
  * answer with an HTML block page instead of an error, so responses are sanity-checked and the
  * next mirror is tried.
  */
@@ -12,7 +13,7 @@ import { mkdir, rename, rm, stat, writeFile } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import type { ReadableStream as WebReadableStream } from "node:stream/web";
-import { type Film, getFilm } from "./films.ts";
+import { type Film, getFilms } from "./films.ts";
 import { MEDIA_DIR, subtitlePath, videoPath } from "./paths.ts";
 
 const USER_AGENT = "BetweenTheLines-batch/0.1 (+https://github.com/Israk-Arafat/Between-the-Lines)";
@@ -57,12 +58,20 @@ async function download(urls: string[], dest: string, kind: "video" | "subtitles
 
 export async function fetchMedia(film: Film): Promise<void> {
   await mkdir(MEDIA_DIR, { recursive: true });
-  await download(film.subtitleUrls, subtitlePath(film.id), "subtitles");
+  if (film.subtitleUrls.length > 0) {
+    await download(film.subtitleUrls, subtitlePath(film.id), "subtitles");
+  } else {
+    console.log(`- ${film.id} has no speech, so no subtitles`);
+  }
   await download(film.videoUrls, videoPath(film.id), "video");
   console.log(`\nCredit: ${film.attribution}\nLicence: ${film.license.name} ${film.license.url}`);
 }
 
-fetchMedia(getFilm(process.argv[2] ?? "tears-of-steel")).catch((err) => {
+async function fetchAll(films: Film[]): Promise<void> {
+  for (const film of films) await fetchMedia(film);
+}
+
+fetchAll(getFilms(process.argv[2] ?? "tears-of-steel")).catch((err) => {
   console.error(err instanceof Error ? err.message : err);
   process.exit(1);
 });
