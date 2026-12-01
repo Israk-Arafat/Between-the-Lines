@@ -54,13 +54,13 @@ export interface EnableCaptionsRequest {
   holdMs: number;
 }
 
-/** Isolated → MAIN: ask for a fresh `video` message. */
-export interface VideoInfoRequest {
-  type: "get-video";
+/** Isolated → MAIN: resend the `video` message and replay recent captures. */
+export interface SyncRequest {
+  type: "sync";
 }
 
 export type MainToIsolated = CapturedResponse | VideoInfo | EnableResult;
-export type IsolatedToMain = EnableCaptionsRequest | VideoInfoRequest;
+export type IsolatedToMain = EnableCaptionsRequest | SyncRequest;
 
 type Direction = "to-isolated" | "to-main";
 
@@ -154,7 +154,7 @@ export function readMainMessage(data: unknown): MainToIsolated | null {
 export function readIsolatedMessage(data: unknown): IsolatedToMain | null {
   const msg = unwrap(data, "to-main");
   if (!msg) return null;
-  if (msg.type === "get-video") return { type: "get-video" };
+  if (msg.type === "sync") return { type: "sync" };
   if (msg.type === "enable-captions" && isVideoId(msg.videoId)) {
     const holdMs =
       typeof msg.holdMs === "number" && Number.isFinite(msg.holdMs)

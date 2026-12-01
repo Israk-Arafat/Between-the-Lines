@@ -29,7 +29,7 @@ describe("bridge messages", () => {
   it("ignores messages for the other direction and foreign or malformed data", () => {
     const captured = toIsolated({ type: "transcript", url: "u", body: "b" });
     expect(readIsolatedMessage(captured)).toBeNull();
-    expect(readMainMessage(toMain({ type: "get-video" }))).toBeNull();
+    expect(readMainMessage(toMain({ type: "sync" }))).toBeNull();
 
     expect(readMainMessage(null)).toBeNull();
     expect(readMainMessage("hello")).toBeNull();
