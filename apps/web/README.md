@@ -1,7 +1,7 @@
 # @btl/web
 
-The no-install demo of Between the Lines: _Tears of Steel_ with AI audio description that is
-spoken only in the pauses between lines of dialogue.
+The no-install demo of Between the Lines: a gallery of openly licensed films and NASA lessons, each
+with AI audio description that is spoken only in the pauses between lines of dialogue.
 
 **Live:** https://between-the-lines-ehy.pages.dev (Cloudflare Pages, deployed Tue Dec 1, 2026)
 
@@ -9,15 +9,24 @@ spoken only in the pauses between lines of dialogue.
 
 - **`/`**: the pitch (professional audio description ≈ $15/min, Between the Lines ≈ $0.001/min),
   a live counter from `GET /v1/budget` (refreshed every 30 s), how it works, and the batch results
-  from `docs/batch-results.md`.
-- **`/watch`**: the player.
-  - The film streams from archive.org (76 MB is over Pages' 25 MB file limit). Captions are the
-    official English subtitles, bundled as `public/tears-of-steel.en.vtt`.
-  - The description track comes from `GET /v1/tracks/tears-of-steel?mode=essential`; if the API is
-    unreachable, the bundled snapshot `public/tears-of-steel.essential.json` is used instead.
+  from `docs/batch-results.md`. "Watch the demo" opens _Tears of Steel_.
+- **`/gallery`**: every video in [`public/library.json`](public/library.json) (the showcase
+  library, see `docs/showcase.md`) as a card with poster, category, length, a "No dialogue" badge,
+  and each mode's description count and cost; the library totals; and a credits section with every
+  video's attribution, source and license.
+- **`/watch/:id?mode=essential|cinematic|learning`**: the player. `/watch` is _Tears of Steel_.
+  An unknown mode falls back to essential.
+  - Videos stream from archive.org (they're over Pages' 25 MB file limit).
+  - The description track comes from the library's `trackJsonUrl` on the API; if the API is
+    unreachable, the bundled snapshot `public/tracks/<id>.<mode>.json` is used instead.
+  - Videos with more than one track get a "Description style" switcher; switching keeps the page,
+    updates `?mode=` and announces the new track.
+  - Captions are bundled WebVTT, `public/captions/<id>.en.vtt`. Videos without dialogue have no
+    captions, so the toggle, the <kbd>C</kbd> shortcut row and the `<track>` are left out.
+  - The video's attribution and license link are shown under the player.
   - `CueScheduler` (`src/lib/scheduler.ts`) fires each cue once as playback crosses its start; cues
     skipped by a seek are not spoken. `Narrator` (`src/lib/narrator.ts`) speaks one cue at a time
-    (a new cue cancels one still speaking) and `Ducker` lowers the film to 35% until speech ends.
+    (a new cue cancels one still speaking) and `Ducker` lowers the video to 35% until speech ends.
   - Output: the browser's voice (Web Speech API; voice and rate 1.0–1.4 are settings) or "my
     screen reader", which writes each cue to an `aria-live="polite"` region and ducks for the
     cue's gap.
@@ -29,13 +38,30 @@ spoken only in the pauses between lines of dialogue.
 
 Settings persist in `localStorage`. The API base URL can be overridden with `VITE_API_URL`.
 
+## Bundled library assets
+
+`pnpm --filter @btl/web bundle-library` (Node 24 runs the TypeScript directly) fills `public/`
+from `library.json`:
+
+- `captions/<id>.en.vtt`: each `subtitleUrl` SRT converted to WebVTT (`subtitlesToVtt` in
+  `src/lib/library.ts`, using `@btl/core`'s `parseSubtitles`), falling back to `media/<id>.en.srt`.
+  The _Tears of Steel_ captions are never regenerated (download.blender.org is blocked on some
+  networks).
+- `tracks/<id>.<mode>.json`: every track, fetched from the API and checked against its cue count.
+- `posters/<id>.webp`: a 480×270 frame (≈2–19 KB) from `media/<id>.mp4` with the batch scripts'
+  ffmpeg (or `FFMPEG`); skipped if the video isn't downloaded.
+
+Existing files are kept unless `--force`.
+
 ## Accessibility
 
 Semantic landmarks and headings, a skip link, labeled controls, visible focus, focus moved to the
 new page's heading on navigation, high-contrast dark theme, and `prefers-reduced-motion` respected
-(no transitions, instant transcript scrolling). `pnpm --filter @btl/web a11y [baseUrl]` runs axe-core
-(WCAG 2.2 A/AA + best practices) on both pages through an installed Edge or Chrome; on Dec 1 it
-reported 0 violations locally and on the live site.
+(no transitions, instant transcript scrolling). Each gallery card is one link (its title, stretched
+over the card), so the grid is one tab stop per video. `pnpm --filter @btl/web a11y [baseUrl]` runs
+axe-core (WCAG 2.2 A/AA + best practices) on the landing page, the gallery, three player pages and
+a missing video through an installed Edge or Chrome; on Dec 1 it reported 0 violations locally and
+on the live site.
 
 ## Develop and deploy
 
@@ -46,8 +72,8 @@ pnpm --filter @btl/web preview    # http://localhost:4173, then: pnpm --filter @
 pnpm --filter @btl/web run deploy # vite build + wrangler pages deploy to project between-the-lines
 ```
 
-Pure logic (scheduling, ducking, transcript) is tested with Vitest in `test/`; run `pnpm test`
-from the repo root.
+Pure logic (scheduling, ducking, transcript, library parsing, mode selection, SRT→WebVTT, routes)
+is tested with Vitest in `test/`; run `pnpm test` from the repo root.
 
-_Tears of Steel_ © Blender Foundation | mango.blender.org, licensed
-[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Video credits are in the gallery and on each player page; for example _Tears of Steel_ © Blender
+Foundation | mango.blender.org, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
