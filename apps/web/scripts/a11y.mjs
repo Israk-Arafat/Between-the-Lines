@@ -8,7 +8,12 @@ const baseUrl = (process.argv[2] ?? "http://localhost:4173").replace(/\/$/, "");
 const pages = [
   // The budget counter has loaded (or failed) once its loading message is gone.
   { path: "/", ready: "[data-testid=budget], #counter-heading ~ p:not(:empty)" },
+  { path: "/gallery", ready: "[data-testid=library-totals]" },
   { path: "/watch", ready: "[data-testid=track-source]" },
+  // No dialogue (no captions) and two modes.
+  { path: "/watch/big-buck-bunny?mode=cinematic", ready: "[data-testid=track-source]" },
+  { path: "/watch/nasa-snowball-mars?mode=learning", ready: "[data-testid=track-source]" },
+  { path: "/watch/no-such-video", ready: "main h1:not(:empty)" },
 ];
 
 async function launch() {
