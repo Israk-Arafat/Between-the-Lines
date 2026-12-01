@@ -95,6 +95,20 @@ describe("stable prefix", () => {
     }
   });
 
+  it("forbids guessing at unclear things, paraphrased text, relabelling and repeats", () => {
+    for (const phrase of [
+      "Never guess what an unclear thing is",
+      "Never infer a creature, person, attacker, body, injury or event",
+      "Prefer saying less over guessing",
+      "Never summarize, shorten or paraphrase on-screen text",
+      "read its opening words exactly",
+      "never switch the same one to a new label",
+      "nearly repeat one of the recent cues",
+    ]) {
+      expect(SYSTEM_PROMPT).toContain(phrase);
+    }
+  });
+
   it("never names the places or people the spike saw leak into cues", () => {
     for (const mode of MODES) {
       for (const name of ["Amsterdam", "Celia", "Oude Kerk", "Tears of Steel", "Blender"]) {
@@ -194,7 +208,7 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v3",
+      prompt_cache_key: "btl-describe-cinematic-v4",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });
