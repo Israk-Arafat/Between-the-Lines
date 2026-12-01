@@ -87,6 +87,7 @@ export function narration(overrides: Partial<NarrationState> = {}): NarrationSta
       interrupted: 0,
       cutAtDialogue: 0,
       repeats: 0,
+      pauses: 0,
       measured: 0,
       talkOver: 0,
     },

@@ -20,6 +20,7 @@ const STATE_CLASS: Record<CueState, string> = {
   "skipped-overlap": "text-amber-200",
   "skipped-rate": "text-amber-200",
   interrupted: "text-rose-200",
+  "paused-description": "text-violet-200",
   upcoming: "text-slate-300",
 };
 

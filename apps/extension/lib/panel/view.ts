@@ -382,6 +382,7 @@ export const CUE_STATE_LABEL: Record<CueState, string> = {
   "skipped-overlap": "Skipped: overlapped",
   "skipped-rate": "Skipped: playback too fast",
   interrupted: "Interrupted",
+  "paused-description": "Paused for description",
   upcoming: "Upcoming",
 };
 

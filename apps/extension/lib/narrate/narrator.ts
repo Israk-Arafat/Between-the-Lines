@@ -3,7 +3,8 @@ import type { Ducker } from "./ducker.ts";
 import { availableSeconds, type NarrationCue, type SkipOutcome, speechSeconds } from "./timing.ts";
 
 export type NarrationOutput = "tts" | "screen-reader";
-export type NarrationOutcome = "spoken" | SkipOutcome | "interrupted";
+/** `paused-description`: smart pause stopped the video to say it (see `pauseSeconds`). */
+export type NarrationOutcome = "spoken" | SkipOutcome | "interrupted" | "paused-description";
 export type InterruptReason =
   | "pause"
   | "seek"
@@ -15,7 +16,9 @@ export type InterruptReason =
   | "timeout"
   | "error"
   /** Dialogue resumed while TTS was still speaking: cut rather than talk over it. */
-  | "dialogue";
+  | "dialogue"
+  /** The viewer pressed play, a key or the mouse during a smart pause. */
+  | "interaction";
 
 /** One narrated, skipped or interrupted cue. Times are media seconds unless noted. */
 export interface NarrationLogEntry {
@@ -49,6 +52,13 @@ export interface NarrationLogEntry {
   overrunSeconds?: number;
   /** TTS speech (spoken or cut) that ran into the next line of dialogue. */
   talkOver?: boolean;
+  /**
+   * Smart pause only: wall seconds the video was held paused (pause → resume or cancellation).
+   * `reason` is set when the viewer or something else cut it short.
+   */
+  pauseSeconds?: number;
+  /** Smart pause only: playback was resumed automatically. */
+  resumed?: boolean;
   reason?: InterruptReason;
   error?: string;
 }
@@ -62,6 +72,8 @@ export interface NarrationCounts {
   /** Of `interrupted`: TTS cut when dialogue resumed. */
   cutAtDialogue: number;
   repeats: number;
+  /** Smart pauses (`paused-description`), whether or not they were cut short. */
+  pauses: number;
   /** In-gap TTS cues with a measured end. */
   measured: number;
   talkOver: number;
@@ -72,7 +84,7 @@ export interface NarrationState {
   videoId: string;
   enabled: boolean;
   output: NarrationOutput;
-  speaking: { gapId: string; text: string; repeat: boolean } | null;
+  speaking: { gapId: string; text: string; repeat: boolean; pause?: boolean } | null;
   ducked: boolean;
   /** TTS voice calibration (measured ÷ estimated speech time) used for fit checks. */
   speechFactor: number;
@@ -130,11 +142,28 @@ interface Current {
   cue: NarrationCue;
   entry: NarrationLogEntry;
   token: number;
+  /** A smart pause utterance: the video is paused, so no ducking and no gap to fit. */
+  pause: boolean;
+  onDone?: (entry: NarrationLogEntry) => void;
   /** When the port was asked to speak (wall ms): calibration includes start-up latency. */
   requestedAt: number;
   startedAt: number;
   ducker: Ducker | null;
   watchdog: ReturnType<typeof setTimeout>;
+}
+
+export interface SpeakOptions {
+  /** Alt+Shift+L: spoken right away, not in its gap. */
+  repeat?: boolean;
+  /**
+   * Smart pause: the video is paused while this is said. Logged as `paused-description`, never
+   * ducked or cut at dialogue.
+   */
+  pause?: boolean;
+  /** Said first on screen-reader output only (TTS users get it from the page's live region). */
+  screenReaderPrefix?: string;
+  /** Called once with the log entry when the utterance ends or is interrupted. */
+  onDone?: (entry: NarrationLogEntry) => void;
 }
 
 /**
@@ -158,8 +187,10 @@ export class Narrator {
     this.now = deps.now ?? Date.now;
   }
 
-  get speaking(): { cue: NarrationCue; repeat: boolean } | null {
-    return this.current ? { cue: this.current.cue, repeat: !!this.current.entry.repeat } : null;
+  get speaking(): { cue: NarrationCue; repeat: boolean; pause: boolean } | null {
+    return this.current
+      ? { cue: this.current.cue, repeat: !!this.current.entry.repeat, pause: this.current.pause }
+      : null;
   }
 
   get lastCue(): NarrationCue | null {
@@ -171,20 +202,27 @@ export class Narrator {
     return this.factor;
   }
 
-  speak(cue: NarrationCue, { repeat = false } = {}): void {
+  speak(cue: NarrationCue, options: SpeakOptions = {}): void {
+    const { repeat = false, pause = false } = options;
     this.interrupt("replaced");
     const { time, playbackRate } = this.deps.playback();
     const { rate, output } = this.deps.settings();
     const estimate = speechSeconds(cue.text, rate) * (output === "tts" ? this.factor : 1);
     const entry: NarrationLogEntry = {
-      ...this.base(cue, "spoken", time, playbackRate, rate, output),
+      ...this.base(cue, pause ? "paused-description" : "spoken", time, playbackRate, rate, output),
       ...(repeat
         ? { repeat: true }
-        : { availableSeconds: round3(availableSeconds(cue, time, playbackRate)) }),
+        : pause
+          ? {}
+          : { availableSeconds: round3(availableSeconds(cue, time, playbackRate)) }),
     };
+    const text =
+      output === "screen-reader" && options.screenReaderPrefix
+        ? `${options.screenReaderPrefix} ${cue.text}`
+        : cue.text;
     const holdMs = Math.max(MIN_HOLD_MS, estimate * 1000);
     const token = ++this.token;
-    const ducker = this.deps.ducker();
+    const ducker = pause ? null : this.deps.ducker();
     ducker?.duck(holdMs + WATCHDOG_EXTRA_MS + 500);
     const watchdog = setTimeout(() => {
       if (this.current?.token !== token) return;
@@ -195,6 +233,8 @@ export class Narrator {
       cue,
       entry,
       token,
+      pause,
+      ...(options.onDone ? { onDone: options.onDone } : {}),
       requestedAt: this.now(),
       startedAt: this.now(),
       ducker,
@@ -203,7 +243,7 @@ export class Narrator {
     this.last = cue;
     this.deps.onChange?.();
 
-    this.deps.port().speak({ text: cue.text, rate, holdMs }, (event) => {
+    this.deps.port().speak({ text, rate, holdMs }, (event) => {
       const current = this.current;
       if (current?.token !== token) return;
       switch (event.type) {
@@ -244,7 +284,7 @@ export class Narrator {
    */
   enforceGapEnd(time: number): boolean {
     const entry = this.current?.entry;
-    if (!entry || entry.repeat || entry.output !== "tts") return false;
+    if (!entry || entry.repeat || this.current?.pause || entry.output !== "tts") return false;
     if (time < entry.gapEnd + GAP_PADDING_SECONDS - CUT_LEAD_SECONDS) return false;
     this.interrupt("dialogue");
     return true;
@@ -287,10 +327,10 @@ export class Narrator {
     const { entry } = current;
     const { time } = this.deps.playback();
     const durationMs = detail.durationMs ?? this.now() - current.startedAt;
-    entry.outcome = outcome;
+    entry.outcome = current.pause ? "paused-description" : outcome;
     entry.durationSeconds = round3(durationMs / 1000);
     entry.endMediaTime = round3(time);
-    if (!entry.repeat) {
+    if (!entry.repeat && !current.pause) {
       entry.overrunSeconds = round3(time - entry.gapEnd);
       if (entry.output === "tts" && (outcome === "spoken" || detail.reason === "dialogue")) {
         entry.talkOver = entry.overrunSeconds > GAP_PADDING_SECONDS;
@@ -300,10 +340,15 @@ export class Narrator {
     if (detail.error) entry.error = detail.error;
     this.calibrate(entry, (this.now() - current.requestedAt) / 1000, outcome);
     this.push(entry);
+    current.onDone?.(entry);
     this.deps.onChange?.();
   }
 
-  private calibrate(entry: NarrationLogEntry, elapsed: number, outcome: NarrationOutcome): void {
+  private calibrate(
+    entry: NarrationLogEntry,
+    elapsed: number,
+    outcome: "spoken" | "interrupted",
+  ): void {
     if (entry.output !== "tts" || entry.repeat) return;
     const cut = entry.reason === "dialogue";
     if (outcome !== "spoken" && !cut) return;
@@ -359,6 +404,7 @@ export function summarize(log: readonly NarrationLogEntry[]): NarrationCounts {
     interrupted: 0,
     cutAtDialogue: 0,
     repeats: 0,
+    pauses: 0,
     measured: 0,
     talkOver: 0,
   };
@@ -367,7 +413,8 @@ export function summarize(log: readonly NarrationLogEntry[]): NarrationCounts {
       counts.repeats++;
       continue;
     }
-    if (e.outcome === "spoken") counts.spoken++;
+    if (e.outcome === "paused-description") counts.pauses++;
+    else if (e.outcome === "spoken") counts.spoken++;
     else if (e.outcome === "skipped-late") counts.skippedLate++;
     else if (e.outcome === "skipped-overlap") counts.skippedOverlap++;
     else if (e.outcome === "skipped-rate") counts.skippedRate++;
