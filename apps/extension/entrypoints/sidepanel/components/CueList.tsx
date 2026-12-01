@@ -66,7 +66,11 @@ function CueRow({
           </Badge>
           {item.kind === "description" && (
             <span className={cn("text-xs font-semibold", STATE_CLASS[item.state])}>
-              {CUE_STATE_LABEL[item.state]}
+              {item.pause && item.state === "speaking"
+                ? "Paused for description: speaking now"
+                : CUE_STATE_LABEL[item.state]}
+              {item.pause?.seconds !== undefined ? ` · ${item.pause.seconds.toFixed(1)} s` : ""}
+              {item.pause?.cancelled ? " · cancelled" : ""}
               {item.source === "cache" ? " · cached" : ""}
             </span>
           )}
@@ -162,7 +166,13 @@ export function CueList() {
       </div>
       {speaking && (
         <p className="mt-2 rounded-md bg-sky-950 px-3 py-2 text-sm text-sky-100">
-          <span className="font-semibold">{speaking.repeat ? "Repeating: " : "Speaking: "}</span>
+          <span className="font-semibold">
+            {speaking.repeat
+              ? "Repeating: "
+              : speaking.pause
+                ? "Paused for description: "
+                : "Speaking: "}
+          </span>
           {speaking.text}
         </p>
       )}

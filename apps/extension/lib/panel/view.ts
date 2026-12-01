@@ -188,6 +188,8 @@ export type CueItem =
       source: DescriptionCue["source"];
       priority: DescriptionCue["priority"];
       state: CueState;
+      /** A smart pause: how long the video was held, and whether the viewer cut it short. */
+      pause?: { seconds?: number; cancelled: boolean };
     }
   /** A gap with a describe request in flight and no cue yet. */
   | { kind: "pending"; key: string; gapId: string; start: number; end: number };
@@ -208,6 +210,45 @@ const gapStartFromId = (gapId: string): number | null => {
 };
 
 const ORDER: Record<CueItem["kind"], number> = { description: 0, pending: 1, dialogue: 2 };
+
+/** Smart pauses from the narration log, plus the one being said now. */
+function pauseItems(narration: NarrationState): CueItem[] {
+  const items: CueItem[] = narration.log
+    .filter((e) => e.outcome === "paused-description" && !e.repeat)
+    .map((e) => ({
+      kind: "description",
+      key: `x:${e.gapId}:${e.at}`,
+      gapId: e.gapId,
+      start: e.mediaTime,
+      end: e.mediaTime,
+      text: e.text,
+      source: "live",
+      priority: e.priority,
+      state: "paused-description",
+      pause: {
+        ...(e.pauseSeconds !== undefined ? { seconds: e.pauseSeconds } : {}),
+        cancelled: e.reason !== undefined && e.resumed !== true,
+      },
+    }));
+  const now = narration.speaking;
+  const start = now?.pause ? /^p(\d+)$/.exec(now.gapId) : null;
+  if (now && start) {
+    const time = Number(start[1]) / 1000;
+    items.push({
+      kind: "description",
+      key: `x:${now.gapId}:now`,
+      gapId: now.gapId,
+      start: time,
+      end: time,
+      text: now.text,
+      source: "live",
+      priority: "essential",
+      state: "speaking",
+      pause: { cancelled: false },
+    });
+  }
+  return items;
+}
 
 /** Description cues interleaved with dialogue (optional), in time order. */
 export function buildCueList(
@@ -246,6 +287,7 @@ export function buildCueList(
       if (start === undefined) continue;
       items.push({ kind: "pending", key: `p:${gapId}`, gapId, start, end: gap?.end ?? start });
     }
+    if (narration?.videoId === description.videoId) items.push(...pauseItems(narration));
   }
   if (options.dialogue !== false && caption && caption.videoId === videoId) {
     caption.cues.forEach((cue, i) => {

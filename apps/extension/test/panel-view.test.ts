@@ -137,6 +137,41 @@ describe("buildCueList", () => {
     );
     expect(items[0]).toMatchObject({ state: "upcoming" });
   });
+
+  it("lists smart pauses with their length, the cancelled ones and the one being said", () => {
+    const paused = (at: number, extra = {}) =>
+      logEntry({
+        gapId: `p${at * 1000}`,
+        text: "Slide: Results.",
+        outcome: "paused-description",
+        mediaTime: at,
+        gapStart: at,
+        gapEnd: at,
+        at,
+        ...extra,
+      });
+    const items = buildCueList(
+      caption(),
+      description(),
+      narration({
+        log: [
+          paused(9, { pauseSeconds: 3.2, resumed: true }),
+          paused(30, { pauseSeconds: 1.1, resumed: false, reason: "interaction" }),
+        ],
+        speaking: { gapId: "p50000", text: "Code: return x.", repeat: false, pause: true },
+      }),
+      { dialogue: false },
+    );
+    expect(items.map((i) => [i.start, i.kind === "description" && i.state])).toEqual([
+      [2.7, "upcoming"],
+      [9, "paused-description"],
+      [30, "paused-description"],
+      [50, "speaking"],
+    ]);
+    expect(items[1]).toMatchObject({ pause: { seconds: 3.2, cancelled: false } });
+    expect(items[2]).toMatchObject({ pause: { seconds: 1.1, cancelled: true } });
+    expect(items[3]).toMatchObject({ text: "Code: return x.", pause: { cancelled: false } });
+  });
 });
 
 describe("currentCueIndex", () => {
@@ -156,9 +191,10 @@ describe("videoCost", () => {
     const cost = videoCost(description({ videoSpentUsd: 0.0001, calls: 2 }), [
       result({ costUsd: 0.0002, leadSeconds: 2 }),
       result({ costUsd: 0.0001, leadSeconds: -1 }),
+      result({ costUsd: 0.0001, leadSeconds: 0, pauseCheck: true }),
       result({ videoId: "other", costUsd: 1 }),
     ]);
-    expect(cost.spentUsd).toBeCloseTo(0.0003);
+    expect(cost.spentUsd).toBeCloseTo(0.0004);
     expect(cost).toMatchObject({
       calls: 2,
       cachedCues: 1,
