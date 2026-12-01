@@ -5,11 +5,16 @@
   "type": "module",
   "scripts": {
     "spike": "tsx spike.ts",
+    "fetch-media": "tsx fetch-media.ts",
+    "batch": "tsx batch.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@btl/core": "workspace:*",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "execa": "^10.2.1",
     "openai": "^7.60.0",
+    "p-limit": "^7.3.3",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },

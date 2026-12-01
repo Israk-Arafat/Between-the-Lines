@@ -15,5 +15,8 @@ coverage/
 # Spike scratch (downloaded frames, raw responses)
 scripts/.cache/
 
+# Offline batch: downloaded films, keyframes and generated tracks
+media/
+
 .DS_Store
 Thumbs.db
