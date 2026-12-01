@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   captionsPath,
+  displayCategory,
   findVideo,
   type LibraryVideo,
   parseLibrary,
@@ -93,6 +94,16 @@ describe("captionsPath", () => {
   it("points dialogue videos at their bundled VTT and has none for dialogue-free ones", () => {
     expect(captionsPath(video(["essential"]))).toBe("/captions/x.en.vtt");
     expect(captionsPath(video(["essential"], false))).toBeNull();
+  });
+});
+
+describe("displayCategory", () => {
+  it("drops a trailing 'no dialogue', which the badge already says", () => {
+    const library = parseLibrary(libraryJson);
+    const category = (id: string) => displayCategory(findVideo(library, id) as LibraryVideo);
+    expect(category("big-buck-bunny")).toBe("Animated comedy");
+    expect(category("nasa-mobile-launcher")).toBe("Space footage (NASA)");
+    expect(category("sintel")).toBe("Animated fantasy");
   });
 });
 

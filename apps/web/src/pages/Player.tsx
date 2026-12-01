@@ -6,11 +6,13 @@ import { SettingsPanel } from "../components/SettingsPanel.tsx";
 import { Transcript } from "../components/Transcript.tsx";
 import {
   captionsPath,
+  displayCategory,
   findVideo,
   type LibraryTrack,
   type LibraryVideo,
   MODE_INFO,
   plural,
+  posterPath,
   selectTrack,
 } from "../lib/library.ts";
 import { Ducker, Narrator, type SpokenCue } from "../lib/narrator.ts";
@@ -105,6 +107,7 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     let cancelled = false;
     narratorRef.current?.stop();
     setTrack(null);
+    setLastSpoken(null);
     setLoadError(null);
     loadTrack(video.id, entry)
       .then(({ track, source }) => {
@@ -304,7 +307,7 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     <>
       <div className="-mt-3 max-w-3xl space-y-2 text-slate-200">
         <p className="text-sm text-slate-300">
-          {video.category} · {formatClock(video.durationSeconds)}
+          {displayCategory(video)} · {formatClock(video.durationSeconds)}
           {!video.hasDialogue && (
             <>
               {" "}
@@ -330,6 +333,7 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
               controls
               preload="metadata"
               playsInline
+              poster={posterPath(video.id)}
               src={video.videoUrl}
             >
               {captionsUrl && (

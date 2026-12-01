@@ -99,6 +99,11 @@ export function posterPath(id: string): string {
   return `/posters/${id}.webp`;
 }
 
+/** The category without a trailing "no dialogue", which the UI shows as a badge instead. */
+export function displayCategory(video: LibraryVideo): string {
+  return video.category.replace(/,\s*no dialogue$/i, "");
+}
+
 /**
  * Converts SRT (or WebVTT) dialogue subtitles to WebVTT for a `<track kind="captions">`.
  * Markup is dropped, line breaks are kept and empty or zero-length cues are skipped.

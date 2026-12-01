@@ -1,6 +1,12 @@
 import { useLibrary } from "../api.ts";
 import { Credit } from "../components/Credit.tsx";
-import { type LibraryVideo, MODE_INFO, plural, posterPath } from "../lib/library.ts";
+import {
+  displayCategory,
+  type LibraryVideo,
+  MODE_INFO,
+  plural,
+  posterPath,
+} from "../lib/library.ts";
 import { formatClock, formatUsd, spokenClock } from "../lib/transcript.ts";
 import { Link, watchHref } from "../router.tsx";
 
@@ -23,7 +29,8 @@ function VideoCard({ video }: { video: LibraryVideo }) {
           </Link>
         </h3>
         <p className="text-sm text-slate-300">
-          {video.category} · <span aria-hidden="true">{formatClock(video.durationSeconds)}</span>
+          {displayCategory(video)} ·{" "}
+          <span aria-hidden="true">{formatClock(video.durationSeconds)}</span>
           <span className="sr-only">{spokenClock(video.durationSeconds)}</span>
           {!video.hasDialogue && (
             <>
