@@ -11,6 +11,7 @@ export interface YouTubePlayer extends HTMLElement {
   loadModule?(module: string): void;
   unloadModule?(module: string): void;
   isSubtitlesOn?(): boolean;
+  toggleSubtitles?(): void;
 }
 
 interface RawTrack {
@@ -144,18 +145,25 @@ function playerTrackFor(player: YouTubePlayer, wanted: PlayerCaptionTrack): unkn
     : { languageCode: wanted.languageCode };
 }
 
+export type EnableMethod = "api" | "button";
+
 export type EnableOutcome =
-  | { status: "requested"; track: PlayerCaptionTrack; restore: Promise<void> }
+  | { status: "requested"; track: PlayerCaptionTrack; wasOn: boolean; restore: Promise<boolean> }
   | { status: "no-player" | "no-tracks" | "failed"; detail?: string };
 
 /**
- * Turns on the best caption track so the player fetches it (with its `pot` token), then after
+ * Turns on captions so the player fetches a track (with its `pot` token), then after
  * `holdMs` restores the user's previous caption state. If captions were off, they stay hidden
- * the whole time and YouTube's remembered caption preference is put back.
+ * the whole time and YouTube's remembered caption preference is put back. `restore` resolves
+ * with whether captions are on afterwards.
+ *
+ * `"api"` selects the best track through the player API; `"button"` clicks the CC button, as a
+ * user would, for when the API call didn't make the player fetch anything.
  */
 export function enableCaptionsBriefly(
   player: YouTubePlayer | null,
   holdMs: number,
+  method: EnableMethod = "api",
   doc: Document = document,
   storage: Storage | undefined = globalThis.localStorage,
 ): EnableOutcome {
@@ -168,31 +176,46 @@ export function enableCaptionsBriefly(
   const prefs = snapshotCaptionPrefs(storage);
   if (!wasOn) setCaptionsHidden(true, doc);
 
+  const button = doc.querySelector<HTMLElement>(".ytp-subtitles-button");
+  if (method === "button" && !button) {
+    if (!wasOn) setCaptionsHidden(false, doc);
+    return { status: "no-player", detail: "no CC button" };
+  }
+
   try {
-    player.loadModule?.("captions");
-    player.setOption("captions", "track", playerTrackFor(player, track));
+    if (method === "button" && button) {
+      // When captions are already on, turning them off and on again makes the player refetch.
+      if (wasOn) button.click();
+      button.click();
+    } else {
+      player.loadModule?.("captions");
+      player.setOption("captions", "track", playerTrackFor(player, track));
+    }
   } catch (error) {
     if (!wasOn) setCaptionsHidden(false, doc);
     return { status: "failed", detail: String(error).slice(0, 300) };
   }
 
-  const restore = new Promise<void>((resolve) => {
+  const restore = new Promise<boolean>((resolve) => {
     setTimeout(() => {
       safe(() => {
-        if (wasOn) {
+        if (method === "button") {
+          if (!wasOn && captionsOn(player, doc)) button?.click();
+        } else if (wasOn) {
           if (previous) player.setOption?.("captions", "track", previous);
         } else {
           player.setOption?.("captions", "track", {});
           player.unloadModule?.("captions");
+          if (captionsOn(player, doc)) player.toggleSubtitles?.();
         }
       });
       restoreCaptionPrefs(storage, prefs);
       // Keep the overlay hidden a moment longer so the caption window doesn't flash.
       setTimeout(() => {
         if (!wasOn) setCaptionsHidden(false, doc);
-        resolve();
+        resolve(captionsOn(player, doc));
       }, 500);
     }, holdMs);
   });
-  return { status: "requested", track, restore };
+  return { status: "requested", track, wasOn, restore };
 }

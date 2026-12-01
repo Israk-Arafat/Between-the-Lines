@@ -52,19 +52,32 @@ export default defineContentScript({
         post({ type: "enable-result", videoId: msg.videoId, status: "no-player" });
         return;
       }
-      const outcome = enableCaptionsBriefly(player, msg.holdMs);
+      const outcome = enableCaptionsBriefly(player, msg.holdMs, msg.method);
+      const { videoId } = msg;
+      if (outcome.status !== "requested") {
+        post({
+          type: "enable-result",
+          videoId,
+          status: outcome.status,
+          ...(outcome.detail ? { detail: outcome.detail } : {}),
+        });
+        return;
+      }
+      const { track, wasOn } = outcome;
       post({
         type: "enable-result",
-        videoId: msg.videoId,
-        status: outcome.status,
-        ...(outcome.status === "requested"
-          ? {
-              detail: `${outcome.track.languageCode}${outcome.track.kind === "asr" ? " (asr)" : ""}`,
-            }
-          : outcome.detail
-            ? { detail: outcome.detail }
-            : {}),
+        videoId,
+        status: "requested",
+        detail: `${msg.method}: ${track.languageCode}${track.kind === "asr" ? " (asr)" : ""}; captions were ${wasOn ? "on" : "off"}`,
       });
+      outcome.restore.then((on) =>
+        post({
+          type: "enable-result",
+          videoId,
+          status: "restored",
+          detail: `captions ${on ? "on" : "off"}`,
+        }),
+      );
     });
   },
 });

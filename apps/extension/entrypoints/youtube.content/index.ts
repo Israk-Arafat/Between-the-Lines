@@ -85,13 +85,20 @@ export default defineContentScript({
       if (await waitFor(hasTimedText, PASSIVE_WAIT_MS, signal)) return;
       if (signal.aborted) return;
 
-      log("no caption capture yet; turning captions on briefly");
-      store.setStatus(videoId, "enabling-captions");
-      enableStatus = null;
-      postToMain({ type: "enable-captions", videoId, holdMs: ENABLE_HOLD_MS });
-      const done = () => hasTimedText() || (enableStatus !== null && enableStatus !== "requested");
-      await waitFor(done, ENABLE_WAIT_MS, signal);
-      if (hasTimedText() || signal.aborted) return;
+      for (const method of ["api", "button"] as const) {
+        log(`no caption capture yet; turning captions on briefly (${method})`);
+        store.setStatus(videoId, "enabling-captions");
+        enableStatus = null;
+        postToMain({ type: "enable-captions", videoId, holdMs: ENABLE_HOLD_MS, method });
+        const done = () =>
+          hasTimedText() || (enableStatus !== null && enableStatus !== "requested");
+        await waitFor(done, ENABLE_WAIT_MS, signal);
+        if (hasTimedText() || signal.aborted) return;
+        if (enableStatus === "no-tracks") break;
+        // Wait for the restore before the next attempt so the user's setting is read correctly.
+        if (enableStatus === "requested")
+          await waitFor(() => enableStatus !== "requested", 3000, signal);
+      }
 
       log("no timedtext captured (enable:", enableStatus, "); trying the transcript panel");
       store.setStatus(videoId, "reading-transcript");

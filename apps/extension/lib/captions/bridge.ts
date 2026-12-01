@@ -36,7 +36,8 @@ export interface VideoInfo {
   captionsOn: boolean;
 }
 
-export type EnableStatus = "requested" | "no-player" | "no-tracks" | "failed";
+/** `restored` follows `requested` once the user's caption setting has been put back. */
+export type EnableStatus = "requested" | "restored" | "no-player" | "no-tracks" | "failed";
 
 /** MAIN → isolated: outcome of an `enable-captions` request. */
 export interface EnableResult {
@@ -52,6 +53,8 @@ export interface EnableCaptionsRequest {
   videoId: string;
   /** Hold captions on this long (ms) before restoring the user's setting. */
   holdMs: number;
+  /** `"api"`: pick the best track via the player API. `"button"`: click the CC button. */
+  method: "api" | "button";
 }
 
 /** Isolated → MAIN: resend the `video` message and replay recent captures. */
@@ -107,7 +110,13 @@ function readTrack(value: unknown): PlayerCaptionTrack | null {
   return track;
 }
 
-const ENABLE_STATUSES: readonly EnableStatus[] = ["requested", "no-player", "no-tracks", "failed"];
+const ENABLE_STATUSES: readonly EnableStatus[] = [
+  "requested",
+  "restored",
+  "no-player",
+  "no-tracks",
+  "failed",
+];
 
 /** Returns the message if `data` is a well-formed MAIN → isolated bridge message, else null. */
 export function readMainMessage(data: unknown): MainToIsolated | null {
@@ -160,7 +169,8 @@ export function readIsolatedMessage(data: unknown): IsolatedToMain | null {
       typeof msg.holdMs === "number" && Number.isFinite(msg.holdMs)
         ? Math.min(Math.max(msg.holdMs, 0), 15_000)
         : 3000;
-    return { type: "enable-captions", videoId: msg.videoId, holdMs };
+    const method = msg.method === "button" ? "button" : "api";
+    return { type: "enable-captions", videoId: msg.videoId, holdMs, method };
   }
   return null;
 }

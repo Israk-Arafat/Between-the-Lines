@@ -22,7 +22,12 @@ describe("bridge messages", () => {
     });
     expect(readMainMessage(video)).toEqual(video.msg);
 
-    const enable = toMain({ type: "enable-captions", videoId: "dQw4w9WgXcQ", holdMs: 2500 });
+    const enable = toMain({
+      type: "enable-captions",
+      videoId: "dQw4w9WgXcQ",
+      holdMs: 2500,
+      method: "button",
+    });
     expect(readIsolatedMessage(enable)).toEqual(enable.msg);
   });
 
@@ -67,10 +72,20 @@ describe("bridge messages", () => {
     ).toBeNull();
   });
 
-  it("clamps the caption hold time", () => {
+  it("clamps the caption hold time and defaults the enable method", () => {
     const msg = readIsolatedMessage(
-      toMain({ type: "enable-captions", videoId: "dQw4w9WgXcQ", holdMs: 1e9 }),
+      toMain({
+        type: "enable-captions",
+        videoId: "dQw4w9WgXcQ",
+        holdMs: 1e9,
+        method: "x" as never,
+      }),
     );
-    expect(msg).toEqual({ type: "enable-captions", videoId: "dQw4w9WgXcQ", holdMs: 15_000 });
+    expect(msg).toEqual({
+      type: "enable-captions",
+      videoId: "dQw4w9WgXcQ",
+      holdMs: 15_000,
+      method: "api",
+    });
   });
 });
