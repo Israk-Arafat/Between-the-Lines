@@ -278,3 +278,40 @@ describe("GET /v1/budget", () => {
     expect(status.avgCostPerMin).toBeCloseTo(costUsd(USAGE) / minutes, 12);
   });
 });
+
+describe("describe rate limit", () => {
+  const limiter = (limit: number) => {
+    const counts = new Map<string, number>();
+    return {
+      async limit({ key }: { key: string }) {
+        const n = (counts.get(key) ?? 0) + 1;
+        counts.set(key, n);
+        return { success: n <= limit };
+      },
+    } as RateLimit;
+  };
+
+  it("returns 429 rate_limited per install before reserving budget", async () => {
+    env.DESCRIBE_LIMITER = limiter(1);
+    const { post, calls } = appWith(ok(), ok());
+
+    expect((await post()).status).toBe(200);
+    const limited = await post();
+    expect(limited.status).toBe(429);
+    expect(await limited.json()).toMatchObject({ error: { code: "rate_limited" } });
+    expect(limited.headers.get("retry-after")).toBe("60");
+    expect(calls()).toBe(1);
+    expect(await spent()).toBeCloseTo(costUsd(USAGE), 12);
+
+    expect((await post(describeRequest({ installId: "install-5678" }))).status).toBe(200);
+  });
+
+  it("fails open when the limiter errors", async () => {
+    env.DESCRIBE_LIMITER = {
+      limit: async () => {
+        throw new Error("limiter down");
+      },
+    } as unknown as RateLimit;
+    expect((await appWith(ok()).post()).status).toBe(200);
+  });
+});

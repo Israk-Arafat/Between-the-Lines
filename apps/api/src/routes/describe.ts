@@ -40,6 +40,7 @@ type ErrorCode =
   | "invalid_request"
   | "payload_too_large"
   | SpendDenial
+  | "rate_limited"
   | "upstream_truncated"
   | "upstream_error"
   | "upstream_timeout";
@@ -86,6 +87,10 @@ export function describeRoute(deps: DescribeDeps) {
       }
 
       const req = parsed.data;
+      if (!(await withinRateLimit(c.env.DESCRIBE_LIMITER, req.installId))) {
+        c.header("Retry-After", "60");
+        return c.json(errorBody("rate_limited", "Too many describe calls; slow down"), 429);
+      }
       const ember = deps.ember(c.env);
       const recorder = deps.usageRecorder(c.env);
       const guard = deps.spendGuard(c.env);
@@ -252,6 +257,20 @@ async function record(recorder: UsageRecorder, entry: UsageRecord): Promise<void
     await recorder.record(entry);
   } catch (err) {
     console.error("describe: usage recorder failed", err instanceof Error ? err.message : err);
+  }
+}
+
+/**
+ * 30 calls per minute per install via the Workers Rate Limiting binding. Fails open when the
+ * binding is missing or errors; the spend guard still caps cost.
+ */
+async function withinRateLimit(limiter: RateLimit | undefined, installId: string) {
+  if (!limiter) return true;
+  try {
+    return (await limiter.limit({ key: installId })).success;
+  } catch (err) {
+    console.error("describe: rate limiter failed", err instanceof Error ? err.message : err);
+    return true;
   }
 }
 
