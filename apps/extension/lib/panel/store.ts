@@ -39,6 +39,8 @@ export interface PanelData {
   tabId: number | null;
   /** The active tab is a YouTube video page. */
   onVideoPage: boolean;
+  /** The tab's content script answered (false: the tab was open before install; reload it). */
+  tabReady: boolean | null;
   caption: CaptionState | null;
   description: DescriptionState | null;
   narration: NarrationState | null;
@@ -63,6 +65,7 @@ export interface PanelData {
 
 export interface PanelActions {
   setTab(tabId: number | null, onVideoPage: boolean): void;
+  setTabReady(ready: boolean): void;
   setCaption(state: CaptionState | null): void;
   setDescription(state: DescriptionState | null): void;
   setNarration(state: NarrationState | null): void;
@@ -96,6 +99,7 @@ const RESULTS_LIMIT = 500;
 export const initialPanelData = (): PanelData => ({
   tabId: null,
   onVideoPage: false,
+  tabReady: null,
   caption: null,
   description: null,
   narration: null,
@@ -117,6 +121,7 @@ export const initialPanelData = (): PanelData => ({
 
 /** Per-tab data, cleared whenever the panel follows another tab. */
 const TAB_DATA = {
+  tabReady: null,
   caption: null,
   description: null,
   narration: null,
@@ -137,6 +142,9 @@ export function createPanelStore(api: PanelApi, initial: Partial<PanelData> = {}
         return;
       }
       set({ tabId, onVideoPage, ...TAB_DATA });
+    },
+    setTabReady(tabReady) {
+      set({ tabReady });
     },
     setCaption(caption) {
       set({ caption });

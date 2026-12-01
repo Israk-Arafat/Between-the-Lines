@@ -9,6 +9,7 @@ import type { NarrationCounts, NarrationOutcome, NarrationState } from "../narra
 
 export type StatusKind =
   | "no-video"
+  | "reload"
   | "off"
   | "loading-captions"
   | "no-captions"
@@ -31,6 +32,8 @@ export interface PanelStatus {
 
 export interface StatusInput {
   onVideoPage: boolean;
+  /** false: no content script in the tab. */
+  tabReady?: boolean | null;
   enabled: boolean;
   caption: CaptionState | null;
   description: DescriptionState | null;
@@ -56,6 +59,14 @@ export function panelStatus(input: StatusInput): PanelStatus {
       label: "No video",
       detail: "Open a YouTube video in this tab to start describing.",
       tone: "neutral",
+    };
+  }
+  if (input.tabReady === false) {
+    return {
+      kind: "reload",
+      label: "Reload the page",
+      detail: "Reload this YouTube tab so Between the Lines can read its captions.",
+      tone: "warn",
     };
   }
   if (!input.enabled) {
@@ -373,3 +384,6 @@ export const CUE_STATE_LABEL: Record<CueState, string> = {
   interrupted: "Interrupted",
   upcoming: "Upcoming",
 };
+
+/** The hackathon's total Ember budget; the API's hard cap (`capUsd`) sits below it. */
+export const PROJECT_BUDGET_USD = 10;

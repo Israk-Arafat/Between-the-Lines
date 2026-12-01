@@ -1,1 +1,32 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    @apply bg-slate-950 text-slate-100 antialiased;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-3 outline-offset-2 outline-amber-300;
+  }
+
+  [tabindex="-1"]:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+@layer components {
+  /* Native <meter> for the budget, styled like the web demo's bar. */
+  .budget-meter {
+    appearance: none;
+    background: none;
+  }
+  .budget-meter::-webkit-meter-bar {
+    @apply h-3 rounded-full border border-slate-500 bg-slate-800;
+  }
+  .budget-meter::-webkit-meter-optimum-value,
+  .budget-meter::-webkit-meter-suboptimum-value,
+  .budget-meter::-webkit-meter-even-less-good-value {
+    @apply rounded-full bg-amber-300;
+  }
+}
