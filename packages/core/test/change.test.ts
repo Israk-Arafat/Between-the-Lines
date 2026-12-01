@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
   ChangeDetector,
+  type ChangeKind,
   contrastDiff,
   DEFAULT_CHANGE_OPTIONS,
   dHash,
   findContentRect,
   hamming,
+  type KeyframeRef,
   meanAbsDiff,
+  selectKeyframesForGap,
   type Thumbnail,
   toThumbnail,
 } from "../src/change.ts";
@@ -219,5 +222,55 @@ describe("ChangeDetector", () => {
     const detector = new ChangeDetector();
     detector.feed(10, a);
     expect(detector.feed(4, a)).toMatchObject({ timestamp: 4, kind: "cut", score: 1 });
+  });
+});
+
+describe("selectKeyframesForGap", () => {
+  const kf = (timestamp: number, kind: ChangeKind, score: number): KeyframeRef => ({
+    timestamp,
+    kind,
+    score,
+  });
+  const gap = { start: 20, end: 24 };
+
+  it("returns every keyframe since the last described point, in order, when under the limit", () => {
+    const keyframes = [kf(12, "drift", 0.5), kf(3, "cut", 2), kf(25, "cut", 2), kf(15, "cut", 1)];
+    expect(selectKeyframesForGap(keyframes, gap, { since: 10 }).map((k) => k.timestamp)).toEqual([
+      12, 15,
+    ]);
+  });
+
+  it("includes keyframes inside the gap but not after it", () => {
+    const keyframes = [kf(18, "cut", 1), kf(22, "cut", 1), kf(24.5, "cut", 1)];
+    expect(selectKeyframesForGap(keyframes, gap).map((k) => k.timestamp)).toEqual([18, 22]);
+  });
+
+  it("prefers cuts and higher scores, keeps the on-screen keyframe and chronological order", () => {
+    const keyframes = [
+      kf(11, "cut", 1.2),
+      kf(12, "drift", 0.9),
+      kf(13, "cut", 3),
+      kf(14, "drift", 0.4),
+      kf(15, "cut", 1.5),
+      kf(16, "drift", 0.8),
+      kf(19, "drift", 0.4),
+    ];
+    const picked = selectKeyframesForGap(keyframes, gap, { since: 10 });
+    expect(picked.map((k) => k.timestamp)).toEqual([11, 13, 15, 19]);
+    expect(selectKeyframesForGap(keyframes, gap, { since: 10, max: 2 })).toEqual([
+      kf(13, "cut", 3),
+      kf(19, "drift", 0.4),
+    ]);
+  });
+
+  it("returns nothing when no keyframe is new or max is 0", () => {
+    const keyframes = [kf(5, "cut", 1), kf(8, "drift", 0.6)];
+    expect(selectKeyframesForGap(keyframes, gap, { since: 8 })).toEqual([]);
+    expect(selectKeyframesForGap(keyframes, gap, { max: 0 })).toEqual([]);
+  });
+
+  it("passes extra keyframe fields through", () => {
+    const keyframes = [{ ...kf(18, "cut", 1), image: "data:image/jpeg;base64,AA==" }];
+    expect(selectKeyframesForGap(keyframes, gap)[0]?.image).toBe("data:image/jpeg;base64,AA==");
   });
 });

@@ -3,6 +3,8 @@
  * (from an OffscreenCanvas in the extension, or a decoded frame in the Node batch script).
  */
 
+import type { Gap } from "./gaps.ts";
+
 /** A small grayscale image: one luma byte (0–255) per pixel, row-major. */
 export interface Thumbnail {
   readonly width: number;
@@ -404,4 +406,59 @@ export class ChangeDetector {
     this.suddenSinceKeyframe = false;
     return { timestamp: sample.timestamp, kind, score, mad: diff.mad, hamming: diff.hamming };
   }
+}
+
+/** The fields keyframe selection needs; extra fields (e.g. the saved JPEG) are passed through. */
+export interface KeyframeRef {
+  timestamp: number;
+  kind: ChangeKind;
+  score: number;
+}
+
+export interface KeyframeSelectionOptions {
+  /** Only keyframes after this time (the previous described point) are candidates. */
+  since?: number;
+  /** Maximum keyframes to return. Default 4 (live); offline batches can send up to 8. */
+  max?: number;
+}
+
+export const DEFAULT_KEYFRAMES_PER_GAP = 4;
+
+/**
+ * Picks up to `max` keyframes to describe in an upcoming gap, in chronological order.
+ * Candidates are keyframes in `(since, gap.end]`. When there are too many, the last keyframe at or
+ * before the gap start (what is on screen when narration begins) is always kept, and the rest are
+ * ranked cuts first, then by score, then most recent. Returns [] when nothing changed since `since`.
+ */
+export function selectKeyframesForGap<T extends KeyframeRef>(
+  keyframes: readonly T[],
+  gap: Pick<Gap, "start" | "end">,
+  options: KeyframeSelectionOptions = {},
+): T[] {
+  const { since = Number.NEGATIVE_INFINITY, max = DEFAULT_KEYFRAMES_PER_GAP } = options;
+  const limit = Math.max(0, Math.floor(max));
+  const chronological = (list: T[]) =>
+    list
+      .map((k, i) => ({ k, i }))
+      .sort((a, b) => a.k.timestamp - b.k.timestamp || a.i - b.i)
+      .map(({ k }) => k);
+
+  const candidates = chronological(
+    keyframes.filter((k) => k.timestamp > since && k.timestamp <= gap.end),
+  );
+  if (candidates.length <= limit) return candidates;
+  if (limit === 0) return [];
+
+  const onScreen = candidates.findLast((k) => k.timestamp <= gap.start);
+  const ranked = candidates
+    .filter((k) => k !== onScreen)
+    .sort(
+      (a, b) =>
+        Number(b.kind === "cut") - Number(a.kind === "cut") ||
+        b.score - a.score ||
+        b.timestamp - a.timestamp,
+    );
+  const picked = onScreen ? [onScreen, ...ranked.slice(0, limit - 1)] : ranked.slice(0, limit);
+  const chosen = new Set(picked);
+  return candidates.filter((k) => chosen.has(k));
 }
