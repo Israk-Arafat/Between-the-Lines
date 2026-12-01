@@ -198,6 +198,18 @@ describe("Narrator", () => {
     expect(narrator.log[0]).toMatchObject({ outcome: "interrupted", reason: "timeout" });
   });
 
+  it("times the watchdog from the speech start when the voice starts late", () => {
+    const { media, spoken, narrator } = setup();
+    narrator.speak(cue(10, 30)); // 2 s estimate
+    vi.advanceTimersByTime(3900); // a cold voice
+    spoken[0]?.emit({ type: "start" });
+    vi.advanceTimersByTime(2000 + WATCHDOG_EXTRA_MS - 1);
+    expect(narrator.speaking).not.toBeNull();
+    expect(media.volume).toBeCloseTo(0.21, 3);
+    spoken[0]?.emit({ type: "end" });
+    expect(narrator.log[0]).toMatchObject({ outcome: "spoken" });
+  });
+
   it("cuts in-gap TTS when dialogue resumes, but not a repeat", () => {
     const { media, playback, spoken, narrator } = setup();
     playback.time = 10;

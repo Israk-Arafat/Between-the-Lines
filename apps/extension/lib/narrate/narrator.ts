@@ -224,11 +224,12 @@ export class Narrator {
     const token = ++this.token;
     const ducker = pause ? null : this.deps.ducker();
     ducker?.duck(holdMs + WATCHDOG_EXTRA_MS + 500);
-    const watchdog = setTimeout(() => {
-      if (this.current?.token !== token) return;
-      this.deps.port().cancel();
-      this.finish("interrupted", { reason: "timeout" });
-    }, holdMs + WATCHDOG_EXTRA_MS);
+    const arm = () =>
+      setTimeout(() => {
+        if (this.current?.token !== token) return;
+        this.deps.port().cancel();
+        this.finish("interrupted", { reason: "timeout" });
+      }, holdMs + WATCHDOG_EXTRA_MS);
     this.current = {
       cue,
       entry,
@@ -238,7 +239,7 @@ export class Narrator {
       requestedAt: this.now(),
       startedAt: this.now(),
       ducker,
-      watchdog,
+      watchdog: arm(),
     };
     this.last = cue;
     this.deps.onChange?.();
@@ -249,6 +250,10 @@ export class Narrator {
       switch (event.type) {
         case "start":
           current.startedAt = this.now();
+          // A cold voice can take seconds to start: time the watchdog from the real start.
+          clearTimeout(current.watchdog);
+          current.watchdog = arm();
+          current.ducker?.duck(holdMs + WATCHDOG_EXTRA_MS + 500);
           break;
         case "end":
           this.finish("spoken", { durationMs: event.durationMs });
