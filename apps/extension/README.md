@@ -272,14 +272,15 @@ Rules:
 
 ### Settings (`local:narration`, one object)
 
-| Field       | Default | Notes                                                                     |
-| ----------- | ------- | ------------------------------------------------------------------------- |
-| `enabled`   | `true`  | Alt+Shift+D toggles it and announces "Audio descriptions on/off"          |
-| `output`    | `"tts"` | `"tts"` or `"screen-reader"`                                              |
-| `voiceName` | `""`    | A `chrome.tts` voice name (`getVoices`); empty or unknown → default voice |
-| `rate`      | `1`     | Clamped to 1.0–1.4                                                        |
-| `ducking`   | `true`  |                                                                           |
-| `duckLevel` | `0.35`  | Volume multiplier while speaking, 0–1                                     |
+| Field        | Default       | Notes                                                                             |
+| ------------ | ------------- | --------------------------------------------------------------------------------- |
+| `enabled`    | `true`        | Alt+Shift+D toggles it and announces "Audio descriptions on/off"                  |
+| `output`     | `"tts"`       | `"tts"` or `"screen-reader"`                                                      |
+| `voiceName`  | `""`          | A `chrome.tts` voice name (`getVoices`); empty or unknown → default voice         |
+| `rate`       | `1`           | Clamped to 1.0–1.4                                                                |
+| `ducking`    | `true`        |                                                                                   |
+| `duckLevel`  | `0.35`        | Volume multiplier while speaking, 0–1                                             |
+| `smartPause` | `"essential"` | `"off"`, `"essential"` or `"learning"`; see [Smart pause (T11)](#smart-pause-t11) |
 
 ```ts
 import { getNarrationSettings, narrationItem, updateNarrationSettings } from "@/lib/settings";
@@ -311,7 +312,7 @@ interface NarrationState {
   videoId: string;
   enabled: boolean;
   output: "tts" | "screen-reader";
-  speaking: { gapId: string; text: string; repeat: boolean } | null;
+  speaking: { gapId: string; text: string; repeat: boolean; pause?: boolean } | null; // pause: a smart pause
   ducked: boolean;
   speechFactor: number; // voice calibration in use
   lastCue: { gapId: string; text: string } | null;
@@ -323,6 +324,7 @@ interface NarrationState {
     interrupted;
     cutAtDialogue;
     repeats;
+    pauses; // smart pauses (T11)
     measured;
     talkOver;
   };
@@ -334,7 +336,13 @@ interface NarrationLogEntry {
   text: string;
   priority;
   source?: "cache" | "live";
-  outcome: "spoken" | "skipped-late" | "skipped-overlap" | "skipped-rate" | "interrupted";
+  outcome:
+    | "spoken"
+    | "skipped-late"
+    | "skipped-overlap"
+    | "skipped-rate"
+    | "interrupted"
+    | "paused-description"; // T11: gapId p<ms>, gapStart = gapEnd = where the video was paused
   repeat?: boolean; // Alt+Shift+L; excluded from counts other than `repeats`
   output: "tts" | "screen-reader";
   at: number; // epoch ms
@@ -351,6 +359,8 @@ interface NarrationLogEntry {
   endMediaTime?: number;
   overrunSeconds?: number; // endMediaTime − gapEnd
   talkOver?: boolean; // TTS (spoken or cut) with overrunSeconds > 0.2 (the gap's padding)
+  pauseSeconds?: number; // smart pause: wall s the video was held (pause → resume or cancellation)
+  resumed?: boolean; // smart pause: playback was resumed automatically
   reason?:
     | "pause"
     | "seek"
@@ -361,7 +371,8 @@ interface NarrationLogEntry {
     | "output-change"
     | "timeout"
     | "error"
-    | "dialogue";
+    | "dialogue"
+    | "interaction"; // smart pause: the viewer pressed play, a key or the mouse
   error?: string;
 }
 ```
@@ -426,6 +437,7 @@ What it shows:
   spent of $10 with the API's hard cap marked, cost per minute, minutes described and total calls.
 - **Settings:** built-in voice or my screen reader, voice (`getVoices`), rate 1.0–1.4, ducking and its
   level, description style (essential / cinematic / learning; a change restarts the video's session),
+  smart pause (off / essential / learning, T11),
   the real shortcuts from `chrome.commands.getAll()` (or "Not set") and a button that opens
   `chrome://extensions/shortcuts`.
 - **Export:** downloads the current description cues as `<videoId>.<mode>.descriptions.vtt` (core
@@ -478,3 +490,73 @@ click the toolbar icon). Played 0:00–0:45, then seeked ahead of an uncached ga
 | Shortcuts                 | Alt+Shift+D and Alt+Shift+L read from `commands.getAll()`                                                                    |
 | Forced screenshot capture | With no `activeTab`, the "Allow screenshot capture" button appeared; it is absent while canvas capture works                 |
 | Spend                     | **$0.000189** in total (ledger $0.032548 → $0.032737)                                                                        |
+
+## Smart pause (T11)
+
+Talk-heavy videos (lectures, tutorials, cooking) have almost no dialogue gaps, so a new slide, a code
+change or a key step would go undescribed. Smart pause stops the video briefly to describe it.
+
+| Piece        | Where                                        | What it does                                                                                                                                         |
+| ------------ | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Trigger      | `lib/narrate/smart-pause.ts`                 | Pure: which changes qualify, rate limits, the caption-line boundary to pause at, when a waiting pause goes stale                                     |
+| Runner       | `lib/narrate/pause-runner.ts`                | Pure: pause → announce → speak → resume after 0.3 s; cancels without resuming on play, seek, key press or click                                      |
+| Pause checks | `entrypoints/youtube.content/describer.ts`   | `checkPause(keyframe)`: one describe call with the changed keyframe, the one before it and a **zero-word gap**, so Ember can only answer via `pause` |
+| Content side | `entrypoints/youtube.content/smart-pause.ts` | Feeds keyframes, describe calls' `pause` output and narration starts to the trigger; 100 ms tick plus a precise timer before the boundary            |
+
+Rules (`smartPause` setting: `off`, `essential` (default) or `learning`):
+
+1. **Qualifying change:** a keyframe `cut` (not the first keyframe after a new video or seek); learning
+   mode also takes `drift` with score ≥ 0.6 (slides and code that change gradually).
+2. **No gap can narrate it:** no gap with ≥ 2 s left starts within the next 8 s, no pause check in the
+   last 10 s (6 s in learning) and no pause in the last **20 s** of video (**10 s** in learning).
+3. **Ask Ember.** A pause check costs one describe call (≈ $0.0001–0.0004). `pause.needed: false` drops
+   it. A regular describe call that sets `pause.needed` is used directly (no extra call) unless a gap
+   follows its keyframe. Checks are refused during a backoff and for a complete cached track ($0 promise),
+   and their zero-word gap means nothing is added to the shared track.
+4. **Pause at a line boundary:** the end of the caption line being spoken (its last word + ≤ 0.8 s, or
+   the next line's first word, from json3 word timings where available), or right away between lines;
+   lines running more than 6 s are paused at the next word start. The pause fires 0.05 s early.
+5. **Dropped** if narration starts after the change, the change is over 15 s old, the viewer seeks, or
+   smart pause or descriptions are turned off.
+6. **During the pause** the video is not ducked; "Paused for description" goes to the page's polite live
+   region (on screen-reader output it is said with the description instead). Smart pause claims its own
+   `pause` event so narration isn't cancelled by it. Play, seek, a key press (not a lone modifier) or a
+   click stops the speech and leaves the video as the viewer put it.
+7. **Log:** `paused-description` entries (`gapId` `p<ms>`) with `durationSeconds` (speech),
+   `pauseSeconds` (video held) and `resumed`; `reason` when cut short. `counts.pauses`. The side panel
+   lists them as _Paused for description · 6.5 s_ (or _· cancelled_), and the one being said as speaking.
+
+Debug builds log `[BTL pause]` lines (checks, answers, boundary, cancellations).
+
+### Verification (Dec 1, 2026)
+
+Debug build in headed Playwright Chromium 158 (as T9a), Windows' default voice. Pause length is the time
+the video was held (pause → play).
+
+| Video                                                                   | Setting (style)       | Played                | Checks | Pauses                             | Held, avg (range)      | Boundary                                                    |
+| ----------------------------------------------------------------------- | --------------------- | --------------------- | ------ | ---------------------------------- | ---------------------- | ----------------------------------------------------------- |
+| Fireship, _Rust in 100 Seconds_ (`5C_HPTJg5ek`, talk-only coding video) | learning (learning)   | 0:00–2:29 (all of it) | 12     | 10 (2 cancelled on purpose, below) | **7.4 s** (5.2–10.8 s) | every pause 0.02–0.05 s before its computed line end        |
+| 3Blue1Brown, _But what is a neural network?_ (`aircAruvnKk`, lecture)   | essential (essential) | 0:03–3:03             | 5      | 3                                  | **7.3 s** (6.3–7.9 s)  | 0.02–0.05 s before the line end; next line 0.02–0.7 s later |
+| _Tears of Steel_ (`R6MlUcmOul8`, film with 38 gaps)                     | essential (essential) | 0:01–4:01             | 3      | 2                                  | **5.6 s** (5.2–5.9 s)  | between two lines of dialogue                               |
+
+- **Cancellation:** a key press 1 s into a pause stopped the speech (`reason: interaction`) and the video
+  stayed paused 2.5 s later; a seek did the same (`reason: seek`). Every other pause resumed by itself.
+- **Live region:** "Paused for description" appeared in `#btl-live-region` at each pause.
+- **What the pauses said:** Fireship: code (`let hello: Vec<i32> = (0..10).collect();`), compiler
+  errors, diagrams and on-screen text; lecture: the 784-input network diagram, a "Neural network" title
+  and an intro animation; film: the two cuts out to the giant robot in the street, both in dialogue with
+  no gap ≥ 2 s for 8 s. On the film it never fired where a gap followed: 15 cues were spoken in gaps.
+- **False triggers:** none were wrong about what was on screen, but Ember says yes to most checks
+  (15 of 20 overall). 3–4 of the 15 pauses were not needed to follow the video: the lecture's intro
+  animation and arguably its title card, and Fireship's crab mascot and subscribe end card. In learning
+  mode Fireship stopped every ~15 s of video, adding about 40 % to its length; essential mode on the
+  lecture added about 12 %.
+- **Fixed during verification:** a cold Windows voice took 3.9 s to start the first pause, and the
+  watchdog (timed from the request) cut it off. It is now re-armed when speech starts.
+- **Spend:** about $0.009 for the three runs (Fireship $0.0052 including a second pass after the video
+  looped, film $0.0026, lecture $0.0009); **$0.0106** for all T11 runs and probes (ledger $0.032737 →
+  $0.043297).
+
+Known limits: pause texts are not cached, so later viewers of a complete cached track get no pauses; and
+tightening the `pause` rule in core's prompt (e.g. "only for what a viewer needs to follow the
+content") would need a `PROMPT_VERSION` bump, which invalidates the shared tracks, and an API deploy.
