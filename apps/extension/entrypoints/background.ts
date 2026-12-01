@@ -76,7 +76,7 @@ export default defineBackground(() => {
     browser.tts.stop();
   });
 
-  // Alt+Shift+D / Alt+Shift+R. The tab's narrator announces the change; elsewhere we do.
+  // Alt+Shift+D / Alt+Shift+L. The tab's narrator announces the change; elsewhere we do.
   const onCommand = async (command: string, tab?: Browser.tabs.Tab) => {
     const tabId =
       tab?.id ?? (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;

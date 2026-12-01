@@ -24,7 +24,7 @@ export interface NarrationLogEntry {
   priority: NarrationCue["priority"];
   source?: NarrationCue["source"];
   outcome: NarrationOutcome;
-  /** Spoken on request (Alt+Shift+R), not in its gap; never counts as talk-over. */
+  /** Spoken on request (Alt+Shift+L), not in its gap; never counts as talk-over. */
   repeat?: boolean;
   output: NarrationOutput;
   /** Wall clock (ms since epoch) when it was spoken or skipped. */

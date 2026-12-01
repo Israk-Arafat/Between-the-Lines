@@ -21,8 +21,9 @@ export default defineConfig({
         suggested_key: { default: "Alt+Shift+D" },
         description: "Turn audio descriptions on or off",
       },
+      // Chrome reserves Alt+Shift+R (and Alt+Shift+P) and silently leaves such a command unbound.
       "repeat-description": {
-        suggested_key: { default: "Alt+Shift+R" },
+        suggested_key: { default: "Alt+Shift+L" },
         description: "Repeat the last audio description",
       },
     },
