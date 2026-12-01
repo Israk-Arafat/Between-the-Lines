@@ -1,5 +1,6 @@
 import { EMBER_MODEL, PROMPT_VERSION } from "@btl/core";
 import { Hono } from "hono";
+import { corsMiddleware } from "./cors.ts";
 import { createEmberClient } from "./ember.ts";
 import type { Env } from "./env.ts";
 import { type DescribeDeps, describeRoute } from "./routes/describe.ts";
@@ -15,6 +16,7 @@ export const defaultDeps: AppDeps = {
 export function createApp(deps: AppDeps = defaultDeps) {
   const app = new Hono<{ Bindings: Env }>();
 
+  app.use("*", corsMiddleware);
   app.get("/health", (c) =>
     c.json({ ok: true, model: EMBER_MODEL, promptVersion: PROMPT_VERSION }),
   );
