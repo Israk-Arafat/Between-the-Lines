@@ -10,6 +10,7 @@ import {
   MODE_GUIDES,
   promptCacheKey,
   STABLE_PREFIXES,
+  SYSTEM_PROMPT,
 } from "../src/prompt.ts";
 import { DESCRIBE_TEXT_FORMAT, type DescribeMode, type DescribeRequest } from "../src/schemas.ts";
 
@@ -101,6 +102,23 @@ describe("stable prefix", () => {
       }
     }
   });
+
+  it("allows a pause only for information that can't wait, and rules out routine shots", () => {
+    const pauses = SYSTEM_PROMPT.slice(SYSTEM_PROMPT.indexOf("# Pauses"));
+    for (const phrase of [
+      "only when all three hold",
+      "needs to follow the content",
+      "cannot wait",
+      "not already said",
+      "routine shot change",
+      "reaction shot",
+      "B-roll",
+      "If in doubt, do not pause",
+      "A gap with maxWords 0 is a pause check",
+    ]) {
+      expect(pauses).toContain(phrase);
+    }
+  });
 });
 
 describe("few-shot examples", () => {
@@ -176,7 +194,7 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v2",
+      prompt_cache_key: "btl-describe-cinematic-v3",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });

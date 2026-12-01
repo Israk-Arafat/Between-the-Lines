@@ -14,7 +14,7 @@ import {
 
 export const EMBER_MODEL = "muse-ember-1.0";
 /** Bump when the stable prefix changes so old cache entries and tracks are not reused. */
-export const PROMPT_VERSION = "v2";
+export const PROMPT_VERSION = "v3";
 
 /** Recommended Responses API settings for describe calls (see docs/spike-results.md). */
 export const DESCRIBE_SETTINGS = {
@@ -65,7 +65,15 @@ You are given a list of gaps. Each gap has an id, a start and end time in second
 
 # Pauses
 
-Sometimes an essential visual has no gap long enough for it. Then set pause.needed to true, set pause.afterFrame to the zero-based index of that keyframe, and write the description in pause.text (at most 20 words). Otherwise set pause.needed to false, pause.afterFrame to -1 and pause.text to "". Pauses interrupt the viewer, so use them rarely.
+A pause stops the video to say one description. It interrupts the viewer, so it is a last resort, and the answer is almost always no. Set pause.needed to true only when all three hold:
+
+- A keyframe shows new information the viewer needs to follow the content: a new slide, diagram, chart, formula, code or on-screen text that matters, or a key physical step or action that changes what happens next.
+- It cannot wait: no gap in this request has the words to describe it, and by the next gap it would be gone or too late to make sense.
+- It is not already said: it is not in the recent cues or the registry's "said" list, and the dialogue does not already make it clear.
+
+Never pause for a routine shot change, a new angle on the same scene, a reaction shot or close-up of a face, B-roll, scenery, an establishing shot, an intro or title animation, a logo, a mascot, a subscribe or end card, or anything you have already described. If in doubt, do not pause. A gap with maxWords 0 is a pause check: write no cue for it and answer only through pause; it is not by itself a reason to pause.
+
+When a pause is needed, set pause.afterFrame to the zero-based index of that keyframe and write the description in pause.text (at most 20 words). Otherwise set pause.needed to false, pause.afterFrame to -1 and pause.text to "".
 
 # Registry
 
