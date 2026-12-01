@@ -60,6 +60,10 @@ export async function connectPanel(store: PanelStore, api: PanelApi): Promise<()
   const s = () => store.getState();
   const cleanups: Array<() => void> = [];
   const windowId = (await browser.windows.getCurrent()).id;
+  // `sidepanel.html?tabId=123` follows one tab from any window (automated checks, or a detached
+  // panel); the side panel itself follows its window's active tab.
+  const pinned = Number(new URLSearchParams(location.search).get("tabId"));
+  const pinnedTabId = Number.isInteger(pinned) && pinned > 0 ? pinned : null;
   let generation = 0;
 
   const isCurrent = (tabId: number | undefined) => tabId !== undefined && tabId === s().tabId;
@@ -90,6 +94,10 @@ export async function connectPanel(store: PanelStore, api: PanelApi): Promise<()
   }
 
   const followActive = async () => {
+    if (pinnedTabId !== null) {
+      await follow(await browser.tabs.get(pinnedTabId).catch(() => undefined));
+      return;
+    }
     const [tab] = await browser.tabs.query({ active: true, windowId });
     await follow(tab);
   };
@@ -129,12 +137,14 @@ export async function connectPanel(store: PanelStore, api: PanelApi): Promise<()
   );
 
   const onActivated = (info: Browser.tabs.OnActivatedInfo) => {
-    if (info.windowId === windowId) void browser.tabs.get(info.tabId).then(follow);
-  };
-  const onUpdated = (_tabId: number, change: Browser.tabs.OnUpdatedInfo, tab: Browser.tabs.Tab) => {
-    if (tab.windowId === windowId && tab.active && (change.url || change.status === "complete")) {
-      void follow(tab);
+    if (pinnedTabId === null && info.windowId === windowId) {
+      void browser.tabs.get(info.tabId).then(follow);
     }
+  };
+  const onUpdated = (tabId: number, change: Browser.tabs.OnUpdatedInfo, tab: Browser.tabs.Tab) => {
+    const followed =
+      pinnedTabId !== null ? tabId === pinnedTabId : tab.windowId === windowId && tab.active;
+    if (followed && (change.url || change.status === "complete")) void follow(tab);
   };
   browser.tabs.onActivated.addListener(onActivated);
   browser.tabs.onUpdated.addListener(onUpdated);

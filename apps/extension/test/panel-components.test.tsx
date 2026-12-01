@@ -115,6 +115,21 @@ describe("side panel", () => {
     expect(within(list).getAllByRole("button")).toHaveLength(1);
   });
 
+  it("makes the cue list one tab stop on the current cue, with arrow keys inside", () => {
+    setup();
+    const list = screen.getByRole("list", { name: "Description and dialogue cues" });
+    const buttons = within(list).getAllByRole("button");
+    const tabbable = buttons.filter((b) => b.tabIndex === 0);
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]?.getAttribute("aria-current")).toBe("true");
+    tabbable[0]?.focus();
+    fireEvent.keyDown(tabbable[0] as HTMLElement, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(buttons[2]);
+    expect(buttons[2]?.tabIndex).toBe(0);
+    fireEvent.keyDown(buttons[2] as HTMLElement, { key: "Home" });
+    expect(document.activeElement).toBe(buttons[0]);
+  });
+
   it("changes settings through the store", () => {
     const { api, store } = setup();
     fireEvent.click(screen.getByRole("switch", { name: "Audio descriptions" }));
