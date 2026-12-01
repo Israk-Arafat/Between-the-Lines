@@ -34,7 +34,11 @@ export function App() {
           aria-label="Primary"
           className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-3"
         >
-          <Link to="home" className="text-lg font-bold text-white no-underline">
+          <Link
+            to="home"
+            className="inline-flex items-center gap-2 text-lg font-bold text-white no-underline"
+          >
+            <img src="/favicon.svg" alt="" width={28} height={28} className="size-7" />
             Between the Lines
           </Link>
           <ul className="flex gap-4">
