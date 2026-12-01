@@ -30,7 +30,13 @@ export function App() {
   return (
     <div className="mx-auto max-w-xl">
       <PanelHeader status={status} />
-      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        className="sr-only"
+        data-testid="announcer"
+      >
         {announcement}
       </div>
       <main className="space-y-4 p-4">
