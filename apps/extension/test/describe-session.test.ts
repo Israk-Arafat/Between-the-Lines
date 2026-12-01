@@ -133,6 +133,7 @@ describe("DescriptionSession", () => {
     expect(state?.pending).toEqual([]);
     expect(state?.cues.map((c) => [c.gapId, c.source])).toEqual([["g10000", "live"]]);
     expect(state?.spentUsd).toBeCloseTo(0.0003);
+    expect(state?.videoSpentUsd).toBeCloseTo(0.0003);
     expect(state?.lastLatencyMs).toBe(1800);
     expect(session.context.registry).toEqual([{ key: "setting", value: "kitchen" }]);
     expect(session.context.recentCues).toEqual(["A chef chops onions."]);

@@ -3,6 +3,7 @@ import { defineExtensionMessaging } from "@webext-core/messaging";
 import type { CaptionState } from "./captions/store.ts";
 import type {
   ApiError,
+  BudgetOutcome,
   DescribeOutcome,
   LiveDescribeRequest,
   TrackOutcome,
@@ -45,16 +46,33 @@ export interface DescribeResultEvent {
 
 export type CaptureOutcome = { ok: true; image: string } | { ok: false; error: string };
 
+/** The main video's position, for the side panel's current cue and click-to-seek. */
+export interface PlaybackState {
+  videoId: string;
+  time: number;
+  duration: number;
+  paused: boolean;
+  playbackRate: number;
+  ad: boolean;
+}
+
+/** How the content script grabs frames; the side panel offers `<all_urls>` when both paths fail. */
+export interface FrameStatus {
+  source: "canvas" | "capture";
+  /** The last `captureVisibleTab` failure, cleared by a success. */
+  captureError: string | null;
+}
+
 /**
  * Typed extension messaging.
  *
  * The YouTube content script answers `getCaptionState` / `getDescriptionState` /
- * `getNarrationState` and broadcasts `captionStateChanged`, `descriptionStateChanged`,
- * `describeResult` and `narrationStateChanged`. From the side panel or background:
- * `sendMessage("getDescriptionState", undefined, tabId)`.
+ * `getNarrationState`, `getPlayback`, `seekTo` and `getFrameStatus`, and broadcasts
+ * `captionStateChanged`, `descriptionStateChanged`, `describeResult` and `narrationStateChanged`.
+ * From the side panel or background: `sendMessage("getDescriptionState", undefined, tabId)`.
  *
- * The background answers `describe`, `fetchTrack`, `captureFrame`, `getApiStatus`, `speak`,
- * `stopSpeaking` and `getVoices`, and sends `speechEvent` / `narrationCommand` to the tab.
+ * The background answers `describe`, `fetchTrack`, `captureFrame`, `getApiStatus`, `getBudget`,
+ * `speak`, `stopSpeaking` and `getVoices`, and sends `speechEvent` / `narrationCommand` to the tab.
  */
 export interface ProtocolMap {
   getCaptionState(): CaptionState | null;
@@ -74,6 +92,14 @@ export interface ProtocolMap {
   captureFrame(data: { rect: SourceRect; dpr: number }): CaptureOutcome;
   /** The API backoff in effect, if any. */
   getApiStatus(): ApiError | null;
+  /** `GET /v1/budget`: the project's global spend; never throws. */
+  getBudget(): BudgetOutcome;
+
+  /** The tab's main video position; `null` off video pages. */
+  getPlayback(): PlaybackState | null;
+  /** Seeks the tab's main video (side panel cue click). Returns false if there is no video. */
+  seekTo(data: { time: number }): boolean;
+  getFrameStatus(): FrameStatus;
 
   getNarrationState(): NarrationState | null;
   /** On every narration change (speech start/end, skips, settings); `null` off video pages. */

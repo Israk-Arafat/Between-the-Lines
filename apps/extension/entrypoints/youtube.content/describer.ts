@@ -52,7 +52,6 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
     });
   });
   onMessage("getDescriptionState", () => session.state);
-
   const sampler = createFrameSampler({
     video: deps.video,
     adShowing: deps.adShowing,
@@ -63,6 +62,10 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
     log,
     forceCapture: () => deps.debug && document.documentElement.dataset.btlFrameSource === "capture",
   });
+  onMessage("getFrameStatus", () => ({
+    source: sampler.source,
+    captureError: sampler.captureError,
+  }));
 
   let videoId: string | null = null;
 

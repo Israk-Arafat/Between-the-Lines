@@ -1,4 +1,6 @@
 import {
+  BudgetStatus,
+  type BudgetStatus as BudgetStatusT,
   type DescribeMode,
   DescribeRequest,
   DescribeResponse,
@@ -39,6 +41,8 @@ export type DescribeOutcome =
 
 /** `track` is null when the API has no track for the video and mode (404). */
 export type TrackOutcome = { ok: true; track: TrackT | null } | { ok: false; error: ApiError };
+
+export type BudgetOutcome = { ok: true; budget: BudgetStatusT } | { ok: false; error: ApiError };
 
 /** After a 402 the global budget will not come back during a viewing session. */
 const BUDGET_BACKOFF_MS = 10 * 60_000;
@@ -88,6 +92,8 @@ export interface ApiClientOptions {
 export interface ApiClient {
   describe(request: LiveDescribeRequest): Promise<DescribeOutcome>;
   track(videoId: string, mode: DescribeMode): Promise<TrackOutcome>;
+  /** `GET /v1/budget`, for the side panel's cost meter. */
+  budget(): Promise<BudgetOutcome>;
   /** The active backoff, if calls are currently refused locally. */
   readonly blocked: ApiError | null;
 }
@@ -170,6 +176,29 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
         return { ok: false, error: { code: "upstream", message: "Malformed track response" } };
       }
       return { ok: true, track: track.data };
+    },
+
+    async budget() {
+      let res: Response;
+      try {
+        res = await doFetch(`${await base()}/v1/budget`, {
+          headers: { accept: "application/json" },
+        });
+      } catch (error) {
+        return { ok: false, error: networkError(error) };
+      }
+      const json: unknown = await res.json().catch(() => null);
+      if (!res.ok) {
+        return {
+          ok: false,
+          error: toApiError(res.status, json, res.headers.get("retry-after"), now()),
+        };
+      }
+      const budget = BudgetStatus.safeParse(json);
+      if (!budget.success) {
+        return { ok: false, error: { code: "upstream", message: "Malformed budget response" } };
+      }
+      return { ok: true, budget: budget.data };
     },
   };
 }

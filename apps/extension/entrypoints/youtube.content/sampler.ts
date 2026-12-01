@@ -48,6 +48,7 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
   let generation = 0;
   let samples = 0;
   let keyframes = 0;
+  let captureError: string | null = null;
 
   function thumbnailOf(image: CanvasImageSource): Thumbnail {
     if (!thumbCtx) throw new Error("2D canvas unavailable");
@@ -80,9 +81,11 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
     const rect = { x: r.x, y: r.y, width: r.width, height: r.height };
     const shot = await sendMessage("captureFrame", { rect, dpr: devicePixelRatio });
     if (!shot.ok) {
+      captureError = shot.error;
       deps.log("captureVisibleTab failed:", shot.error);
       return;
     }
+    captureError = null;
     if (gen !== generation) return;
     const bitmap = await createImageBitmap(await (await fetch(shot.image)).blob());
     const event = detector.feed(time, thumbnailOf(bitmap));
@@ -98,6 +101,10 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
     },
     get stats() {
       return { samples, keyframes, source };
+    },
+    /** The last `captureVisibleTab` failure (e.g. no `activeTab` / `<all_urls>`), if any. */
+    get captureError(): string | null {
+      return captureError;
     },
     /** New video or a seek: the next sample starts a fresh keyframe. */
     reset() {

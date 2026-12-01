@@ -140,3 +140,28 @@ describe("createApiClient", () => {
     expect(calls[0]?.url).toBe("https://api.example/v1/tracks/abc?mode=essential");
   });
 });
+
+describe("createApiClient budget", () => {
+  it("parses /v1/budget and reports malformed or failed responses", async () => {
+    const budget = {
+      spentUsd: 0.5,
+      capUsd: 9,
+      calls: 120,
+      avgCostPerMin: 0.0006,
+      minutesDescribed: 40,
+    };
+    const { api, calls } = client([
+      json(200, budget),
+      json(200, { spentUsd: "lots" }),
+      json(503, { error: { code: "db", message: "down" } }),
+    ]);
+    expect(await api.budget()).toEqual({ ok: true, budget });
+    expect(calls[0]?.url).toBe("https://api.example/v1/budget");
+    expect(await api.budget()).toMatchObject({ ok: false, error: { code: "upstream" } });
+    expect(await api.budget()).toMatchObject({
+      ok: false,
+      error: { code: "upstream", httpStatus: 503 },
+    });
+    expect(await api.budget()).toMatchObject({ ok: false, error: { code: "network" } });
+  });
+});

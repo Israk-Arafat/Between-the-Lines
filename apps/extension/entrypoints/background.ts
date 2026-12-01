@@ -18,6 +18,7 @@ export default defineBackground(() => {
   onMessage("describe", ({ data }) => api.describe(data));
   onMessage("fetchTrack", ({ data }) => api.track(data.videoId, data.mode));
   onMessage("getApiStatus", () => api.blocked);
+  onMessage("getBudget", () => api.budget());
 
   // Narration speech: one utterance at a time for the whole browser; events go back to the tab.
   let currentUtterance: string | null = null;

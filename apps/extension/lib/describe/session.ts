@@ -40,6 +40,8 @@ export interface DescriptionState {
   cache: "unknown" | "none" | "partial" | "complete";
   /** Live describe spend in this tab since the page loaded (all videos), USD. */
   spentUsd: number;
+  /** Live describe spend for this video (sum of its calls' `costUsd`), USD. */
+  videoSpentUsd: number;
   /** Describe calls made for this video. */
   calls: number;
   /** Request → cues ready of the last successful call, ms. */
@@ -141,6 +143,7 @@ export class DescriptionSession {
       status: "checking-cache",
       cache: "unknown",
       spentUsd: this.spentUsd,
+      videoSpentUsd: 0,
       calls: 0,
       updatedAt: this.now(),
     };
@@ -268,6 +271,7 @@ export class DescriptionSession {
       );
       this.spentUsd += response.costUsd;
       state.spentUsd = this.spentUsd;
+      state.videoSpentUsd += response.costUsd;
       state.lastLatencyMs = latencyMs;
       delete state.lastError;
       this.refreshStatus("live");

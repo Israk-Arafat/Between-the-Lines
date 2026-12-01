@@ -185,6 +185,26 @@ export default defineContentScript({
       { capture: true },
     );
     const narrator = startNarrator(ctx, { video: mainVideo, adShowing, debug: DEBUG });
+    onMessage("getPlayback", () => {
+      const videoId = currentVideoId();
+      const video = mainVideo();
+      if (!videoId || !video) return null;
+      const ad = adShowing();
+      return {
+        videoId,
+        time: ad ? 0 : video.currentTime,
+        duration: store.state?.duration || (Number.isFinite(video.duration) ? video.duration : 0),
+        paused: video.paused,
+        playbackRate: video.playbackRate || 1,
+        ad,
+      };
+    });
+    onMessage("seekTo", ({ data }) => {
+      const video = mainVideo();
+      if (!currentVideoId() || !video || adShowing() || !Number.isFinite(data.time)) return false;
+      video.currentTime = Math.max(0, data.time);
+      return true;
+    });
     describer = startDescriber(ctx, {
       video: mainVideo,
       adShowing,
