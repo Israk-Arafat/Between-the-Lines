@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Between the Lines">
+  <rect width="512" height="512" fill="#EA580C"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(256 256) scale(0.8) translate(-256 -256)" d="M152 106H272A71 71 0 0 1 272 248H282A79 79 0 0 1 282 406H152ZM216 154V226H243A36 36 0 0 0 243 154ZM216 270V358H253A44 44 0 0 0 253 270Z"/>
+</svg>
