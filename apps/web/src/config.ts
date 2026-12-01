@@ -14,17 +14,17 @@ export const FILM = {
   licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
 } as const;
 
-/** From docs/batch-results.md: the v2 full-film run against the deployed API. */
+/** From docs/batch-results.md: the v3 full-film run against the deployed API. */
 export const BATCH_RESULTS = {
   runtime: "12:14",
   gapPieces: 78,
-  cues: 62,
+  cues: 57,
   overBudget: 0,
   calls: 42,
   keyframes: 520,
   framesSent: 266,
-  costUsd: 0.01357,
-  costPerMinUsd: 0.00111,
+  costUsd: 0.013,
+  costPerMinUsd: 0.00106,
   cachedShare: 0.6,
 } as const;
 

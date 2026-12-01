@@ -2,8 +2,8 @@
 
 `scripts/batch.ts` writes an audio-description track for an openly licensed film with the same
 `@btl/core` pipeline the extension uses live. Run on Tue Dec 1, 2026, mode `essential`, against
-the deployed API: first with prompt `v1`, then again with prompt `v2` after the quality fixes below.
-The served track is `v2`.
+the deployed API: first with prompt `v1`, then with prompt `v2` after the quality fixes below, and
+again with prompt `v3` (a stricter smart-pause rule, T11b). The served track is `v3`.
 
 _Tears of Steel_ © Blender Foundation | mango.blender.org, licensed
 [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Video: archive.org
@@ -38,38 +38,46 @@ full-film run the API track is frozen as `complete`.
 | Full film (12:14), deployed API   | 38 → 78            | 42    | 65   | 0           | 128,462 / 71,432 / 13,363        | $0.01267        | $0.00104   |
 | **v2:** first 120 s, deployed API | 4 → 11             | 6     | 10   | 0           | 17,169 / 9,284 / 2,078           | $0.00186        | $0.00093   |
 | **v2:** full film, deployed API   | 38 → 78            | 42    | 62   | 0           | 152,461 / 91,144 / 14,142        | $0.01357        | $0.00111   |
+| **v3:** full film, deployed API   | 38 → 78            | 42    | 57   | 0           | 158,596 / 95,636 / 12,651        | $0.01300        | $0.00106   |
 
 - 520 keyframes (239 cuts) over 12:14; 266 frames were sent (all ≤ 120 KB, 512 px JPEG q70).
 - v1: all 78 gap pieces had new keyframes; 13 got no cue (the model chose to stay silent or the
-  cue could not fit its budget), so 65 cues were written. v2 wrote 62 cues and suggested 1 pause.
-  **Zero cues exceed their word budget in either run.**
+  cue could not fit its budget), so 65 cues were written. v2 wrote 62 cues and suggested 1 pause;
+  v3 wrote 57 and suggested **no** pause (the film has gaps for everything that matters).
+  **Zero cues exceed their word budget in any run.**
 - Latency 1.0–6.5 s per call, typically 1.3–2.3 s. One 60 s wait for the 30/min rate limit.
-- v1: 56% of input tokens came from the prefix cache; v2: 60%. Input grew by about 570 tokens
+- v1: 56% of input tokens came from the prefix cache; v2 and v3: 60%. Input grew by about 570 tokens
   per call, mostly the longer v2 prefix (new rules and two negative examples), so a v2 film
-  costs about 7% more ($0.00111 vs $0.00104 per minute).
+  costs about 7% more ($0.00111 vs $0.00104 per minute). v3's pause rule adds about 150 tokens to
+  the prefix; its run came out slightly cheaper ($0.00106) on fewer output tokens.
 - Spend: v1 task **$0.0147** (the dry run is free); v2 task **$0.0165** per `/v1/budget`
-  ($0.01267 → $0.02912, 52 calls including the API's word-budget retries).
+  ($0.01267 → $0.02912, 52 calls including the API's word-budget retries); v3 run **$0.0130**.
 - The estimator in `scripts/lib/plan.ts` was within 9% of the real v1 full-film cost.
 
 The finished track: `media/tears-of-steel.essential.vtt` locally, and
-`GET /v1/tracks/tears-of-steel?mode=essential&format=vtt` on the deployed API (pipeline `v2`,
-status `complete`, byte-identical to the local file). Tracks are keyed by pipeline version, so
-the v1 track is no longer served.
+`GET /v1/tracks/tears-of-steel?mode=essential&format=vtt` on the deployed API (pipeline `v3`,
+status `complete`, byte-identical to the local file). The web demo's bundled fallback
+(`apps/web/public/tears-of-steel.essential.json`) is the same `v3` track. Tracks are keyed by
+pipeline version, so the v1 and v2 tracks are no longer served.
 
-## Sample cues (v2)
+## Sample cues (v3)
 
-| Time | Cue                                                                                   |
-| ---- | ------------------------------------------------------------------------------------- |
-| 0:08 | A large rocket's engines ignite and flame downward.                                   |
-| 0:45 | Text: 40 years later.                                                                 |
-| 0:53 | Scientists work at glowing consoles. Text: Simulation ready...                        |
-| 1:49 | Through the scope, the craft sinks behind the rooftops and disappears.                |
-| 2:27 | The older man descends on a rope before a huge organ in the ruined tower.             |
-| 4:17 | A translucent woman materializes on a canal bridge and becomes solid.                 |
-| 5:28 | Through a scope, a giant robot rises over rooftops.                                   |
-| 6:51 | The woman touches his face, then turns translucent and dissolves.                     |
-| 8:59 | Text: Overwrite complete. 100.00%. An older woman touches the giant robot.            |
-| 9:46 | Credits roll over blue and orange robot graphics. Written and directed by Ian Hubert. |
+| Time | Cue                                                                                               |
+| ---- | ------------------------------------------------------------------------------------------------- |
+| 0:08 | A large rocket's engines ignite, flames blasting downward.                                        |
+| 0:53 | In a lab, a man works at a glowing console. Text: SIMULATION READY...                             |
+| 1:13 | Inside a ship's rigging, a man lies on deck. A newspaper reads: Roboticist creates killer robots. |
+| 1:49 | Through the scope, the ship sinks behind rooftops and disappears.                                 |
+| 2:27 | The grey-haired man descends on a rope before a huge organ in a ruined, ivy-covered church.       |
+| 4:17 | A translucent woman flickers into view on a canal bridge, then solidifies.                        |
+| 5:28 | A giant robot rises over the rooftops between the domes.                                          |
+| 6:51 | The woman holds his face, then dissolves into blue light.                                         |
+| 8:59 | Text: Memory overwrite complete, 100.00%. The man touches the giant robot.                        |
+| 9:46 | Credits roll. Written and directed by Ian Hubert.                                                 |
+
+v3 changed only the pause rule, but cues vary from run to run: it skipped the 0:45 "40 years later"
+card that v2 read, and at 8:59 it again says "Memory overwrite" where the frame shows only
+"OVERWRITE COMPLETE 100.00%". The newspaper headline and the large credits were read correctly.
 
 ## Quality check (manual, against the keyframes)
 
