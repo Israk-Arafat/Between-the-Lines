@@ -13,7 +13,8 @@
     "test": "vitest run",
     "build": "pnpm -r build",
     "extension:zip": "pnpm --filter @btl/extension zip",
-    "spike": "pnpm --filter @btl/scripts spike"
+    "spike": "pnpm --filter @btl/scripts spike",
+    "logo": "pnpm --filter @btl/scripts logo"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
