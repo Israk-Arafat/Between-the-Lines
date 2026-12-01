@@ -77,7 +77,7 @@ export default defineBackground(() => {
   });
 
   // Alt+Shift+D / Alt+Shift+R. The tab's narrator announces the change; elsewhere we do.
-  browser.commands.onCommand.addListener(async (command, tab) => {
+  const onCommand = async (command: string, tab?: Browser.tabs.Tab) => {
     const tabId =
       tab?.id ?? (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;
     if (command === "toggle-descriptions") {
@@ -93,7 +93,12 @@ export default defineBackground(() => {
     } else if (command === "repeat-description" && tabId !== undefined) {
       await sendMessage("narrationCommand", { command: "repeat" }, tabId).catch(() => {});
     }
-  });
+  };
+  browser.commands.onCommand.addListener(onCommand);
+  // Debug builds: run a shortcut from the service worker console, e.g. btlCommand("repeat-description").
+  if (import.meta.env.DEV || import.meta.env.WXT_BTL_DEBUG === "true") {
+    Object.assign(globalThis, { btlCommand: onCommand });
+  }
 
   let lastCapture = 0;
   let captureQueue: Promise<unknown> = Promise.resolve();
