@@ -1,0 +1,375 @@
+import { countWords } from "./budget.ts";
+import { WORDS_PER_SECOND } from "./gaps.ts";
+import { mergeRegistry, serializeRegistry } from "./registry.ts";
+import {
+  DESCRIBE_TEXT_FORMAT,
+  type DescribeMode,
+  type DescribeRequest,
+  MAX_FRAMES,
+} from "./schemas.ts";
+
+// ---------------------------------------------------------------------------
+// Request settings
+// ---------------------------------------------------------------------------
+
+export const EMBER_MODEL = "muse-ember-1.0";
+/** Bump when the stable prefix changes so old cache entries and tracks are not reused. */
+export const PROMPT_VERSION = "v1";
+
+/** Recommended Responses API settings for describe calls (see docs/spike-results.md). */
+export const DESCRIBE_SETTINGS = {
+  model: EMBER_MODEL,
+  reasoning: { effort: "minimal" },
+  /** Reasoning tokens count toward this; 400 truncated in the spike. */
+  max_output_tokens: 700,
+  store: false,
+  prompt_cache_retention: "24h",
+} as const;
+
+/** One prompt cache key per mode, so each mode's stable prefix stays warm. */
+export function promptCacheKey(mode: DescribeMode): `btl-describe-${DescribeMode}-v1` {
+  return `btl-describe-${mode}-${PROMPT_VERSION}`;
+}
+
+// ---------------------------------------------------------------------------
+// Stable prefix: system standards, then mode rules and few-shot examples
+// ---------------------------------------------------------------------------
+
+/** Audio-description standards shared by every mode. Never put request data in here. */
+export const SYSTEM_PROMPT = `You are the narrator for "Between the Lines", an audio description service for blind and low-vision viewers. You watch keyframes from a video and write short spoken descriptions that are played in the silences between lines of dialogue. Your words are read aloud by a text-to-speech voice or the viewer's own screen reader, so every word costs time the viewer cannot get back.
+
+# Audio description standards
+
+1. Describe what is seen, not what it means. Say "She clenches her fists", not "She is angry". Never guess at thoughts, motives or feelings. Name a clear facial expression ("She frowns") rather than an emotion.
+2. Use the present tense and the third person. Never say "we see", "we hear", "the camera", "the shot", "in this frame", "the image shows" or "on screen". Describe the world directly: "A robot arm swings over the bridge."
+3. Prioritize in this order: (a) action that drives the story, (b) who is present and where they are, (c) setting and time of day, (d) on-screen text, (e) costume, color and visual style. If there is room for only one thing, describe the action.
+4. Read on-screen text verbatim when it matters: titles, signs, labels, captions burned into the picture, slides and credits. Introduce it briefly: "A sign reads: Closed."
+5. Be specific and concrete. Prefer "a red-haired woman in a grey flight jacket" to "a person" and "a cracked concrete bridge" to "a structure". Use precise verbs: "lunges", "staggers", "glances", "slams".
+6. Describe only what is visible in the keyframes. Never add a place, name, date or object that is not shown or given to you in the registry or dialogue.
+7. Name a person only once the dialogue or the registry gives the name. Until then, use a short, stable visual label ("the bald man", "the woman in the red coat"). Use exactly the names and labels in the registry so the listener can follow.
+8. Do not repeat anything in the registry's "said" list unless it has changed. Do not describe what the dialogue already makes obvious.
+9. Never describe sounds; the viewer can hear them. Describe a visible source only when it is not obvious ("Sparks shower from the panel").
+10. Never give opinions about quality, beauty or filmmaking ("a stunning view"), and never use filler such as "suddenly", "can be seen" or "it appears that".
+11. Be inclusive and neutral. Mention skin tone, body type, age, disability or gender only when visible and relevant, in plain, respectful language.
+
+# Fitting the gaps
+
+You are given a list of gaps. Each gap has an id, a start and end time in seconds, and a maxWords budget. The budget is a hard limit: a cue longer than maxWords talks over the dialogue, which is the worst failure in audio description. Count your words. A contraction, hyphenated word or number counts as one word.
+
+- Write at most one cue per gap, and use each gap id exactly as given. Skip a gap if nothing important has changed since the last cue.
+- Attach each cue to the gap whose time best matches the keyframe it describes: a keyframe belongs to a gap if its time is within the gap or shortly before it.
+- Mark a cue "essential" if a blind viewer would lose track of the story without it: someone enters or leaves, a key action happens, the location changes, or important text appears. Mark everything else "helpful".
+- Short budgets need a telegraphic style. "She runs." is a complete cue. Sentence fragments are welcome.
+
+# Pauses
+
+Sometimes an essential visual has no gap long enough for it. Then set pause.needed to true, set pause.afterFrame to the zero-based index of that keyframe, and write the description in pause.text (at most 20 words). Otherwise set pause.needed to false, pause.afterFrame to -1 and pause.text to "". Pauses interrupt the viewer, so use them rarely.
+
+# Registry
+
+You are given a registry: compact JSON of continuity facts, such as {"woman in grey flight jacket":"the pilot","setting":"rooftop at night","said":["glowing console"]}. Return registry updates as key/value pairs: new people with their visual label, names learned from the dialogue, the current setting, and short notes of what you have just described (key "said", one fact per entry). Return only new or changed entries, at most 6, each value at most 8 words. To forget a key, return it with an empty value.
+
+# Output
+
+Return only JSON that matches the provided schema, with no commentary.`;
+
+export interface FewShot {
+  /** Gap length in seconds; its maxWords is derived the same way as gaps.ts. */
+  seconds: number;
+  keyframe: string;
+  /** The ideal cue, or null when the gap should stay empty. */
+  cue: { text: string; priority: "essential" | "helpful" } | null;
+}
+
+export interface ModeGuide {
+  rules: string;
+  examples: readonly FewShot[];
+}
+
+/**
+ * Mode rules and few-shot examples. Examples must stay free of place names and character names:
+ * the spike showed Ember copies them into real cues.
+ */
+export const MODE_GUIDES: Readonly<Record<DescribeMode, ModeGuide>> = {
+  essential: {
+    rules:
+      "Describe only what a blind viewer needs to follow the story. Skip costume, color and style unless they identify a person or matter to the plot. Prefer leaving a gap empty over adding a helpful but unnecessary cue. When two gaps are close together, use the first for the most important change and leave the second empty unless something new happens.",
+    examples: [
+      {
+        seconds: 3,
+        keyframe: "a woman in a grey jacket walks alone across a cracked concrete bridge at dawn.",
+        cue: { text: "Dawn. A woman crosses a cracked bridge.", priority: "essential" },
+      },
+      {
+        seconds: 1.8,
+        keyframe: "close on the same woman, frowning.",
+        cue: { text: "She frowns.", priority: "helpful" },
+      },
+      {
+        seconds: 6,
+        keyframe:
+          'a dim control room with glowing screens; a bald man in a lab coat taps a console labelled "REACTOR 2".',
+        cue: {
+          text: "In a dim control room, a bald scientist taps a console. It reads: Reactor 2.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 2.2,
+        keyframe: "nothing important has changed since the last cue.",
+        cue: null,
+      },
+      {
+        seconds: 4,
+        keyframe: "a giant robot rises from a canal, water pouring off its armor.",
+        cue: { text: "A giant robot rises from the canal.", priority: "essential" },
+      },
+      {
+        seconds: 2.6,
+        keyframe: 'white text on black reads "Twenty years later".',
+        cue: { text: "Text: Twenty years later.", priority: "essential" },
+      },
+      {
+        seconds: 2,
+        keyframe: "a man in a hooded coat slips a key into his pocket while the woman looks away.",
+        cue: { text: "Hooded man pockets a key.", priority: "essential" },
+      },
+    ],
+  },
+  cinematic: {
+    rules:
+      'Describe the story first, then spend spare words on light, color, costume, texture and the arrangement of people and objects, always as things in the scene, never as camera language. Fill most gaps where something visible has changed, but never pad a cue to reach its budget. Keep the mood in concrete visuals ("rain streaks the window"), not adjectives about feelings.',
+    examples: [
+      {
+        seconds: 4,
+        keyframe:
+          "a woman in a grey flight jacket stands on a rain-slick rooftop under red neon light, looking down at the street.",
+        cue: {
+          text: "Under red neon, a jacketed woman eyes the street below.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 2.4,
+        keyframe: "close on trembling hands holding a cracked photograph.",
+        cue: { text: "Trembling hands grip a cracked photo.", priority: "essential" },
+      },
+      {
+        seconds: 6.4,
+        keyframe:
+          "an abandoned factory floor at sunset; dust hangs in shafts of orange light; a small figure in a white coat walks between rusted machines.",
+        cue: {
+          text: "Orange light slants through dust. A figure in white walks among rusted machines.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 1.8,
+        keyframe: "the same factory; the figure is still walking.",
+        cue: null,
+      },
+      {
+        seconds: 3.2,
+        keyframe: "a bald man in a crisp navy suit straightens his tie in a mirror, unsmiling.",
+        cue: { text: "The bald man straightens his tie, unsmiling.", priority: "helpful" },
+      },
+      {
+        seconds: 5,
+        keyframe: "night; a city skyline where one tower is dark; snow begins to fall.",
+        cue: {
+          text: "Night. Snow drifts over the skyline; one tower stands dark.",
+          priority: "helpful",
+        },
+      },
+      {
+        seconds: 2.8,
+        keyframe: 'a steel door with a stencilled sign: "NO ENTRY".',
+        cue: { text: "A steel door's sign reads: NO ENTRY.", priority: "essential" },
+      },
+    ],
+  },
+  learning: {
+    rules:
+      "The viewer is learning from this video. Put on-screen text, slides, diagrams, charts, code and formulas first, and read text verbatim. Say code and formulas in a speakable form. Describe demonstrations step by step: what is done, to what, and the visible result. Describe the presenter only on first appearance or when they point at or do something. Leave a gap empty when the slide has not changed.",
+    examples: [
+      {
+        seconds: 5,
+        keyframe: 'a slide titled "Cell Division" with a diagram of one circle splitting into two.',
+        cue: {
+          text: "Slide: Cell Division. A diagram shows one cell splitting into two.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 3.6,
+        keyframe: 'a presenter points to the third bullet: "Mitochondria make energy".',
+        cue: { text: "Third bullet: Mitochondria make energy.", priority: "essential" },
+      },
+      {
+        seconds: 6.8,
+        keyframe: "a code editor shows: def area(r): return 3.14 * r * r",
+        cue: {
+          text: "The editor shows: def area of r, return 3.14 times r times r.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 2,
+        keyframe: "the same slide; nothing new.",
+        cue: null,
+      },
+      {
+        seconds: 4.4,
+        keyframe:
+          'a whiteboard graph: a line rises steeply, then flattens; axes labelled "time" and "speed".',
+        cue: {
+          text: "A graph: speed rises steeply over time, then levels off.",
+          priority: "essential",
+        },
+      },
+      {
+        seconds: 2.8,
+        keyframe: "gloved hands pour blue liquid from a beaker into a flask; it turns clear.",
+        cue: { text: "Blue liquid turns clear in the flask.", priority: "essential" },
+      },
+      {
+        seconds: 3,
+        keyframe: 'a caption box at the bottom reads "Step 2: Heat gently".',
+        cue: { text: "Text: Step 2: Heat gently.", priority: "helpful" },
+      },
+    ],
+  },
+};
+
+/** Word budget for a few-shot gap of `seconds`, matching gaps.ts at ttsRate 1. */
+export function fewShotMaxWords(seconds: number): number {
+  return Math.floor(seconds * WORDS_PER_SECOND + 1e-9);
+}
+
+function renderExamples(mode: DescribeMode, examples: readonly FewShot[]): string {
+  return examples
+    .map((example, i) => {
+      const gapId = `g${(i + 1) * 10_000}`;
+      const head = `Example ${i + 1}. Gap ${gapId} (${example.seconds}s, maxWords ${fewShotMaxWords(example.seconds)}). Keyframe: ${example.keyframe}`;
+      const body = example.cue
+        ? `Cue: ${JSON.stringify({ gapId, text: example.cue.text, priority: example.cue.priority })}`
+        : `No cue for ${gapId}.`;
+      if (example.cue && countWords(example.cue.text) > fewShotMaxWords(example.seconds)) {
+        throw new Error(`Few-shot ${mode} #${i + 1} exceeds its own word budget`);
+      }
+      return `${head}\n${body}`;
+    })
+    .join("\n\n");
+}
+
+function renderStablePrefix(mode: DescribeMode): string {
+  const guide = MODE_GUIDES[mode];
+  return `${SYSTEM_PROMPT}\n\n# Mode: ${mode}\n\n${guide.rules}\n\n# Examples (${mode} mode)\n\n${renderExamples(mode, guide.examples)}`;
+}
+
+/**
+ * The stable, cacheable prefix for each mode: system standards, then mode rules and examples.
+ * Byte-identical across calls so Meta's automatic prefix cache hits.
+ */
+export const STABLE_PREFIXES: Readonly<Record<DescribeMode, string>> = Object.freeze({
+  essential: renderStablePrefix("essential"),
+  cinematic: renderStablePrefix("cinematic"),
+  learning: renderStablePrefix("learning"),
+});
+
+// ---------------------------------------------------------------------------
+// Volatile input
+// ---------------------------------------------------------------------------
+
+export interface InputTextPart {
+  type: "input_text";
+  text: string;
+}
+
+export interface InputImagePart {
+  type: "input_image";
+  image_url: string;
+  detail: "auto";
+}
+
+/** Responses API `input` items; structurally compatible with the openai SDK's types. */
+export type DescribeInputItem =
+  | { role: "system"; content: string }
+  | { role: "user"; content: Array<InputTextPart | InputImagePart> };
+
+/** How many recent cues are shown to the model. */
+export const RECENT_CUES_IN_PROMPT = 3;
+
+/** The volatile text block: title, registry, recent cues, nearby captions and gaps. */
+export function buildVolatileText(req: DescribeRequest): string {
+  const recent = req.recentCues.slice(-RECENT_CUES_IN_PROMPT);
+  const lines = [
+    `Video title: ${JSON.stringify(req.title)}`,
+    `Registry: ${serializeRegistry(mergeRegistry([], req.registry))}`,
+    recent.length
+      ? `Recent cues, oldest first:\n${recent.map((cue) => `- ${cue}`).join("\n")}`
+      : "Recent cues: none",
+    `Nearby dialogue: ${JSON.stringify(req.captions)}`,
+    `Gaps:\n${req.gaps
+      .map(
+        (gap) =>
+          `- ${gap.id}: ${seconds(gap.start)} to ${seconds(gap.end)}, maxWords ${gap.maxWords}`,
+      )
+      .join("\n")}`,
+    `Keyframes follow: ${req.frames.length}, numbered from 0, each labelled with its video time.`,
+  ];
+  return lines.join("\n\n");
+}
+
+/**
+ * Builds the Responses API `input` for a describe call, ordered stable → volatile:
+ * the mode's stable prefix as the system message, then one user message with the volatile text
+ * and each keyframe as an `input_image` labelled with its index and time.
+ */
+export function buildDescribeInput(req: DescribeRequest): DescribeInputItem[] {
+  if (req.frames.length > MAX_FRAMES) {
+    throw new RangeError(`At most ${MAX_FRAMES} frames per call, got ${req.frames.length}`);
+  }
+  const content: Array<InputTextPart | InputImagePart> = [
+    { type: "input_text", text: buildVolatileText(req) },
+  ];
+  req.frames.forEach((frame, i) => {
+    content.push({ type: "input_text", text: `Keyframe ${i} at ${seconds(frame.time)}:` });
+    content.push({ type: "input_image", image_url: frame.image, detail: "auto" });
+  });
+  return [
+    { role: "system", content: STABLE_PREFIXES[req.mode] },
+    { role: "user", content },
+  ];
+}
+
+/** The full Responses API body for a describe call: settings, cache key, schema and input. */
+export function buildDescribeBody(req: DescribeRequest) {
+  return {
+    ...DESCRIBE_SETTINGS,
+    prompt_cache_key: promptCacheKey(req.mode),
+    text: { format: DESCRIBE_TEXT_FORMAT },
+    input: buildDescribeInput(req),
+  };
+}
+
+/**
+ * A cheap call that sends only the stable prefix, to warm a mode's cache after deploy
+ * (the spike found back-to-back cold calls all miss).
+ */
+export function buildWarmupBody(mode: DescribeMode) {
+  const input: DescribeInputItem[] = [
+    { role: "system", content: STABLE_PREFIXES[mode] },
+    { role: "user", content: [{ type: "input_text", text: "Reply with the single word: ready." }] },
+  ];
+  return {
+    ...DESCRIBE_SETTINGS,
+    max_output_tokens: 16,
+    prompt_cache_key: promptCacheKey(mode),
+    input,
+  };
+}
+
+function seconds(value: number): string {
+  return `${Math.round(value * 100) / 100}s`;
+}
