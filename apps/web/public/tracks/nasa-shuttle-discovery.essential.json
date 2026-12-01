@@ -1,88 +1,81 @@
 {
   "videoId": "nasa-shuttle-discovery",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 9.49,
-      "text": "A space shuttle moves into a tall metal frame at night.",
+      "text": "A space shuttle rolls into a tall metal gantry.",
       "priority": "essential"
     },
     {
       "id": "g9490",
       "start": 9.49,
       "end": 21.49,
-      "text": "The shuttle, nose first, is lifted inside the frame in daylight.",
+      "text": "Workers gather as the shuttle's nose faces forward under the gantry.",
       "priority": "essential"
     },
     {
       "id": "g21490",
       "start": 21.49,
       "end": 33.349,
-      "text": "Daylight. The shuttle rests inside the frame, side on.",
+      "text": "The shuttle sits sideways under the gantry, viewed from outside.",
       "priority": "essential"
     },
     {
       "id": "g33349",
       "start": 33.349,
       "end": 41.49,
-      "text": "Night again. Workers stand on a ladder beneath the shuttle.",
+      "text": "Night falls. Lights glow on the gantry around the shuttle.",
       "priority": "essential"
     },
     {
       "id": "g41490",
       "start": 41.49,
       "end": 49.49,
-      "text": "Dawn. The shuttle hangs front-on inside the frame.",
+      "text": "The shuttle is seen head-on, then from above inside the gantry.",
       "priority": "essential"
     },
     {
       "id": "g55490",
       "start": 55.49,
       "end": 63.99,
-      "text": "The carrier plane rolls forward into the frame.",
+      "text": "A carrier plane carrying the shuttle rolls head-on into the gantry.",
       "priority": "essential"
     },
     {
-      "id": "g63990",
-      "start": 63.99,
-      "end": 70.99,
-      "text": "Wide view: the plane rests inside the tall frame.",
-      "priority": "helpful"
-    },
-    {
-      "id": "g91490",
-      "start": 91.49,
-      "end": 97.49,
-      "text": "Side view: shuttle sits atop carrier plane.",
+      "id": "g70990",
+      "start": 70.99,
+      "end": 82.436,
+      "text": "In daylight, the carrier plane and shuttle sit inside the gantry.",
       "priority": "essential"
     },
     {
-      "id": "g97490",
-      "start": 97.49,
-      "end": 104.49,
-      "text": "Dusk deepens into night around the frame.",
+      "id": "g82436",
+      "start": 82.436,
+      "end": 91.49,
+      "text": "Head-on, the plane's nose sits inside the gantry frame.",
       "priority": "essential"
     },
     {
       "id": "g104490",
       "start": 104.49,
       "end": 116.355,
-      "text": "Dawn breaks. A side view shows the full plane in the frame.",
+      "text": "Dawn light brightens the carrier plane and shuttle, now seen side-on in the gantry.",
       "priority": "essential"
     },
     {
       "id": "g116355",
       "start": 116.355,
       "end": 128.22,
-      "text": "The carrier plane rolls out, leaving the frame empty.",
+      "text": "The carrier plane and shuttle roll out of the gantry to the left.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.002272968,
-  "updatedAt": "2026-12-01T19:52:37.746Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA space shuttle moves into a tall metal frame at night.\n\ng9490\n00:00:09.490 --> 00:00:21.490\nThe shuttle, nose first, is lifted inside the frame in daylight.\n\ng21490\n00:00:21.490 --> 00:00:33.349\nDaylight. The shuttle rests inside the frame, side on.\n\ng33349\n00:00:33.349 --> 00:00:41.490\nNight again. Workers stand on a ladder beneath the shuttle.\n\ng41490\n00:00:41.490 --> 00:00:49.490\nDawn. The shuttle hangs front-on inside the frame.\n\ng55490\n00:00:55.490 --> 00:01:03.990\nThe carrier plane rolls forward into the frame.\n\ng63990\n00:01:03.990 --> 00:01:10.990\nWide view: the plane rests inside the tall frame.\n\ng91490\n00:01:31.490 --> 00:01:37.490\nSide view: shuttle sits atop carrier plane.\n\ng97490\n00:01:37.490 --> 00:01:44.490\nDusk deepens into night around the frame.\n\ng104490\n00:01:44.490 --> 00:01:56.355\nDawn breaks. A side view shows the full plane in the frame.\n\ng116355\n00:01:56.355 --> 00:02:08.220\nThe carrier plane rolls out, leaving the frame empty.\n"
+  "costUsd": 0.00204534,
+  "updatedAt": "2026-12-01T21:16:37.622Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA space shuttle rolls into a tall metal gantry.\n\ng9490\n00:00:09.490 --> 00:00:21.490\nWorkers gather as the shuttle's nose faces forward under the gantry.\n\ng21490\n00:00:21.490 --> 00:00:33.349\nThe shuttle sits sideways under the gantry, viewed from outside.\n\ng33349\n00:00:33.349 --> 00:00:41.490\nNight falls. Lights glow on the gantry around the shuttle.\n\ng41490\n00:00:41.490 --> 00:00:49.490\nThe shuttle is seen head-on, then from above inside the gantry.\n\ng55490\n00:00:55.490 --> 00:01:03.990\nA carrier plane carrying the shuttle rolls head-on into the gantry.\n\ng70990\n00:01:10.990 --> 00:01:22.436\nIn daylight, the carrier plane and shuttle sit inside the gantry.\n\ng82436\n00:01:22.436 --> 00:01:31.490\nHead-on, the plane's nose sits inside the gantry frame.\n\ng104490\n00:01:44.490 --> 00:01:56.355\nDawn light brightens the carrier plane and shuttle, now seen side-on in the gantry.\n\ng116355\n00:01:56.355 --> 00:02:08.220\nThe carrier plane and shuttle roll out of the gantry to the left.\n"
 }

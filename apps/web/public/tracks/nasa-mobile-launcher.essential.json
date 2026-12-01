@@ -1,130 +1,151 @@
 {
   "videoId": "nasa-mobile-launcher",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 11.912,
-      "text": "A mobile launcher tower stands between two lightning towers under grey skies.",
+      "text": "A launch pad's tall service tower stands between two lattice towers under cloudy skies.",
       "priority": "essential"
+    },
+    {
+      "id": "g18490",
+      "start": 18.49,
+      "end": 30.459,
+      "text": "The mobile launcher rolls forward between the lattice towers.",
+      "priority": "essential"
+    },
+    {
+      "id": "g30459",
+      "start": 30.459,
+      "end": 39.99,
+      "text": "Wheels turn beneath the launcher's platform as it moves.",
+      "priority": "helpful"
     },
     {
       "id": "g39990",
       "start": 39.99,
       "end": 48.99,
-      "text": "The mobile launcher rolls forward on its treads.",
+      "text": "The launcher rolls toward the viewer, its platform filling the frame.",
       "priority": "essential"
     },
     {
       "id": "g48990",
       "start": 48.99,
       "end": 55.99,
-      "text": "It passes overhead, then continues under bright sun.",
+      "text": "It carries its tower under a bright blue sky.",
       "priority": "essential"
     },
     {
       "id": "g55990",
       "start": 55.99,
       "end": 67.865,
-      "text": "The mobile launcher rolls out of view to the right.",
+      "text": "In a wide shot, the mobile launcher rolls right and exits the frame.",
+      "priority": "essential"
+    },
+    {
+      "id": "g67865",
+      "start": 67.865,
+      "end": 79.49,
+      "text": "Close up, its massive track bogies roll forward, followed by white trucks.",
       "priority": "essential"
     },
     {
       "id": "g79490",
       "start": 79.49,
       "end": 91.381,
-      "text": "The launcher passes, revealing a lightning tower and an empty road ahead.",
+      "text": "The mobile launcher recedes in the distance down the road.",
       "priority": "essential"
     },
     {
       "id": "g91381",
       "start": 91.381,
       "end": 103.272,
-      "text": "A wide view shows the launcher distant across water beside a tall building.",
+      "text": "A wide view shows the launcher tower standing distant across water.",
       "priority": "essential"
     },
     {
       "id": "g110490",
       "start": 110.49,
       "end": 118.99,
-      "text": "The mobile launcher rolls past on its treads.",
+      "text": "The mobile launcher rolls past, its track bogies filling the frame.",
       "priority": "essential"
     },
     {
       "id": "g118990",
       "start": 118.99,
       "end": 129.49,
-      "text": "The mobile launcher rolls left and exits the frame.",
+      "text": "The mobile launcher exits the frame to the left.",
       "priority": "essential"
     },
     {
       "id": "g129490",
       "start": 129.49,
       "end": 141.16,
-      "text": "The mobile launcher rolls right into the centre, its tall tower upright.",
+      "text": "The mobile launcher tower reappears in the distance, then rolls closer.",
       "priority": "essential"
     },
     {
       "id": "g141160",
       "start": 141.16,
       "end": 149.99,
-      "text": "The mobile launcher rolls left and exits.",
+      "text": "The launcher moves left behind palm trees and exits the frame.",
       "priority": "essential"
     },
     {
       "id": "g149990",
       "start": 149.99,
       "end": 157.99,
-      "text": "The tall tower rolls left out of frame.",
+      "text": "The top of the tower fills the frame, then exits left.",
       "priority": "essential"
     },
     {
       "id": "g157990",
       "start": 157.99,
       "end": 169.087,
-      "text": "The mobile launcher rolls left past a palm tree and exits.",
+      "text": "The mobile launcher rolls left past a palm tree, its track bogies filling the frame.",
       "priority": "essential"
-    },
-    {
-      "id": "g180184",
-      "start": 180.184,
-      "end": 191.281,
-      "text": "In a wide view, the launcher stands tiny in the distance on the right.",
-      "priority": "helpful"
     },
     {
       "id": "g191281",
       "start": 191.281,
       "end": 202.378,
-      "text": "Across water, the mobile launcher approaches on the right.",
+      "text": "The mobile launcher reappears distant across the water, moving closer.",
       "priority": "essential"
     },
     {
       "id": "g202378",
       "start": 202.378,
       "end": 213.474,
-      "text": "Across water at dusk, the mobile launcher rolls left.",
+      "text": "The mobile launcher rolls left across the water at dusk.",
       "priority": "essential"
     },
     {
       "id": "g213474",
       "start": 213.474,
       "end": 224.57,
-      "text": "The tower exits left. A wide sunset view shows the distant building across water.",
+      "text": "The launcher exits left. The sun sets over distant water.",
       "priority": "essential"
+    },
+    {
+      "id": "g224570",
+      "start": 224.57,
+      "end": 235.667,
+      "text": "The sun sets. The landscape fades to darkness.",
+      "priority": "helpful"
     },
     {
       "id": "g235667",
       "start": 235.667,
       "end": 246.764,
-      "text": "Night. The tall lattice tower stands illuminated at centre.",
+      "text": "Night falls. The mobile launcher's tower stands lit at the launch pad.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.0037146640000000003,
-  "updatedAt": "2026-12-01T19:53:35.374Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:11.912\nA mobile launcher tower stands between two lightning towers under grey skies.\n\ng39990\n00:00:39.990 --> 00:00:48.990\nThe mobile launcher rolls forward on its treads.\n\ng48990\n00:00:48.990 --> 00:00:55.990\nIt passes overhead, then continues under bright sun.\n\ng55990\n00:00:55.990 --> 00:01:07.865\nThe mobile launcher rolls out of view to the right.\n\ng79490\n00:01:19.490 --> 00:01:31.381\nThe launcher passes, revealing a lightning tower and an empty road ahead.\n\ng91381\n00:01:31.381 --> 00:01:43.272\nA wide view shows the launcher distant across water beside a tall building.\n\ng110490\n00:01:50.490 --> 00:01:58.990\nThe mobile launcher rolls past on its treads.\n\ng118990\n00:01:58.990 --> 00:02:09.490\nThe mobile launcher rolls left and exits the frame.\n\ng129490\n00:02:09.490 --> 00:02:21.160\nThe mobile launcher rolls right into the centre, its tall tower upright.\n\ng141160\n00:02:21.160 --> 00:02:29.990\nThe mobile launcher rolls left and exits.\n\ng149990\n00:02:29.990 --> 00:02:37.990\nThe tall tower rolls left out of frame.\n\ng157990\n00:02:37.990 --> 00:02:49.087\nThe mobile launcher rolls left past a palm tree and exits.\n\ng180184\n00:03:00.184 --> 00:03:11.281\nIn a wide view, the launcher stands tiny in the distance on the right.\n\ng191281\n00:03:11.281 --> 00:03:22.378\nAcross water, the mobile launcher approaches on the right.\n\ng202378\n00:03:22.378 --> 00:03:33.474\nAcross water at dusk, the mobile launcher rolls left.\n\ng213474\n00:03:33.474 --> 00:03:44.570\nThe tower exits left. A wide sunset view shows the distant building across water.\n\ng235667\n00:03:55.667 --> 00:04:06.764\nNight. The tall lattice tower stands illuminated at centre.\n"
+  "costUsd": 0.00435776,
+  "updatedAt": "2026-12-01T21:17:10.974Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:11.912\nA launch pad's tall service tower stands between two lattice towers under cloudy skies.\n\ng18490\n00:00:18.490 --> 00:00:30.459\nThe mobile launcher rolls forward between the lattice towers.\n\ng30459\n00:00:30.459 --> 00:00:39.990\nWheels turn beneath the launcher's platform as it moves.\n\ng39990\n00:00:39.990 --> 00:00:48.990\nThe launcher rolls toward the viewer, its platform filling the frame.\n\ng48990\n00:00:48.990 --> 00:00:55.990\nIt carries its tower under a bright blue sky.\n\ng55990\n00:00:55.990 --> 00:01:07.865\nIn a wide shot, the mobile launcher rolls right and exits the frame.\n\ng67865\n00:01:07.865 --> 00:01:19.490\nClose up, its massive track bogies roll forward, followed by white trucks.\n\ng79490\n00:01:19.490 --> 00:01:31.381\nThe mobile launcher recedes in the distance down the road.\n\ng91381\n00:01:31.381 --> 00:01:43.272\nA wide view shows the launcher tower standing distant across water.\n\ng110490\n00:01:50.490 --> 00:01:58.990\nThe mobile launcher rolls past, its track bogies filling the frame.\n\ng118990\n00:01:58.990 --> 00:02:09.490\nThe mobile launcher exits the frame to the left.\n\ng129490\n00:02:09.490 --> 00:02:21.160\nThe mobile launcher tower reappears in the distance, then rolls closer.\n\ng141160\n00:02:21.160 --> 00:02:29.990\nThe launcher moves left behind palm trees and exits the frame.\n\ng149990\n00:02:29.990 --> 00:02:37.990\nThe top of the tower fills the frame, then exits left.\n\ng157990\n00:02:37.990 --> 00:02:49.087\nThe mobile launcher rolls left past a palm tree, its track bogies filling the frame.\n\ng191281\n00:03:11.281 --> 00:03:22.378\nThe mobile launcher reappears distant across the water, moving closer.\n\ng202378\n00:03:22.378 --> 00:03:33.474\nThe mobile launcher rolls left across the water at dusk.\n\ng213474\n00:03:33.474 --> 00:03:44.570\nThe launcher exits left. The sun sets over distant water.\n\ng224570\n00:03:44.570 --> 00:03:55.667\nThe sun sets. The landscape fades to darkness.\n\ng235667\n00:03:55.667 --> 00:04:06.764\nNight falls. The mobile launcher's tower stands lit at the launch pad.\n"
 }

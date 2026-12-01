@@ -1,18 +1,25 @@
 {
   "videoId": "nasa-biomining",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g37070",
       "start": 37.07,
       "end": 39.82,
-      "text": "Mars habitat among rocky hills.",
+      "text": "Mars settlement with domes and modules.",
+      "priority": "essential"
+    },
+    {
+      "id": "g86360",
+      "start": 86.36,
+      "end": 95.76,
+      "text": "Astronauts gather around a rover beside equipment on the Moon.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.000336168,
-  "updatedAt": "2026-12-01T19:50:48.826Z",
-  "vtt": "WEBVTT\n\ng37070\n00:00:37.070 --> 00:00:39.820\nMars habitat among rocky hills.\n"
+  "costUsd": 0.000383404,
+  "updatedAt": "2026-12-01T21:14:52.145Z",
+  "vtt": "WEBVTT\n\ng37070\n00:00:37.070 --> 00:00:39.820\nMars settlement with domes and modules.\n\ng86360\n00:01:26.360 --> 00:01:35.760\nAstronauts gather around a rover beside equipment on the Moon.\n"
 }

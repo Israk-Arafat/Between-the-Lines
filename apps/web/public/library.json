@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-01T20:16:10.232Z",
+  "generatedAt": "2026-12-01T21:18:05.579Z",
   "api": "https://between-the-lines-api.nhnihal100200.workers.dev",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "totals": {
     "videos": 13,
     "tracks": 18,
     "minutes": 88.6,
-    "cues": 516,
-    "costUsd": 0.11083
+    "cues": 517,
+    "costUsd": 0.1142
   },
   "videos": [
     {
@@ -28,10 +28,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 57,
-          "costUsd": 0.013,
-          "generatedAt": "2026-12-01T19:13:36.081Z",
+          "pipelineVersion": "v4",
+          "cueCount": 56,
+          "costUsd": 0.01372,
+          "generatedAt": "2026-12-01T21:04:32.721Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/tears-of-steel?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/tears-of-steel?mode=essential"
         }
@@ -55,20 +55,20 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 70,
-          "costUsd": 0.01445,
-          "generatedAt": "2026-12-01T20:08:35.351Z",
+          "pipelineVersion": "v4",
+          "cueCount": 74,
+          "costUsd": 0.01529,
+          "generatedAt": "2026-12-01T21:07:55.318Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=essential"
         },
         {
           "mode": "cinematic",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 84,
-          "costUsd": 0.0164,
-          "generatedAt": "2026-12-01T20:15:36.857Z",
+          "pipelineVersion": "v4",
+          "cueCount": 80,
+          "costUsd": 0.01638,
+          "generatedAt": "2026-12-01T21:07:24.438Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=cinematic&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=cinematic"
         }
@@ -92,10 +92,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 45,
-          "costUsd": 0.00941,
-          "generatedAt": "2026-12-01T20:02:07.703Z",
+          "pipelineVersion": "v4",
+          "cueCount": 43,
+          "costUsd": 0.00995,
+          "generatedAt": "2026-12-01T21:10:22.072Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/cosmos-laundromat?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/cosmos-laundromat?mode=essential"
         }
@@ -118,20 +118,20 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 51,
-          "costUsd": 0.01118,
-          "generatedAt": "2026-12-01T19:59:05.891Z",
+          "pipelineVersion": "v4",
+          "cueCount": 53,
+          "costUsd": 0.01137,
+          "generatedAt": "2026-12-01T21:11:41.175Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=essential"
         },
         {
           "mode": "cinematic",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 56,
-          "costUsd": 0.0129,
-          "generatedAt": "2026-12-01T20:12:17.469Z",
+          "pipelineVersion": "v4",
+          "cueCount": 54,
+          "costUsd": 0.01217,
+          "generatedAt": "2026-12-01T21:09:22.843Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=cinematic&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=cinematic"
         }
@@ -154,20 +154,20 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 43,
-          "costUsd": 0.00837,
-          "generatedAt": "2026-12-01T19:56:01.850Z",
+          "costUsd": 0.00848,
+          "generatedAt": "2026-12-01T21:13:41.591Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=essential"
         },
         {
           "mode": "cinematic",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 46,
-          "costUsd": 0.00964,
-          "generatedAt": "2026-12-01T20:10:52.608Z",
+          "costUsd": 0.0096,
+          "generatedAt": "2026-12-01T21:10:44.481Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=cinematic&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=cinematic"
         }
@@ -190,10 +190,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 7,
-          "costUsd": 0.00148,
-          "generatedAt": "2026-12-01T19:49:23.217Z",
+          "costUsd": 0.00149,
+          "generatedAt": "2026-12-01T21:13:59.686Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-llama-drama?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-llama-drama?mode=essential"
         }
@@ -216,10 +216,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 14,
-          "costUsd": 0.00273,
-          "generatedAt": "2026-12-01T19:50:36.365Z",
+          "pipelineVersion": "v4",
+          "cueCount": 13,
+          "costUsd": 0.00293,
+          "generatedAt": "2026-12-01T21:14:43.781Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-gran-dillama?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-gran-dillama?mode=essential"
         }
@@ -243,10 +243,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 1,
-          "costUsd": 0.00034,
-          "generatedAt": "2026-12-01T19:50:48.915Z",
+          "pipelineVersion": "v4",
+          "cueCount": 2,
+          "costUsd": 0.00038,
+          "generatedAt": "2026-12-01T21:14:52.241Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-biomining?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-biomining?mode=essential"
         }
@@ -270,20 +270,20 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 2,
-          "costUsd": 0.0007,
-          "generatedAt": "2026-12-01T19:51:08.242Z",
+          "costUsd": 0.00078,
+          "generatedAt": "2026-12-01T21:15:08.384Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=essential"
         },
         {
           "mode": "learning",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 3,
-          "costUsd": 0.00068,
-          "generatedAt": "2026-12-01T20:09:38.727Z",
+          "costUsd": 0.00126,
+          "generatedAt": "2026-12-01T21:11:31.789Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=learning&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=learning"
         }
@@ -307,20 +307,20 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
+          "pipelineVersion": "v4",
           "cueCount": 3,
-          "costUsd": 0.00109,
-          "generatedAt": "2026-12-01T19:51:37.079Z",
+          "costUsd": 0.00155,
+          "generatedAt": "2026-12-01T21:15:32.766Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=essential"
         },
         {
           "mode": "learning",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 4,
-          "costUsd": 0.00124,
-          "generatedAt": "2026-12-01T20:09:13.974Z",
+          "pipelineVersion": "v4",
+          "cueCount": 5,
+          "costUsd": 0.00151,
+          "generatedAt": "2026-12-01T21:12:23.161Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=learning&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=learning"
         }
@@ -344,10 +344,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 2,
-          "costUsd": 0.00069,
-          "generatedAt": "2026-12-01T19:51:55.979Z",
+          "pipelineVersion": "v4",
+          "cueCount": 3,
+          "costUsd": 0.00072,
+          "generatedAt": "2026-12-01T21:16:17.218Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-iss-orbit?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-iss-orbit?mode=essential"
         }
@@ -370,10 +370,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 11,
-          "costUsd": 0.00256,
-          "generatedAt": "2026-12-01T19:52:37.833Z",
+          "pipelineVersion": "v4",
+          "cueCount": 10,
+          "costUsd": 0.00226,
+          "generatedAt": "2026-12-01T21:16:37.726Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-shuttle-discovery?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-shuttle-discovery?mode=essential"
         }
@@ -396,10 +396,10 @@
         {
           "mode": "essential",
           "status": "complete",
-          "pipelineVersion": "v3",
-          "cueCount": 17,
-          "costUsd": 0.00397,
-          "generatedAt": "2026-12-01T19:53:35.469Z",
+          "pipelineVersion": "v4",
+          "cueCount": 20,
+          "costUsd": 0.00436,
+          "generatedAt": "2026-12-01T21:17:11.069Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential"
         }

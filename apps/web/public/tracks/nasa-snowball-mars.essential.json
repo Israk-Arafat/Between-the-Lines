@@ -1,32 +1,32 @@
 {
   "videoId": "nasa-snowball-mars",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 9.49,
-      "text": "A rocket launches from the pad and climbs skyward.",
+      "text": "A rocket launches from the pad, smoke billowing.",
       "priority": "essential"
     },
     {
       "id": "g9490",
       "start": 9.49,
       "end": 18.668,
-      "text": "A spacecraft separates and deploys above Earth.",
+      "text": "A spacecraft separates above Earth in orbit.",
       "priority": "essential"
     },
     {
       "id": "g73168",
       "start": 73.168,
       "end": 75.634,
-      "text": "Blonde woman presents before a moon.",
+      "text": "A woman presenter appears.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.000868736,
-  "updatedAt": "2026-12-01T19:51:36.983Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from the pad and climbs skyward.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nA spacecraft separates and deploys above Earth.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nBlonde woman presents before a moon.\n"
+  "costUsd": 0.001310412,
+  "updatedAt": "2026-12-01T21:15:32.661Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from the pad, smoke billowing.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nA spacecraft separates above Earth in orbit.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nA woman presenter appears.\n"
 }

@@ -1,322 +1,315 @@
 {
   "videoId": "spring",
   "mode": "cinematic",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 6.99,
-      "text": "Darkness. A spiny stalk stands among dripping icicles.",
-      "priority": "essential"
+      "text": "A dark stalk with knobby growths stands dripping.",
+      "priority": "helpful"
     },
     {
       "id": "g6990",
       "start": 6.99,
       "end": 15.49,
-      "text": "Long icicles surround brown leaves in pale light.",
-      "priority": "helpful"
-    },
-    {
-      "id": "g15490",
-      "start": 15.49,
-      "end": 22.99,
-      "text": "Close on icicles glinting in blue-gold light.",
+      "text": "Icicles hang in icy blue light around the stalks.",
       "priority": "helpful"
     },
     {
       "id": "g22990",
       "start": 22.99,
       "end": 30.49,
-      "text": "A mountain valley holds a cloud-filled lake below.",
-      "priority": "essential"
+      "text": "Sunlight strikes rocky peaks above a blue cloud-filled valley.",
+      "priority": "helpful"
     },
     {
       "id": "g30490",
       "start": 30.49,
       "end": 42.206,
-      "text": "Clouds swirl around a sunlit rocky ridge. A lone figure crosses the grassy crest.",
+      "text": "Sunlight gilds a grassy ridge as clouds drift below; a lone figure walks the crest.",
       "priority": "essential"
     },
     {
       "id": "g42206",
       "start": 42.206,
       "end": 51.49,
-      "text": "A small dog carries a stick along frosty ridge path toward woman.",
+      "text": "Small scruffy dog trots carrying stick toward girl in red.",
       "priority": "essential"
     },
     {
       "id": "g51490",
       "start": 51.49,
       "end": 62.99,
-      "text": "The dog drops its stick. The woman in red kneels, smiles, and pets it.",
-      "priority": "essential"
-    },
-    {
-      "id": "g62990",
-      "start": 62.99,
-      "end": 71.49,
-      "text": "She grips her twisted staff, mouth open, hand near her lips.",
+      "text": "The girl in red crouches, smiles, and lifts the stick the dog dropped.",
       "priority": "essential"
     },
     {
       "id": "g71490",
       "start": 71.49,
       "end": 79.99,
-      "text": "Woman in red and dog stand above clouds.",
+      "text": "Girl in red and small scruffy dog overlook cloud-filled valley.",
       "priority": "essential"
     },
     {
       "id": "g79990",
       "start": 79.99,
       "end": 90.99,
-      "text": "Clouds swallow ridge; darkness fills foggy trees around a nest with eggs.",
+      "text": "Dark fog fills a forest; a nest with eggs sits in bare branches.",
       "priority": "essential"
+    },
+    {
+      "id": "g90990",
+      "start": 90.99,
+      "end": 98.49,
+      "text": "Frost coats drooping dark flowers and leaves in blue night.",
+      "priority": "helpful"
     },
     {
       "id": "g98490",
       "start": 98.49,
       "end": 107.49,
-      "text": "Woman in red grips her staff on an icy path, looking up.",
+      "text": "In icy forest, girl in red holds staff, looking upward.",
       "priority": "essential"
     },
     {
       "id": "g107490",
       "start": 107.49,
       "end": 115.99,
-      "text": "Woman in red glances up, brow furrowed, mouth parting.",
-      "priority": "essential"
+      "text": "Girl in red frowns, gripping her staff in the dark forest.",
+      "priority": "helpful"
     },
     {
       "id": "g115990",
       "start": 115.99,
       "end": 124.49,
-      "text": "Dog drops its stick and trots into fog.",
+      "text": "The small scruffy dog trots away through foggy, rocky forest.",
       "priority": "essential"
     },
     {
       "id": "g124490",
       "start": 124.49,
       "end": 132.99,
-      "text": "A carved stone looms; a tiny creature peers from its hollow.",
+      "text": "Small scruffy dog barks beside a carved stone monolith in fog.",
       "priority": "essential"
     },
     {
       "id": "g132990",
       "start": 132.99,
       "end": 144.49,
-      "text": "The woman in red grips her twisted staff, looking up with parted lips.",
-      "priority": "helpful"
+      "text": "Girl in red looks up, mouth open, holding twisted staff in dark forest.",
+      "priority": "essential"
     },
     {
       "id": "g144490",
       "start": 144.49,
       "end": 154.49,
-      "text": "The woman in red and small dog stand before the glowing carved stone.",
+      "text": "Girl in red stands before huge carved stone, looking up as it glows.",
       "priority": "essential"
     },
     {
       "id": "g154490",
       "start": 154.49,
       "end": 166.393,
-      "text": "A grey creature hangs upside down from a branch in the foggy forest.",
+      "text": "Girl in red watches dark rocks. A pale shape hangs upside down in fog.",
       "priority": "essential"
     },
     {
       "id": "g166393",
       "start": 166.393,
       "end": 175.99,
-      "text": "The giant smoky creature looms, its glowing eyes and long limbs emerging.",
+      "text": "A dark shape clings to a bare trunk in blue fog.",
       "priority": "essential"
     },
     {
       "id": "g175990",
       "start": 175.99,
       "end": 181.99,
-      "text": "Below, the woman grips her staff, staring up.",
-      "priority": "helpful"
+      "text": "Huge blue face forms in fog, eyes glowing.",
+      "priority": "essential"
     },
     {
       "id": "g181990",
       "start": 181.99,
       "end": 189.49,
-      "text": "The giant creature's skeletal face emerges through blue fog.",
+      "text": "The huge blue face opens into ribbed wings in fog.",
       "priority": "essential"
     },
     {
       "id": "g189490",
       "start": 189.49,
       "end": 200.49,
-      "text": "She closes her eyes, bows her head and kneels, gripping her staff.",
+      "text": "Girl in red closes her eyes, then bows her head over her staff.",
       "priority": "essential"
     },
     {
       "id": "g200490",
       "start": 200.49,
       "end": 207.99,
-      "text": "The giant's segmented body rolls through fog; she stares up.",
+      "text": "The huge segmented creature looms over bowing girl in red.",
       "priority": "essential"
     },
     {
       "id": "g207990",
       "start": 207.99,
       "end": 216.49,
-      "text": "A tiny green sprout grows on her staff under its spine.",
+      "text": "Girl lifts head, eyes wide, gazing up at glowing spine.",
       "priority": "essential"
     },
     {
       "id": "g216490",
       "start": 216.49,
       "end": 228.275,
-      "text": "She lifts her staff, eyes wide, as blue light glows from its tip.",
+      "text": "Girl in red holds her staff as blue light streams upward.",
       "priority": "essential"
     },
     {
       "id": "g228275",
       "start": 228.275,
       "end": 238.49,
-      "text": "She plants her glowing staff; the giant creature arcs over her, streaked with light.",
+      "text": "Girl plants glowing staff in cracked stone; huge creature looms behind in fog.",
       "priority": "essential"
     },
     {
       "id": "g238490",
       "start": 238.49,
       "end": 246.99,
-      "text": "Blue sparks burst through clouds above orange glow.",
+      "text": "Orange light glows through fog; blue-white sparks burst above it.",
       "priority": "essential"
     },
     {
       "id": "g246990",
       "start": 246.99,
       "end": 255.49,
-      "text": "The woman in red stands among rocks, staff glowing orange.",
-      "priority": "helpful"
+      "text": "Girl holds staff topped with glowing orange light in forest.",
+      "priority": "essential"
     },
     {
       "id": "g255490",
       "start": 255.49,
       "end": 263.99,
-      "text": "Blue glow flickers among rocks, drifts down misty path.",
-      "priority": "essential"
+      "text": "A small glowing blue shape darts across rocky ground in fog.",
+      "priority": "helpful"
     },
     {
       "id": "g263990",
       "start": 263.99,
       "end": 272.99,
-      "text": "The small grey dog stares up, ears pricked, mouth open.",
+      "text": "The huge creature watches the blue glow fade; the dog stares forward.",
       "priority": "helpful"
     },
     {
       "id": "g272990",
       "start": 272.99,
       "end": 278.99,
-      "text": "The grey dog trots along the rocky path.",
+      "text": "Small scruffy dog runs as blue glow passes.",
       "priority": "essential"
     },
     {
       "id": "g278990",
       "start": 278.99,
       "end": 288.99,
-      "text": "The woman in red reaches out. The dog runs ahead, blue glow beside it.",
+      "text": "Dog runs along rocky path; glowing blue shape follows behind.",
       "priority": "essential"
     },
     {
       "id": "g288990",
       "start": 288.99,
       "end": 298.49,
-      "text": "A giant dark clawed foot descends through fog toward the rocky ground.",
+      "text": "A huge dark claw descends through fog toward the girl and dog.",
       "priority": "essential"
     },
     {
       "id": "g298490",
       "start": 298.49,
       "end": 308.99,
-      "text": "The woman strikes the ground; her staff flares orange, giant foot looming.",
+      "text": "Girl hammers her staff into rocky ground as the huge claw descends.",
       "priority": "essential"
     },
     {
       "id": "g308990",
       "start": 308.99,
       "end": 318.49,
-      "text": "Staff flaming, she looks up, then closes eyes as flowers bloom.",
+      "text": "The girl holds her glowing staff upward, eyes widening then closing.",
       "priority": "essential"
     },
     {
       "id": "g318490",
       "start": 318.49,
       "end": 329.681,
-      "text": "A dog sniffs rocks. The woman stands alone on a misty cliff.",
-      "priority": "helpful"
+      "text": "Alone on a rocky cliff, the girl holds her orange-glowing staff in the dark forest.",
+      "priority": "essential"
     },
     {
       "id": "g329681",
       "start": 329.681,
       "end": 338.49,
-      "text": "Two giant fog creatures loom with glowing eyes.",
+      "text": "In fog, the huge segmented creature lunges forward, pale lights glowing.",
       "priority": "essential"
     },
     {
       "id": "g338490",
       "start": 338.49,
       "end": 345.99,
-      "text": "Clouds blanket mountains; green streaks arc across.",
+      "text": "Sunlight tops mountains above a vast sea of clouds.",
       "priority": "helpful"
     },
     {
       "id": "g345990",
       "start": 345.99,
       "end": 354.99,
-      "text": "The woman raises her glowing staff as fog erupts.",
+      "text": "Dust bursts up. The girl walks with the dog, staff glowing.",
       "priority": "essential"
     },
     {
       "id": "g354990",
       "start": 354.99,
       "end": 364.49,
-      "text": "Towering trunks rise, crowned with white cloud-like canopies over the misty mountains.",
+      "text": "Tall smoke columns rise over the valley, puffing grey clouds beneath snowy peaks.",
       "priority": "essential"
     },
     {
       "id": "g364490",
       "start": 364.49,
       "end": 371.99,
-      "text": "Sun brightens through bare branches; icicles hang, catching golden light.",
-      "priority": "essential"
+      "text": "Sun brightens through bare, wintry branches.",
+      "priority": "helpful"
     },
     {
       "id": "g371990",
       "start": 371.99,
       "end": 381.99,
-      "text": "Rocky path in sunlight. A purple foxglove opens; a hollow tree stands among ferns.",
+      "text": "Icicles drip, then purple foxgloves open among brown leaves.",
       "priority": "helpful"
     },
     {
       "id": "g381990",
       "start": 381.99,
       "end": 393.701,
-      "text": "From a cliff, the woman in red and a grey dog gaze over snow-capped mountains.",
+      "text": "Girl with staff and small dog gaze across snow-capped mountains from a rocky perch.",
       "priority": "essential"
     },
     {
       "id": "g393701",
       "start": 393.701,
       "end": 402.49,
-      "text": "Woman in red walks rocky mountain path; grey dog runs ahead.",
+      "text": "Girl with staff and dog walk down rocky path toward green valley.",
       "priority": "essential"
     },
     {
       "id": "g402490",
       "start": 402.49,
       "end": 412.737,
-      "text": "Grey dog climbs a chained pod; woman in red lifts it beneath tall fronds.",
-      "priority": "essential"
+      "text": "On a rocky cliff, the girl holds her dog beneath hanging golden plants.",
+      "priority": "helpful"
     },
     {
       "id": "g412737",
       "start": 412.737,
       "end": 422.984,
-      "text": "Dry vines climb a sunlit rocky slope. A wooden title reads: SPRING.",
+      "text": "Golden plants cover a sunlit mountainside. A title reads: SPRING.",
       "priority": "essential"
     },
     {
@@ -325,9 +318,16 @@
       "end": 433.231,
       "text": "Credits roll over a grassy hillside in soft light.",
       "priority": "helpful"
+    },
+    {
+      "id": "g453724",
+      "start": 453.724,
+      "end": 463.97,
+      "text": "Credits read: made with BLENDER over dark mountain peaks.",
+      "priority": "helpful"
     }
   ],
-  "costUsd": 0.00940266,
-  "updatedAt": "2026-12-01T20:10:52.525Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nDarkness. A spiny stalk stands among dripping icicles.\n\ng6990\n00:00:06.990 --> 00:00:15.490\nLong icicles surround brown leaves in pale light.\n\ng15490\n00:00:15.490 --> 00:00:22.990\nClose on icicles glinting in blue-gold light.\n\ng22990\n00:00:22.990 --> 00:00:30.490\nA mountain valley holds a cloud-filled lake below.\n\ng30490\n00:00:30.490 --> 00:00:42.206\nClouds swirl around a sunlit rocky ridge. A lone figure crosses the grassy crest.\n\ng42206\n00:00:42.206 --> 00:00:51.490\nA small dog carries a stick along frosty ridge path toward woman.\n\ng51490\n00:00:51.490 --> 00:01:02.990\nThe dog drops its stick. The woman in red kneels, smiles, and pets it.\n\ng62990\n00:01:02.990 --> 00:01:11.490\nShe grips her twisted staff, mouth open, hand near her lips.\n\ng71490\n00:01:11.490 --> 00:01:19.990\nWoman in red and dog stand above clouds.\n\ng79990\n00:01:19.990 --> 00:01:30.990\nClouds swallow ridge; darkness fills foggy trees around a nest with eggs.\n\ng98490\n00:01:38.490 --> 00:01:47.490\nWoman in red grips her staff on an icy path, looking up.\n\ng107490\n00:01:47.490 --> 00:01:55.990\nWoman in red glances up, brow furrowed, mouth parting.\n\ng115990\n00:01:55.990 --> 00:02:04.490\nDog drops its stick and trots into fog.\n\ng124490\n00:02:04.490 --> 00:02:12.990\nA carved stone looms; a tiny creature peers from its hollow.\n\ng132990\n00:02:12.990 --> 00:02:24.490\nThe woman in red grips her twisted staff, looking up with parted lips.\n\ng144490\n00:02:24.490 --> 00:02:34.490\nThe woman in red and small dog stand before the glowing carved stone.\n\ng154490\n00:02:34.490 --> 00:02:46.393\nA grey creature hangs upside down from a branch in the foggy forest.\n\ng166393\n00:02:46.393 --> 00:02:55.990\nThe giant smoky creature looms, its glowing eyes and long limbs emerging.\n\ng175990\n00:02:55.990 --> 00:03:01.990\nBelow, the woman grips her staff, staring up.\n\ng181990\n00:03:01.990 --> 00:03:09.490\nThe giant creature's skeletal face emerges through blue fog.\n\ng189490\n00:03:09.490 --> 00:03:20.490\nShe closes her eyes, bows her head and kneels, gripping her staff.\n\ng200490\n00:03:20.490 --> 00:03:27.990\nThe giant's segmented body rolls through fog; she stares up.\n\ng207990\n00:03:27.990 --> 00:03:36.490\nA tiny green sprout grows on her staff under its spine.\n\ng216490\n00:03:36.490 --> 00:03:48.275\nShe lifts her staff, eyes wide, as blue light glows from its tip.\n\ng228275\n00:03:48.275 --> 00:03:58.490\nShe plants her glowing staff; the giant creature arcs over her, streaked with light.\n\ng238490\n00:03:58.490 --> 00:04:06.990\nBlue sparks burst through clouds above orange glow.\n\ng246990\n00:04:06.990 --> 00:04:15.490\nThe woman in red stands among rocks, staff glowing orange.\n\ng255490\n00:04:15.490 --> 00:04:23.990\nBlue glow flickers among rocks, drifts down misty path.\n\ng263990\n00:04:23.990 --> 00:04:32.990\nThe small grey dog stares up, ears pricked, mouth open.\n\ng272990\n00:04:32.990 --> 00:04:38.990\nThe grey dog trots along the rocky path.\n\ng278990\n00:04:38.990 --> 00:04:48.990\nThe woman in red reaches out. The dog runs ahead, blue glow beside it.\n\ng288990\n00:04:48.990 --> 00:04:58.490\nA giant dark clawed foot descends through fog toward the rocky ground.\n\ng298490\n00:04:58.490 --> 00:05:08.990\nThe woman strikes the ground; her staff flares orange, giant foot looming.\n\ng308990\n00:05:08.990 --> 00:05:18.490\nStaff flaming, she looks up, then closes eyes as flowers bloom.\n\ng318490\n00:05:18.490 --> 00:05:29.681\nA dog sniffs rocks. The woman stands alone on a misty cliff.\n\ng329681\n00:05:29.681 --> 00:05:38.490\nTwo giant fog creatures loom with glowing eyes.\n\ng338490\n00:05:38.490 --> 00:05:45.990\nClouds blanket mountains; green streaks arc across.\n\ng345990\n00:05:45.990 --> 00:05:54.990\nThe woman raises her glowing staff as fog erupts.\n\ng354990\n00:05:54.990 --> 00:06:04.490\nTowering trunks rise, crowned with white cloud-like canopies over the misty mountains.\n\ng364490\n00:06:04.490 --> 00:06:11.990\nSun brightens through bare branches; icicles hang, catching golden light.\n\ng371990\n00:06:11.990 --> 00:06:21.990\nRocky path in sunlight. A purple foxglove opens; a hollow tree stands among ferns.\n\ng381990\n00:06:21.990 --> 00:06:33.701\nFrom a cliff, the woman in red and a grey dog gaze over snow-capped mountains.\n\ng393701\n00:06:33.701 --> 00:06:42.490\nWoman in red walks rocky mountain path; grey dog runs ahead.\n\ng402490\n00:06:42.490 --> 00:06:52.737\nGrey dog climbs a chained pod; woman in red lifts it beneath tall fronds.\n\ng412737\n00:06:52.737 --> 00:07:02.984\nDry vines climb a sunlit rocky slope. A wooden title reads: SPRING.\n\ng422984\n00:07:02.984 --> 00:07:13.231\nCredits roll over a grassy hillside in soft light.\n"
+  "costUsd": 0.009600736,
+  "updatedAt": "2026-12-01T21:10:44.380Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nA dark stalk with knobby growths stands dripping.\n\ng6990\n00:00:06.990 --> 00:00:15.490\nIcicles hang in icy blue light around the stalks.\n\ng22990\n00:00:22.990 --> 00:00:30.490\nSunlight strikes rocky peaks above a blue cloud-filled valley.\n\ng30490\n00:00:30.490 --> 00:00:42.206\nSunlight gilds a grassy ridge as clouds drift below; a lone figure walks the crest.\n\ng42206\n00:00:42.206 --> 00:00:51.490\nSmall scruffy dog trots carrying stick toward girl in red.\n\ng51490\n00:00:51.490 --> 00:01:02.990\nThe girl in red crouches, smiles, and lifts the stick the dog dropped.\n\ng71490\n00:01:11.490 --> 00:01:19.990\nGirl in red and small scruffy dog overlook cloud-filled valley.\n\ng79990\n00:01:19.990 --> 00:01:30.990\nDark fog fills a forest; a nest with eggs sits in bare branches.\n\ng90990\n00:01:30.990 --> 00:01:38.490\nFrost coats drooping dark flowers and leaves in blue night.\n\ng98490\n00:01:38.490 --> 00:01:47.490\nIn icy forest, girl in red holds staff, looking upward.\n\ng107490\n00:01:47.490 --> 00:01:55.990\nGirl in red frowns, gripping her staff in the dark forest.\n\ng115990\n00:01:55.990 --> 00:02:04.490\nThe small scruffy dog trots away through foggy, rocky forest.\n\ng124490\n00:02:04.490 --> 00:02:12.990\nSmall scruffy dog barks beside a carved stone monolith in fog.\n\ng132990\n00:02:12.990 --> 00:02:24.490\nGirl in red looks up, mouth open, holding twisted staff in dark forest.\n\ng144490\n00:02:24.490 --> 00:02:34.490\nGirl in red stands before huge carved stone, looking up as it glows.\n\ng154490\n00:02:34.490 --> 00:02:46.393\nGirl in red watches dark rocks. A pale shape hangs upside down in fog.\n\ng166393\n00:02:46.393 --> 00:02:55.990\nA dark shape clings to a bare trunk in blue fog.\n\ng175990\n00:02:55.990 --> 00:03:01.990\nHuge blue face forms in fog, eyes glowing.\n\ng181990\n00:03:01.990 --> 00:03:09.490\nThe huge blue face opens into ribbed wings in fog.\n\ng189490\n00:03:09.490 --> 00:03:20.490\nGirl in red closes her eyes, then bows her head over her staff.\n\ng200490\n00:03:20.490 --> 00:03:27.990\nThe huge segmented creature looms over bowing girl in red.\n\ng207990\n00:03:27.990 --> 00:03:36.490\nGirl lifts head, eyes wide, gazing up at glowing spine.\n\ng216490\n00:03:36.490 --> 00:03:48.275\nGirl in red holds her staff as blue light streams upward.\n\ng228275\n00:03:48.275 --> 00:03:58.490\nGirl plants glowing staff in cracked stone; huge creature looms behind in fog.\n\ng238490\n00:03:58.490 --> 00:04:06.990\nOrange light glows through fog; blue-white sparks burst above it.\n\ng246990\n00:04:06.990 --> 00:04:15.490\nGirl holds staff topped with glowing orange light in forest.\n\ng255490\n00:04:15.490 --> 00:04:23.990\nA small glowing blue shape darts across rocky ground in fog.\n\ng263990\n00:04:23.990 --> 00:04:32.990\nThe huge creature watches the blue glow fade; the dog stares forward.\n\ng272990\n00:04:32.990 --> 00:04:38.990\nSmall scruffy dog runs as blue glow passes.\n\ng278990\n00:04:38.990 --> 00:04:48.990\nDog runs along rocky path; glowing blue shape follows behind.\n\ng288990\n00:04:48.990 --> 00:04:58.490\nA huge dark claw descends through fog toward the girl and dog.\n\ng298490\n00:04:58.490 --> 00:05:08.990\nGirl hammers her staff into rocky ground as the huge claw descends.\n\ng308990\n00:05:08.990 --> 00:05:18.490\nThe girl holds her glowing staff upward, eyes widening then closing.\n\ng318490\n00:05:18.490 --> 00:05:29.681\nAlone on a rocky cliff, the girl holds her orange-glowing staff in the dark forest.\n\ng329681\n00:05:29.681 --> 00:05:38.490\nIn fog, the huge segmented creature lunges forward, pale lights glowing.\n\ng338490\n00:05:38.490 --> 00:05:45.990\nSunlight tops mountains above a vast sea of clouds.\n\ng345990\n00:05:45.990 --> 00:05:54.990\nDust bursts up. The girl walks with the dog, staff glowing.\n\ng354990\n00:05:54.990 --> 00:06:04.490\nTall smoke columns rise over the valley, puffing grey clouds beneath snowy peaks.\n\ng364490\n00:06:04.490 --> 00:06:11.990\nSun brightens through bare, wintry branches.\n\ng371990\n00:06:11.990 --> 00:06:21.990\nIcicles drip, then purple foxgloves open among brown leaves.\n\ng381990\n00:06:21.990 --> 00:06:33.701\nGirl with staff and small dog gaze across snow-capped mountains from a rocky perch.\n\ng393701\n00:06:33.701 --> 00:06:42.490\nGirl with staff and dog walk down rocky path toward green valley.\n\ng402490\n00:06:42.490 --> 00:06:52.737\nOn a rocky cliff, the girl holds her dog beneath hanging golden plants.\n\ng412737\n00:06:52.737 --> 00:07:02.984\nGolden plants cover a sunlit mountainside. A title reads: SPRING.\n\ng422984\n00:07:02.984 --> 00:07:13.231\nCredits roll over a grassy hillside in soft light.\n\ng453724\n00:07:33.724 --> 00:07:43.970\nCredits read: made with BLENDER over dark mountain peaks.\n"
 }

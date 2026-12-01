@@ -1,32 +1,32 @@
 {
   "videoId": "nasa-launch-windows",
   "mode": "learning",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 3.238,
-      "text": "NASA eClips logo appears.",
+      "text": "Text: NASA eClips™",
       "priority": "helpful"
     },
     {
       "id": "g34348",
       "start": 34.348,
       "end": 38.803,
-      "text": "A shuttle orbits Earth, with blue beams streaming away.",
+      "text": "A satellite orbits Earth, blue beams stream from it.",
       "priority": "helpful"
     },
     {
       "id": "g392210",
       "start": 392.21,
       "end": 404.096,
-      "text": "Disclaimer: opinions and conclusions are the author's, not NASA's or the National Institute of Aerospace's.",
+      "text": "Text: Any opinions, findings, and conclusions or recommendations expressed in this publication are those of the author(s)",
       "priority": "helpful"
     }
   ],
-  "costUsd": 0.000683412,
-  "updatedAt": "2026-12-01T20:09:38.638Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:03.238\nNASA eClips logo appears.\n\ng34348\n00:00:34.348 --> 00:00:38.803\nA shuttle orbits Earth, with blue beams streaming away.\n\ng392210\n00:06:32.210 --> 00:06:44.096\nDisclaimer: opinions and conclusions are the author's, not NASA's or the National Institute of Aerospace's.\n"
+  "costUsd": 0.0012579880000000002,
+  "updatedAt": "2026-12-01T21:11:31.689Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:03.238\nText: NASA eClips™\n\ng34348\n00:00:34.348 --> 00:00:38.803\nA satellite orbits Earth, blue beams stream from it.\n\ng392210\n00:06:32.210 --> 00:06:44.096\nText: Any opinions, findings, and conclusions or recommendations expressed in this publication are those of the author(s)\n"
 }

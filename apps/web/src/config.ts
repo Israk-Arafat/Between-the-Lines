@@ -1,18 +1,18 @@
 export const API_BASE: string =
   import.meta.env.VITE_API_URL ?? "https://between-the-lines-api.nhnihal100200.workers.dev";
 
-/** From docs/batch-results.md: the v3 full-film run against the deployed API. */
+/** From docs/batch-results.md: the v4 full-film run against the deployed API. */
 export const BATCH_RESULTS = {
   runtime: "12:14",
   gapPieces: 78,
-  cues: 57,
+  cues: 56,
   overBudget: 0,
   calls: 42,
   keyframes: 520,
-  framesSent: 266,
-  costUsd: 0.013,
-  costPerMinUsd: 0.00106,
-  cachedShare: 0.6,
+  framesSent: 265,
+  costUsd: 0.0137,
+  costPerMinUsd: 0.00112,
+  cachedShare: 0.68,
 } as const;
 
 /** Typical price of professional audio description, per finished minute. */

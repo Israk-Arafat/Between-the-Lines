@@ -1,109 +1,102 @@
 {
   "videoId": "caminandes-gran-dillama",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 11.404,
-      "text": "A dry plain with rocks and distant mountains. A llama enters from the left.",
+      "text": "A llama stands in dry grass among rocks, mountains behind. Text: Caminandes.",
       "priority": "essential"
     },
     {
       "id": "g11404",
       "start": 11.404,
       "end": 19.99,
-      "text": "The llama shakes its head, eyes widening and blinking.",
+      "text": "The llama shakes its head, eyes bulging and blinking.",
       "priority": "essential"
     },
     {
       "id": "g19990",
       "start": 19.99,
       "end": 27.99,
-      "text": "The llama walks to a wire fence and stops.",
+      "text": "The llama walks along a wire fence, looking ahead.",
       "priority": "essential"
     },
     {
       "id": "g27990",
       "start": 27.99,
       "end": 36.99,
-      "text": "The llama turns away. Cut to small berry bush in sand.",
+      "text": "A bush with blue berries stands alone in the desert.",
       "priority": "essential"
     },
     {
       "id": "g36990",
       "start": 36.99,
       "end": 46.49,
-      "text": "The llama frowns, eyes widening. It stands inside a fenced pen.",
+      "text": "The llama walks along the fence, away.",
       "priority": "essential"
     },
     {
       "id": "g46490",
       "start": 46.49,
       "end": 54.99,
-      "text": "The llama gets its head stuck in a fence post.",
+      "text": "The llama runs to the fence, face pressed through the wires.",
       "priority": "essential"
     },
     {
       "id": "g54990",
       "start": 54.99,
       "end": 66.348,
-      "text": "The llama pulls free, leaps over the fence, and lands rolling in the sand.",
+      "text": "The llama leaps over the fence post and rolls onto the ground.",
       "priority": "essential"
     },
     {
       "id": "g76990",
       "start": 76.99,
       "end": 86.49,
-      "text": "The llama rises, its neck stretching long and its eye bulging.",
+      "text": "The llama gets up and stretches its long neck upward.",
       "priority": "essential"
     },
     {
       "id": "g86490",
       "start": 86.49,
       "end": 96.49,
-      "text": "The llama stares through a blue electric fence, then Earth spins in space.",
+      "text": "Its face presses through wires, eyes bulging. Earth and the Moon appear.",
       "priority": "essential"
     },
     {
       "id": "g96490",
       "start": 96.49,
       "end": 106.362,
-      "text": "Night turns to day at the electric fence as dust bursts up.",
+      "text": "A trail of smoke rises into the starry night sky.",
       "priority": "essential"
     },
     {
       "id": "g106362",
       "start": 106.362,
       "end": 114.49,
-      "text": "The llama rises, chest glowing, then fire erupts behind it.",
+      "text": "The llama lands, eyes bulging, and recoils as the bush explodes.",
       "priority": "essential"
     },
     {
       "id": "g114490",
       "start": 114.49,
       "end": 124.943,
-      "text": "The llama twists upright beside the electric fence.",
-      "priority": "essential"
-    },
-    {
-      "id": "g124943",
-      "start": 124.943,
-      "end": 133.49,
-      "text": "Credits roll. The llama sits dazed in the desert plain.",
+      "text": "The llama sits by a fence in the desert.",
       "priority": "essential"
     },
     {
       "id": "g133490",
       "start": 133.49,
       "end": 139.67,
-      "text": "Empty desert. A rainbow arcs over distant hills.",
+      "text": "A rainbow arcs over the desert hills.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.002733824,
-  "updatedAt": "2026-12-01T19:50:36.274Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:11.404\nA dry plain with rocks and distant mountains. A llama enters from the left.\n\ng11404\n00:00:11.404 --> 00:00:19.990\nThe llama shakes its head, eyes widening and blinking.\n\ng19990\n00:00:19.990 --> 00:00:27.990\nThe llama walks to a wire fence and stops.\n\ng27990\n00:00:27.990 --> 00:00:36.990\nThe llama turns away. Cut to small berry bush in sand.\n\ng36990\n00:00:36.990 --> 00:00:46.490\nThe llama frowns, eyes widening. It stands inside a fenced pen.\n\ng46490\n00:00:46.490 --> 00:00:54.990\nThe llama gets its head stuck in a fence post.\n\ng54990\n00:00:54.990 --> 00:01:06.348\nThe llama pulls free, leaps over the fence, and lands rolling in the sand.\n\ng76990\n00:01:16.990 --> 00:01:26.490\nThe llama rises, its neck stretching long and its eye bulging.\n\ng86490\n00:01:26.490 --> 00:01:36.490\nThe llama stares through a blue electric fence, then Earth spins in space.\n\ng96490\n00:01:36.490 --> 00:01:46.362\nNight turns to day at the electric fence as dust bursts up.\n\ng106362\n00:01:46.362 --> 00:01:54.490\nThe llama rises, chest glowing, then fire erupts behind it.\n\ng114490\n00:01:54.490 --> 00:02:04.943\nThe llama twists upright beside the electric fence.\n\ng124943\n00:02:04.943 --> 00:02:13.490\nCredits roll. The llama sits dazed in the desert plain.\n\ng133490\n00:02:13.490 --> 00:02:19.670\nEmpty desert. A rainbow arcs over distant hills.\n"
+  "costUsd": 0.002930652,
+  "updatedAt": "2026-12-01T21:14:43.688Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:11.404\nA llama stands in dry grass among rocks, mountains behind. Text: Caminandes.\n\ng11404\n00:00:11.404 --> 00:00:19.990\nThe llama shakes its head, eyes bulging and blinking.\n\ng19990\n00:00:19.990 --> 00:00:27.990\nThe llama walks along a wire fence, looking ahead.\n\ng27990\n00:00:27.990 --> 00:00:36.990\nA bush with blue berries stands alone in the desert.\n\ng36990\n00:00:36.990 --> 00:00:46.490\nThe llama walks along the fence, away.\n\ng46490\n00:00:46.490 --> 00:00:54.990\nThe llama runs to the fence, face pressed through the wires.\n\ng54990\n00:00:54.990 --> 00:01:06.348\nThe llama leaps over the fence post and rolls onto the ground.\n\ng76990\n00:01:16.990 --> 00:01:26.490\nThe llama gets up and stretches its long neck upward.\n\ng86490\n00:01:26.490 --> 00:01:36.490\nIts face presses through wires, eyes bulging. Earth and the Moon appear.\n\ng96490\n00:01:36.490 --> 00:01:46.362\nA trail of smoke rises into the starry night sky.\n\ng106362\n00:01:46.362 --> 00:01:54.490\nThe llama lands, eyes bulging, and recoils as the bush explodes.\n\ng114490\n00:01:54.490 --> 00:02:04.943\nThe llama sits by a fence in the desert.\n\ng133490\n00:02:13.490 --> 00:02:19.670\nA rainbow arcs over the desert hills.\n"
 }

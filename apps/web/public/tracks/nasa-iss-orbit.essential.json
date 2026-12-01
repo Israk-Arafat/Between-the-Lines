@@ -1,25 +1,32 @@
 {
   "videoId": "nasa-iss-orbit",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g32448",
       "start": 32.448,
       "end": 40.358,
-      "text": "A NASA spacecraft fires a blue thrust above Earth.",
+      "text": "A NASA vehicle fires blue thrust toward Earth, boosting orbit.",
       "priority": "essential"
     },
     {
       "id": "g296395",
       "start": 296.395,
       "end": 298.065,
-      "text": "ISS orbits above Earth.",
+      "text": "Station orbits above Earth.",
+      "priority": "essential"
+    },
+    {
+      "id": "g326990",
+      "start": 326.99,
+      "end": 338.08,
+      "text": "Text: NASA's REAL WORLD MATHEMATICS.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.000348768,
-  "updatedAt": "2026-12-01T19:51:55.894Z",
-  "vtt": "WEBVTT\n\ng32448\n00:00:32.448 --> 00:00:40.358\nA NASA spacecraft fires a blue thrust above Earth.\n\ng296395\n00:04:56.395 --> 00:04:58.065\nISS orbits above Earth.\n"
+  "costUsd": 0.0007248080000000001,
+  "updatedAt": "2026-12-01T21:16:17.115Z",
+  "vtt": "WEBVTT\n\ng32448\n00:00:32.448 --> 00:00:40.358\nA NASA vehicle fires blue thrust toward Earth, boosting orbit.\n\ng296395\n00:04:56.395 --> 00:04:58.065\nStation orbits above Earth.\n\ng326990\n00:05:26.990 --> 00:05:38.080\nText: NASA's REAL WORLD MATHEMATICS.\n"
 }

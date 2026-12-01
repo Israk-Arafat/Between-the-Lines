@@ -1,25 +1,25 @@
 {
   "videoId": "nasa-launch-windows",
   "mode": "essential",
-  "pipelineVersion": "v3",
+  "pipelineVersion": "v4",
   "status": "complete",
   "cues": [
     {
       "id": "g34348",
       "start": 34.348,
       "end": 38.803,
-      "text": "Earth in space, beams link a shuttle to it.",
-      "priority": "essential"
+      "text": "Animation: Earth in space sends blue beams out.",
+      "priority": "helpful"
     },
     {
       "id": "g392210",
       "start": 392.21,
       "end": 404.096,
-      "text": "Disclaimer over Earth: opinions expressed are the author's, not NASA's or the National Institute of Aerospace.",
+      "text": "Text: Any opinions, findings, and conclusions or recommendations expressed in this publication are those of the author's and do not necessarily reflect the views.",
       "priority": "helpful"
     }
   ],
-  "costUsd": 0.000696536,
-  "updatedAt": "2026-12-01T19:51:08.150Z",
-  "vtt": "WEBVTT\n\ng34348\n00:00:34.348 --> 00:00:38.803\nEarth in space, beams link a shuttle to it.\n\ng392210\n00:06:32.210 --> 00:06:44.096\nDisclaimer over Earth: opinions expressed are the author's, not NASA's or the National Institute of Aerospace.\n"
+  "costUsd": 0.000776808,
+  "updatedAt": "2026-12-01T21:15:08.281Z",
+  "vtt": "WEBVTT\n\ng34348\n00:00:34.348 --> 00:00:38.803\nAnimation: Earth in space sends blue beams out.\n\ng392210\n00:06:32.210 --> 00:06:44.096\nText: Any opinions, findings, and conclusions or recommendations expressed in this publication are those of the author's and do not necessarily reflect the views.\n"
 }
