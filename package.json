@@ -12,6 +12,7 @@
     "typecheck": "pnpm -r --parallel typecheck",
     "test": "vitest run",
     "build": "pnpm -r build",
+    "extension:zip": "pnpm --filter @btl/extension zip",
     "spike": "pnpm --filter @btl/scripts spike"
   },
   "devDependencies": {

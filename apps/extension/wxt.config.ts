@@ -31,4 +31,8 @@ export default defineConfig({
   vite: () => ({
     plugins: [tailwindcss()],
   }),
+  // `pnpm extension:zip` → .output/between-the-lines-<version>-chrome.zip, for judges to load unpacked.
+  zip: {
+    artifactTemplate: "between-the-lines-{{version}}-{{browser}}.zip",
+  },
 });

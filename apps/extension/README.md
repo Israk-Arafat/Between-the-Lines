@@ -2,9 +2,25 @@
 
 WXT + React 19 + Tailwind v4, Manifest V3. Live audio description on YouTube.
 
+## Install (for judges)
+
+1. Download `between-the-lines-<version>-chrome.zip` (or build it: `pnpm install && pnpm extension:zip`,
+   which writes it to `apps/extension/.output/`) and unzip it into a folder.
+2. Open `chrome://extensions` in Chrome (or Edge: `edge://extensions`).
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).
+5. Pin _Between the Lines_ from the puzzle-piece menu, open a YouTube video with captions (try
+   [_Tears of Steel_](https://www.youtube.com/watch?v=R6MlUcmOul8)) and click the toolbar icon to open
+   the side panel. YouTube tabs that were already open before installing need a reload.
+
+Descriptions are spoken in Chrome's built-in voice by default; switch to **My screen reader** in the
+panel to have NVDA, JAWS or VoiceOver read them instead. **Alt+Shift+D** turns descriptions on or off
+and **Alt+Shift+L** repeats the last one (change them at `chrome://extensions/shortcuts`).
+
 ```sh
 pnpm --filter @btl/extension dev      # WXT dev runner (opens Chrome with the extension)
 pnpm --filter @btl/extension build    # .output/chrome-mv3, load it unpacked in chrome://extensions
+pnpm extension:zip                    # production build zipped: .output/between-the-lines-<version>-chrome.zip
 WXT_BTL_DEBUG=true pnpm --filter @btl/extension build   # production build with the debug overlay
 ```
 
@@ -172,6 +188,7 @@ interface DescriptionState {
     | "error";
   cache: "unknown" | "none" | "partial" | "complete";
   spentUsd: number; // live describe spend in this tab since page load (all videos)
+  videoSpentUsd: number; // live describe spend for this video
   calls: number; // describe calls for this video
   lastLatencyMs?: number;
   lastError?: ApiError; // { code: "budget_exhausted" | "install_quota" | "rate_limited" | "invalid_request" | "upstream" | "network" | "unknown", serverCode?, httpStatus?, message, retryAt? }
@@ -378,3 +395,86 @@ interior with glowing portals." (estimated 4.4 s) took 6.7 s and **overran by 0.
 1.41 and skipped two cues that fit. Key presses from Playwright (CDP) and other synthetic input do not
 reach extension commands, so the shortcuts were checked as registered with `commands.getAll()` and
 the handler was driven through `btlCommand`.
+
+## Side panel (T10)
+
+Opened from the toolbar icon (`sidePanel.setPanelBehavior({ openPanelOnActionClick: true })`); it follows
+the active tab of its window.
+
+| Piece          | Where                                        | What it does                                                                                                                                       |
+| -------------- | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| View helpers   | `lib/panel/view.ts`                          | Pure: status badge from caption/description state, cue list (descriptions + dialogue + pending gaps) with narration outcomes, cost, talk-over, VTT |
+| Store          | `lib/panel/store.ts`                         | Zustand (vanilla) store: per-tab state, optimistic settings, announcements; side effects behind a `PanelApi`                                       |
+| Wiring         | `entrypoints/sidepanel/connect.ts`           | Tab tracking, state pushes, polls (playback 400 ms, frame/API status 3 s, `/v1/budget` 30 s), storage watches, voices, `commands.getAll()`         |
+| UI             | `entrypoints/sidepanel/components/`          | React 19 + Tailwind v4 with shadcn-style primitives in `components/ui/` (cva + `cn`), the web demo's slate/amber palette                           |
+| Content script | `entrypoints/youtube.content/index.ts`, etc. | Answers `getPlayback`, `seekTo` and `getFrameStatus` for the panel                                                                                 |
+
+What it shows:
+
+- **Header:** video title, the on/off switch (same setting as Alt+Shift+D) and a status badge: _Loading
+  captions_, _Checking shared track_, _Describing_, _Cached track_, _No captions found_, _Rate limited_,
+  _Daily limit reached_, _Budget exhausted_, _Error_, _Off_, _Reload the page_ (tab open before install)
+  or _No video_, with a sentence of detail.
+- **Cues:** descriptions interleaved with dialogue (dialogue can be hidden), each description marked
+  _Speaking now_, _Spoken_, _Skipped: arrived late_ / _overlapped_ / _playback too fast_, _Interrupted_ or
+  _Upcoming_ and _cached_ when it came from the shared track; gaps being described show _Writing a
+  description…_. The cue playing now is highlighted and kept in view; choosing a cue seeks the video.
+- **Narration:** spoken and skipped counts and talk-over (`counts.talkOver / counts.measured`).
+- **Cost:** this video's spend (`videoSpentUsd`, or the sum of `describeResult.costUsd` if larger),
+  Ember calls, cached vs live cues, last call cost and median lead time; "Loaded from the shared cache:
+  $0" for a complete cached track. Below it the project-wide `/v1/budget` (fetched by the background):
+  spent of $10 with the API's hard cap marked, cost per minute, minutes described and total calls.
+- **Settings:** built-in voice or my screen reader, voice (`getVoices`), rate 1.0–1.4, ducking and its
+  level, description style (essential / cinematic / learning; a change restarts the video's session),
+  the real shortcuts from `chrome.commands.getAll()` (or "Not set") and a button that opens
+  `chrome://extensions/shortcuts`.
+- **Export:** downloads the current description cues as `<videoId>.<mode>.descriptions.vtt` (core
+  `toWebVtt`).
+- **Screenshot permission:** only when canvas capture failed _and_ `captureVisibleTab` was refused, an
+  "Allow screenshot capture" button requests the optional `<all_urls>` host permission.
+
+Accessibility: landmarks (`header`, `main`), one `h1` and an `h2` per card, every control labelled
+(native radios, selects and range inputs; switches are `role="switch"` buttons with `<label for>`), a
+visible amber focus ring, `motion-safe` animations and auto-scroll that respects reduced motion and never
+moves focus. The cue list is one tab stop (roving tabindex on the current cue; arrows, Page Up/Down,
+Home and End move inside it), so keyboard users reach the settings in a few presses. A polite
+`role="status"` region announces status changes and action results (download, permission, failed seek),
+not individual cues: in screen-reader mode cues are read from the page's own live region.
+
+Additions to the messaging API:
+
+```ts
+const playback = await sendMessage("getPlayback", undefined, tabId); // { videoId, time, duration, paused, playbackRate, ad } | null
+await sendMessage("seekTo", { time: 42 }, tabId); // false if there is no video (or an ad is showing)
+const frame = await sendMessage("getFrameStatus", undefined, tabId); // { source: "canvas" | "capture", captureError }
+const budget = await sendMessage("getBudget", undefined); // { ok: true, budget: BudgetStatus } | { ok: false, error: ApiError }
+```
+
+`sidepanel.html?tabId=<id>` pins the panel to one tab instead of the active one, for a detached panel
+window or automated checks.
+
+### Verification (Dec 1, 2026)
+
+Unit and component tests: `lib/panel` logic, plus Testing Library tests of the panel (status, cue states,
+seeking, roving focus, settings, export, announcements, permission button) and axe-core on three panel
+states (playing, no video, capture blocked) in happy-dom.
+
+Live: debug build in headed Playwright Chromium 158 (as T9a/T9b), _Tears of Steel_ (`R6MlUcmOul8`), the
+panel page opened at 400 px in a popup window pinned to the YouTube tab with `?tabId=` (Playwright can't
+click the toolbar icon). Played 0:00–0:45, then seeked ahead of an uncached gap (2:18) for one live call.
+
+| Check                     | Result                                                                                                                       |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Status                    | _Describing_ (shared track `partial`), detail "Using the shared track and describing the gaps it is missing…"                |
+| Live cues                 | 14 descriptions (13 cached, 1 live) interleaved with 76 dialogue lines; highlight moved through 18 cues; _Speaking now_ live |
+| Narration states          | _Spoken_, _Skipped: arrived late_, _Speaking now_ matched the narration log; talk-over 0/3                                   |
+| Cost meter                | $0 until the live call, then **$0.00019** and 1 Ember call (state `videoSpentUsd` 0.000189); project budget "$0.033 of $10"  |
+| Seek                      | Enter on the 0:11 cue moved the video to 11.5 s                                                                              |
+| Keyboard                  | Tab: switch → dialogue toggle → current cue → output → voice → rate → ducking → level → style, all with a visible ring       |
+| Screen-reader output      | Saved to `local:narration`, reached the tab; the next cue was written to `#btl-live-region` instead of spoken by TTS         |
+| On/off switch             | Narration `enabled` false and badge _Off_, then back on                                                                      |
+| Export                    | `R6MlUcmOul8.essential.descriptions.vtt`, 14 cues                                                                            |
+| axe (Chromium)            | 0 violations for WCAG 2.2 AA + best practice, colour contrast included                                                       |
+| Shortcuts                 | Alt+Shift+D and Alt+Shift+L read from `commands.getAll()`                                                                    |
+| Forced screenshot capture | With no `activeTab`, the "Allow screenshot capture" button appeared; it is absent while canvas capture works                 |
+| Spend                     | **$0.000189** in total (ledger $0.032548 → $0.032737)                                                                        |
