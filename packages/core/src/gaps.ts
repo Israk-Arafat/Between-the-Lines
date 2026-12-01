@@ -167,7 +167,9 @@ export function parseTimestamp(value: string): number {
   const match = TIMESTAMP.exec(value.trim());
   if (!match) throw new SyntaxError(`Invalid timestamp: ${value}`);
   const [, h = "0", m = "0", s = "0", ms = "0"] = match;
-  return Number(h) * 3600 + Number(m) * 60 + Number(s) + Number(ms.padEnd(3, "0")) / 1000;
+  const totalMs =
+    Number(h) * 3_600_000 + Number(m) * 60_000 + Number(s) * 1000 + Number(ms.padEnd(3, "0"));
+  return totalMs / 1000;
 }
 
 /**
