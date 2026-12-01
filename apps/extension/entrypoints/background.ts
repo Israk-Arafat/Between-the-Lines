@@ -1,7 +1,8 @@
 import { createApiClient } from "@/lib/describe/api";
 import { encodeKeyframe } from "@/lib/describe/frames";
-import { type CaptureOutcome, onMessage } from "@/lib/messaging";
-import { apiBaseUrlItem, installIdItem } from "@/lib/settings";
+import { type CaptureOutcome, onMessage, sendMessage } from "@/lib/messaging";
+import type { SpeechEvent } from "@/lib/narrate/narrator";
+import { apiBaseUrlItem, installIdItem, updateNarrationSettings } from "@/lib/settings";
 
 /** Chrome allows about 2 `captureVisibleTab` calls a second. */
 const CAPTURE_INTERVAL_MS = 500;
@@ -17,6 +18,82 @@ export default defineBackground(() => {
   onMessage("describe", ({ data }) => api.describe(data));
   onMessage("fetchTrack", ({ data }) => api.track(data.videoId, data.mode));
   onMessage("getApiStatus", () => api.blocked);
+
+  // Narration speech: one utterance at a time for the whole browser; events go back to the tab.
+  let currentUtterance: string | null = null;
+  const voiceNames = async () => new Set((await browser.tts.getVoices()).map((v) => v.voiceName));
+  onMessage("getVoices", async () =>
+    (await browser.tts.getVoices())
+      .filter((v) => v.voiceName)
+      .map((v) => ({ voiceName: v.voiceName ?? "", lang: v.lang, remote: v.remote })),
+  );
+  onMessage("speak", async ({ data, sender }) => {
+    const tabId = sender.tab?.id;
+    if (tabId === undefined || !browser.tts) return false;
+    const { id, text, rate } = data;
+    const voiceName =
+      data.voiceName && (await voiceNames()).has(data.voiceName) ? data.voiceName : undefined;
+    currentUtterance = id;
+    let startedAt: number | null = null;
+    const forward = (event: SpeechEvent & { id: string }) =>
+      sendMessage("speechEvent", event, tabId).catch(() => {});
+    browser.tts.speak(text, {
+      rate,
+      voiceName,
+      lang: voiceName ? undefined : "en-US",
+      enqueue: false,
+      onEvent: (event) => {
+        switch (event.type) {
+          case "start":
+            startedAt = Date.now();
+            forward({ id, type: "start" });
+            break;
+          case "end":
+            forward({
+              id,
+              type: "end",
+              durationMs: startedAt === null ? undefined : Date.now() - startedAt,
+            });
+            break;
+          case "interrupted":
+          case "cancelled":
+            forward({ id, type: "interrupted" });
+            break;
+          case "error":
+            forward({ id, type: "error", error: event.errorMessage ?? "speech error" });
+            break;
+        }
+        if (["end", "interrupted", "cancelled", "error"].includes(event.type)) {
+          if (currentUtterance === id) currentUtterance = null;
+        }
+      },
+    });
+    return true;
+  });
+  onMessage("stopSpeaking", ({ data }) => {
+    if (currentUtterance !== data.id) return;
+    currentUtterance = null;
+    browser.tts.stop();
+  });
+
+  // Alt+Shift+D / Alt+Shift+R. The tab's narrator announces the change; elsewhere we do.
+  browser.commands.onCommand.addListener(async (command, tab) => {
+    const tabId =
+      tab?.id ?? (await browser.tabs.query({ active: true, currentWindow: true }))[0]?.id;
+    if (command === "toggle-descriptions") {
+      const { enabled } = await updateNarrationSettings((s) => ({ enabled: !s.enabled }));
+      const told =
+        tabId !== undefined &&
+        (await sendMessage("narrationCommand", { command: "toggle", enabled }, tabId).then(
+          () => true,
+          () => false,
+        ));
+      if (!told)
+        browser.tts.speak(`Audio descriptions ${enabled ? "on" : "off"}`, { enqueue: false });
+    } else if (command === "repeat-description" && tabId !== undefined) {
+      await sendMessage("narrationCommand", { command: "repeat" }, tabId).catch(() => {});
+    }
+  });
 
   let lastCapture = 0;
   let captureQueue: Promise<unknown> = Promise.resolve();

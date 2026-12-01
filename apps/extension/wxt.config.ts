@@ -16,6 +16,16 @@ export default defineConfig({
       "http://localhost:8787/*",
       "http://127.0.0.1:8787/*",
     ],
+    commands: {
+      "toggle-descriptions": {
+        suggested_key: { default: "Alt+Shift+D" },
+        description: "Turn audio descriptions on or off",
+      },
+      "repeat-description": {
+        suggested_key: { default: "Alt+Shift+R" },
+        description: "Repeat the last audio description",
+      },
+    },
   },
   vite: () => ({
     plugins: [tailwindcss()],
