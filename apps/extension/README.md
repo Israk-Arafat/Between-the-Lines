@@ -560,6 +560,29 @@ the video was held (pause → play).
   looped, film $0.0026, lecture $0.0009); **$0.0106** for all T11 runs and probes (ledger $0.032737 →
   $0.043297).
 
-Known limits: pause texts are not cached, so later viewers of a complete cached track get no pauses; and
-tightening the `pause` rule in core's prompt (e.g. "only for what a viewer needs to follow the
-content") would need a `PROMPT_VERSION` bump, which invalidates the shared tracks, and an API deploy.
+### Stricter pause rule (prompt v3, T11b)
+
+Prompt `v3` allows a pause only for new information needed to follow the content (a slide, diagram,
+chart, code, on-screen text, a key step) that no gap can say in time and that hasn't been said, and
+rules out routine shots, reaction shots, B-roll, intros, logos, mascots and end cards; a zero-word
+gap is named as a pause check. Essential mode also needs a cut-sized cut (score ≥ 1) and looks 10 s
+ahead for a gap. Same harness, same spans, the v3 API (no cached tracks, so the regular calls ran too):
+
+| Video                                     | Checks: T11 → v3 | Ember said yes | Pauses: T11 → v3 | Unneeded pauses: T11 → v3 |
+| ----------------------------------------- | ---------------- | -------------- | ---------------- | ------------------------- |
+| 3Blue1Brown lecture, essential, 0:03–3:03 | 5 → 5            | 3 → **0**      | 3 → **0**        | 1–2 → 0                   |
+| _Tears of Steel_, essential, 0:01–4:01    | 3 → 4            | 2 → **0**      | 2 → **0**        | 2 (arguable) → 0          |
+| Fireship, learning, 0:00–2:29 (all of it) | 12 → 14          | 10 → **5**     | 10 → **5**       | 2 → 0                     |
+
+- **Lecture:** the five checks (1:10, 2:07, 2:17, 2:38, 2:59, around T11's intro animation, network
+  diagram and title card pauses) all got no; the 784-input diagram had just been described in a gap
+  ("784-input, 0-9-output diagram.").
+- **Film:** checks at 0:25, 3:10, 3:22 and 3:55 all got no; 14 cues were spoken in gaps, so the film
+  no longer stops at all. The local guards didn't change its checks (their next 2 s gap is 16–28 s away).
+- **Fireship:** it still pauses for what a learner needs: a survey chart, `let hello = "hi mom";` with
+  "IMMUTABLE BY DEFAULT", `let my_dog = Pug::new();`, "NULL POINTERS, DANGLING POINTERS, RACE
+  CONDITIONS" and the `println!` in `main`. No mascot or end card. Held 7.9–12.7 s.
+- Overall Ember said yes to **5 of 23** checks (T11: 15 of 20).
+- **Spend:** $0.0096 for the three runs (lecture $0.0018, film $0.0046, Fireship $0.0032).
+
+Known limit: pause texts are not cached, so later viewers of a complete cached track get no pauses.
