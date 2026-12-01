@@ -1,3 +1,4 @@
+import { GAP_PADDING_SECONDS } from "@btl/core";
 import type { ContentScriptContext } from "wxt/utils/content-script-context";
 import type { DescriptionCue, DescriptionState } from "@/lib/describe/session";
 import { onMessage, sendMessage } from "@/lib/messaging";
@@ -178,6 +179,7 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
         ? { gapId: speaking.cue.gapId, text: speaking.cue.text, repeat: speaking.repeat }
         : null,
       ducked: !!ducker?.ducked,
+      speechFactor: narrator.speechFactor,
       lastCue: last ? { gapId: last.gapId, text: last.text } : null,
       counts: summarize(narrator.log),
       log: [...narrator.log],
@@ -210,11 +212,13 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
     if (v.paused || v.seeking) return;
     const playbackRate = v.playbackRate || 1;
     const time = v.currentTime;
+    if (narrator.enforceGapEnd(time)) log(`cut at dialogue ${time.toFixed(2)}s`);
     for (const decision of planner.tick({
       time,
       playbackRate,
       rate: settings.rate,
       busy: narrator.speaking !== null,
+      speechFactor: settings.output === "tts" ? narrator.speechFactor : 1,
     })) {
       const { cue } = decision;
       if (decision.action === "speak") {
@@ -225,10 +229,13 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
         narrator.skip(cue, decision.action);
       }
     }
-    const next = planner.nextStartIn(time);
+    const speaking = narrator.speaking;
+    const deadline =
+      speaking && !speaking.repeat ? speaking.cue.end + GAP_PADDING_SECONDS - time : null;
+    const next = Math.min(planner.nextStartIn(time) ?? Infinity, deadline ?? Infinity);
     clearTimeout(preciseTimer);
-    if (next !== null && next / playbackRate < PRECISE_WINDOW_S) {
-      preciseTimer = setTimeout(tick, (next / playbackRate) * 1000 + 5);
+    if (next / playbackRate < PRECISE_WINDOW_S) {
+      preciseTimer = setTimeout(tick, (Math.max(0, next) / playbackRate) * 1000 + 5);
     }
   }
 
@@ -352,7 +359,7 @@ function createNarrateDebug() {
       const c = state.counts;
       box.textContent = [
         `BTL narrate · ${state.enabled ? "on" : "off"} · ${state.output}${state.ducked ? " · ducked" : ""}`,
-        `spoken ${c.spoken} · late ${c.skippedLate} · overlap ${c.skippedOverlap} · rate ${c.skippedRate} · interrupted ${c.interrupted} · talk-over ${c.talkOver}/${c.measured}`,
+        `spoken ${c.spoken} · late ${c.skippedLate} · overlap ${c.skippedOverlap} · rate ${c.skippedRate} · interrupted ${c.interrupted} (cut ${c.cutAtDialogue}) · talk-over ${c.talkOver}/${c.measured} · ×${state.speechFactor}`,
         state.speaking ? `▶ ${state.speaking.text}` : "",
         ...state.log
           .slice(-3)

@@ -53,6 +53,12 @@ describe("fitsRemaining", () => {
     expect(fitsRemaining(c, 10, { rate: 1, playbackRate: 1.25 })).toBe(false); // 3.36 s left
     expect(fitsRemaining(c, 10, { rate: 1.4, playbackRate: 1.25 })).toBe(true); // 2.86 s
   });
+
+  it("stretches the estimate by the voice calibration", () => {
+    const c = cue(10, 14, 8); // 3.2 s at 2.5 words/s
+    expect(fitsRemaining(c, 10, { rate: 1, playbackRate: 1 })).toBe(true);
+    expect(fitsRemaining(c, 10, { rate: 1, playbackRate: 1, speechFactor: 1.4 })).toBe(false);
+  });
 });
 
 describe("NarrationPlanner", () => {

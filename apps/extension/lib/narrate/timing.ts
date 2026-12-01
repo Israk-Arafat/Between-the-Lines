@@ -18,6 +18,8 @@ export interface PlaybackInput {
   rate: number;
   /** Something is being spoken right now. */
   busy: boolean;
+  /** Measured ÷ estimated speech time for this voice (≥ 1); see `Narrator.speechFactor`. */
+  speechFactor?: number;
 }
 
 export type SkipOutcome = "skipped-late" | "skipped-overlap" | "skipped-rate";
@@ -45,9 +47,14 @@ export function availableSeconds(cue: NarrationCue, time: number, playbackRate: 
 export function fitsRemaining(
   cue: NarrationCue,
   time: number,
-  { rate, playbackRate }: Pick<PlaybackInput, "rate" | "playbackRate">,
+  {
+    rate,
+    playbackRate,
+    speechFactor = 1,
+  }: Pick<PlaybackInput, "rate" | "playbackRate" | "speechFactor">,
 ): boolean {
-  return speechSeconds(cue.text, rate) <= availableSeconds(cue, time, playbackRate) + 1e-6;
+  const seconds = speechSeconds(cue.text, rate) * speechFactor;
+  return seconds <= availableSeconds(cue, time, playbackRate) + 1e-6;
 }
 
 /**

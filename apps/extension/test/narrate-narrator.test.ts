@@ -198,6 +198,46 @@ describe("Narrator", () => {
     expect(narrator.log[0]).toMatchObject({ outcome: "interrupted", reason: "timeout" });
   });
 
+  it("cuts in-gap TTS when dialogue resumes, but not a repeat", () => {
+    const { media, playback, spoken, narrator } = setup();
+    playback.time = 10;
+    narrator.speak(cue(10, 11.5));
+    expect(narrator.enforceGapEnd(11.6)).toBe(false); // inside the 0.2 s padding
+    expect(narrator.enforceGapEnd(11.71)).toBe(true);
+    expect(media.volume).toBe(0.6);
+    spoken[0]?.emit({ type: "end" });
+    expect(narrator.log).toHaveLength(1);
+    expect(narrator.log[0]).toMatchObject({ outcome: "interrupted", reason: "dialogue" });
+    expect(summarize(narrator.log)).toMatchObject({ interrupted: 1, cutAtDialogue: 1 });
+
+    narrator.repeat();
+    expect(narrator.enforceGapEnd(30)).toBe(false);
+    expect(narrator.speaking?.repeat).toBe(true);
+  });
+
+  it("calibrates the voice: up quickly after slow speech, down slowly, never below 1", () => {
+    const { spoken, narrator } = setup();
+    expect(narrator.speechFactor).toBe(1);
+    narrator.speak(cue(10, 20)); // 5 words: 2 s estimated
+    vi.advanceTimersByTime(3000);
+    spoken[0]?.emit({ type: "end" });
+    expect(narrator.speechFactor).toBe(1.25); // ratio 1.5
+    expect(narrator.log[0]?.speechFactor).toBe(1);
+
+    narrator.speak(cue(30, 40));
+    vi.advanceTimersByTime(2000);
+    spoken[1]?.emit({ type: "end" });
+    expect(narrator.speechFactor).toBeCloseTo(1.2125, 2); // ratio 1
+    expect(narrator.log[1]?.speechFactor).toBe(1.25);
+
+    for (let i = 0; i < 30; i++) {
+      narrator.speak(cue(50 + i * 10, 59 + i * 10));
+      vi.advanceTimersByTime(1000);
+      spoken.at(-1)?.emit({ type: "end" });
+    }
+    expect(narrator.speechFactor).toBe(1);
+  });
+
   it("logs TTS errors as interrupted", () => {
     const { spoken, narrator } = setup();
     narrator.speak(cue(10, 14));

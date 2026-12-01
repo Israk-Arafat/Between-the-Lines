@@ -1,4 +1,4 @@
-import { GAP_PADDING_SECONDS } from "@btl/core";
+import { countWords, GAP_PADDING_SECONDS } from "@btl/core";
 import type { Ducker } from "./ducker.ts";
 import { availableSeconds, type NarrationCue, type SkipOutcome, speechSeconds } from "./timing.ts";
 
@@ -13,7 +13,9 @@ export type InterruptReason =
   | "replaced"
   | "output-change"
   | "timeout"
-  | "error";
+  | "error"
+  /** Dialogue resumed while TTS was still speaking: cut rather than talk over it. */
+  | "dialogue";
 
 /** One narrated, skipped or interrupted cue. Times are media seconds unless noted. */
 export interface NarrationLogEntry {
@@ -36,6 +38,8 @@ export interface NarrationLogEntry {
   rate: number;
   /** Words ÷ (2.5 × rate), wall seconds. */
   estimatedSeconds: number;
+  /** The voice calibration in effect (`Narrator.speechFactor`). */
+  speechFactor: number;
   /** Wall seconds from the speech start until dialogue resumes. */
   availableSeconds?: number;
   /** Measured speech time (TTS start → end or interruption), wall seconds. */
@@ -55,6 +59,8 @@ export interface NarrationCounts {
   skippedOverlap: number;
   skippedRate: number;
   interrupted: number;
+  /** Of `interrupted`: TTS cut when dialogue resumed. */
+  cutAtDialogue: number;
   repeats: number;
   /** In-gap TTS cues with a measured end. */
   measured: number;
@@ -68,6 +74,8 @@ export interface NarrationState {
   output: NarrationOutput;
   speaking: { gapId: string; text: string; repeat: boolean } | null;
   ducked: boolean;
+  /** TTS voice calibration (measured ÷ estimated speech time) used for fit checks. */
+  speechFactor: number;
   lastCue: { gapId: string; text: string } | null;
   counts: NarrationCounts;
   /** This video's entries, oldest first (at most `LOG_LIMIT`). */
@@ -107,6 +115,11 @@ export interface NarratorDeps {
 export const LOG_LIMIT = 1000;
 /** Speech that hasn't ended this long after its estimate is given up on (volume restored). */
 export const WATCHDOG_EXTRA_MS = 4000;
+/** Calibration bounds: never assume a voice is faster than 2.5 words/s × rate, or 2× slower. */
+export const MIN_SPEECH_FACTOR = 1;
+export const MAX_SPEECH_FACTOR = 2;
+/** Shorter cues are too dominated by start-up latency to calibrate from. */
+const CALIBRATION_MIN_WORDS = 4;
 const MIN_HOLD_MS = 1500;
 
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
@@ -115,6 +128,8 @@ interface Current {
   cue: NarrationCue;
   entry: NarrationLogEntry;
   token: number;
+  /** When the port was asked to speak (wall ms): calibration includes start-up latency. */
+  requestedAt: number;
   startedAt: number;
   ducker: Ducker | null;
   watchdog: ReturnType<typeof setTimeout>;
@@ -125,12 +140,16 @@ interface Current {
  * planner's; this owns the utterance lifecycle: a new utterance or `interrupt()` cancels the
  * current one, late events from a cancelled utterance are ignored, and a watchdog ends speech
  * whose end event never arrives.
+ *
+ * It also calibrates the voice: `speechFactor` is measured ÷ estimated speech time, rising quickly
+ * after a slow utterance and falling slowly, so the planner's fit checks match the real voice.
  */
 export class Narrator {
   readonly log: NarrationLogEntry[] = [];
   private current: Current | null = null;
   private token = 0;
   private last: NarrationCue | null = null;
+  private factor = MIN_SPEECH_FACTOR;
   private readonly now: () => number;
 
   constructor(private readonly deps: NarratorDeps) {
@@ -145,11 +164,16 @@ export class Narrator {
     return this.last;
   }
 
+  /** Measured ÷ estimated speech time of the TTS voice so far, in [1, 2]. */
+  get speechFactor(): number {
+    return this.factor;
+  }
+
   speak(cue: NarrationCue, { repeat = false } = {}): void {
     this.interrupt("replaced");
     const { time, playbackRate } = this.deps.playback();
     const { rate, output } = this.deps.settings();
-    const estimate = speechSeconds(cue.text, rate);
+    const estimate = speechSeconds(cue.text, rate) * (output === "tts" ? this.factor : 1);
     const entry: NarrationLogEntry = {
       ...this.base(cue, "spoken", time, playbackRate, rate, output),
       ...(repeat
@@ -165,7 +189,15 @@ export class Narrator {
       this.deps.port().cancel();
       this.finish("interrupted", { reason: "timeout" });
     }, holdMs + WATCHDOG_EXTRA_MS);
-    this.current = { cue, entry, token, startedAt: this.now(), ducker, watchdog };
+    this.current = {
+      cue,
+      entry,
+      token,
+      requestedAt: this.now(),
+      startedAt: this.now(),
+      ducker,
+      watchdog,
+    };
     this.last = cue;
     this.deps.onChange?.();
 
@@ -201,6 +233,18 @@ export class Narrator {
     if (!this.current) return;
     this.deps.port().cancel();
     this.finish("interrupted", { reason });
+  }
+
+  /**
+   * Cuts in-gap TTS speech still running when dialogue resumes (the gap's end plus its padding).
+   * Call on every tick; returns true if it cut.
+   */
+  enforceGapEnd(time: number): boolean {
+    const entry = this.current?.entry;
+    if (!entry || entry.repeat || entry.output !== "tts") return false;
+    if (time < entry.gapEnd + GAP_PADDING_SECONDS) return false;
+    this.interrupt("dialogue");
+    return true;
   }
 
   skip(cue: NarrationCue, outcome: SkipOutcome): void {
@@ -251,8 +295,23 @@ export class Narrator {
     }
     if (detail.reason) entry.reason = detail.reason;
     if (detail.error) entry.error = detail.error;
+    this.calibrate(entry, (this.now() - current.requestedAt) / 1000, outcome);
     this.push(entry);
     this.deps.onChange?.();
+  }
+
+  private calibrate(entry: NarrationLogEntry, elapsed: number, outcome: NarrationOutcome): void {
+    if (entry.output !== "tts" || entry.repeat) return;
+    const cut = entry.reason === "dialogue";
+    if (outcome !== "spoken" && !cut) return;
+    if (entry.estimatedSeconds <= 0) return;
+    if (countWords(entry.text) < CALIBRATION_MIN_WORDS) return;
+    const ratio = elapsed / entry.estimatedSeconds;
+    // A cut utterance only tells us the voice is at least this slow.
+    if (cut && ratio <= this.factor) return;
+    const next =
+      ratio > this.factor ? (this.factor + ratio) / 2 : this.factor * 0.85 + ratio * 0.15;
+    this.factor = Math.min(MAX_SPEECH_FACTOR, Math.max(MIN_SPEECH_FACTOR, round3(next)));
   }
 
   private base(
@@ -278,6 +337,7 @@ export class Narrator {
       playbackRate,
       rate,
       estimatedSeconds: round3(speechSeconds(cue.text, rate)),
+      speechFactor: this.factor,
     };
   }
 
@@ -294,6 +354,7 @@ export function summarize(log: readonly NarrationLogEntry[]): NarrationCounts {
     skippedOverlap: 0,
     skippedRate: 0,
     interrupted: 0,
+    cutAtDialogue: 0,
     repeats: 0,
     measured: 0,
     talkOver: 0,
@@ -307,7 +368,10 @@ export function summarize(log: readonly NarrationLogEntry[]): NarrationCounts {
     else if (e.outcome === "skipped-late") counts.skippedLate++;
     else if (e.outcome === "skipped-overlap") counts.skippedOverlap++;
     else if (e.outcome === "skipped-rate") counts.skippedRate++;
-    else counts.interrupted++;
+    else {
+      counts.interrupted++;
+      if (e.reason === "dialogue") counts.cutAtDialogue++;
+    }
     if (e.talkOver !== undefined) {
       counts.measured++;
       if (e.talkOver) counts.talkOver++;
