@@ -6,8 +6,10 @@ export default defineConfig({
   manifest: {
     name: "Between the Lines",
     description: "Audio description that fits between the lines of dialogue.",
-    permissions: ["sidePanel", "storage", "tts"],
-    // YouTube for the captureVisibleTab frame fallback; the API (deployed and local) for describe.
+    // activeTab (granted by clicking the toolbar icon) or the optional <all_urls> lets the
+    // captureVisibleTab frame fallback run; YouTube and the API hosts are always needed.
+    permissions: ["sidePanel", "storage", "tts", "activeTab"],
+    optional_host_permissions: ["<all_urls>"],
     host_permissions: [
       "*://www.youtube.com/*",
       "https://between-the-lines-api.nhnihal100200.workers.dev/*",

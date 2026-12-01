@@ -1,3 +1,4 @@
+import type { Gap } from "@btl/core";
 import type { DescriptionState } from "@/lib/describe/session";
 import type { DescribeResultEvent } from "@/lib/messaging";
 
@@ -23,6 +24,7 @@ export function createDescribeDebug() {
     whiteSpace: "pre-wrap",
   });
   const results: Array<DescribeResultEvent & { at: number }> = [];
+  const sentGaps = new Map<string, Gap>();
   let last: DescriptionState | null = null;
   let frameSource = "canvas";
   let keyframes = 0;
@@ -48,18 +50,31 @@ export function createDescribeDebug() {
     ]
       .filter(Boolean)
       .join("\n");
-    box.dataset.btlState = JSON.stringify({ ...state, results, frameSource, keyframes });
+    box.dataset.btlState = JSON.stringify({
+      ...state,
+      results,
+      sentGaps: [...sentGaps.values()],
+      frameSource,
+      keyframes,
+    });
   };
 
   return {
     render(state: DescriptionState | null) {
-      if (state?.videoId !== last?.videoId) results.length = 0;
+      if (state?.videoId !== last?.videoId) {
+        results.length = 0;
+        sentGaps.clear();
+      }
       last = state && structuredClone(state);
       render();
     },
     result(result: DescribeResultEvent) {
       results.push({ ...result, at: Date.now() });
       render();
+    },
+    /** Gaps sent for describing, with their word budgets. */
+    sent(gaps: readonly Gap[]) {
+      for (const g of gaps) sentGaps.set(g.id, g);
     },
     frames(source: string, count: number) {
       if (source === frameSource && count === keyframes) return;

@@ -113,7 +113,8 @@ export function createFrameSampler(deps: FrameSamplerDeps) {
       try {
         samples++;
         const time = video.currentTime;
-        if (source === "canvas" && !deps.forceCapture?.()) await fromCanvas(video, time, gen);
+        if (deps.forceCapture?.()) source = "capture";
+        if (source === "canvas") await fromCanvas(video, time, gen);
         else await fromCapture(video, time, gen);
       } catch (error) {
         deps.log("frame sample failed", error);

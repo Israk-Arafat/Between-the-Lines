@@ -101,6 +101,7 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
       })),
     };
     const sentAt = deps.video()?.currentTime ?? 0;
+    debugBox?.sent(call.gaps);
     log(
       `describe ${ticket.gapIds.join(",")} at ${sentAt.toFixed(1)}s, ` +
         `${request.frames.length} frames, first gap in ${(first.start - sentAt).toFixed(1)}s`,
