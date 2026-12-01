@@ -218,3 +218,163 @@ Canvas capture of YouTube's `<video>` was never tainted: 59 keyframes in 2 minut
 | Cues ready before the gap started | **10/10** scheduled calls, by 0.01–2.35 s (median 1.86 s)                                                                          |
 | Late                              | Only the first gaps of a page load (0:00, 0:11), which began before captions were captured: 2.4–4.9 s late, still inside 11 s gaps |
 | Cost                              | $0.00009–$0.00033 per call; **$0.0031 total** for all T9a runs (global ledger $0.029123 → $0.032214)                               |
+
+## Narration (T9b)
+
+Speaks each description cue when its gap starts, ducks the video meanwhile and logs what happened.
+
+| Piece        | Where                                     | What it does                                                                                                                                                           |
+| ------------ | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Planner      | `lib/narrate/timing.ts`                   | Pure: when to speak, late-cue fit, seek/rewind, `helpful` skip above 1.5×                                                                                              |
+| Ducker       | `lib/narrate/ducker.ts`                   | Pure: `volume × duckLevel` while speaking, restores the exact previous volume, keeps a volume the user set mid-cue, restores itself after a safety timeout             |
+| Narrator     | `lib/narrate/narrator.ts`                 | Pure: one utterance at a time, stale-event guard, watchdog, cut at dialogue, voice calibration, narration log and counts                                               |
+| Content side | `entrypoints/youtube.content/narrator.ts` | Ticks from `timeupdate`, a 100 ms interval and a precise timer before each cue start/cut; speech ports; live region; cancels on pause, seek, video change, ad, disable |
+| Speech       | `entrypoints/background.ts`               | `chrome.tts.speak(…, { enqueue: false })`; forwards `start` / `end` (with measured duration) / `interrupted` / `error` to the tab as `speechEvent`                     |
+
+Rules:
+
+1. **Speak** a cue when playback reaches its gap if its estimated speech fits before dialogue resumes
+   (`gap end + 0.2 s padding − now`, in wall seconds at the current playback rate). The estimate is the
+   longer of the gap budget's rule (2.5 words/s × rate) and characters at 15/s plus pauses for
+   sentences (0.5 s), colons (1 s, e.g. "Text:") and commas (0.25 s), times a **voice calibration**
+   factor in [1, 2] learnt from measured TTS durations (fast up, slow down). On Windows' default voice
+   cues with on-screen text ran up to 57 % longer than the plain word rule, and one overran.
+2. **Late cues** (arrived after their gap started) are spoken only if the rest of the gap fits;
+   otherwise `skipped-late`. A live cue whose gap already ended is also `skipped-late`; old cached cues
+   and cues passed by a seek are dropped silently.
+3. **One utterance at a time.** A cue due while something is spoken waits; if it no longer fits when
+   the speech ends it is `skipped-overlap`. In-gap TTS still running 0.1 s before dialogue resumes is
+   **cut** (`interrupted`, reason `dialogue`) rather than talk over it.
+4. **Cancel** (`interrupted`) on pause, seek, video change, ad start, descriptions off, output change.
+   Each cue is spoken once; seeking back before it makes it due again. Above 1.5× playback, `helpful`
+   cues are `skipped-rate`.
+5. **Screen-reader output** writes the cue into a visually hidden `#btl-live-region`
+   (`aria-live="polite"`, `aria-atomic="true"`), cleared first so repeats are announced again. The
+   video is ducked for the estimated speaking time; these entries have no measured duration.
+6. **Turning descriptions off** also stops live describe calls (no spending).
+
+### Settings (`local:narration`, one object)
+
+| Field       | Default | Notes                                                                     |
+| ----------- | ------- | ------------------------------------------------------------------------- |
+| `enabled`   | `true`  | Alt+Shift+D toggles it and announces "Audio descriptions on/off"          |
+| `output`    | `"tts"` | `"tts"` or `"screen-reader"`                                              |
+| `voiceName` | `""`    | A `chrome.tts` voice name (`getVoices`); empty or unknown → default voice |
+| `rate`      | `1`     | Clamped to 1.0–1.4                                                        |
+| `ducking`   | `true`  |                                                                           |
+| `duckLevel` | `0.35`  | Volume multiplier while speaking, 0–1                                     |
+
+```ts
+import { getNarrationSettings, narrationItem, updateNarrationSettings } from "@/lib/settings";
+await updateNarrationSettings({ rate: 1.2 }); // merges, clamps and saves; the tab reacts via watch
+```
+
+### Shortcuts (`commands`)
+
+| Command               | Default     |                                                                                           |
+| --------------------- | ----------- | ----------------------------------------------------------------------------------------- |
+| `toggle-descriptions` | Alt+Shift+D | Off: stops speech now, no new speech or describe calls                                    |
+| `repeat-description`  | Alt+Shift+L | Speaks the last cue immediately (even mid-dialogue), ducked; "No description yet" if none |
+
+Chrome 158 reserves **Alt+Shift+R** (and Alt+Shift+P): with it in the manifest, `commands.getAll()`
+reports the command with an empty shortcut. Show the real keys from `chrome.commands.getAll()` in the
+UI, since users can rebind them at `chrome://extensions/shortcuts`. Debug builds expose the handler in
+the service worker as `btlCommand("repeat-description", tab)`.
+
+### Messaging API for T10 / the benchmark
+
+```ts
+const state = await sendMessage("getNarrationState", undefined, tabId); // NarrationState | null
+onMessage("narrationStateChanged", ({ data: state }) => {}); // on every change; null off video pages
+const voices = await sendMessage("getVoices", undefined); // { voiceName, lang?, remote? }[]
+```
+
+```ts
+interface NarrationState {
+  videoId: string;
+  enabled: boolean;
+  output: "tts" | "screen-reader";
+  speaking: { gapId: string; text: string; repeat: boolean } | null;
+  ducked: boolean;
+  speechFactor: number; // voice calibration in use
+  lastCue: { gapId: string; text: string } | null;
+  counts: {
+    spoken;
+    skippedLate;
+    skippedOverlap;
+    skippedRate;
+    interrupted;
+    cutAtDialogue;
+    repeats;
+    measured;
+    talkOver;
+  };
+  log: NarrationLogEntry[]; // this video, oldest first, ≤ 1000
+  updatedAt: number;
+}
+interface NarrationLogEntry {
+  gapId: string;
+  text: string;
+  priority;
+  source?: "cache" | "live";
+  outcome: "spoken" | "skipped-late" | "skipped-overlap" | "skipped-rate" | "interrupted";
+  repeat?: boolean; // Alt+Shift+L; excluded from counts other than `repeats`
+  output: "tts" | "screen-reader";
+  at: number; // epoch ms
+  mediaTime: number;
+  gapStart: number;
+  gapEnd: number;
+  gapSeconds: number;
+  playbackRate: number;
+  rate: number;
+  estimatedSeconds: number;
+  speechFactor: number;
+  availableSeconds?: number; // wall s from speech start until dialogue resumes
+  durationSeconds?: number; // measured TTS start → end (or interruption)
+  endMediaTime?: number;
+  overrunSeconds?: number; // endMediaTime − gapEnd
+  talkOver?: boolean; // TTS (spoken or cut) with overrunSeconds > 0.2 (the gap's padding)
+  reason?:
+    | "pause"
+    | "seek"
+    | "video-change"
+    | "ad"
+    | "disabled"
+    | "replaced"
+    | "output-change"
+    | "timeout"
+    | "error"
+    | "dialogue";
+  error?: string;
+}
+```
+
+Talk-over rate = `counts.talkOver / counts.measured`. Debug builds add a green box in the bottom-right
+(`#btl-narrate-debug[data-btl-state]`, the full `NarrationState`) and log `[BTL narrate]` lines.
+
+### Verification (Dec 1, 2026)
+
+Debug build in headed Playwright Chromium 158 (as T9a), _Tears of Steel_ (`R6MlUcmOul8`), Windows'
+default `chrome.tts` voice, rate 1, volume set to 0.8 through YouTube's player. Final run: play
+0:00–2:05 (volume changed to 0.5 through the player mid-cue at 1:03), seek back to 0:00 and play 15 s,
+pause, repeat, toggle off, play 20 s, toggle on, play 25 s.
+
+| Measure                 | Result                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| In-gap cues             | **10 spoken**, 2 `skipped-late` (the same 11-word "Text: 40 YEARS LATER…" cue in a 6.3 s gap, twice), 0 overlap, 0 cut                           |
+| Talk-over               | **0 / 10** measured; every spoken cue ended 2.1–7.7 s before its gap's end                                                                       |
+| Speech time vs estimate | 3.5–8.4 s spoken against 3.3–8.8 s estimated; calibration settled at 1.02–1.08                                                                   |
+| Start time              | 0.01–0.02 s after the gap start (two at 0.2–0.25 s: right after page load, and one slow tick)                                                    |
+| Ducking                 | 0.8 → 0.28 while speaking → **exactly 0.8** after; after the user's mid-cue change to 0.5, it stayed 0.5 and later cues ducked 0.5 → 0.175 → 0.5 |
+| Seek back               | Cues after the seek target spoken again                                                                                                          |
+| Repeat (handler path)   | Spoken immediately with the video paused, 0.8 → 0.28 → 0.8                                                                                       |
+| Descriptions off        | 0 log entries and 0 describe calls in 20 s of playback; back on → narration resumed                                                              |
+| Screen-reader output    | Cues written to the 1 px `aria-live="polite"` region at the gap start, video ducked, no TTS                                                      |
+| Spend                   | All cues but one from the track cache; **$0.00033** total for T9b runs (ledger $0.032214 → $0.032548)                                            |
+
+Earlier runs, before the fixes: with the plain word estimate, "Text: 40 YEARS LATER. A ruined, dark
+interior with glowing portals." (estimated 4.4 s) took 6.7 s and **overran by 0.43 s** (1 talk-over in
+9); with only the dialogue cut added, that cue was cut and calibration chasing punctuation reached
+1.41 and skipped two cues that fit. Key presses from Playwright (CDP) and other synthetic input do not
+reach extension commands, so the shortcuts were checked as registered with `commands.getAll()` and
+the handler was driven through `btlCommand`.
