@@ -1,0 +1,403 @@
+{
+  "videoId": "big-buck-bunny",
+  "mode": "cinematic",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 12.122,
+      "text": "Morning light reveals a green meadow, pine trees and pink clouds over distant hills.",
+      "priority": "essential"
+    },
+    {
+      "id": "g12122",
+      "start": 12.122,
+      "end": 22.99,
+      "text": "Bird flies off branch. Text reads: THE PEACH OPEN MOVIE PROJECT PRESENTS",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 34.934,
+      "text": "Sunlit grassy mound with a burrow entrance. Text reads: Big Buck BUNNY.",
+      "priority": "essential"
+    },
+    {
+      "id": "g34934",
+      "start": 34.934,
+      "end": 46.878,
+      "text": "Inside the burrow, a large grey bunny sleeps, stirs, and rubs his face awake.",
+      "priority": "essential"
+    },
+    {
+      "id": "g46878",
+      "start": 46.878,
+      "end": 56.49,
+      "text": "The grey bunny climbs from the burrow and waddles across the meadow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56490",
+      "start": 56.49,
+      "end": 64.49,
+      "text": "The grey bunny tilts his head back, eyes shut.",
+      "priority": "essential"
+    },
+    {
+      "id": "g64490",
+      "start": 64.49,
+      "end": 73.49,
+      "text": "The bunny sniffs flowers, waddles off; a squirrel watches from above.",
+      "priority": "essential"
+    },
+    {
+      "id": "g73490",
+      "start": 73.49,
+      "end": 79.99,
+      "text": "A pink butterfly lands on the bunny's head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g79990",
+      "start": 79.99,
+      "end": 89.99,
+      "text": "The bunny stands in the meadow, smiling, then holds a red apple.",
+      "priority": "essential"
+    },
+    {
+      "id": "g89990",
+      "start": 89.99,
+      "end": 99.99,
+      "text": "The large grey bunny looks up at apples hanging in a leafy tree.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g99990",
+      "start": 99.99,
+      "end": 111.807,
+      "text": "The squirrel watches from a branch as a purple butterfly flutters past the smiling bunny.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g111807",
+      "start": 111.807,
+      "end": 120.99,
+      "text": "The bunny reaches for a butterfly; a dark rodent watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120990",
+      "start": 120.99,
+      "end": 127.49,
+      "text": "Bunny reaches toward butterfly on trunk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127490",
+      "start": 127.49,
+      "end": 139.21,
+      "text": "Bunny gapes as butterfly flutters; squirrel and reddish animal perch on tree trunk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g139210",
+      "start": 139.21,
+      "end": 148.99,
+      "text": "The bunny turns and waddles away across the grass from the tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g148990",
+      "start": 148.99,
+      "end": 155.99,
+      "text": "At the tree, the three rodents watch, wide-eyed.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g155990",
+      "start": 155.99,
+      "end": 165.99,
+      "text": "Bunny stands in bright grass; three rodents grin at the tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g165990",
+      "start": 165.99,
+      "end": 176.49,
+      "text": "The large grey bunny turns, ears rising, mouth agape in the sunny field.",
+      "priority": "essential"
+    },
+    {
+      "id": "g176490",
+      "start": 176.49,
+      "end": 184.99,
+      "text": "At the tree, the three rodents strain forward, eyes widening.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g184990",
+      "start": 184.99,
+      "end": 194.49,
+      "text": "The brown squirrel brandishes a nut at the pink butterfly.",
+      "priority": "essential"
+    },
+    {
+      "id": "g194490",
+      "start": 194.49,
+      "end": 203.99,
+      "text": "The brown squirrel snarls at the pink butterfly, nut raised.",
+      "priority": "essential"
+    },
+    {
+      "id": "g203990",
+      "start": 203.99,
+      "end": 212.99,
+      "text": "The reddish animal holds the purple butterfly, then drops it and grapples.",
+      "priority": "essential"
+    },
+    {
+      "id": "g212990",
+      "start": 212.99,
+      "end": 221.49,
+      "text": "Upside down on the branch, the reddish animal clutches the butterfly.",
+      "priority": "essential"
+    },
+    {
+      "id": "g221490",
+      "start": 221.49,
+      "end": 230.49,
+      "text": "The bunny stands amid fallen apples, mouth open in a grassy field.",
+      "priority": "essential"
+    },
+    {
+      "id": "g230490",
+      "start": 230.49,
+      "end": 241.99,
+      "text": "The bunny smacks the tree, recoils, and stares, eyes wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g241990",
+      "start": 241.99,
+      "end": 250.99,
+      "text": "The bunny storms through the woods, fists clenched, face set in anger.",
+      "priority": "essential"
+    },
+    {
+      "id": "g250990",
+      "start": 250.99,
+      "end": 259.49,
+      "text": "The bunny yanks a branch, then holds a sharpened stick, smirking.",
+      "priority": "essential"
+    },
+    {
+      "id": "g259490",
+      "start": 259.49,
+      "end": 270.49,
+      "text": "The bunny pushes a huge log, sharpens spear tips, and sticks them into a stump.",
+      "priority": "essential"
+    },
+    {
+      "id": "g270490",
+      "start": 270.49,
+      "end": 279.49,
+      "text": "The bunny wraps a vine around a sharpened stake, grinning.",
+      "priority": "essential"
+    },
+    {
+      "id": "g279490",
+      "start": 279.49,
+      "end": 291.224,
+      "text": "The bunny scowls, smearing black under his eyes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g291224",
+      "start": 291.224,
+      "end": 300.49,
+      "text": "Three rodents peek from behind a tree. The bunny aims his spear.",
+      "priority": "essential"
+    },
+    {
+      "id": "g300490",
+      "start": 300.49,
+      "end": 308.49,
+      "text": "Darkness falls. The three rodents creep through tall grass.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g308490",
+      "start": 308.49,
+      "end": 316.99,
+      "text": "The three rodents pause on the path, faces set, eyes narrowed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g316990",
+      "start": 316.99,
+      "end": 323.49,
+      "text": "The bunny draws his bow, scowling.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323490",
+      "start": 323.49,
+      "end": 334.49,
+      "text": "In sunlit woods, the three rodents crowd together, eyes fixed upward on a falling nut.",
+      "priority": "essential"
+    },
+    {
+      "id": "g334490",
+      "start": 334.49,
+      "end": 342.99,
+      "text": "The bunny's face stretches wide, eyes bulging and lopsided.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g342990",
+      "start": 342.99,
+      "end": 351.99,
+      "text": "A grey rodent clutches the nut beside a vine-wrapped boulder in woods.",
+      "priority": "essential"
+    },
+    {
+      "id": "g351990",
+      "start": 351.99,
+      "end": 360.49,
+      "text": "A grey rodent sits by a hollow log; the bunny enters.",
+      "priority": "essential"
+    },
+    {
+      "id": "g360490",
+      "start": 360.49,
+      "end": 370.99,
+      "text": "Bunny stands hands on hips, frowning, as grey rodent circles him clutching nut.",
+      "priority": "essential"
+    },
+    {
+      "id": "g370990",
+      "start": 370.99,
+      "end": 380.99,
+      "text": "The bunny hurls the nut skyward; it arcs over treetops and lands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g380990",
+      "start": 380.99,
+      "end": 391.49,
+      "text": "A squirrel clings to the trunk beside a purple bird on a branch.",
+      "priority": "essential"
+    },
+    {
+      "id": "g391490",
+      "start": 391.49,
+      "end": 399.49,
+      "text": "On a branch, the squirrel scowls down toward the bunny below.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g399490",
+      "start": 399.49,
+      "end": 407.99,
+      "text": "The squirrel spreads its membrane and glides; bunny watches, frowning.",
+      "priority": "essential"
+    },
+    {
+      "id": "g407990",
+      "start": 407.99,
+      "end": 417.49,
+      "text": "The squirrel crouches on a branch, peering down wide-eyed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g417490",
+      "start": 417.49,
+      "end": 426.99,
+      "text": "Sharpened stakes erupt from the ground; an apple lands impaled on one.",
+      "priority": "essential"
+    },
+    {
+      "id": "g426990",
+      "start": 426.99,
+      "end": 435.49,
+      "text": "Bunny smirks. The squirrel glides overhead, membrane spread wide.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g435490",
+      "start": 435.49,
+      "end": 443.99,
+      "text": "The squirrel tumbles through blue sky toward sharpened stakes below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g452990",
+      "start": 452.99,
+      "end": 461.99,
+      "text": "The squirrel lands trembling on a branch. The bunny grips it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g461990",
+      "start": 461.99,
+      "end": 471.99,
+      "text": "Sunlit meadow. A pale figure peeks from behind a large tree.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g471990",
+      "start": 471.99,
+      "end": 480.49,
+      "text": "The bunny grins, eyes half-closed, in the sunny meadow.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g480490",
+      "start": 480.49,
+      "end": 488.49,
+      "text": "The big white bunny flies a kite in the meadow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g488490",
+      "start": 488.49,
+      "end": 500.469,
+      "text": "Credits roll for Peach Open Movie Team, listing director and crew.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g524427",
+      "start": 524.427,
+      "end": 536.406,
+      "text": "Credits roll: Special Thanks, with the bunny's face.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g552490",
+      "start": 552.49,
+      "end": 563.443,
+      "text": "Credits scroll upward over black; the bunny's ears peek at the edges.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g580990",
+      "start": 580.99,
+      "end": 588.645,
+      "text": "A wide-eyed squirrel glides as a purple bird flies overhead.",
+      "priority": "essential"
+    },
+    {
+      "id": "g588645",
+      "start": 588.645,
+      "end": 596.3,
+      "text": "The purple bird hovers above the gliding squirrel.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.012653000000000003,
+  "updatedAt": "2026-12-01T20:12:17.395Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:12.122\nMorning light reveals a green meadow, pine trees and pink clouds over distant hills.\n\ng12122\n00:00:12.122 --> 00:00:22.990\nBird flies off branch. Text reads: THE PEACH OPEN MOVIE PROJECT PRESENTS\n\ng22990\n00:00:22.990 --> 00:00:34.934\nSunlit grassy mound with a burrow entrance. Text reads: Big Buck BUNNY.\n\ng34934\n00:00:34.934 --> 00:00:46.878\nInside the burrow, a large grey bunny sleeps, stirs, and rubs his face awake.\n\ng46878\n00:00:46.878 --> 00:00:56.490\nThe grey bunny climbs from the burrow and waddles across the meadow.\n\ng56490\n00:00:56.490 --> 00:01:04.490\nThe grey bunny tilts his head back, eyes shut.\n\ng64490\n00:01:04.490 --> 00:01:13.490\nThe bunny sniffs flowers, waddles off; a squirrel watches from above.\n\ng73490\n00:01:13.490 --> 00:01:19.990\nA pink butterfly lands on the bunny's head.\n\ng79990\n00:01:19.990 --> 00:01:29.990\nThe bunny stands in the meadow, smiling, then holds a red apple.\n\ng89990\n00:01:29.990 --> 00:01:39.990\nThe large grey bunny looks up at apples hanging in a leafy tree.\n\ng99990\n00:01:39.990 --> 00:01:51.807\nThe squirrel watches from a branch as a purple butterfly flutters past the smiling bunny.\n\ng111807\n00:01:51.807 --> 00:02:00.990\nThe bunny reaches for a butterfly; a dark rodent watches.\n\ng120990\n00:02:00.990 --> 00:02:07.490\nBunny reaches toward butterfly on trunk.\n\ng127490\n00:02:07.490 --> 00:02:19.210\nBunny gapes as butterfly flutters; squirrel and reddish animal perch on tree trunk.\n\ng139210\n00:02:19.210 --> 00:02:28.990\nThe bunny turns and waddles away across the grass from the tree.\n\ng148990\n00:02:28.990 --> 00:02:35.990\nAt the tree, the three rodents watch, wide-eyed.\n\ng155990\n00:02:35.990 --> 00:02:45.990\nBunny stands in bright grass; three rodents grin at the tree.\n\ng165990\n00:02:45.990 --> 00:02:56.490\nThe large grey bunny turns, ears rising, mouth agape in the sunny field.\n\ng176490\n00:02:56.490 --> 00:03:04.990\nAt the tree, the three rodents strain forward, eyes widening.\n\ng184990\n00:03:04.990 --> 00:03:14.490\nThe brown squirrel brandishes a nut at the pink butterfly.\n\ng194490\n00:03:14.490 --> 00:03:23.990\nThe brown squirrel snarls at the pink butterfly, nut raised.\n\ng203990\n00:03:23.990 --> 00:03:32.990\nThe reddish animal holds the purple butterfly, then drops it and grapples.\n\ng212990\n00:03:32.990 --> 00:03:41.490\nUpside down on the branch, the reddish animal clutches the butterfly.\n\ng221490\n00:03:41.490 --> 00:03:50.490\nThe bunny stands amid fallen apples, mouth open in a grassy field.\n\ng230490\n00:03:50.490 --> 00:04:01.990\nThe bunny smacks the tree, recoils, and stares, eyes wide.\n\ng241990\n00:04:01.990 --> 00:04:10.990\nThe bunny storms through the woods, fists clenched, face set in anger.\n\ng250990\n00:04:10.990 --> 00:04:19.490\nThe bunny yanks a branch, then holds a sharpened stick, smirking.\n\ng259490\n00:04:19.490 --> 00:04:30.490\nThe bunny pushes a huge log, sharpens spear tips, and sticks them into a stump.\n\ng270490\n00:04:30.490 --> 00:04:39.490\nThe bunny wraps a vine around a sharpened stake, grinning.\n\ng279490\n00:04:39.490 --> 00:04:51.224\nThe bunny scowls, smearing black under his eyes.\n\ng291224\n00:04:51.224 --> 00:05:00.490\nThree rodents peek from behind a tree. The bunny aims his spear.\n\ng300490\n00:05:00.490 --> 00:05:08.490\nDarkness falls. The three rodents creep through tall grass.\n\ng308490\n00:05:08.490 --> 00:05:16.990\nThe three rodents pause on the path, faces set, eyes narrowed.\n\ng316990\n00:05:16.990 --> 00:05:23.490\nThe bunny draws his bow, scowling.\n\ng323490\n00:05:23.490 --> 00:05:34.490\nIn sunlit woods, the three rodents crowd together, eyes fixed upward on a falling nut.\n\ng334490\n00:05:34.490 --> 00:05:42.990\nThe bunny's face stretches wide, eyes bulging and lopsided.\n\ng342990\n00:05:42.990 --> 00:05:51.990\nA grey rodent clutches the nut beside a vine-wrapped boulder in woods.\n\ng351990\n00:05:51.990 --> 00:06:00.490\nA grey rodent sits by a hollow log; the bunny enters.\n\ng360490\n00:06:00.490 --> 00:06:10.990\nBunny stands hands on hips, frowning, as grey rodent circles him clutching nut.\n\ng370990\n00:06:10.990 --> 00:06:20.990\nThe bunny hurls the nut skyward; it arcs over treetops and lands.\n\ng380990\n00:06:20.990 --> 00:06:31.490\nA squirrel clings to the trunk beside a purple bird on a branch.\n\ng391490\n00:06:31.490 --> 00:06:39.490\nOn a branch, the squirrel scowls down toward the bunny below.\n\ng399490\n00:06:39.490 --> 00:06:47.990\nThe squirrel spreads its membrane and glides; bunny watches, frowning.\n\ng407990\n00:06:47.990 --> 00:06:57.490\nThe squirrel crouches on a branch, peering down wide-eyed.\n\ng417490\n00:06:57.490 --> 00:07:06.990\nSharpened stakes erupt from the ground; an apple lands impaled on one.\n\ng426990\n00:07:06.990 --> 00:07:15.490\nBunny smirks. The squirrel glides overhead, membrane spread wide.\n\ng435490\n00:07:15.490 --> 00:07:23.990\nThe squirrel tumbles through blue sky toward sharpened stakes below.\n\ng452990\n00:07:32.990 --> 00:07:41.990\nThe squirrel lands trembling on a branch. The bunny grips it.\n\ng461990\n00:07:41.990 --> 00:07:51.990\nSunlit meadow. A pale figure peeks from behind a large tree.\n\ng471990\n00:07:51.990 --> 00:08:00.490\nThe bunny grins, eyes half-closed, in the sunny meadow.\n\ng480490\n00:08:00.490 --> 00:08:08.490\nThe big white bunny flies a kite in the meadow.\n\ng488490\n00:08:08.490 --> 00:08:20.469\nCredits roll for Peach Open Movie Team, listing director and crew.\n\ng524427\n00:08:44.427 --> 00:08:56.406\nCredits roll: Special Thanks, with the bunny's face.\n\ng552490\n00:09:12.490 --> 00:09:23.443\nCredits scroll upward over black; the bunny's ears peek at the edges.\n\ng580990\n00:09:40.990 --> 00:09:48.645\nA wide-eyed squirrel glides as a purple bird flies overhead.\n\ng588645\n00:09:48.645 --> 00:09:56.300\nThe purple bird hovers above the gliding squirrel.\n"
+}

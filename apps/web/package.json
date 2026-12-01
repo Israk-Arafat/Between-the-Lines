@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "a11y": "node scripts/a11y.mjs",
     "deploy": "vite build && wrangler pages deploy dist --project-name between-the-lines --branch main",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "bundle-library": "node scripts/bundle-library.ts"
   },
   "dependencies": {
     "@btl/core": "workspace:*",

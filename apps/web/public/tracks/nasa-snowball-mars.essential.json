@@ -1,0 +1,32 @@
+{
+  "videoId": "nasa-snowball-mars",
+  "mode": "essential",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 9.49,
+      "text": "A rocket launches from the pad and climbs skyward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g9490",
+      "start": 9.49,
+      "end": 18.668,
+      "text": "A spacecraft separates and deploys above Earth.",
+      "priority": "essential"
+    },
+    {
+      "id": "g73168",
+      "start": 73.168,
+      "end": 75.634,
+      "text": "Blonde woman presents before a moon.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.000868736,
+  "updatedAt": "2026-12-01T19:51:36.983Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from the pad and climbs skyward.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nA spacecraft separates and deploys above Earth.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nBlonde woman presents before a moon.\n"
+}

@@ -1,0 +1,312 @@
+{
+  "videoId": "spring",
+  "mode": "essential",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 6.99,
+      "text": "Water drips from frozen leaves in darkness.",
+      "priority": "essential"
+    },
+    {
+      "id": "g6990",
+      "start": 6.99,
+      "end": 15.49,
+      "text": "Icicles cover a frozen landscape.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 30.49,
+      "text": "Sunlit mountains surround a sea of cloud.",
+      "priority": "essential"
+    },
+    {
+      "id": "g30490",
+      "start": 30.49,
+      "end": 42.206,
+      "text": "A lone figure stands on a grassy rocky mountain ridge above cloud.",
+      "priority": "essential"
+    },
+    {
+      "id": "g42206",
+      "start": 42.206,
+      "end": 51.49,
+      "text": "A small dog runs down the frosty path carrying a stick.",
+      "priority": "essential"
+    },
+    {
+      "id": "g51490",
+      "start": 51.49,
+      "end": 62.99,
+      "text": "The dog drops the stick. The girl kneels, smiles, and picks it up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g62990",
+      "start": 62.99,
+      "end": 71.49,
+      "text": "They gaze over clouds. She gasps, gripping her staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g71490",
+      "start": 71.49,
+      "end": 79.99,
+      "text": "They walk along the ridge as clouds rise.",
+      "priority": "essential"
+    },
+    {
+      "id": "g79990",
+      "start": 79.99,
+      "end": 90.99,
+      "text": "Dark forest. A nest of eggs sits high in bare branches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g98490",
+      "start": 98.49,
+      "end": 107.49,
+      "text": "The girl stands in the dark forest, gripping her staff, looking up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g107490",
+      "start": 107.49,
+      "end": 115.99,
+      "text": "The small dog drops its stick and runs off.",
+      "priority": "essential"
+    },
+    {
+      "id": "g115990",
+      "start": 115.99,
+      "end": 124.49,
+      "text": "The dog disappears along the misty forest path.",
+      "priority": "essential"
+    },
+    {
+      "id": "g124490",
+      "start": 124.49,
+      "end": 132.99,
+      "text": "A carved stone's center glows in the mist.",
+      "priority": "essential"
+    },
+    {
+      "id": "g132990",
+      "start": 132.99,
+      "end": 144.49,
+      "text": "The girl holds her twisted staff and looks up.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g144490",
+      "start": 144.49,
+      "end": 154.49,
+      "text": "The stone's glow fades as the girl stands before it, looking up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g154490",
+      "start": 154.49,
+      "end": 166.393,
+      "text": "The girl stares at dark roots. A mangled figure hangs from a branch.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166393",
+      "start": 166.393,
+      "end": 175.99,
+      "text": "A misty creature with glowing eyes emerges among bare branches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g181990",
+      "start": 181.99,
+      "end": 189.49,
+      "text": "A misty creature looms, framed by huge skeletal ribs.",
+      "priority": "essential"
+    },
+    {
+      "id": "g189490",
+      "start": 189.49,
+      "end": 200.49,
+      "text": "The girl grips her staff, closes her eyes, then bows her head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g200490",
+      "start": 200.49,
+      "end": 207.99,
+      "text": "The huge ribbed creature looms over the bowed girl.",
+      "priority": "essential"
+    },
+    {
+      "id": "g207990",
+      "start": 207.99,
+      "end": 216.49,
+      "text": "The girl looks up at its glowing spine, staff raised.",
+      "priority": "essential"
+    },
+    {
+      "id": "g216490",
+      "start": 216.49,
+      "end": 228.275,
+      "text": "The girl holds a glowing blue stick and her staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g228275",
+      "start": 228.275,
+      "end": 238.49,
+      "text": "The girl plants her staff in the stone; it flares. The creature looms behind.",
+      "priority": "essential"
+    },
+    {
+      "id": "g238490",
+      "start": 238.49,
+      "end": 246.99,
+      "text": "Orange light glows through clouds; blue sparks burst above.",
+      "priority": "essential"
+    },
+    {
+      "id": "g246990",
+      "start": 246.99,
+      "end": 255.49,
+      "text": "The girl walks through forest holding glowing staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g255490",
+      "start": 255.49,
+      "end": 263.99,
+      "text": "The girl looks up as a blue wisp flies away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g263990",
+      "start": 263.99,
+      "end": 272.99,
+      "text": "The huge creature watches the wisp vanish into mist.",
+      "priority": "essential"
+    },
+    {
+      "id": "g272990",
+      "start": 272.99,
+      "end": 278.99,
+      "text": "The small dog runs after the blue wisp.",
+      "priority": "essential"
+    },
+    {
+      "id": "g278990",
+      "start": 278.99,
+      "end": 288.99,
+      "text": "The girl follows through the forest, the dog and wisp ahead.",
+      "priority": "essential"
+    },
+    {
+      "id": "g288990",
+      "start": 288.99,
+      "end": 298.49,
+      "text": "The girl looks up as a huge rocky foot descends through mist.",
+      "priority": "essential"
+    },
+    {
+      "id": "g298490",
+      "start": 298.49,
+      "end": 308.99,
+      "text": "She digs with her staff, then holds it up as a huge foot descends.",
+      "priority": "essential"
+    },
+    {
+      "id": "g308990",
+      "start": 308.99,
+      "end": 318.49,
+      "text": "She closes her eyes as the staff sprouts flowers.",
+      "priority": "essential"
+    },
+    {
+      "id": "g318490",
+      "start": 318.49,
+      "end": 329.681,
+      "text": "The dog sniffs a rock. The girl stands alone on a forest cliff, staff glowing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g329681",
+      "start": 329.681,
+      "end": 338.49,
+      "text": "A huge misty creature with glowing spots looms in fog.",
+      "priority": "essential"
+    },
+    {
+      "id": "g338490",
+      "start": 338.49,
+      "end": 345.99,
+      "text": "Blue wisps streak over clouds toward sunlit mountains.",
+      "priority": "essential"
+    },
+    {
+      "id": "g345990",
+      "start": 345.99,
+      "end": 354.99,
+      "text": "The girl and dog face billowing clouds on a mountain path.",
+      "priority": "essential"
+    },
+    {
+      "id": "g354990",
+      "start": 354.99,
+      "end": 364.49,
+      "text": "Cloud-topped trees sprout across the valley.",
+      "priority": "essential"
+    },
+    {
+      "id": "g364490",
+      "start": 364.49,
+      "end": 371.99,
+      "text": "Sun brightens through bare branches. Icicles hang melting.",
+      "priority": "essential"
+    },
+    {
+      "id": "g371990",
+      "start": 371.99,
+      "end": 381.99,
+      "text": "Purple bell flowers bloom on a curving stem.",
+      "priority": "essential"
+    },
+    {
+      "id": "g381990",
+      "start": 381.99,
+      "end": 393.701,
+      "text": "The girl with a staff and a dog overlook a mountain valley.",
+      "priority": "essential"
+    },
+    {
+      "id": "g393701",
+      "start": 393.701,
+      "end": 402.49,
+      "text": "The girl and dog walk along a rocky mountain path.",
+      "priority": "essential"
+    },
+    {
+      "id": "g402490",
+      "start": 402.49,
+      "end": 412.737,
+      "text": "Chained seed pods hang above. The girl holds her dog among tall plants.",
+      "priority": "essential"
+    },
+    {
+      "id": "g412737",
+      "start": 412.737,
+      "end": 422.984,
+      "text": "Text: SPRING",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.00817994,
+  "updatedAt": "2026-12-01T19:56:01.756Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nWater drips from frozen leaves in darkness.\n\ng6990\n00:00:06.990 --> 00:00:15.490\nIcicles cover a frozen landscape.\n\ng22990\n00:00:22.990 --> 00:00:30.490\nSunlit mountains surround a sea of cloud.\n\ng30490\n00:00:30.490 --> 00:00:42.206\nA lone figure stands on a grassy rocky mountain ridge above cloud.\n\ng42206\n00:00:42.206 --> 00:00:51.490\nA small dog runs down the frosty path carrying a stick.\n\ng51490\n00:00:51.490 --> 00:01:02.990\nThe dog drops the stick. The girl kneels, smiles, and picks it up.\n\ng62990\n00:01:02.990 --> 00:01:11.490\nThey gaze over clouds. She gasps, gripping her staff.\n\ng71490\n00:01:11.490 --> 00:01:19.990\nThey walk along the ridge as clouds rise.\n\ng79990\n00:01:19.990 --> 00:01:30.990\nDark forest. A nest of eggs sits high in bare branches.\n\ng98490\n00:01:38.490 --> 00:01:47.490\nThe girl stands in the dark forest, gripping her staff, looking up.\n\ng107490\n00:01:47.490 --> 00:01:55.990\nThe small dog drops its stick and runs off.\n\ng115990\n00:01:55.990 --> 00:02:04.490\nThe dog disappears along the misty forest path.\n\ng124490\n00:02:04.490 --> 00:02:12.990\nA carved stone's center glows in the mist.\n\ng132990\n00:02:12.990 --> 00:02:24.490\nThe girl holds her twisted staff and looks up.\n\ng144490\n00:02:24.490 --> 00:02:34.490\nThe stone's glow fades as the girl stands before it, looking up.\n\ng154490\n00:02:34.490 --> 00:02:46.393\nThe girl stares at dark roots. A mangled figure hangs from a branch.\n\ng166393\n00:02:46.393 --> 00:02:55.990\nA misty creature with glowing eyes emerges among bare branches.\n\ng181990\n00:03:01.990 --> 00:03:09.490\nA misty creature looms, framed by huge skeletal ribs.\n\ng189490\n00:03:09.490 --> 00:03:20.490\nThe girl grips her staff, closes her eyes, then bows her head.\n\ng200490\n00:03:20.490 --> 00:03:27.990\nThe huge ribbed creature looms over the bowed girl.\n\ng207990\n00:03:27.990 --> 00:03:36.490\nThe girl looks up at its glowing spine, staff raised.\n\ng216490\n00:03:36.490 --> 00:03:48.275\nThe girl holds a glowing blue stick and her staff.\n\ng228275\n00:03:48.275 --> 00:03:58.490\nThe girl plants her staff in the stone; it flares. The creature looms behind.\n\ng238490\n00:03:58.490 --> 00:04:06.990\nOrange light glows through clouds; blue sparks burst above.\n\ng246990\n00:04:06.990 --> 00:04:15.490\nThe girl walks through forest holding glowing staff.\n\ng255490\n00:04:15.490 --> 00:04:23.990\nThe girl looks up as a blue wisp flies away.\n\ng263990\n00:04:23.990 --> 00:04:32.990\nThe huge creature watches the wisp vanish into mist.\n\ng272990\n00:04:32.990 --> 00:04:38.990\nThe small dog runs after the blue wisp.\n\ng278990\n00:04:38.990 --> 00:04:48.990\nThe girl follows through the forest, the dog and wisp ahead.\n\ng288990\n00:04:48.990 --> 00:04:58.490\nThe girl looks up as a huge rocky foot descends through mist.\n\ng298490\n00:04:58.490 --> 00:05:08.990\nShe digs with her staff, then holds it up as a huge foot descends.\n\ng308990\n00:05:08.990 --> 00:05:18.490\nShe closes her eyes as the staff sprouts flowers.\n\ng318490\n00:05:18.490 --> 00:05:29.681\nThe dog sniffs a rock. The girl stands alone on a forest cliff, staff glowing.\n\ng329681\n00:05:29.681 --> 00:05:38.490\nA huge misty creature with glowing spots looms in fog.\n\ng338490\n00:05:38.490 --> 00:05:45.990\nBlue wisps streak over clouds toward sunlit mountains.\n\ng345990\n00:05:45.990 --> 00:05:54.990\nThe girl and dog face billowing clouds on a mountain path.\n\ng354990\n00:05:54.990 --> 00:06:04.490\nCloud-topped trees sprout across the valley.\n\ng364490\n00:06:04.490 --> 00:06:11.990\nSun brightens through bare branches. Icicles hang melting.\n\ng371990\n00:06:11.990 --> 00:06:21.990\nPurple bell flowers bloom on a curving stem.\n\ng381990\n00:06:21.990 --> 00:06:33.701\nThe girl with a staff and a dog overlook a mountain valley.\n\ng393701\n00:06:33.701 --> 00:06:42.490\nThe girl and dog walk along a rocky mountain path.\n\ng402490\n00:06:42.490 --> 00:06:52.737\nChained seed pods hang above. The girl holds her dog among tall plants.\n\ng412737\n00:06:52.737 --> 00:07:02.984\nText: SPRING\n"
+}

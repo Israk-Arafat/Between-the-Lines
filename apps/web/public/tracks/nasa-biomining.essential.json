@@ -1,0 +1,18 @@
+{
+  "videoId": "nasa-biomining",
+  "mode": "essential",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g37070",
+      "start": 37.07,
+      "end": 39.82,
+      "text": "Mars habitat among rocky hills.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.000336168,
+  "updatedAt": "2026-12-01T19:50:48.826Z",
+  "vtt": "WEBVTT\n\ng37070\n00:00:37.070 --> 00:00:39.820\nMars habitat among rocky hills.\n"
+}

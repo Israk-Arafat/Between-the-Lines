@@ -7,8 +7,8 @@ export const FILM = {
   mode: "essential",
   /** Too large for Pages (76 MB), so it streams from the original open source host. */
   videoUrl: "https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4",
-  captionsUrl: "/tears-of-steel.en.vtt",
-  fallbackTrackUrl: "/tears-of-steel.essential.json",
+  captionsUrl: "/captions/tears-of-steel.en.vtt",
+  fallbackTrackUrl: "/tracks/tears-of-steel.essential.json",
   credit: "Tears of Steel © Blender Foundation | mango.blender.org (CC BY 3.0)",
   creditUrl: "https://mango.blender.org",
   licenseUrl: "https://creativecommons.org/licenses/by/3.0/",

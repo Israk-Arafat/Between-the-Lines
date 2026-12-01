@@ -58,7 +58,7 @@ full-film run the API track is frozen as `complete`.
 The finished track: `media/tears-of-steel.essential.vtt` locally, and
 `GET /v1/tracks/tears-of-steel?mode=essential&format=vtt` on the deployed API (pipeline `v3`,
 status `complete`, byte-identical to the local file). The web demo's bundled fallback
-(`apps/web/public/tears-of-steel.essential.json`) is the same `v3` track. Tracks are keyed by
+(`apps/web/public/tracks/tears-of-steel.essential.json`) is the same `v3` track. Tracks are keyed by
 pipeline version, so the v1 and v2 tracks are no longer served.
 
 ## Sample cues (v3)

@@ -1,0 +1,39 @@
+{
+  "videoId": "nasa-snowball-mars",
+  "mode": "learning",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 9.49,
+      "text": "A rocket launches from its pad, climbing through clouds.",
+      "priority": "essential"
+    },
+    {
+      "id": "g9490",
+      "start": 9.49,
+      "end": 18.668,
+      "text": "A spacecraft separates above Earth. Text: NASA LAUNCHPAD.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g73168",
+      "start": 73.168,
+      "end": 75.634,
+      "text": "Moon backdrop, red numbers 1, 2.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g428944",
+      "start": 428.944,
+      "end": 437.82,
+      "text": "Credits: NASA Launchpad, over Earth, with copyright notice. Then NASA eClips logo.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.001240268,
+  "updatedAt": "2026-12-01T20:09:13.904Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from its pad, climbing through clouds.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nA spacecraft separates above Earth. Text: NASA LAUNCHPAD.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nMoon backdrop, red numbers 1, 2.\n\ng428944\n00:07:08.944 --> 00:07:17.820\nCredits: NASA Launchpad, over Earth, with copyright notice. Then NASA eClips logo.\n"
+}

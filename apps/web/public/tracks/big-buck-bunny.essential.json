@@ -1,0 +1,368 @@
+{
+  "videoId": "big-buck-bunny",
+  "mode": "essential",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 12.122,
+      "text": "A pink-clouded sky brightens over green meadows, trees and distant hills.",
+      "priority": "essential"
+    },
+    {
+      "id": "g12122",
+      "start": 12.122,
+      "end": 22.99,
+      "text": "A purple bird flies off a branch. Text: The Peach Open Movie Project Presents.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 34.934,
+      "text": "Title: Big Buck Bunny. A burrow sits under a tree in a sunny meadow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g34934",
+      "start": 34.934,
+      "end": 46.878,
+      "text": "In the burrow, a large rabbit stirs and sits up, ears flopping.",
+      "priority": "essential"
+    },
+    {
+      "id": "g46878",
+      "start": 46.878,
+      "end": 56.49,
+      "text": "The rabbit emerges, stands and walks away from the burrow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56490",
+      "start": 56.49,
+      "end": 64.49,
+      "text": "The rabbit looms into view, looking down toward the meadow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g64490",
+      "start": 64.49,
+      "end": 73.49,
+      "text": "A squirrel watches from a tree as the rabbit hops away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g73490",
+      "start": 73.49,
+      "end": 79.99,
+      "text": "The rabbit smiles among flowers. A butterfly lands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g79990",
+      "start": 79.99,
+      "end": 89.99,
+      "text": "In the meadow, the rabbit watches the butterfly, then holds a red apple.",
+      "priority": "essential"
+    },
+    {
+      "id": "g99990",
+      "start": 99.99,
+      "end": 111.807,
+      "text": "A purple butterfly flutters toward the rabbit. He gasps, then grins.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g111807",
+      "start": 111.807,
+      "end": 120.99,
+      "text": "Three small animals watch the rabbit, one holding a nut.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120990",
+      "start": 120.99,
+      "end": 127.49,
+      "text": "Rabbit reaches for butterfly on tree.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g127490",
+      "start": 127.49,
+      "end": 139.21,
+      "text": "The rabbit sits under a tree. A squirrel climbs it, another hangs upside down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g139210",
+      "start": 139.21,
+      "end": 148.99,
+      "text": "The rabbit walks away. A squirrel watches from the tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g148990",
+      "start": 148.99,
+      "end": 155.99,
+      "text": "Three small animals gather at the tree, watching.",
+      "priority": "essential"
+    },
+    {
+      "id": "g155990",
+      "start": 155.99,
+      "end": 165.99,
+      "text": "The rabbit stands in the meadow as three small animals grin by the tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g165990",
+      "start": 165.99,
+      "end": 176.49,
+      "text": "The three small animals grin by the tree. The rabbit reappears, mouth open.",
+      "priority": "essential"
+    },
+    {
+      "id": "g176490",
+      "start": 176.49,
+      "end": 184.99,
+      "text": "The three small animals stare wide-eyed from the tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g184990",
+      "start": 184.99,
+      "end": 194.49,
+      "text": "Rabbit frowns amid fallen fruit. Squirrel threatens butterfly with stone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g194490",
+      "start": 194.49,
+      "end": 203.99,
+      "text": "Squirrel hurls stone. Rabbit gasps and reaches forward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g203990",
+      "start": 203.99,
+      "end": 212.99,
+      "text": "Brown animal tears butterfly wings apart, dropping them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g212990",
+      "start": 212.99,
+      "end": 221.49,
+      "text": "Upside-down squirrel holds butterfly wings as another brandishes spiky chestnut.",
+      "priority": "essential"
+    },
+    {
+      "id": "g221490",
+      "start": 221.49,
+      "end": 230.49,
+      "text": "Rabbit stands shocked amid fallen fruit, then reels against tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g230490",
+      "start": 230.49,
+      "end": 241.99,
+      "text": "Spiky chestnuts stick to the rabbit's head. He turns, wide-eyed, and stares.",
+      "priority": "essential"
+    },
+    {
+      "id": "g241990",
+      "start": 241.99,
+      "end": 250.99,
+      "text": "The rabbit stomps away into the woods, fists clenched, brow furrowed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g250990",
+      "start": 250.99,
+      "end": 259.49,
+      "text": "Rabbit pulls a branch free and sharpens it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g259490",
+      "start": 259.49,
+      "end": 270.49,
+      "text": "The rabbit ties leaves to sticks, then jabs spears into a stump.",
+      "priority": "essential"
+    },
+    {
+      "id": "g270490",
+      "start": 270.49,
+      "end": 279.49,
+      "text": "The rabbit ties a green vine around a stake.",
+      "priority": "essential"
+    },
+    {
+      "id": "g279490",
+      "start": 279.49,
+      "end": 291.224,
+      "text": "The rabbit smears black beneath its eyes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g291224",
+      "start": 291.224,
+      "end": 300.49,
+      "text": "The rabbit fires a leaf spear into a tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g300490",
+      "start": 300.49,
+      "end": 308.49,
+      "text": "Three animals walk through tall grass toward trees.",
+      "priority": "essential"
+    },
+    {
+      "id": "g308490",
+      "start": 308.49,
+      "end": 316.99,
+      "text": "The three animals stand grumpily in a clearing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g316990",
+      "start": 316.99,
+      "end": 323.49,
+      "text": "The rabbit aims his bow, drawing the string.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323490",
+      "start": 323.49,
+      "end": 334.49,
+      "text": "The three animals look up, alarmed, as a trap drops above them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g334490",
+      "start": 334.49,
+      "end": 342.99,
+      "text": "Acorn falls through trees toward a grey animal holding one.",
+      "priority": "essential"
+    },
+    {
+      "id": "g342990",
+      "start": 342.99,
+      "end": 351.99,
+      "text": "The grey animal drops its acorn and stares up at vine-wrapped rock.",
+      "priority": "essential"
+    },
+    {
+      "id": "g351990",
+      "start": 351.99,
+      "end": 360.49,
+      "text": "The vine-wrapped log trap crashes down near the grey animal.",
+      "priority": "essential"
+    },
+    {
+      "id": "g360490",
+      "start": 360.49,
+      "end": 370.99,
+      "text": "The large rabbit frowns as the grey mouse grabs the acorn.",
+      "priority": "essential"
+    },
+    {
+      "id": "g370990",
+      "start": 370.99,
+      "end": 380.99,
+      "text": "The large rabbit stands hands on hips. An acorn lands on the path.",
+      "priority": "essential"
+    },
+    {
+      "id": "g380990",
+      "start": 380.99,
+      "end": 391.49,
+      "text": "A squirrel scrambles up the tree trunk beside a purple bird, then disappears.",
+      "priority": "essential"
+    },
+    {
+      "id": "g391490",
+      "start": 391.49,
+      "end": 399.49,
+      "text": "A squirrel peers from a branch down at the rabbit below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g399490",
+      "start": 399.49,
+      "end": 407.99,
+      "text": "The squirrel spreads its skin and glides through the air.",
+      "priority": "essential"
+    },
+    {
+      "id": "g407990",
+      "start": 407.99,
+      "end": 417.49,
+      "text": "The squirrel lands on a branch and glares down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g417490",
+      "start": 417.49,
+      "end": 426.99,
+      "text": "Sharp stakes spring from the ground. An acorn is impaled on one.",
+      "priority": "essential"
+    },
+    {
+      "id": "g426990",
+      "start": 426.99,
+      "end": 435.49,
+      "text": "The large rabbit walks down a forest path, frowning.",
+      "priority": "essential"
+    },
+    {
+      "id": "g435490",
+      "start": 435.49,
+      "end": 443.99,
+      "text": "The squirrel flies from a branch and falls, mouth open.",
+      "priority": "essential"
+    },
+    {
+      "id": "g452990",
+      "start": 452.99,
+      "end": 461.99,
+      "text": "The squirrel lands on a twig. The rabbit grabs its head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g461990",
+      "start": 461.99,
+      "end": 471.99,
+      "text": "In a sunny meadow, a small animal peeks from behind a tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g480490",
+      "start": 480.49,
+      "end": 488.49,
+      "text": "The squirrel stares. The rabbit flies a kite in the meadow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g488490",
+      "start": 488.49,
+      "end": 500.469,
+      "text": "The rabbit smiles, holding the kite string. Credits roll.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g580990",
+      "start": 580.99,
+      "end": 588.645,
+      "text": "A purple bird flies over the gliding squirrel.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.010792287999999999,
+  "updatedAt": "2026-12-01T19:59:05.804Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:12.122\nA pink-clouded sky brightens over green meadows, trees and distant hills.\n\ng12122\n00:00:12.122 --> 00:00:22.990\nA purple bird flies off a branch. Text: The Peach Open Movie Project Presents.\n\ng22990\n00:00:22.990 --> 00:00:34.934\nTitle: Big Buck Bunny. A burrow sits under a tree in a sunny meadow.\n\ng34934\n00:00:34.934 --> 00:00:46.878\nIn the burrow, a large rabbit stirs and sits up, ears flopping.\n\ng46878\n00:00:46.878 --> 00:00:56.490\nThe rabbit emerges, stands and walks away from the burrow.\n\ng56490\n00:00:56.490 --> 00:01:04.490\nThe rabbit looms into view, looking down toward the meadow.\n\ng64490\n00:01:04.490 --> 00:01:13.490\nA squirrel watches from a tree as the rabbit hops away.\n\ng73490\n00:01:13.490 --> 00:01:19.990\nThe rabbit smiles among flowers. A butterfly lands.\n\ng79990\n00:01:19.990 --> 00:01:29.990\nIn the meadow, the rabbit watches the butterfly, then holds a red apple.\n\ng99990\n00:01:39.990 --> 00:01:51.807\nA purple butterfly flutters toward the rabbit. He gasps, then grins.\n\ng111807\n00:01:51.807 --> 00:02:00.990\nThree small animals watch the rabbit, one holding a nut.\n\ng120990\n00:02:00.990 --> 00:02:07.490\nRabbit reaches for butterfly on tree.\n\ng127490\n00:02:07.490 --> 00:02:19.210\nThe rabbit sits under a tree. A squirrel climbs it, another hangs upside down.\n\ng139210\n00:02:19.210 --> 00:02:28.990\nThe rabbit walks away. A squirrel watches from the tree.\n\ng148990\n00:02:28.990 --> 00:02:35.990\nThree small animals gather at the tree, watching.\n\ng155990\n00:02:35.990 --> 00:02:45.990\nThe rabbit stands in the meadow as three small animals grin by the tree.\n\ng165990\n00:02:45.990 --> 00:02:56.490\nThe three small animals grin by the tree. The rabbit reappears, mouth open.\n\ng176490\n00:02:56.490 --> 00:03:04.990\nThe three small animals stare wide-eyed from the tree.\n\ng184990\n00:03:04.990 --> 00:03:14.490\nRabbit frowns amid fallen fruit. Squirrel threatens butterfly with stone.\n\ng194490\n00:03:14.490 --> 00:03:23.990\nSquirrel hurls stone. Rabbit gasps and reaches forward.\n\ng203990\n00:03:23.990 --> 00:03:32.990\nBrown animal tears butterfly wings apart, dropping them.\n\ng212990\n00:03:32.990 --> 00:03:41.490\nUpside-down squirrel holds butterfly wings as another brandishes spiky chestnut.\n\ng221490\n00:03:41.490 --> 00:03:50.490\nRabbit stands shocked amid fallen fruit, then reels against tree.\n\ng230490\n00:03:50.490 --> 00:04:01.990\nSpiky chestnuts stick to the rabbit's head. He turns, wide-eyed, and stares.\n\ng241990\n00:04:01.990 --> 00:04:10.990\nThe rabbit stomps away into the woods, fists clenched, brow furrowed.\n\ng250990\n00:04:10.990 --> 00:04:19.490\nRabbit pulls a branch free and sharpens it.\n\ng259490\n00:04:19.490 --> 00:04:30.490\nThe rabbit ties leaves to sticks, then jabs spears into a stump.\n\ng270490\n00:04:30.490 --> 00:04:39.490\nThe rabbit ties a green vine around a stake.\n\ng279490\n00:04:39.490 --> 00:04:51.224\nThe rabbit smears black beneath its eyes.\n\ng291224\n00:04:51.224 --> 00:05:00.490\nThe rabbit fires a leaf spear into a tree.\n\ng300490\n00:05:00.490 --> 00:05:08.490\nThree animals walk through tall grass toward trees.\n\ng308490\n00:05:08.490 --> 00:05:16.990\nThe three animals stand grumpily in a clearing.\n\ng316990\n00:05:16.990 --> 00:05:23.490\nThe rabbit aims his bow, drawing the string.\n\ng323490\n00:05:23.490 --> 00:05:34.490\nThe three animals look up, alarmed, as a trap drops above them.\n\ng334490\n00:05:34.490 --> 00:05:42.990\nAcorn falls through trees toward a grey animal holding one.\n\ng342990\n00:05:42.990 --> 00:05:51.990\nThe grey animal drops its acorn and stares up at vine-wrapped rock.\n\ng351990\n00:05:51.990 --> 00:06:00.490\nThe vine-wrapped log trap crashes down near the grey animal.\n\ng360490\n00:06:00.490 --> 00:06:10.990\nThe large rabbit frowns as the grey mouse grabs the acorn.\n\ng370990\n00:06:10.990 --> 00:06:20.990\nThe large rabbit stands hands on hips. An acorn lands on the path.\n\ng380990\n00:06:20.990 --> 00:06:31.490\nA squirrel scrambles up the tree trunk beside a purple bird, then disappears.\n\ng391490\n00:06:31.490 --> 00:06:39.490\nA squirrel peers from a branch down at the rabbit below.\n\ng399490\n00:06:39.490 --> 00:06:47.990\nThe squirrel spreads its skin and glides through the air.\n\ng407990\n00:06:47.990 --> 00:06:57.490\nThe squirrel lands on a branch and glares down.\n\ng417490\n00:06:57.490 --> 00:07:06.990\nSharp stakes spring from the ground. An acorn is impaled on one.\n\ng426990\n00:07:06.990 --> 00:07:15.490\nThe large rabbit walks down a forest path, frowning.\n\ng435490\n00:07:15.490 --> 00:07:23.990\nThe squirrel flies from a branch and falls, mouth open.\n\ng452990\n00:07:32.990 --> 00:07:41.990\nThe squirrel lands on a twig. The rabbit grabs its head.\n\ng461990\n00:07:41.990 --> 00:07:51.990\nIn a sunny meadow, a small animal peeks from behind a tree.\n\ng480490\n00:08:00.490 --> 00:08:08.490\nThe squirrel stares. The rabbit flies a kite in the meadow.\n\ng488490\n00:08:08.490 --> 00:08:20.469\nThe rabbit smiles, holding the kite string. Credits roll.\n\ng580990\n00:09:40.990 --> 00:09:48.645\nA purple bird flies over the gliding squirrel.\n"
+}

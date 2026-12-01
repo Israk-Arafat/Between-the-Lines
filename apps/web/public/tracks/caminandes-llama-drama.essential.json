@@ -1,0 +1,60 @@
+{
+  "videoId": "caminandes-llama-drama",
+  "mode": "essential",
+  "pipelineVersion": "v3",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 10.99,
+      "text": "A road leads toward snow-capped mountains. A llama stands beside it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g10990",
+      "start": 10.99,
+      "end": 22.249,
+      "text": "The llama leaps into the air beside the road.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22249",
+      "start": 22.249,
+      "end": 33.508,
+      "text": "The llama's hoof descends onto the road.",
+      "priority": "essential"
+    },
+    {
+      "id": "g33508",
+      "start": 33.508,
+      "end": 44.766,
+      "text": "The llama lands and runs along the road.",
+      "priority": "essential"
+    },
+    {
+      "id": "g44766",
+      "start": 44.766,
+      "end": 56.024,
+      "text": "Vehicles strike the llama, throwing it across the road into the field.",
+      "priority": "essential"
+    },
+    {
+      "id": "g65490",
+      "start": 65.49,
+      "end": 76.49,
+      "text": "The llama rises on the road, swaying.",
+      "priority": "essential"
+    },
+    {
+      "id": "g82990",
+      "start": 82.99,
+      "end": 89.8,
+      "text": "The llama turns, eyes wide, and stares.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.0014844760000000002,
+  "updatedAt": "2026-12-01T19:49:23.120Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:10.990\nA road leads toward snow-capped mountains. A llama stands beside it.\n\ng10990\n00:00:10.990 --> 00:00:22.249\nThe llama leaps into the air beside the road.\n\ng22249\n00:00:22.249 --> 00:00:33.508\nThe llama's hoof descends onto the road.\n\ng33508\n00:00:33.508 --> 00:00:44.766\nThe llama lands and runs along the road.\n\ng44766\n00:00:44.766 --> 00:00:56.024\nVehicles strike the llama, throwing it across the road into the field.\n\ng65490\n00:01:05.490 --> 00:01:16.490\nThe llama rises on the road, swaying.\n\ng82990\n00:01:22.990 --> 00:01:29.800\nThe llama turns, eyes wide, and stares.\n"
+}
