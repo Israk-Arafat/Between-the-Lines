@@ -1,0 +1,2 @@
+# Local secrets for `wrangler dev`. Copy to .dev.vars (gitignored) and fill in; never commit .dev.vars.
+MODEL_API_KEY=
