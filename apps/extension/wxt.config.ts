@@ -6,6 +6,11 @@ export default defineConfig({
   manifest: {
     name: "Between the Lines",
     description: "Audio description that fits between the lines of dialogue.",
+    // Clicking the toolbar icon opens the side panel (see background.ts).
+    action: {
+      default_title: "Open Between the Lines",
+      default_icon: { 16: "icon/16.png", 32: "icon/32.png", 48: "icon/48.png" },
+    },
     // activeTab (granted by clicking the toolbar icon) or the optional <all_urls> lets the
     // captureVisibleTab frame fallback run; YouTube and the API hosts are always needed.
     permissions: ["sidePanel", "storage", "tts", "activeTab"],
