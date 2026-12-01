@@ -1,0 +1,409 @@
+{
+  "generatedAt": "2026-12-01T20:16:10.232Z",
+  "api": "https://between-the-lines-api.nhnihal100200.workers.dev",
+  "pipelineVersion": "v3",
+  "totals": {
+    "videos": 13,
+    "tracks": 18,
+    "minutes": 88.6,
+    "cues": 516,
+    "costUsd": 0.11083
+  },
+  "videos": [
+    {
+      "id": "tears-of-steel",
+      "title": "Tears of Steel",
+      "category": "Live-action sci-fi",
+      "videoUrl": "https://archive.org/download/Tears-of-Steel/tears_of_steel_720p.mp4",
+      "subtitleUrl": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Tears of Steel © Blender Foundation | mango.blender.org (CC BY 3.0)",
+      "sourcePage": "https://mango.blender.org/",
+      "durationSeconds": 734.13,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 57,
+          "costUsd": 0.013,
+          "generatedAt": "2026-12-01T19:13:36.081Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/tears-of-steel?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/tears-of-steel?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "sintel",
+      "title": "Sintel",
+      "category": "Animated fantasy",
+      "videoUrl": "https://archive.org/download/Sintel/sintel-2048-stereo.mp4",
+      "subtitleUrl": "https://durian.blender.org/wp-content/content/subtitles/sintel_en.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Sintel © Blender Foundation | durian.blender.org (CC BY 3.0)",
+      "sourcePage": "https://durian.blender.org/",
+      "durationSeconds": 888.06,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 70,
+          "costUsd": 0.01445,
+          "generatedAt": "2026-12-01T20:08:35.351Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=essential"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 84,
+          "costUsd": 0.0164,
+          "generatedAt": "2026-12-01T20:15:36.857Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=cinematic&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/sintel?mode=cinematic"
+        }
+      ]
+    },
+    {
+      "id": "cosmos-laundromat",
+      "title": "Cosmos Laundromat: First Cycle",
+      "category": "Animated drama",
+      "videoUrl": "https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20(1080p).mp4",
+      "subtitleUrl": "https://archive.org/download/CosmosLaundromatFirstCycle/CosmosLaundromat-FirstCycle1080p.en.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Cosmos Laundromat © Blender Foundation | gooseberry.blender.org (CC BY 4.0)",
+      "sourcePage": "https://gooseberry.blender.org/",
+      "durationSeconds": 730.62,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 45,
+          "costUsd": 0.00941,
+          "generatedAt": "2026-12-01T20:02:07.703Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/cosmos-laundromat?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/cosmos-laundromat?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "big-buck-bunny",
+      "title": "Big Buck Bunny",
+      "category": "Animated comedy, no dialogue",
+      "videoUrl": "https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Big Buck Bunny © 2008 Blender Foundation | www.bigbuckbunny.org (CC BY 3.0)",
+      "sourcePage": "https://peach.blender.org/",
+      "durationSeconds": 596.5,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 51,
+          "costUsd": 0.01118,
+          "generatedAt": "2026-12-01T19:59:05.891Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=essential"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 56,
+          "costUsd": 0.0129,
+          "generatedAt": "2026-12-01T20:12:17.469Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=cinematic&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/big-buck-bunny?mode=cinematic"
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "title": "Spring",
+      "category": "Animated fantasy, no dialogue",
+      "videoUrl": "https://archive.org/download/springopenmovie/springopenmovie.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Spring © Blender Animation Studio | cloud.blender.org/spring (CC BY 4.0)",
+      "sourcePage": "https://studio.blender.org/projects/spring/",
+      "durationSeconds": 464.17,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 43,
+          "costUsd": 0.00837,
+          "generatedAt": "2026-12-01T19:56:01.850Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=essential"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 46,
+          "costUsd": 0.00964,
+          "generatedAt": "2026-12-01T20:10:52.608Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=cinematic&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/spring?mode=cinematic"
+        }
+      ]
+    },
+    {
+      "id": "caminandes-llama-drama",
+      "title": "Caminandes 1: Llama Drama",
+      "category": "Animated short, no dialogue",
+      "videoUrl": "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Caminandes: Llama Drama © 2013 Blender Foundation | caminandes.com (CC BY 3.0)",
+      "sourcePage": "https://studio.blender.org/projects/caminandes/",
+      "durationSeconds": 90,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 7,
+          "costUsd": 0.00148,
+          "generatedAt": "2026-12-01T19:49:23.217Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-llama-drama?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-llama-drama?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "caminandes-gran-dillama",
+      "title": "Caminandes 2: Gran Dillama",
+      "category": "Animated short, no dialogue",
+      "videoUrl": "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "Caminandes: Gran Dillama © 2013 Blender Foundation | caminandes.com (CC BY 3.0)",
+      "sourcePage": "https://studio.blender.org/projects/caminandes/",
+      "durationSeconds": 146.05,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 14,
+          "costUsd": 0.00273,
+          "generatedAt": "2026-12-01T19:50:36.365Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-gran-dillama?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/caminandes-gran-dillama?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "nasa-biomining",
+      "title": "Biomining in Space",
+      "category": "Science explainer (NASA)",
+      "videoUrl": "https://archive.org/download/jsc2019m000619_Biomining_in_Space/jsc2019m000619_Biomining_in_Space-MP4.ia.mp4",
+      "subtitleUrl": "https://archive.org/download/jsc2019m000619_Biomining_in_Space/jsc2019m000619_Biomining_in_Space-SRT.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Biomining in Space, courtesy NASA Johnson Space Center (public domain)",
+      "sourcePage": "https://archive.org/details/jsc2019m000619_Biomining_in_Space",
+      "durationSeconds": 95.96,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 1,
+          "costUsd": 0.00034,
+          "generatedAt": "2026-12-01T19:50:48.915Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-biomining?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-biomining?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "nasa-launch-windows",
+      "title": "Real World: Calculating Shuttle Launch Windows",
+      "category": "Math lesson (NASA eClips)",
+      "videoUrl": "https://archive.org/download/RealWorldCalculatingShuttleLaunchWindows/Rw40windowClean.mp4",
+      "subtitleUrl": "https://archive.org/download/RealWorldCalculatingShuttleLaunchWindows/RW40_SubRip.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Real World: Calculating Shuttle Launch Windows, courtesy NASA eClips (public domain)",
+      "sourcePage": "https://archive.org/details/RealWorldCalculatingShuttleLaunchWindows",
+      "durationSeconds": 408.49,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 2,
+          "costUsd": 0.0007,
+          "generatedAt": "2026-12-01T19:51:08.242Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=essential"
+        },
+        {
+          "mode": "learning",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 3,
+          "costUsd": 0.00068,
+          "generatedAt": "2026-12-01T20:09:38.727Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=learning&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-launch-windows?mode=learning"
+        }
+      ]
+    },
+    {
+      "id": "nasa-snowball-mars",
+      "title": "Launchpad: Phase Diagrams and Why You Cannot Make a Snowball on Mars",
+      "category": "Science lesson (NASA eClips)",
+      "videoUrl": "https://archive.org/download/LaunchpadPhaseDiagramsAndWhyYouCannotMakeASnowballOnMars/NASA_Launchpad_Phase_Diagrams_HD.mp4",
+      "subtitleUrl": "https://archive.org/download/LaunchpadPhaseDiagramsAndWhyYouCannotMakeASnowballOnMars/NASA_Launchpad_Phase_Diagrams.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Launchpad: Phase Diagrams and Why You Cannot Make a Snowball on Mars, courtesy NASA eClips (public domain)",
+      "sourcePage": "https://archive.org/details/LaunchpadPhaseDiagramsAndWhyYouCannotMakeASnowballOnMars",
+      "durationSeconds": 438.02,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 3,
+          "costUsd": 0.00109,
+          "generatedAt": "2026-12-01T19:51:37.079Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=essential"
+        },
+        {
+          "mode": "learning",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 4,
+          "costUsd": 0.00124,
+          "generatedAt": "2026-12-01T20:09:13.974Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=learning&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-snowball-mars?mode=learning"
+        }
+      ]
+    },
+    {
+      "id": "nasa-iss-orbit",
+      "title": "Real World: Keeping the International Space Station in Orbit",
+      "category": "Math lesson (NASA eClips)",
+      "videoUrl": "https://archive.org/download/RealWorldKeepingTheInternationalSpaceStationInOrbit/Rw44spacestationFixClean.mp4",
+      "subtitleUrl": "https://archive.org/download/RealWorldKeepingTheInternationalSpaceStationInOrbit/RW44_SRT.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Real World: Keeping the International Space Station in Orbit, courtesy NASA eClips (public domain)",
+      "sourcePage": "https://archive.org/details/RealWorldKeepingTheInternationalSpaceStationInOrbit",
+      "durationSeconds": 338.28,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 2,
+          "costUsd": 0.00069,
+          "generatedAt": "2026-12-01T19:51:55.979Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-iss-orbit?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-iss-orbit?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "nasa-shuttle-discovery",
+      "title": "Timelapse: Space Shuttle Discovery Arrives at the Mate/Demate Device",
+      "category": "Space footage (NASA), no dialogue",
+      "videoUrl": "https://archive.org/download/NASAKennedy-hBN1LHKGjXM/NASAKennedy-hBN1LHKGjXM.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Timelapse: Space Shuttle Discovery Arrives at the Mate/Demate Device, courtesy NASA Kennedy Space Center (public domain)",
+      "sourcePage": "https://archive.org/details/NASAKennedy-hBN1LHKGjXM",
+      "durationSeconds": 128.41,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 11,
+          "costUsd": 0.00256,
+          "generatedAt": "2026-12-01T19:52:37.833Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-shuttle-discovery?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-shuttle-discovery?mode=essential"
+        }
+      ]
+    },
+    {
+      "id": "nasa-mobile-launcher",
+      "title": "Time Lapse: Mobile Launcher Moves",
+      "category": "Space footage (NASA), no dialogue",
+      "videoUrl": "https://archive.org/download/NASAKennedy-GYyoOkv5ahk/NASAKennedy-GYyoOkv5ahk.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Time Lapse: Mobile Launcher Moves, courtesy NASA Kennedy Space Center (public domain)",
+      "sourcePage": "https://archive.org/details/NASAKennedy-GYyoOkv5ahk",
+      "durationSeconds": 258.05,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v3",
+          "cueCount": 17,
+          "costUsd": 0.00397,
+          "generatedAt": "2026-12-01T19:53:35.469Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential"
+        }
+      ]
+    }
+  ]
+}
