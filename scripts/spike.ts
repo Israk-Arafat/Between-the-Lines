@@ -2,8 +2,9 @@
  * Day-0 cost spike for Muse Ember (plan section 11, "Mon night").
  *
  * 1. Free: POST /v1/responses/input_tokens to measure image tokens by width, detail and frame count.
- * 2. Paid (a few tenths of a cent): 4 Responses calls comparing reasoning effort "minimal" vs "low"
- *    on a 4-frame audio-description prompt with structured output, and confirming prompt cache hits.
+ * 2. Paid (under a cent in total): text-only prefix-cache probes, then 4 Responses calls comparing
+ *    reasoning effort "minimal" vs "low" on a 4-frame audio-description prompt with structured
+ *    output.
  *
  * Frames are CC BY 3.0 stills from Tears of Steel (Blender Foundation, mango.blender.org) via
  * Wikimedia Commons. Run with: pnpm spike
@@ -22,8 +23,13 @@ import { SYSTEM_PROMPT } from "./spike-prompt.ts";
 const MODEL = "muse-ember-1.0";
 const BASE_URL = "https://api.meta.ai/v1";
 const SPEND_CAP_USD = 0.15;
-const MAX_OUTPUT_TOKENS = 400;
+// Run 1 used 400 and every "low" call (and one "minimal" call) hit max_output_tokens because
+// reasoning tokens count against it. 1200 leaves room to measure what each effort really needs.
+const MAX_OUTPUT_TOKENS = 1200;
 const CACHE_KEY = "btl-spike-essential-v1";
+const PAUSE_MS = 3000;
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(here, "..");
@@ -212,6 +218,53 @@ function describeInput(frameUrls: string[]): ResponseInputItem[] {
 
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
+interface CacheProbeRow {
+  label: string;
+  attempt: number;
+  inputTokens: number;
+  cachedTokens: number;
+  outputTokens: number;
+  costUsd: number;
+}
+
+/**
+ * Sends an identical text-only request `attempts` times, PAUSE_MS apart, to see whether the
+ * prefix cache ever hits and whether it needs a minimum prefix size or time to populate.
+ */
+async function probeCache(
+  client: OpenAI,
+  label: string,
+  system: string,
+  attempts: number,
+  budget: { spent: number },
+): Promise<CacheProbeRow[]> {
+  const rows: CacheProbeRow[] = [];
+  for (let attempt = 1; attempt <= attempts; attempt++) {
+    const res = await client.responses.create({
+      model: MODEL,
+      reasoning: { effort: "minimal" },
+      max_output_tokens: 64,
+      store: false,
+      prompt_cache_key: `btl-spike-probe-${label}`,
+      prompt_cache_retention: "24h",
+      input: [
+        { role: "system", content: system },
+        { role: "user", content: "Reply with the single word: ready." },
+      ],
+    });
+    const usage = {
+      inputTokens: res.usage?.input_tokens ?? 0,
+      cachedTokens: res.usage?.input_tokens_details?.cached_tokens ?? 0,
+      outputTokens: res.usage?.output_tokens ?? 0,
+    };
+    const cost = costUsd(usage);
+    budget.spent += cost;
+    rows.push({ label, attempt, ...usage, costUsd: cost });
+    await sleep(PAUSE_MS);
+  }
+  return rows;
+}
+
 async function main() {
   const apiKey = loadApiKey();
   const client = new OpenAI({ apiKey, baseURL: BASE_URL });
@@ -245,7 +298,20 @@ async function main() {
     { label: "low, frames B (warm prefix)", effort: "low", urls: urlsB },
   ];
 
-  let spent = 0;
+  console.log("\n## Prefix cache probes (paid, text only)\n");
+  const budget = { spent: 0 };
+  const longPrefix = [SYSTEM_PROMPT, SYSTEM_PROMPT, SYSTEM_PROMPT].join(
+    "\n\n# Reference copy of the guide\n\n",
+  );
+  const longPrefixTokens = await countTokens(client, [{ role: "system", content: longPrefix }]);
+  console.log(`Long probe prefix: ${longPrefixTokens} tokens`);
+  const probes = [
+    ...(await probeCache(client, "short", SYSTEM_PROMPT, 3, budget)),
+    ...(await probeCache(client, "long", longPrefix, 3, budget)),
+  ];
+  console.table(probes);
+
+  let spent = budget.spent;
   const calls: CallRow[] = [];
   console.log("\n## Responses calls (paid)\n");
   for (const step of plan) {
@@ -314,6 +380,7 @@ async function main() {
       output,
     });
     console.log(`${step.label}: $${cost.toFixed(6)} (running total $${spent.toFixed(6)})`);
+    await sleep(PAUSE_MS);
   }
 
   console.table(
@@ -333,7 +400,10 @@ async function main() {
         model: MODEL,
         stablePrefixTokens: systemOnly,
         fullPromptTokens: fullPrompt,
+        longPrefixTokens,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
         countRows,
+        probes,
         calls,
         spent,
       },
