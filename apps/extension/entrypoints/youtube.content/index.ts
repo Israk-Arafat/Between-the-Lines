@@ -5,6 +5,7 @@ import { videoIdFromPageUrl } from "@/lib/captions/urls";
 import { onMessage, sendMessage } from "@/lib/messaging";
 import { createDebugOverlay } from "./debug-overlay";
 import { startDescriber } from "./describer";
+import { startNarrator } from "./narrator";
 import { readTranscriptPanel } from "./transcript-panel";
 
 /** How long to wait for the player's own caption fetch before turning captions on ourselves. */
@@ -183,10 +184,13 @@ export default defineContentScript({
       },
       { capture: true },
     );
+    const narrator = startNarrator(ctx, { video: mainVideo, adShowing, debug: DEBUG });
     describer = startDescriber(ctx, {
       video: mainVideo,
       adShowing,
       captions: () => store.state,
+      enabled: () => narrator.enabled,
+      onState: (state) => narrator.onDescription(state),
       debug: DEBUG,
     });
     onLocation();

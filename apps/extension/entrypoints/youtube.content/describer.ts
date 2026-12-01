@@ -3,7 +3,12 @@ import type { CaptionState } from "@/lib/captions/store";
 import type { DescribeOutcome, LiveDescribeRequest, TrackOutcome } from "@/lib/describe/api";
 import type { PlannedCall } from "@/lib/describe/plan";
 import { CAPTION_LOOKAHEAD_S, CAPTION_LOOKBACK_S, captionContext } from "@/lib/describe/plan";
-import { type DescribeTicket, DescriptionSession, type Keyframe } from "@/lib/describe/session";
+import {
+  type DescribeTicket,
+  DescriptionSession,
+  type DescriptionState,
+  type Keyframe,
+} from "@/lib/describe/session";
 import { type DescribeResultEvent, onMessage, sendMessage } from "@/lib/messaging";
 import { describeModeItem, getDescribeMode } from "@/lib/settings";
 import { createDescribeDebug } from "./describe-debug";
@@ -13,6 +18,10 @@ export interface DescriberDeps {
   video: () => HTMLVideoElement | null;
   adShowing: () => boolean;
   captions: () => CaptionState | null;
+  /** Descriptions turned off (Alt+Shift+D): no live describe calls. */
+  enabled?: () => boolean;
+  /** Every description state change, in this script (the narrator). */
+  onState?: (state: DescriptionState | null) => void;
   debug: boolean;
 }
 
@@ -37,6 +46,7 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
 
   const session = new DescriptionSession((state) => {
     debugBox?.render(state);
+    deps.onState?.(state);
     sendMessage("descriptionStateChanged", state).catch(() => {
       // No extension page is listening.
     });
@@ -158,6 +168,7 @@ export function startDescriber(ctx: ContentScriptContext, deps: DescriberDeps) {
     session.tick();
     const video = deps.video();
     if (!video || !canSample(video, deps.adShowing())) return;
+    if (deps.enabled && !deps.enabled()) return;
     const planned = session.plan(video.currentTime, video.playbackRate);
     if (planned) void send(planned);
   }, SAMPLE_INTERVAL_MS);
