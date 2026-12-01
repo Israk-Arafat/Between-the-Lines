@@ -110,7 +110,8 @@ pnpm run deploy
 
 Smoke test (free): `/health` → `{ ok: true, … }`, `/v1/budget` → `$9` cap, `/v1/tracks/x` → 404.
 `ALLOWED_ORIGINS` in `wrangler.jsonc` includes the web demo on Pages
-(`https://between-the-lines-ehy.pages.dev` and its preview subdomains).
+(`https://between-the-lines-app.pages.dev` and its preview subdomains) and the first, superseded
+deploy (`https://between-the-lines-ehy.pages.dev`), which still runs.
 
 ## Configuration
 

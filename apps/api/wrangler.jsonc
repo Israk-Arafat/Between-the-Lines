@@ -24,6 +24,6 @@
   "vars": {
     // Comma-separated CORS origin patterns: the extension, local dev, and the web demo on Pages
     // (production and its per-deployment preview subdomains).
-    "ALLOWED_ORIGINS": "chrome-extension://*,http://localhost:*,http://127.0.0.1:*,https://between-the-lines-ehy.pages.dev,https://*.between-the-lines-ehy.pages.dev"
+    "ALLOWED_ORIGINS": "chrome-extension://*,http://localhost:*,http://127.0.0.1:*,https://between-the-lines-app.pages.dev,https://*.between-the-lines-app.pages.dev,https://between-the-lines-ehy.pages.dev,https://*.between-the-lines-ehy.pages.dev"
   }
 }
