@@ -1,9 +1,12 @@
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "wxt";
 
+const DEPLOYED_API_HOST = "https://between-the-lines-api.nhnihal100200.workers.dev/*";
+const LOCAL_API_HOSTS = ["http://localhost:8787/*", "http://127.0.0.1:8787/*"];
+
 export default defineConfig({
   modules: ["@wxt-dev/module-react"],
-  manifest: {
+  manifest: ({ command, mode }) => ({
     name: "Between the Lines",
     description: "Audio description that fits between the lines of dialogue.",
     // Clicking the toolbar icon opens the side panel (see background.ts).
@@ -15,11 +18,12 @@ export default defineConfig({
     // captureVisibleTab frame fallback run; YouTube and the API hosts are always needed.
     permissions: ["sidePanel", "storage", "tts", "activeTab"],
     optional_host_permissions: ["<all_urls>"],
+    // Release builds (`wxt build` / `wxt zip`) only reach YouTube and the deployed API; dev and
+    // debug builds may also talk to a local `wrangler dev`.
     host_permissions: [
       "*://www.youtube.com/*",
-      "https://between-the-lines-api.nhnihal100200.workers.dev/*",
-      "http://localhost:8787/*",
-      "http://127.0.0.1:8787/*",
+      DEPLOYED_API_HOST,
+      ...(allowLocalApi(command, mode) ? LOCAL_API_HOSTS : []),
     ],
     commands: {
       "toggle-descriptions": {
@@ -32,7 +36,7 @@ export default defineConfig({
         description: "Repeat the last audio description",
       },
     },
-  },
+  }),
   vite: () => ({
     plugins: [tailwindcss()],
   }),
@@ -41,3 +45,12 @@ export default defineConfig({
     artifactTemplate: "between-the-lines-{{version}}-{{browser}}.zip",
   },
 });
+
+function allowLocalApi(command: string, mode: string): boolean {
+  return (
+    command === "serve" ||
+    mode !== "production" ||
+    process.env.WXT_BTL_DEBUG === "true" ||
+    /localhost|127\.0\.0\.1/.test(process.env.WXT_BTL_API_URL ?? "")
+  );
+}

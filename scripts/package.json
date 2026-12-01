@@ -9,6 +9,7 @@
     "batch": "tsx batch.ts",
     "library": "tsx library.ts",
     "logo": "tsx logo.ts",
+    "release-extension": "tsx release-extension.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

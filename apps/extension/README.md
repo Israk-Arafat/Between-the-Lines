@@ -4,8 +4,9 @@ WXT + React 19 + Tailwind v4, Manifest V3. Live audio description on YouTube.
 
 ## Install (for judges)
 
-1. Download `between-the-lines-<version>-chrome.zip` (or build it: `pnpm install && pnpm extension:zip`,
-   which writes it to `apps/extension/.output/`) and unzip it into a folder.
+1. Download `between-the-lines-extension-<version>.zip` from the
+   [GitHub Releases](https://github.com/Israk-Arafat/Between-the-Lines/releases) page (or build it:
+   `pnpm install && pnpm extension:release`, which writes it to `release/`) and unzip it into a folder.
 2. Open `chrome://extensions` in Chrome (or Edge: `edge://extensions`).
 3. Turn on **Developer mode** (top right).
 4. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).
@@ -21,6 +22,7 @@ and **Alt+Shift+L** repeats the last one (change them at `chrome://extensions/sh
 pnpm --filter @btl/extension dev      # WXT dev runner (opens Chrome with the extension)
 pnpm --filter @btl/extension build    # .output/chrome-mv3, load it unpacked in chrome://extensions
 pnpm extension:zip                    # production build zipped: .output/between-the-lines-<version>-chrome.zip
+pnpm extension:release                # the same, checked and copied to release/between-the-lines-extension-<version>.zip
 WXT_BTL_DEBUG=true pnpm --filter @btl/extension build   # production build with the debug overlay
 ```
 
@@ -154,7 +156,8 @@ Per video:
 | `apiBaseUrl`   | `WXT_BTL_API_URL` at build time, else the deployed worker URL | Dev: `chrome.storage.local.set({ apiBaseUrl: "http://localhost:8787" })` |
 | `describeMode` | `essential`                                                   | Changing it restarts the video's session in the new mode                 |
 
-Permissions: host access to YouTube and the API (deployed, `localhost:8787`, `127.0.0.1:8787`).
+Permissions: host access to YouTube and the deployed API; dev and debug builds (and builds with a
+local `WXT_BTL_API_URL`) also get `localhost:8787` and `127.0.0.1:8787`, release builds don't.
 `captureVisibleTab` needs `activeTab` (granted by clicking the toolbar icon) or `<all_urls>`, which
 is an optional permission T10 can request; a YouTube host permission is not enough.
 

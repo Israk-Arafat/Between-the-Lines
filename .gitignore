@@ -6,6 +6,9 @@ dist/
 coverage/
 *.log
 
+# Extension release zips (`pnpm extension:release`), attached to GitHub Releases
+release/
+
 # Secrets
 .env
 .env.*

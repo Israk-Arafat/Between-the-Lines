@@ -13,6 +13,7 @@
     "test": "vitest run",
     "build": "pnpm -r build",
     "extension:zip": "pnpm --filter @btl/extension zip",
+    "extension:release": "pnpm extension:zip && pnpm --filter @btl/scripts release-extension",
     "spike": "pnpm --filter @btl/scripts spike",
     "logo": "pnpm --filter @btl/scripts logo"
   },
