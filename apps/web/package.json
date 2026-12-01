@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "a11y": "node scripts/a11y.mjs",
+    "deploy": "vite build && wrangler pages deploy dist --project-name between-the-lines --branch main",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
@@ -24,6 +25,7 @@
     "playwright-core": "^1.65.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "wrangler": "^4.169.1"
   }
 }
