@@ -26,16 +26,16 @@ Don't set `WXT_BTL_DEBUG` or `WXT_BTL_API_URL` when building a release.
 
 Manifest of `1.0.0` (checked by unzipping it on Dec 1, 2026):
 
-| Field                       | Value                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `name` / `version`          | Between the Lines / 1.0.0                                                                  |
-| `permissions`               | `sidePanel`, `storage`, `tts`, `activeTab`                                                 |
-| `host_permissions`          | `*://www.youtube.com/*`, `https://between-the-lines-api.nhnihal100200.workers.dev/*`       |
-| `optional_host_permissions` | `<all_urls>`: asked for only if frame capture fails, never at install                      |
-| Content scripts             | `www.youtube.com` and `m.youtube.com`                                                      |
-| Commands                    | Alt+Shift+D toggle descriptions, Alt+Shift+L repeat the last one                           |
-| Icons                       | 16, 32, 48, 96, 128 px                                                                     |
-| Size                        | about 240 KB (background, side panel, two content scripts, CSS, icons; no source maps)     |
+| Field                       | Value                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------- |
+| `name` / `version`          | Between the Lines / 1.0.0                                                              |
+| `permissions`               | `sidePanel`, `storage`, `tts`, `activeTab`                                             |
+| `host_permissions`          | `*://www.youtube.com/*`, `https://between-the-lines-api.nhnihal100200.workers.dev/*`   |
+| `optional_host_permissions` | `<all_urls>`: asked for only if frame capture fails, never at install                  |
+| Content scripts             | `www.youtube.com` and `m.youtube.com`                                                  |
+| Commands                    | Alt+Shift+D toggle descriptions, Alt+Shift+L repeat the last one                       |
+| Icons                       | 16, 32, 48, 96, 128 px                                                                 |
+| Size                        | about 240 KB (background, side panel, two content scripts, CSS, icons; no source maps) |
 
 To check it yourself: unzip it anywhere, read `manifest.json`, then load the folder with
 `chrome://extensions` → Developer mode → Load unpacked.
