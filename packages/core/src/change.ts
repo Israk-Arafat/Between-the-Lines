@@ -271,3 +271,137 @@ export function contrastDiff(a: Thumbnail, b: Thumbnail): number {
   }
   return Math.min(1, (sum / a.data.length) * Math.max(sa.std, sb.std));
 }
+
+export type ChangeKind = "cut" | "drift";
+
+/** A change is over a threshold when either measure reaches it. */
+export interface ChangeThresholds {
+  /** Contrast-normalized mean absolute difference, 0–1. */
+  mad: number;
+  /** dHash Hamming distance, 0–64. */
+  hamming: number;
+}
+
+export interface ChangeDetectorOptions {
+  cut?: Partial<ChangeThresholds>;
+  drift?: Partial<ChangeThresholds>;
+  /** Seconds that must pass after a keyframe before the next one (suppresses flicker storms). */
+  minInterval?: number;
+  /** Samples whose luma standard deviation (0–1) is below this are fades/blank frames and skipped. */
+  minContrast?: number;
+}
+
+export const DEFAULT_CHANGE_OPTIONS = {
+  cut: { mad: 0.25, hamming: 20 },
+  drift: { mad: 0.1, hamming: 10 },
+  minInterval: 1,
+  minContrast: 0.03,
+} as const;
+
+export interface ChangeEvent {
+  /** Sample time in seconds; this sample is the new keyframe. */
+  timestamp: number;
+  /** `cut` when the picture changed suddenly since the last keyframe, `drift` when gradually. */
+  kind: ChangeKind;
+  /** Change vs the previous keyframe relative to the cut thresholds; ≥ 1 is cut-sized. */
+  score: number;
+  /** The first keyframe has no reference and reports score 1, mad 1, hamming 64. */
+  mad: number;
+  hamming: number;
+}
+
+interface Sample {
+  timestamp: number;
+  thumb: Thumbnail;
+  hash: bigint;
+  flat: boolean;
+}
+
+interface Difference {
+  mad: number;
+  hamming: number;
+}
+
+/**
+ * Decides which sampled frames (~every 500 ms) are worth keeping as keyframes.
+ * Each sample is compared against the last keyframe, not the previous sample, so slow drift
+ * (pans, zooms) accumulates until it crosses the drift threshold.
+ * The first sample is always a keyframe. Feeding an earlier timestamp (a seek back) starts over.
+ */
+export class ChangeDetector {
+  readonly cut: ChangeThresholds;
+  readonly drift: ChangeThresholds;
+  readonly minInterval: number;
+  readonly minContrast: number;
+
+  private keyframe: Sample | null = null;
+  private previous: Sample | null = null;
+  private lastTimestamp = Number.NEGATIVE_INFINITY;
+  private suddenSinceKeyframe = false;
+
+  constructor(options: ChangeDetectorOptions = {}) {
+    this.cut = { ...DEFAULT_CHANGE_OPTIONS.cut, ...options.cut };
+    this.drift = { ...DEFAULT_CHANGE_OPTIONS.drift, ...options.drift };
+    this.minInterval = options.minInterval ?? DEFAULT_CHANGE_OPTIONS.minInterval;
+    this.minContrast = options.minContrast ?? DEFAULT_CHANGE_OPTIONS.minContrast;
+  }
+
+  /** Forgets all state; the next sample becomes a keyframe. Call on seeks or source changes. */
+  reset(): void {
+    this.keyframe = null;
+    this.previous = null;
+    this.lastTimestamp = Number.NEGATIVE_INFINITY;
+    this.suddenSinceKeyframe = false;
+  }
+
+  /** Feeds one sample. Returns an event when it becomes the new keyframe, else null. */
+  feed(timestamp: number, thumb: Thumbnail): ChangeEvent | null {
+    if (timestamp < this.lastTimestamp) this.reset();
+    this.lastTimestamp = timestamp;
+
+    const sample: Sample = {
+      timestamp,
+      thumb,
+      hash: dHash(thumb),
+      flat: thumbnailStats(thumb).std < this.minContrast,
+    };
+    const keyframe = this.keyframe;
+    if (!keyframe) return this.accept(sample, "cut", { mad: 1, hamming: 64 }, 1);
+    if (sample.flat) return null;
+
+    const fromKeyframe = this.compare(keyframe, sample);
+    const step = this.previous ? this.compare(this.previous, sample) : fromKeyframe;
+    this.previous = sample;
+    if (this.over(step, this.cut)) this.suddenSinceKeyframe = true;
+
+    if (!keyframe.flat && !this.over(fromKeyframe, this.drift)) {
+      // Back near the keyframe (e.g. a brief flash or cutaway): forget the sudden step.
+      this.suddenSinceKeyframe = false;
+      return null;
+    }
+    if (timestamp - keyframe.timestamp < this.minInterval) return null;
+
+    const score = Math.max(
+      fromKeyframe.mad / this.cut.mad,
+      fromKeyframe.hamming / this.cut.hamming,
+    );
+    // Leaving a blank keyframe (black intro, fade-in) is always a new shot.
+    if (keyframe.flat) return this.accept(sample, "cut", fromKeyframe, Math.max(1, score));
+    return this.accept(sample, this.suddenSinceKeyframe ? "cut" : "drift", fromKeyframe, score);
+  }
+
+  private compare(a: Sample, b: Sample): Difference {
+    return { mad: contrastDiff(a.thumb, b.thumb), hamming: hamming(a.hash, b.hash) };
+  }
+
+  private over(diff: Difference, limit: ChangeThresholds): boolean {
+    return diff.mad >= limit.mad || diff.hamming >= limit.hamming;
+  }
+
+  private accept(sample: Sample, kind: ChangeKind, diff: Difference, score: number): ChangeEvent {
+    this.keyframe = sample;
+    this.previous = sample;
+    this.suddenSinceKeyframe = false;
+    return { timestamp: sample.timestamp, kind, score, mad: diff.mad, hamming: diff.hamming };
+  }
+}

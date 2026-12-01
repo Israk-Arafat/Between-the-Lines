@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  ChangeDetector,
   contrastDiff,
+  DEFAULT_CHANGE_OPTIONS,
   dHash,
   findContentRect,
   hamming,
@@ -119,5 +121,103 @@ describe("meanAbsDiff and contrastDiff", () => {
   it("rejects thumbnails of different sizes", () => {
     const small: Thumbnail = { width: 2, height: 1, data: new Uint8Array(2) };
     expect(() => meanAbsDiff(thumb(sceneA), small)).toThrow(RangeError);
+  });
+});
+
+const sceneB = (x: number, y: number) =>
+  128 + 100 * Math.cos((x * 2 * Math.PI) / 53 + 1) * Math.sin((y * 2 * Math.PI) / 37);
+const panned = (shift: number) => (x: number, y: number) => sceneA(x + shift, y);
+
+describe("ChangeDetector", () => {
+  const a = thumb(sceneA);
+  const b = thumb(sceneB);
+
+  it("always keeps the first sample and ignores identical frames", () => {
+    const detector = new ChangeDetector();
+    expect(detector.feed(0, a)).toMatchObject({ timestamp: 0, kind: "cut", score: 1 });
+    for (let t = 0.5; t <= 5; t += 0.5) expect(detector.feed(t, a)).toBeNull();
+  });
+
+  it("reports a hard cut", () => {
+    const detector = new ChangeDetector();
+    detector.feed(0, a);
+    detector.feed(0.5, a);
+    detector.feed(1, a);
+    const event = detector.feed(1.5, b);
+    expect(event).toMatchObject({ timestamp: 1.5, kind: "cut" });
+    expect(event?.score).toBeGreaterThanOrEqual(1);
+    expect(detector.feed(2, b)).toBeNull();
+  });
+
+  it("accumulates slow drift against the keyframe and reports it once", () => {
+    const detector = new ChangeDetector();
+    const steps = Array.from({ length: 12 }, (_, i) => thumb(panned(i * 2)));
+    const events = steps.map((t, i) => detector.feed(i * 0.5, t));
+
+    for (let i = 1; i < steps.length; i++) {
+      const prev = steps[i - 1] as Thumbnail;
+      const cur = steps[i] as Thumbnail;
+      expect(contrastDiff(prev, cur)).toBeLessThan(DEFAULT_CHANGE_OPTIONS.drift.mad);
+      expect(hamming(dHash(prev), dHash(cur))).toBeLessThan(DEFAULT_CHANGE_OPTIONS.drift.hamming);
+    }
+    const drifts = events.filter((e) => e !== null).slice(1);
+    expect(drifts.length).toBeGreaterThanOrEqual(1);
+    expect(drifts.every((e) => e.kind === "drift")).toBe(true);
+    // The first drift needs several small steps to build up, then the keyframe moves forward.
+    const first = events.findIndex((e, i) => i > 0 && e !== null);
+    expect(first).toBeGreaterThan(2);
+    expect(events[first + 1]).toBeNull();
+  });
+
+  it("does not double-trigger on a fade to black and back in", () => {
+    const detector = new ChangeDetector();
+    const levels = [1, 0.7, 0.4, 0.15, 0, 0, 0.15, 0.4, 0.7, 1];
+    const fade = [
+      ...levels.slice(0, 6).map((g) => thumb((x, y) => sceneA(x, y) * g)),
+      ...levels.slice(6).map((g) => thumb((x, y) => sceneB(x, y) * g)),
+    ];
+    const events = fade.map((t, i) => detector.feed(i * 0.5, t)).filter((e) => e !== null);
+    expect(events.map((e) => e.kind)).toEqual(["cut", "cut"]);
+    expect(events[1]?.timestamp).toBeGreaterThanOrEqual(3);
+  });
+
+  it("treats leaving a black first frame as a cut", () => {
+    const detector = new ChangeDetector();
+    detector.feed(
+      0,
+      thumb(() => 0),
+    );
+    expect(
+      detector.feed(
+        0.5,
+        thumb(() => 0),
+      ),
+    ).toBeNull();
+    expect(detector.feed(1, a)).toMatchObject({ kind: "cut", timestamp: 1 });
+  });
+
+  it("enforces the minimum interval between keyframes and still reports a delayed cut", () => {
+    const detector = new ChangeDetector();
+    detector.feed(0, a);
+    expect(detector.feed(0.5, b)).toBeNull();
+    expect(detector.feed(1, b)).toMatchObject({ kind: "cut", timestamp: 1 });
+  });
+
+  it("limits a flicker storm to one keyframe per interval", () => {
+    const detector = new ChangeDetector({ minInterval: 1 });
+    const times: number[] = [];
+    for (let i = 0; i < 40; i++) {
+      const event = detector.feed(i * 0.25, i % 2 ? b : a);
+      if (event) times.push(event.timestamp);
+    }
+    for (let i = 1; i < times.length; i++) {
+      expect((times[i] as number) - (times[i - 1] as number)).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("starts over when time jumps backwards (a seek)", () => {
+    const detector = new ChangeDetector();
+    detector.feed(10, a);
+    expect(detector.feed(4, a)).toMatchObject({ timestamp: 4, kind: "cut", score: 1 });
   });
 });
