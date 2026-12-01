@@ -4,6 +4,7 @@ import { parseGetTranscript } from "@/lib/captions/transcript";
 import { videoIdFromPageUrl } from "@/lib/captions/urls";
 import { onMessage, sendMessage } from "@/lib/messaging";
 import { createDebugOverlay } from "./debug-overlay";
+import { startDescriber } from "./describer";
 import { readTranscriptPanel } from "./transcript-panel";
 
 /** How long to wait for the player's own caption fetch before turning captions on ourselves. */
@@ -32,9 +33,11 @@ export default defineContentScript({
       if (DEBUG) console.debug("[BTL captions]", ...args);
     };
     const overlay = DEBUG ? createDebugOverlay() : null;
+    let describer: ReturnType<typeof startDescriber> | null = null;
 
     const store = new CaptionStore((state) => {
       overlay?.render(state);
+      describer?.onCaptions(state);
       sendMessage("captionStateChanged", state).catch(() => {
         // No extension page is listening yet.
       });
@@ -180,6 +183,12 @@ export default defineContentScript({
       },
       { capture: true },
     );
+    describer = startDescriber(ctx, {
+      video: mainVideo,
+      adShowing,
+      captions: () => store.state,
+      debug: DEBUG,
+    });
     onLocation();
   },
 });
