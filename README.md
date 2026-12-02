@@ -45,7 +45,6 @@ flowchart LR
   CAP --> GAPS["Gaps + word budgets"]
   GAPS --> API["API worker"]
   KF --> API
-  API --> GUARD["$9 budget guard"]
   API --> EMBER["Muse Ember"]
   API --> CACHE["Shared track cache"]
   API --> FIT["Word-budget check"]
