@@ -1,14 +1,16 @@
 # Showcase library
 
-Thirteen openly licensed videos with finished audio-description tracks, written offline by
+Twenty-six openly licensed videos with finished audio-description tracks, written offline by
 `scripts/batch.ts` with the same `@btl/core` pipeline the extension uses live and served by the
-deployed API. Run on Tue Dec 1, 2026, first with prompt `v3` (T12a) and then with prompt `v4`
+deployed API. The first thirteen were run on Tue Dec 1, 2026, first with prompt `v3` (T12a) and then with prompt `v4`
 (T12e, [stricter about what is visible](#prompt-v4-describe-only-what-is-clearly-visible)), and
 re-run on Wed Dec 2 with prompt `v9` and the batch's quality preset, which fixed cues that
 described things seconds before they appeared
-([timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9)). The served
-tracks are `v9`. The gallery's machine-readable manifest is
-[`apps/web/public/library.json`](../apps/web/public/library.json).
+([timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9)). Thirteen more
+were added on Dec 2 for a stronger demo: silent films, wordless animation and "watch me do it"
+how-tos, where the meaning is visual and nothing is spoken
+([demo videos](#demo-videos-added-dec-2)). All served tracks are `v9`. The gallery's
+machine-readable manifest is [`apps/web/public/library.json`](../apps/web/public/library.json).
 
 ## The library
 
@@ -32,12 +34,36 @@ tracks are `v9`. The gallery's machine-readable manifest is
 | _Real World: Keeping the ISS in Orbit_                    | Math lesson (NASA eClips)         | 5:38   | Public domain | essential | 3    | 3%       | $0.00328 |
 | _Timelapse: Space Shuttle Discovery … Mate/Demate Device_ | Space footage (NASA), no dialogue | 2:08   | Public domain | essential | 13   | 35%      | $0.00861 |
 | _Time Lapse: Mobile Launcher Moves_                       | Space footage (NASA), no dialogue | 4:18   | Public domain | essential | 21   | 32%      | $0.01683 |
+| _Steamboat Willie_ ★                                      | Animated cartoon (1928)           | 7:46   | Public domain | essential | 51   | 43%      | $0.02713 |
+|                                                           |                                   |        |               | cinematic | 52   | 47%      | $0.02719 |
+| _Coffee Run_ ★                                            | Animated short, no dialogue       | 3:04   | CC BY 4.0     | essential | 28   | 52%      | $0.01625 |
+|                                                           |                                   |        |               | cinematic | 30   | 56%      | $0.01954 |
+| _One Week: The Storm and the Train_ ★ (15:00–22:16)       | Silent comedy (1920)              | 7:16   | Public domain | essential | 61   | 48%      | $0.02640 |
+|                                                           |                                   |        |               | cinematic | 64   | 52%      | $0.02589 |
+| _Interface Overview: Blender 2.80 Fundamentals_ ★         | Software tutorial                 | 11:12  | CC BY 3.0     | essential | 21   | 9%       | $0.00884 |
+|                                                           |                                   |        |               | learning  | 25   | 12%      | $0.00908 |
+| _Afternoon Class_                                         | Animated short, no dialogue       | 3:50   | CC BY 3.0     | essential | 34   | 51%      | $0.01780 |
+|                                                           |                                   |        |               | cinematic | 36   | 55%      | $0.01673 |
+| _The Skeleton Dance_                                      | Animated cartoon (1929)           | 5:31   | Public domain | essential | 39   | 41%      | $0.02439 |
+| _Wing It!_                                                | Animated comedy, no dialogue      | 3:57   | CC BY 4.0     | essential | 32   | 44%      | $0.02173 |
+| _Koji_                                                    | Animated action, no dialogue      | 4:50   | CC BY 3.0     | essential | 39   | 47%      | $0.02253 |
+| _Felix the Cat: Feline Follies_ (0:00–4:01)               | Silent cartoon (1919)             | 4:01   | Public domain | essential | 28   | 43%      | $0.01092 |
+| _The Immigrant: The Crossing_ (0:00–8:25)                 | Silent comedy (1917)              | 8:25   | Public domain | essential | 68   | 49%      | $0.03987 |
+| _Best Marinara Sauce Ever! No-Talk Recipe_                | Cooking how-to, no dialogue       | 5:19   | CC BY 3.0     | essential | 30   | 30%      | $0.02256 |
+|                                                           |                                   |        |               | learning  | 42   | 45%      | $0.02264 |
+| _How To Make an Origami Mouse_                            | Craft how-to, no dialogue         | 7:32   | CC BY 3.0     | essential | 53   | 45%      | $0.02948 |
+|                                                           |                                   |        |               | learning  | 59   | 49%      | $0.02970 |
+| _Perseverance Rover's Descent and Touchdown on Mars_      | Space animation (NASA/JPL)        | 3:10   | Public domain | essential | 17   | 28%      | $0.01323 |
 
-**Totals (`v9`, quality preset):** 13 videos, 88.6 minutes, 18 tracks, 740 cues, **zero cues over
-their word budget**, zero failed calls, $0.4358 ($0.0049/min). "Narrated" is the share of the
-running time the cues take to speak at 2.5 words per second. All 18 tracks are `complete`
-(pipeline `v9`) on the deployed API. The `v4` library (standard preset) had 517 cues for $0.1142;
-see [timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9) for why the
+**Totals (`v9`, quality preset):** 26 videos, 164.6 minutes, 38 tracks, 1,549 cues, **zero cues
+over their word budget**, zero failed calls in the published runs, $0.8677 ($0.0053/min). ★ marks
+the gallery's "Best demos" row. "Narrated" is the share of the running time the cues take to speak
+at 2.5 words per second; the wordless films sit at 41–56% (the quality preset caps a window at
+70%), the Blender tutorial at 9–12% because the host talks almost throughout. The first thirteen
+videos (18 tracks, 740 cues, $0.4358) were run first; the Dec 2 additions are 20 tracks, 809
+cues, $0.4319. All 38 tracks are `complete` (pipeline `v9`) on the deployed API. The `v4` library
+(standard preset) had 517 cues for $0.1142; see
+[timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9) for why the
 library moved to the quality preset.
 
 Credits, as the gallery must show them (also in `library.json`):
@@ -51,11 +77,20 @@ Credits, as the gallery must show them (also in `library.json`):
   caminandes.com (CC BY 3.0)
 - NASA videos: courtesy NASA Johnson Space Center, NASA eClips and NASA Kennedy Space Center. NASA
   material is not copyrighted in the US ([NASA media usage guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
+- _Coffee Run_ and _Wing It!_ © Blender Foundation | studio.blender.org (CC BY 4.0)
+- _Steamboat Willie_ (1928) and _The Skeleton Dance_ (1929), Walt Disney & Ub Iwerks; _One Week_
+  (1920), Buster Keaton & Eddie Cline; _Feline Follies_ (1919), Pat Sullivan / Otto Messmer; _The
+  Immigrant_ (1917), Charlie Chaplin. Public domain in the US; source archive.org.
+- YouTube, CC BY: "Interface Overview – Blender 2.80 Fundamentals" © Blender Foundation;
+  "Afternoon Class" by Seoro Oh (Osro); "Koji" by Ammonite & Zean; "Best Marinara Sauce Ever! – No
+  Talk Recipe" by Connie's RAWsome Kitchen; "How To Make an Origami Mouse" by Simple Folding.
+- Perseverance landing animation: NASA/JPL-Caltech.
 
-Videos stream from archive.org (all H.264/AAC MP4); subtitles come from archive.org or, for
-_Sintel_, durian.blender.org. Not included: _Elephants Dream_ (only coarse auto-captions were
-found, so gaps would be wrong), _Sprite Fright_ (no English subtitles), _Agent 327_ and _Charge_
-(licensing unclear or no-derivatives). YouTube is never used.
+Videos stream from archive.org and NASA (all H.264/AAC MP4), or from our Cloudflare R2 bucket for
+the YouTube CC BY downloads and the public-domain clips cut with ffmpeg ([hosting](hosting.md)).
+Subtitles come from archive.org, durian.blender.org or R2. Not included: _Elephants Dream_ (only
+coarse auto-captions were found, so gaps would be wrong), _Sprite Fright_ (no English subtitles),
+_Agent 327_ and _Charge_ (licensing unclear or no-derivatives). YouTube is never streamed.
 
 ## Spend
 
@@ -73,6 +108,9 @@ found, so gaps would be wrong), _Sprite Fright_ (no English subtitles), _Agent 3
 | Dec 2 A/B runs through local `wrangler dev` (`v6` medium, `v9` first 3:30 of two films)                            | $0.07699 (not on the deployed ledger)                                    |
 | Dec 2 final `v9` pass, all 18 tracks, quality preset                                                               | $0.43583                                                                 |
 | **Dec 2 total** (`/v1/budget` $0.39444 → $1.27258)                                                                 | **$0.95513** incl. the local A/B runs                                    |
+| Dec 2 demo videos: 13 new videos, 20 published tracks                                                              | $0.43190                                                                 |
+| Dec 2 demo videos: discarded runs (_Steamboat Willie_ before its cast, _Marinara_ essential twice)                 | $0.10548                                                                 |
+| **Demo videos total** (`/v1/budget` $1.27258 → $1.80996)                                                           | **$0.53738**                                                             |
 
 The `v3` _Tears of Steel_ track was the run from T11b ($0.01300); `v4` re-ran it with the rest.
 Films cost $0.0008–0.0013 per minute; the NASA lessons cost $0.0001–0.0002 per minute because their
@@ -150,6 +188,66 @@ self-contained HTML page per track: every window, its cue, the frames the model 
 the previous track's cue (`--before`, default `media/v4`), and highlights on risky words, names and
 on-screen text.
 
+## Demo videos (added Dec 2)
+
+The first library was talk-heavy: the NASA lessons got 2–4 cues each because the narrator already
+says what is on screen. Audio description earns its keep where **the meaning is visual and nothing
+is spoken**, so the shortlist in [demo-candidates.md](demo-candidates.md) was added: silent-film
+gags and title cards, wordless animation, and "watch me do it" how-tos.
+
+- **Clips.** _One Week_ (22:17), _The Immigrant_ (20:00) and _Feline Follies_ (whose original
+  ending is bleak) were trimmed with ffmpeg to the excerpts in the table, and _Steamboat Willie_
+  (7:47, under the 8-minute mark, so kept whole) was re-encoded from 1080p to 720p. The clips are
+  the files the batch described and the player streams, from R2, so cue times match without any
+  start offset in the player. See [hosting](hosting.md).
+- **Title cards** are read verbatim: _One Week_ "Text: I've had a lovely afternoon on your
+  merry-go-round.", "A calendar reads: To-day is Friday 13, then Saturday 14.", "Text: You're on
+  the wrong lot."; _Feline Follies_ "Text: Pussyville has its "Follies" as well as Broadway.";
+  _The Immigrant_ "The arrival in the Land of Liberty.", then "The Statue of Liberty appears
+  against the sky." Long cards are read from their opening words to a natural break (rule 4).
+- **How-tos in learning mode** read every on-screen step: _Marinara_ "Text: 5 LARGE CLOVES
+  GARLIC CRUSHED." then "Garlic is pressed into the onions."; the Blender tutorial reads the
+  shortcut overlay, "Text: Shift + A. A second cube appears in the foreground."
+- **Extended description for a talking tutorial.** The Blender host talks almost without pause
+  (one silence of 1.5 s or more in 11 minutes), so a normal track gets one cue. Films with
+  `extendedDescription` (or `batch --extended`) get extra windows from `extendedGaps`
+  (`scripts/lib/plan.ts`): at the end of a spoken sentence where the picture changed since the
+  last window, at most one per 15 s, each with a 12-word budget whatever its length (27 windows
+  in 11 minutes). The web player pauses the video while a cue that needs clearly longer than its
+  window is spoken and resumes when it ends (WCAG 1.2.7, extended audio description; setting
+  "Pause the video when a description needs more time", on by default). Ordinary tracks never
+  trigger it: their cues fit their gaps by construction.
+- **Cast list.** _Steamboat Willie_'s first run said "the mouse captain" and "the tall dark
+  animal". A film's `cast` (visual label → name, only for names a title card gives) now seeds the
+  registry, which prompt rule 8 already lets the model take names from; no prompt change. The
+  rerun says "Mickey steers the boat", "Pete pulls Mickey's ears long", "Minnie points".
+- **Default mode.** `defaultMode` in `films.ts` (carried into `library.json`) opens _Steamboat
+  Willie_ in cinematic, and the tutorial and how-tos in learning.
+- **Gallery.** A "Best demos" row (`featured` rank: _Steamboat Willie_, _Coffee Run_, _One Week_,
+  the Blender tutorial) leads; videos with dialogue and under one cue per minute (the three NASA
+  lessons) move to a last "Talk-heavy lessons" shelf that says why they need few descriptions.
+
+**Review.** Review sheets for every new track (`review <id> --out …`) plus contact sheets of the
+frame one second into each cue were checked for the three hero films:
+
+- _Coffee Run_: every cue matches its frame (rooftops, hospital, Ferris wheel, wedding, rainy
+  graveyard, stroller, the proposal) and is on time. One slip: "teal-haired" becomes
+  "blue-haired" in the last cue.
+- _One Week_: cards verbatim and the finale right ("Train approaches behind the house", "The
+  train passes behind the tilted house", "The train smashes into the house"). Buster starts as
+  "the umbrella man" (a guest's label), then becomes "the young man".
+- _Steamboat Willie_: the published cinematic track is right on the cow and crane, the
+  KITCHEN door, the cat swung by its tail, the potato bin and THE END. **Still wrong:** the goat
+  eating the guitar and sheet music reads as "the goat mouths the guitar", Minnie cranking the
+  goat's tail like a phonograph is missed, and the duck Mickey squeezes at 5:24 is called "the
+  cat". The essential track (with the cast) is worse there: it gives the cat and the duck
+  Minnie's label, which is why the player opens this film in cinematic. A prompt change would
+  not reliably fix a misread gag, so none was made.
+
+Live check on the deployed site (headless Edge, real speech): 20 sampled cues on the four hero
+pages were spoken within 0.08 s of their start; on the Blender tutorial the video paused for each
+of 5 extended cues and resumed after it; R2 and archive.org videos seek to 80% and keep playing.
+
 ## How to run
 
 ```powershell
@@ -157,7 +255,8 @@ pnpm --filter @btl/scripts fetch-media all                       # ~1.3 GB into 
 pnpm --filter @btl/scripts batch all --dry-run --api             # per-video plan + library total
 pnpm --filter @btl/scripts batch spring --api                    # one video, essential, quality preset
 pnpm --filter @btl/scripts batch sintel --mode cinematic --api   # another mode
-pnpm --filter @btl/scripts batch sintel,spring --api --concurrency 2   # several videos at once
+pnpm --filter @btl/scripts batch "sintel,spring" --api --concurrency 2 # several (quote the list in PowerShell)
+pnpm --filter @btl/scripts batch my-talk --video talk.mp4 --subtitles talk.srt --extended --api  # extended description
 pnpm --filter @btl/scripts review all --out C:\review            # HTML review sheets
 pnpm --filter @btl/scripts library                               # rewrite apps/web/public/library.json
 pnpm --filter @btl/web bundle-library                            # bundled fallback tracks + posters
@@ -199,6 +298,7 @@ will stream and the licence and credit, then run `batch <id> --api` (without `--
   "videos": [{
     "id", "title", "category", "videoUrl", "subtitleUrl"?, "hasDialogue",
     "license": { "name", "url" }, "attribution", "sourcePage", "durationSeconds",
+    "featured"? /* Best demos rank */, "defaultMode"? /* cinematic | learning */,
     "tracks": [{ "mode", "status", "pipelineVersion", "cueCount", "costUsd", "generatedAt",
                  "trackUrl" /* WebVTT */, "trackJsonUrl" /* core Track JSON */ }]
   }]

@@ -13,9 +13,11 @@ player.
 ## Try it in 30 seconds
 
 - **Web demo (no install):** https://between-the-lines-app.pages.dev. Click **Play sample**
-  to hear a 14-second excerpt from _Tears of Steel_, or **Watch the full film** to open the player.
-- **Gallery:** https://between-the-lines-app.pages.dev/gallery, 13 openly licensed films and NASA
-  lessons with finished description tracks.
+  to hear a 27-second excerpt from _Tears of Steel_ where dialogue and descriptions take turns, or
+  **Watch the full film** to open the player.
+- **Gallery:** https://between-the-lines-app.pages.dev/gallery, 26 openly licensed videos with
+  finished description tracks. Start with the "Best demos" row: _Steamboat Willie_, _Coffee Run_,
+  _One Week_ and a Blender tutorial that pauses for descriptions the host leaves no room for.
 - **Chrome extension for YouTube:**
   1. Download `between-the-lines-extension-1.0.0.zip` from
      [Releases](https://github.com/Israk-Arafat/Between-the-Lines/releases/latest) and unzip it.
@@ -80,7 +82,7 @@ the judges' live use. Measured, not estimated:
 | One describe call (4 frames, warm) | **≈ $0.00033** ([spike](docs/spike-results.md))                                                                                                                     |
 | Cost per minute of film            | **$0.0008–0.0013** ([showcase](docs/showcase.md)); NASA lessons $0.0001–0.0002                                                                                      |
 | Prompt cache                       | 2,036 of 2,106 input tokens cached on a repeat call, cost $0.000386 → $0.000164 ([API](apps/api/README.md#live-smoke-test-one-paid-call--00004))                    |
-| Showcase library                   | 13 videos, 88.6 min, 18 tracks, 517 cues, **0 over their word budget**, $0.114 in total                                                                             |
+| Showcase library                   | 26 videos, 164.6 min, 38 tracks, 1,549 cues, **0 over their word budget**, $0.868 in total (offline quality preset, [docs/showcase.md](docs/showcase.md))           |
 | Total project spend                | **$0.39 of $10** (1,336 Ember calls, 287 minutes described) on Dec 1, 2026; live: [`/v1/budget`](https://between-the-lines-api.nhnihal100200.workers.dev/v1/budget) |
 
 How:
@@ -196,5 +198,15 @@ from YouTube.
   Shuttle Discovery Arrives at the Mate/Demate Device_ and _Time Lapse: Mobile Launcher Moves_,
   courtesy NASA Kennedy Space Center. Public domain
   ([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)).
+- _Coffee Run_ and _Wing It!_ © Blender Foundation | studio.blender.org,
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- _Steamboat Willie_ (1928) and _The Skeleton Dance_ (1929), Walt Disney & Ub Iwerks; _One Week_
+  (1920), Buster Keaton & Eddie Cline; _Feline Follies_ (1919), Pat Sullivan / Otto Messmer; _The
+  Immigrant_ (1917), Charlie Chaplin. Public domain in the US; source archive.org.
+- [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) on YouTube: "Interface Overview –
+  Blender 2.80 Fundamentals" © Blender Foundation; "Afternoon Class" by Seoro Oh (Osro); "Koji" by
+  Ammonite & Zean; "Best Marinara Sauce Ever! – No Talk Recipe" by Connie's RAWsome Kitchen; "How
+  To Make an Origami Mouse" by Simple Folding.
+- Perseverance entry, descent and landing animation, NASA/JPL-Caltech (public domain).
 
 Between the Lines is licensed under the [Apache License 2.0](LICENSE).
