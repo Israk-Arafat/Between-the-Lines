@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { Ducker, Narrator, type SpeechPort, type SpokenCue } from "../src/lib/narrator.ts";
+import {
+  Ducker,
+  Narrator,
+  needsExtendedPause,
+  type SpeechPort,
+  type SpokenCue,
+} from "../src/lib/narrator.ts";
 
 describe("Ducker", () => {
   it("lowers to 35% and restores the original volume", () => {
@@ -106,5 +112,29 @@ describe("Narrator", () => {
     expect(log).toEqual(["speak:one", "cancel"]);
     expect(n.speaking).toBe(false);
     expect(media.volume).toBe(0.9);
+  });
+});
+
+describe("extended description", () => {
+  it("calls the caller back when a cue ends, but not when it is cut short", () => {
+    const { port, pending } = fakePort();
+    const n = new Narrator(port, new Ducker({ volume: 1 }));
+    const ended: string[] = [];
+    n.say(cue("one"), () => ended.push("one"));
+    n.say(cue("two"), () => ended.push("two"));
+    pending[0]?.();
+    pending[1]?.();
+    n.say(cue("three"), () => ended.push("three"));
+    n.stop();
+    pending[2]?.();
+    expect(ended).toEqual(["two"]);
+  });
+
+  it("pauses only for a cue clearly longer than its window", () => {
+    const twelveWords = "The Outliner panel on the right lists every object in the scene.";
+    expect(needsExtendedPause({ text: twelveWords, start: 10, end: 10.3 })).toBe(true);
+    // 4.8 s of speech in a 4.4 s window still fits within the tolerance.
+    expect(needsExtendedPause({ text: twelveWords, start: 10, end: 14.4 })).toBe(false);
+    expect(needsExtendedPause({ text: twelveWords, start: 10, end: 13 }, 1.4)).toBe(false);
   });
 });

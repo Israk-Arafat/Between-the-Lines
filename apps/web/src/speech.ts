@@ -1,5 +1,5 @@
 import { defaultNarrationVoice, narrationVoices } from "@btl/core";
-import type { SpeechPort } from "./lib/narrator.ts";
+import { type SpeechPort, speechSeconds } from "./lib/narrator.ts";
 
 export interface VoiceOptions {
   voiceURI: string | null;
@@ -126,7 +126,10 @@ export function createScreenReaderPort(announce: (text: string) => void): Speech
       cancel();
       // A separate update lets assistive tech announce repeat requests for the same text.
       announcement = window.setTimeout(() => announce(cue.text), 75);
-      hold = window.setTimeout(onEnd, Math.max(1.5, cue.end - cue.start) * 1000);
+      hold = window.setTimeout(
+        onEnd,
+        Math.max(1.5, cue.end - cue.start, speechSeconds(cue.text)) * 1000,
+      );
     },
     cancel,
   };

@@ -10,6 +10,8 @@ export interface Settings {
   voiceURI: string | null;
   rate: number;
   ducking: boolean;
+  /** Pause the video while a description that needs more time than its window is spoken. */
+  extendedPauses: boolean;
   singleKeyShortcuts: boolean;
 }
 
@@ -20,6 +22,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceURI: null,
   rate: 1.1,
   ducking: true,
+  extendedPauses: true,
   singleKeyShortcuts: true,
 };
 

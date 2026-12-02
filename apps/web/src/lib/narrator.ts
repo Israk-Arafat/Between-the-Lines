@@ -1,3 +1,5 @@
+import { countWords, WORDS_PER_SECOND } from "@btl/core";
+
 /** Volume multiplier while a description is spoken, as professional audio description does. */
 export const DUCK_LEVEL = 0.35;
 
@@ -50,6 +52,23 @@ export interface SpokenCue {
   end: number;
 }
 
+/** Seconds `text` takes to speak at `rate` (2.5 words per second at 1×). */
+export function speechSeconds(text: string, rate = 1): number {
+  return countWords(text) / (WORDS_PER_SECOND * rate);
+}
+
+/** A cue may overrun its window by this much before the video is paused for it. */
+export const EXTENDED_TOLERANCE_SECONDS = 0.75;
+
+/**
+ * Extended audio description (WCAG 1.2.7): true when a cue needs clearly longer to speak than
+ * its window, as the batch's extended-description windows in talk-dense tutorials do, so the
+ * player pauses the video until it has been spoken.
+ */
+export function needsExtendedPause(cue: SpokenCue, rate = 1): boolean {
+  return speechSeconds(cue.text, rate) > cue.end - cue.start + EXTENDED_TOLERANCE_SECONDS;
+}
+
 /** How a cue is delivered: the browser's voice, or the viewer's own screen reader. */
 export interface SpeechPort {
   /** Starts delivering `cue`; must call `onEnd` once when finished. */
@@ -84,7 +103,7 @@ export class Narrator {
     this.port = port;
   }
 
-  say(cue: SpokenCue): void {
+  say(cue: SpokenCue, onEnd?: () => void): void {
     if (this.current) this.port.cancel();
     const token = ++this.token;
     this.current = cue;
@@ -94,6 +113,7 @@ export class Narrator {
       if (token !== this.token) return;
       this.current = null;
       this.ducker.restore();
+      onEnd?.();
     });
   }
 

@@ -110,6 +110,15 @@ export function SettingsPanel({
         Lower the video to {Math.round(DUCK_LEVEL * 100)}% while describing
       </label>
 
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={settings.extendedPauses}
+          onChange={(event) => update({ extendedPauses: event.target.checked })}
+        />
+        Pause the video when a description needs more time
+      </label>
+
       <section aria-labelledby="keys-heading" className="border-t border-edge pt-3">
         <h3 id="keys-heading" className="font-semibold">
           Keyboard shortcuts

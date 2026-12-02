@@ -21,7 +21,13 @@ import {
   posterPath,
   selectTrack,
 } from "../lib/library.ts";
-import { Ducker, Narrator, type SpeechPort, type SpokenCue } from "../lib/narrator.ts";
+import {
+  Ducker,
+  Narrator,
+  needsExtendedPause,
+  type SpeechPort,
+  type SpokenCue,
+} from "../lib/narrator.ts";
 import { CueScheduler } from "../lib/scheduler.ts";
 import { buildTranscript, formatClock, formatUsd } from "../lib/transcript.ts";
 import { Link, navigate, watchHref } from "../router.tsx";
@@ -220,19 +226,36 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     if (!video || !track) return;
     const scheduler = new CueScheduler(track.cues);
     let interval: number | undefined;
+    // True while the video is paused for an extended description, until it has been spoken.
+    let holding = false;
     const tick = () => {
       const cue = scheduler.update(video.currentTime);
-      if (cue && settingsRef.current.descriptions) narratorRef.current?.say(cue);
+      const s = settingsRef.current;
+      if (!cue || !s.descriptions) return;
+      const rate = s.output === "voice" ? s.rate : 1;
+      if (!s.extendedPauses || !needsExtendedPause(cue, rate)) {
+        narratorRef.current?.say(cue);
+        return;
+      }
+      holding = true;
+      video.pause();
+      narratorRef.current?.say(cue, () => {
+        if (!holding) return;
+        holding = false;
+        video.play().catch(() => {});
+      });
     };
     const start = () => {
+      holding = false;
       window.clearInterval(interval);
       interval = window.setInterval(tick, TICK_MS);
     };
     const stop = () => {
       window.clearInterval(interval);
-      narratorRef.current?.stop();
+      if (!holding) narratorRef.current?.stop();
     };
     const onSeeking = () => {
+      holding = false;
       narratorRef.current?.stop();
       scheduler.reset(video.currentTime);
     };
