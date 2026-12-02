@@ -220,7 +220,7 @@ export function getFilm(id: string): Film {
   return film;
 }
 
-/** `all` expands to the whole library, in manifest order. */
+/** `all` expands to the whole library, in manifest order; `a,b` lists several. */
 export function getFilms(id: string): Film[] {
-  return id === "all" ? LIBRARY.slice() : [getFilm(id)];
+  return id === "all" ? LIBRARY.slice() : id.split(",").map((one) => getFilm(one.trim()));
 }
