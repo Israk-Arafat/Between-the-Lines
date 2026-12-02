@@ -18,11 +18,15 @@ export function FilmSample() {
   const [started, setStarted] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const [error, setError] = useState(false);
+  const [speechFailed, setSpeechFailed] = useState(false);
 
   useEffect(() => {
     if (!videoRef.current) return;
     const port = speechSupported()
-      ? createVoicePort(() => ({ voiceURI: null, rate: 1.1 }))
+      ? createVoicePort(
+          () => ({ voiceURI: null, rate: 1.1 }),
+          (played) => setSpeechFailed(!played),
+        )
       : createScreenReaderPort(setAnnouncement);
     const narrator = new Narrator(port, new Ducker(videoRef.current));
     narratorRef.current = narrator;
@@ -112,9 +116,15 @@ export function FilmSample() {
           <span className="description-label">Description</span>
           <span>{SAMPLE_CUE.text}</span>
         </p>
-        <p className="sr-only" aria-live="polite" aria-atomic="true">
+        <p className="sr-only" role="status" aria-atomic="true">
           {announcement}
         </p>
+        {descriptions && speechFailed && (
+          <p role="status" className="mt-3 text-sm text-clay">
+            The browser could not read the description aloud. Open the full film to test another
+            voice.
+          </p>
+        )}
         {error && (
           <p role="status" className="mt-3 text-sm text-clay">
             The sample could not play. Try again or open the full film.

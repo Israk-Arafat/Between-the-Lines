@@ -2,10 +2,12 @@ import { createApiClient } from "@/lib/describe/api";
 import { encodeKeyframe } from "@/lib/describe/frames";
 import { type CaptureOutcome, onMessage, sendMessage } from "@/lib/messaging";
 import type { SpeechEvent } from "@/lib/narrate/narrator";
+import { extensionDefaultVoice, extensionNarrationVoices } from "@/lib/narrate/voices";
 import { apiBaseUrlItem, installIdItem, updateNarrationSettings } from "@/lib/settings";
 
 /** Chrome allows about 2 `captureVisibleTab` calls a second. */
 const CAPTURE_INTERVAL_MS = 500;
+const SPEECH_START_TIMEOUT_MS = 4000;
 
 export default defineBackground(() => {
   browser.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(console.error);
@@ -21,58 +23,105 @@ export default defineBackground(() => {
   onMessage("getBudget", () => api.budget());
 
   // Narration speech: one utterance at a time for the whole browser; events go back to the tab.
-  let currentUtterance: string | null = null;
-  const voiceNames = async () => new Set((await browser.tts.getVoices()).map((v) => v.voiceName));
-  onMessage("getVoices", async () =>
-    (await browser.tts.getVoices())
-      .filter((v) => v.voiceName)
-      .map((v) => ({ voiceName: v.voiceName ?? "", lang: v.lang, remote: v.remote })),
-  );
+  let currentUtterance: { id: string; tabId: number } | null = null;
+  const failedVoices = new Set<string>();
+  const readVoices = async () =>
+    extensionNarrationVoices(
+      (await browser.tts.getVoices()).map((v) => ({
+        voiceName: v.voiceName ?? "",
+        lang: v.lang,
+        remote: v.remote,
+      })),
+    );
+  onMessage("getVoices", readVoices);
   onMessage("speak", async ({ data, sender }) => {
     const tabId = sender.tab?.id;
     if (tabId === undefined || !browser.tts) return false;
     const { id, text, rate } = data;
-    const voiceName =
-      data.voiceName && (await voiceNames()).has(data.voiceName) ? data.voiceName : undefined;
-    currentUtterance = id;
-    let startedAt: number | null = null;
+    const previous = currentUtterance;
+    const request = { id, tabId };
+    currentUtterance = request;
+    if (previous) {
+      void browser.tts.stop();
+      void sendMessage(
+        "speechEvent",
+        { id: previous.id, type: "interrupted" },
+        previous.tabId,
+      ).catch(() => {});
+    }
+    const voices = (await readVoices().catch(() => [])).filter(
+      (voice) => !failedVoices.has(voice.voiceName),
+    );
+    if (currentUtterance !== request) return true;
+    const first =
+      voices.find((voice) => voice.voiceName === data.voiceName) ?? extensionDefaultVoice(voices);
+    const fallback = extensionDefaultVoice(
+      voices.filter((voice) => voice.voiceName !== first?.voiceName),
+    );
     const forward = (event: SpeechEvent & { id: string }) =>
       sendMessage("speechEvent", event, tabId).catch(() => {});
-    browser.tts.speak(text, {
-      rate,
-      voiceName,
-      lang: voiceName ? undefined : "en-US",
-      enqueue: false,
-      onEvent: (event) => {
-        switch (event.type) {
-          case "start":
-            startedAt = Date.now();
-            forward({ id, type: "start" });
-            break;
-          case "end":
-            forward({
-              id,
-              type: "end",
-              durationMs: startedAt === null ? undefined : Date.now() - startedAt,
-            });
-            break;
-          case "interrupted":
-          case "cancelled":
-            forward({ id, type: "interrupted" });
-            break;
-          case "error":
-            forward({ id, type: "error", error: event.errorMessage ?? "speech error" });
-            break;
+
+    const speak = (voiceName: string | undefined, canRetry: boolean) => {
+      let startedAt: number | null = null;
+      let ended = false;
+      const finish = (event: SpeechEvent) => {
+        clearTimeout(startTimer);
+        if (ended || currentUtterance !== request) return;
+        ended = true;
+        if (event.type === "error" && startedAt === null && voiceName) {
+          failedVoices.add(voiceName);
+          if (canRetry) {
+            speak(fallback?.voiceName, false);
+            return;
+          }
         }
-        if (["end", "interrupted", "cancelled", "error"].includes(event.type)) {
-          if (currentUtterance === id) currentUtterance = null;
-        }
-      },
-    });
+        currentUtterance = null;
+        if (event.type === "error" && startedAt === null) void browser.tts.stop();
+        forward({ ...event, id });
+      };
+      const startTimer = setTimeout(
+        () => finish({ type: "error", error: "voice did not start" }),
+        SPEECH_START_TIMEOUT_MS,
+      );
+      void browser.tts
+        .speak(text, {
+          rate,
+          voiceName,
+          lang: voiceName ? undefined : "en-US",
+          enqueue: false,
+          onEvent: (event) => {
+            if (ended || currentUtterance !== request) return;
+            switch (event.type) {
+              case "start":
+                clearTimeout(startTimer);
+                startedAt = Date.now();
+                forward({ id, type: "start" });
+                break;
+              case "end":
+                finish({
+                  type: "end",
+                  durationMs: startedAt === null ? undefined : Date.now() - startedAt,
+                });
+                break;
+              case "interrupted":
+              case "cancelled":
+                finish({ type: "interrupted" });
+                break;
+              case "error":
+                finish({ type: "error", error: event.errorMessage ?? "speech error" });
+                break;
+            }
+          },
+        })
+        .catch((error: unknown) =>
+          finish({ type: "error", error: error instanceof Error ? error.message : String(error) }),
+        );
+    };
+    speak(first?.voiceName, !!first);
     return true;
   });
   onMessage("stopSpeaking", ({ data }) => {
-    if (currentUtterance !== data.id) return;
+    if (currentUtterance?.id !== data.id) return;
     currentUtterance = null;
     browser.tts.stop();
   });

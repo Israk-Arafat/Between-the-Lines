@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { webNarrationVoices } from "./speech.ts";
 
 export type OutputMode = "voice" | "screen-reader";
 
@@ -57,17 +58,13 @@ export function useSettings() {
   return [settings, update] as const;
 }
 
-/** English voices first; refreshes when the browser finishes loading its voice list. */
+/** Refreshes the voice choices when the browser finishes loading its voice list. */
 export function useVoices(): SpeechSynthesisVoice[] {
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   useEffect(() => {
     if (!("speechSynthesis" in window)) return;
     const synth = window.speechSynthesis;
-    const refresh = () => {
-      const all = synth.getVoices();
-      const english = all.filter((v) => v.lang.toLowerCase().startsWith("en"));
-      setVoices(english.length ? english : all);
-    };
+    const refresh = () => setVoices(webNarrationVoices(synth.getVoices()));
     refresh();
     synth.addEventListener("voiceschanged", refresh);
     return () => synth.removeEventListener("voiceschanged", refresh);

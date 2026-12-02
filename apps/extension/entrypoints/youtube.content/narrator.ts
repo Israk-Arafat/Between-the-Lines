@@ -63,38 +63,50 @@ function createTtsPort(voiceName: () => string): SpeechPort {
 
 /** A visually hidden polite live region: the user's screen reader reads cues in its own voice. */
 function createLiveRegion() {
-  let region: HTMLElement | null = null;
+  const region = document.createElement("div");
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const ensure = () => {
-    if (region?.isConnected) return region;
-    region = document.createElement("div");
-    region.id = "btl-live-region";
-    region.setAttribute("aria-live", "polite");
-    region.setAttribute("aria-atomic", "true");
-    Object.assign(region.style, {
-      position: "absolute",
-      width: "1px",
-      height: "1px",
-      margin: "-1px",
-      padding: "0",
-      overflow: "hidden",
-      clip: "rect(0 0 0 0)",
-      clipPath: "inset(50%)",
-      whiteSpace: "nowrap",
-      border: "0",
-    });
-    (document.body ?? document.documentElement).append(region);
-    return region;
+  region.id = "btl-live-region";
+  region.setAttribute("role", "status");
+  region.setAttribute("aria-live", "polite");
+  region.setAttribute("aria-atomic", "true");
+  Object.assign(region.style, {
+    position: "absolute",
+    width: "1px",
+    height: "1px",
+    margin: "-1px",
+    padding: "0",
+    overflow: "hidden",
+    clip: "rect(0 0 0 0)",
+    clipPath: "inset(50%)",
+    whiteSpace: "nowrap",
+    border: "0",
+  });
+  const place = () => {
+    const fullscreen = document.fullscreenElement;
+    const parent =
+      fullscreen && !(fullscreen instanceof HTMLMediaElement)
+        ? fullscreen
+        : (document.body ?? document.documentElement);
+    if (region.parentNode !== parent) parent.append(region);
   };
+  const clear = () => {
+    clearTimeout(timer);
+    region.textContent = "";
+  };
+  place();
   return {
     announce(text: string) {
-      const el = ensure();
-      clearTimeout(timer);
+      place();
       // Clearing first makes screen readers announce a repeated text again.
-      el.textContent = "";
+      clear();
       timer = setTimeout(() => {
-        el.textContent = text;
+        region.textContent = text;
       }, 100);
+    },
+    clear,
+    dispose() {
+      clear();
+      region.remove();
     },
   };
 }
@@ -111,6 +123,7 @@ function createScreenReaderPort(region: ReturnType<typeof createLiveRegion>): Sp
     },
     cancel() {
       clearTimeout(timer);
+      region.clear();
     },
   };
 }
@@ -249,13 +262,17 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
 
   function applySettings(next: NarrationSettings) {
     const previous = settings;
-    settings = next;
     if (previous.enabled && !next.enabled) interrupt("disabled");
+    const voiceChanged = previous.output !== next.output || previous.voiceName !== next.voiceName;
+    if (voiceChanged) {
+      interrupt("output-change");
+      narrator.resetSpeechCalibration();
+    }
+    settings = next;
     if (!previous.enabled && next.enabled) {
       const v = video();
       if (v && !deps.adShowing()) planner.seek(v.currentTime);
     }
-    if (previous.output !== next.output) interrupt("output-change");
     if (!next.ducking) ducker?.restore();
     broadcast();
   }
@@ -266,6 +283,8 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
   ctx.onInvalidated(() => {
     unwatch();
     narrator.interrupt("disabled");
+    ttsPort.cancel();
+    region.dispose();
     ducker?.restore();
   });
 

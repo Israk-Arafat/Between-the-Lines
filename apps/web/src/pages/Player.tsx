@@ -1,4 +1,10 @@
-import { type CaptionCue, type DescribeMode, type Track, toWebVtt } from "@btl/core";
+import {
+  type CaptionCue,
+  type DescribeMode,
+  NARRATION_TEST_TEXT,
+  type Track,
+  toWebVtt,
+} from "@btl/core";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadCaptions, loadTrack, type TrackSource, useLibrary } from "../api.ts";
 import { Credit } from "../components/Credit.tsx";
@@ -15,7 +21,7 @@ import {
   posterPath,
   selectTrack,
 } from "../lib/library.ts";
-import { Ducker, Narrator, type SpokenCue } from "../lib/narrator.ts";
+import { Ducker, Narrator, type SpeechPort, type SpokenCue } from "../lib/narrator.ts";
 import { CueScheduler } from "../lib/scheduler.ts";
 import { buildTranscript, formatClock, formatUsd } from "../lib/transcript.ts";
 import { Link, navigate, watchHref } from "../router.tsx";
@@ -86,10 +92,12 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
   const [time, setTime] = useState(0);
   const [lastSpoken, setLastSpoken] = useState<SpokenCue | null>(null);
   const [cueAnnouncement, setCueAnnouncement] = useState("");
+  const [speechFailed, setSpeechFailed] = useState(false);
   const [status, setStatus] = useState("");
   const [autoScroll, setAutoScroll] = useState(true);
 
   const narratorRef = useRef<Narrator | null>(null);
+  const speechPortRef = useRef<SpeechPort | null>(null);
   const duckerRef = useRef<Ducker | null>(null);
   const modeChanged = useRef(false);
 
@@ -133,12 +141,6 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     };
   }, [captionsUrl]);
 
-  const announceCue = useCallback((text: string) => {
-    // Clear first so a repeated description is announced again.
-    setCueAnnouncement("");
-    window.setTimeout(() => setCueAnnouncement(text), 60);
-  }, []);
-
   // One narrator per mounted video; the output effect below gives it a speech port.
   useEffect(() => {
     const video = videoRef.current;
@@ -158,12 +160,17 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     const narrator = narratorRef.current;
     if (!narrator) return;
     const useVoice = settings.output === "voice" && voiceAvailable;
+    setSpeechFailed(false);
     const inner = useVoice
-      ? createVoicePort(() => ({
-          voiceURI: settingsRef.current.voiceURI,
-          rate: settingsRef.current.rate,
-        }))
-      : createScreenReaderPort(announceCue);
+      ? createVoicePort(
+          () => ({
+            voiceURI: settingsRef.current.voiceURI,
+            rate: settingsRef.current.rate,
+          }),
+          (played) => setSpeechFailed(!played),
+        )
+      : createScreenReaderPort(setCueAnnouncement);
+    speechPortRef.current = inner;
     narrator.setPort({
       speak(cue, onEnd) {
         setLastSpoken(cue);
@@ -171,7 +178,18 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
       },
       cancel: () => inner.cancel(),
     });
-  }, [settings.output, voiceAvailable, announceCue]);
+    return () => {
+      inner.cancel();
+      speechPortRef.current = null;
+    };
+  }, [settings.output, voiceAvailable]);
+
+  function testOutput() {
+    videoRef.current?.pause();
+    narratorRef.current?.stop();
+    setSpeechFailed(false);
+    speechPortRef.current?.speak({ start: 0, end: 2, text: NARRATION_TEST_TEXT }, () => {});
+  }
 
   useEffect(() => {
     if (duckerRef.current) duckerRef.current.enabled = settings.ducking;
@@ -385,6 +403,12 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
                   ? "Descriptions appear here as they play."
                   : "Audio description is off.")}
             </p>
+            {speechFailed && (
+              <p role="status" className="mt-2 text-sm text-clay">
+                The browser could not play the description. Try testing a voice in Playback
+                settings.
+              </p>
+            )}
           </section>
 
           <details className="disclosure">
@@ -421,6 +445,7 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
                 voices={voices}
                 voiceAvailable={voiceAvailable}
                 hasCaptions={hasCaptions}
+                onTestOutput={testOutput}
               />
             </div>
           </details>
@@ -477,7 +502,7 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
         </section>
       </div>
 
-      <div aria-live="polite" aria-atomic="true" className="sr-only">
+      <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {settings.output === "screen-reader" || !voiceAvailable ? cueAnnouncement : ""}
       </div>
       <div role="status" className="sr-only">

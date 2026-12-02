@@ -202,6 +202,10 @@ export class Narrator {
     return this.factor;
   }
 
+  resetSpeechCalibration(): void {
+    this.factor = MIN_SPEECH_FACTOR;
+  }
+
   speak(cue: NarrationCue, options: SpeakOptions = {}): void {
     const { repeat = false, pause = false } = options;
     this.interrupt("replaced");

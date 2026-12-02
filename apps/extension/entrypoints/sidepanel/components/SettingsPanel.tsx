@@ -1,5 +1,6 @@
-import type { DescribeMode } from "@btl/core";
+import { type DescribeMode, NARRATION_TEST_TEXT } from "@btl/core";
 import { MAX_RATE, MIN_RATE, type SmartPauseMode } from "../../../lib/narrate/settings.ts";
+import { extensionDefaultVoice } from "../../../lib/narrate/voices.ts";
 import { usePanel } from "./context.tsx";
 import { Keys } from "./PanelHeader.tsx";
 import { Button } from "./ui/button.tsx";
@@ -32,9 +33,12 @@ export function SettingsPanel() {
   const mode = usePanel((s) => s.mode);
   const changeMode = usePanel((s) => s.changeMode);
   const voices = usePanel((s) => s.voices);
+  const announce = usePanel((s) => s.announce);
   const shortcuts = usePanel((s) => s.shortcuts);
   const openShortcutSettings = usePanel((s) => s.openShortcutSettings);
   const tts = settings.output === "tts";
+  const automaticVoice = extensionDefaultVoice(voices);
+  const selectedVoice = voices.find((voice) => voice.voiceName === settings.voiceName);
   const modeHint = MODES.find((m) => m.value === mode)?.hint;
 
   return (
@@ -69,22 +73,32 @@ export function SettingsPanel() {
             ))}
           </div>
           <p className="mt-2 text-sm text-muted">
-            Screen-reader output uses your own voice and speed settings.
+            {tts
+              ? "Chrome reads each description aloud."
+              : "Start a screen reader such as Narrator, NVDA, or VoiceOver to hear descriptions in this mode."}
           </p>
+          {!tts && (
+            <Button
+              variant="secondary"
+              className="mt-2"
+              onClick={() => announce(NARRATION_TEST_TEXT)}
+            >
+              Test screen reader
+            </Button>
+          )}
         </fieldset>
 
         <div className="space-y-1">
           <Label htmlFor="voice">Voice</Label>
           <Select
             id="voice"
-            value={settings.voiceName}
+            value={selectedVoice?.voiceName ?? ""}
             disabled={!tts}
             onChange={(e) => void update({ voiceName: e.target.value })}
           >
-            <option value="">Default voice</option>
-            {settings.voiceName && !voices.some((v) => v.voiceName === settings.voiceName) && (
-              <option value={settings.voiceName}>{settings.voiceName} (unavailable)</option>
-            )}
+            <option value="">
+              {automaticVoice ? `Automatic · ${automaticVoice.voiceName}` : "Automatic"}
+            </option>
             {voices.map((v) => (
               <option key={v.voiceName} value={v.voiceName}>
                 {v.voiceName}

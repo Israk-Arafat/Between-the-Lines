@@ -13,7 +13,7 @@ export interface NarrationSettings {
   enabled: boolean;
   /** `tts`: `chrome.tts`; `screen-reader`: a polite ARIA live region the user's screen reader reads. */
   output: NarrationOutput;
-  /** A `chrome.tts` voice name; empty for the default voice. */
+  /** A `chrome.tts` voice name; empty to pick an available English voice, preferring Mark. */
   voiceName: string;
   /** Speech rate, 1.0–1.4. Faster speech fits more words into the same gap. */
   rate: number;

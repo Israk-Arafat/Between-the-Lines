@@ -1,5 +1,6 @@
 import { DUCK_LEVEL } from "../lib/narrator.ts";
 import { MAX_RATE, MIN_RATE, type Settings } from "../settings.ts";
+import { webDefaultVoice } from "../speech.ts";
 
 interface Props {
   settings: Settings;
@@ -7,10 +8,20 @@ interface Props {
   voices: readonly SpeechSynthesisVoice[];
   voiceAvailable: boolean;
   hasCaptions: boolean;
+  onTestOutput: () => void;
 }
 
-export function SettingsPanel({ settings, update, voices, voiceAvailable, hasCaptions }: Props) {
-  const usingVoice = settings.output === "voice";
+export function SettingsPanel({
+  settings,
+  update,
+  voices,
+  voiceAvailable,
+  hasCaptions,
+  onTestOutput,
+}: Props) {
+  const usingVoice = settings.output === "voice" && voiceAvailable;
+  const selectedVoice = voices.find((voice) => voice.voiceURI === settings.voiceURI);
+  const automaticVoice = webDefaultVoice(voices);
 
   return (
     <>
@@ -40,10 +51,13 @@ export function SettingsPanel({ settings, update, voices, voiceAvailable, hasCap
           </label>
         </div>
         <p className="mt-1 text-sm text-muted">
-          {voiceAvailable
-            ? "Screen-reader output uses your own voice and speed settings."
-            : "Your browser has no built-in voice. Descriptions are sent to your screen reader."}
+          {usingVoice
+            ? "The browser reads each description aloud."
+            : "Start a screen reader such as Narrator, NVDA, or VoiceOver to hear descriptions in this mode."}
         </p>
+        <button type="button" className="button-secondary mt-3" onClick={onTestOutput}>
+          {usingVoice ? "Test voice" : "Test screen reader"}
+        </button>
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -54,11 +68,13 @@ export function SettingsPanel({ settings, update, voices, voiceAvailable, hasCap
           <select
             id="voice"
             className="field mt-1 w-full"
-            value={settings.voiceURI ?? ""}
+            value={selectedVoice?.voiceURI ?? ""}
             disabled={!usingVoice || !voiceAvailable || voices.length === 0}
             onChange={(event) => update({ voiceURI: event.target.value || null })}
           >
-            <option value="">Browser default</option>
+            <option value="">
+              {automaticVoice ? `Automatic · ${automaticVoice.name}` : "Automatic"}
+            </option>
             {voices.map((voice) => (
               <option key={voice.voiceURI} value={voice.voiceURI}>
                 {voice.name} ({voice.lang})

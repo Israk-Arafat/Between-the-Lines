@@ -5,4 +5,5 @@ export * from "./gaps.ts";
 export * from "./prompt.ts";
 export * from "./registry.ts";
 export * from "./schemas.ts";
+export * from "./voices.ts";
 export * from "./vtt.ts";
