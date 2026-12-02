@@ -12,6 +12,12 @@
     "logo": "tsx logo.ts",
     "release-extension": "tsx release-extension.ts",
     "upload-r2": "tsx upload-r2.ts",
+    "bench": "tsx bench/run.ts",
+    "bench:judge": "tsx bench/judge.ts",
+    "bench:tts": "tsx bench/tts.ts",
+    "bench:report": "tsx bench/report.ts",
+    "bench:sheet": "tsx bench/sheet.ts",
+    "bench:agree": "tsx bench/agree.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
