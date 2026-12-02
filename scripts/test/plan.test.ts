@@ -6,10 +6,14 @@ import {
   DEPLOYED_API,
   framesForGap,
   LOCAL_API,
+  PRESETS,
   packCalls,
   parseBatchArgs,
   parseFfmpegDuration,
   pushRecentCues,
+  QUALITY_SPLIT,
+  spanFramesForGap,
+  speakingSpanEnd,
   splitLongGaps,
 } from "../lib/plan.ts";
 
@@ -22,18 +26,29 @@ const gap = (start: number, end: number, maxWords = 99): Gap => ({
 });
 
 describe("parseBatchArgs", () => {
-  it("defaults to essential mode, local API, $0.10 cap", () => {
+  it("defaults to essential mode, quality preset, local API, $0.25 cap", () => {
     expect(parseBatchArgs([])).toEqual({
       film: "tears-of-steel",
       mode: "essential",
+      preset: "quality",
       dryRun: false,
-      maxCostUsd: 0.1,
+      maxCostUsd: 0.25,
       api: LOCAL_API,
+      concurrency: 1,
     });
     expect(parseBatchArgs(["all", "--install-id", "batch-xyz"])).toMatchObject({
       film: "all",
       installId: "batch-xyz",
     });
+  });
+
+  it("takes a new local video with optional subtitles", () => {
+    expect(
+      parseBatchArgs(["my-demo", "--video", "D:\\in\\demo.mp4", "--subtitles", "demo.srt"]),
+    ).toMatchObject({ film: "my-demo", video: "D:\\in\\demo.mp4", subtitles: "demo.srt" });
+    expect(() => parseBatchArgs(["My Demo", "--video", "x.mp4"])).toThrow(/lowercase id/);
+    expect(() => parseBatchArgs(["--subtitles", "x.srt"])).toThrow(/--video/);
+    expect(() => parseBatchArgs(["--preset", "best"])).toThrow(/--preset/);
   });
 
   it("treats a bare --api as the deployed worker", () => {
@@ -148,6 +163,39 @@ describe("framesForGap", () => {
     expect(framesForGap({ start: 0, end: 2 })).toBe(2);
     expect(framesForGap({ start: 0, end: 12 })).toBe(5);
     expect(framesForGap({ start: 0, end: 60 })).toBe(8);
+  });
+});
+
+describe("spanFramesForGap (quality preset)", () => {
+  const span = PRESETS.quality.span;
+  if (!span) throw new Error("quality preset samples speaking spans");
+  // 8 s window, 13 words ≈ 5.2 s of speech: the span ends at 10 + 5.2 + 1 = 16.2 s.
+  const window = gap(10, 18, 13);
+
+  it("samples only what is on screen while the cue is spoken", () => {
+    const frames = spanFramesForGap([kf(10), kf(17.5)], window, 9, span);
+    const times = frames.map((f) => f.timestamp);
+    expect(times[0]).toBe(10.25);
+    expect(times.at(-1)).toBe(16.2);
+    expect(times).toHaveLength(span.maxFrames);
+    // The cut at 17.5 s happens after the cue has been spoken; it belongs to the next window.
+    expect(times.every((t) => t >= 10 && t <= speakingSpanEnd(window, 1))).toBe(true);
+  });
+
+  it("adds the last detected keyframes before the gap as lead-up", () => {
+    const frames = spanFramesForGap([kf(3), kf(5), kf(7), kf(12)], window, 4, span);
+    expect(frames.slice(0, 2).map((f) => f.timestamp)).toEqual([5, 7]);
+  });
+
+  it("skips a window where nothing changed since the last span", () => {
+    expect(spanFramesForGap([kf(2), kf(17)], window, 2, span)).toEqual([]);
+  });
+
+  it("splits a silent film into 3.5–8 s windows", () => {
+    const pieces = splitLongGaps([gap(0.2, 60, 149)], [], QUALITY_SPLIT);
+    expect(pieces.every((p) => p.end - p.start <= 8 + 1e-9 && p.end - p.start >= 3.5)).toBe(true);
+    // 7.45 s pieces may talk for 70%: floor((5.215 − 0.4) × 2.5) = 12 words.
+    expect(pieces[0]?.maxWords).toBe(12);
   });
 });
 

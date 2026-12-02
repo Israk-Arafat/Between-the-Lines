@@ -46,7 +46,7 @@ import ffmpegInstaller from "@ffmpeg-installer/ffmpeg";
 import { execa } from "execa";
 import pLimit from "p-limit";
 import sharp from "sharp";
-import { type Film, getFilms } from "./films.ts";
+import { FILMS, type Film, getFilms } from "./films.ts";
 import {
   type BatchOptions,
   callKeyframes,
@@ -54,19 +54,21 @@ import {
   estimateCallUsage,
   framesForGap,
   type PlannedGap,
+  PRESETS,
   packCalls,
   parseBatchArgs,
   parseFfmpegDuration,
   pushRecentCues,
+  spanFramesForGap,
+  speakingSpanEnd,
   splitLongGaps,
   worstCaseCallUsd,
 } from "./lib/plan.ts";
-import { keyframeDir, subtitlePath, trackPath, videoPath } from "./paths.ts";
+import { frameCacheDir, frameFileName, subtitlePath, trackPath, videoPath } from "./paths.ts";
 
 const FFMPEG = ffmpegInstaller.path;
 /** Same cadence as the live sampler (plan 5.2). */
 const SAMPLE_FPS = 2;
-const KEYFRAME_WIDTH = 512;
 const JPEG_QUALITY = 70;
 const EXTRACT_CONCURRENCY = 4;
 /** Captions this far before the first frame and after the last gap give the model context. */
@@ -105,9 +107,9 @@ async function detectKeyframes(video: string, untilSeconds: number): Promise<Key
   return keyframes;
 }
 
-/** 512 px wide JPEG q70 data URL of the frame at `t`, cached under media/keyframes/. */
-async function keyframeImage(film: Film, t: number): Promise<string> {
-  const path = join(keyframeDir(film.id), `${t.toFixed(1).padStart(6, "0")}.jpg`);
+/** `width` px JPEG q70 data URL of the frame at `t`, cached under media/keyframes/. */
+async function keyframeImage(film: Film, video: string, t: number, width: number) {
+  const path = join(frameCacheDir(film.id, width), frameFileName(t, width));
   let jpeg: Buffer;
   if (existsSync(path)) {
     jpeg = await readFile(path);
@@ -115,12 +117,12 @@ async function keyframeImage(film: Film, t: number): Promise<string> {
     const { stdout: png } = await execa(
       FFMPEG,
       [
-        ...["-hide_banner", "-loglevel", "error", "-ss", t.toFixed(3), "-i", videoPath(film.id)],
+        ...["-hide_banner", "-loglevel", "error", "-ss", t.toFixed(3), "-i", video],
         ...["-frames:v", "1", "-f", "image2pipe", "-c:v", "png", "pipe:1"],
       ],
       { encoding: "buffer" },
     );
-    const resized = sharp(png).resize({ width: KEYFRAME_WIDTH });
+    const resized = sharp(png).resize({ width, withoutEnlargement: true });
     jpeg = await resized.clone().jpeg({ quality: JPEG_QUALITY }).toBuffer();
     if (jpeg.length > MAX_FRAME_BYTES) jpeg = await resized.jpeg({ quality: 50 }).toBuffer();
     await writeFile(path, jpeg);
@@ -207,14 +209,12 @@ interface FilmResult {
 }
 
 async function main(opts: BatchOptions) {
-  const results: FilmResult[] = [];
-  for (const film of getFilms(opts.film)) {
-    results.push(await describeFilm(film, opts));
-    console.log("");
-  }
+  const films = opts.video ? [localFilm(opts)] : getFilms(opts.film);
+  const limit = pLimit(opts.concurrency);
+  const results = await Promise.all(films.map((film) => limit(() => describeFilm(film, opts))));
   if (results.length < 2) return;
   const sum = (pick: (r: FilmResult) => number) => results.reduce((s, r) => s + pick(r), 0);
-  console.log(`Library (${results.length} videos, mode ${opts.mode})`);
+  console.log(`\nLibrary (${results.length} videos, mode ${opts.mode}, preset ${opts.preset})`);
   for (const r of results) {
     console.log(
       `  ${r.id.padEnd(26)} ${r.minutes.toFixed(1).padStart(5)} min  est ${usd(r.estimateUsd)}` +
@@ -227,34 +227,71 @@ async function main(opts: BatchOptions) {
   );
 }
 
+/** A video that is not in films.ts, described from `--video` (and `--subtitles`). */
+function localFilm(opts: BatchOptions): Film {
+  const known = FILMS[opts.film];
+  return {
+    ...(known ?? {
+      id: opts.film,
+      title: opts.title ?? opts.film,
+      category: "Local video",
+      durationSeconds: 0,
+      videoUrls: [],
+      subtitleUrls: [],
+      license: { name: "Unknown", url: "https://example.com/" },
+      attribution: opts.title ?? opts.film,
+      sourcePage: "https://example.com/",
+    }),
+    ...(opts.title ? { title: opts.title } : {}),
+  };
+}
+
 async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult> {
-  const video = videoPath(film.id);
-  const subs = subtitlePath(film.id);
-  const hasSpeech = film.subtitleUrls.length > 0;
-  if (!existsSync(video) || (hasSpeech && !existsSync(subs))) {
-    throw new Error(`Missing media. Run: pnpm --filter @btl/scripts fetch-media ${film.id}`);
+  const preset = PRESETS[opts.preset];
+  const video = opts.video ?? videoPath(film.id);
+  const subs = opts.video ? opts.subtitles : subtitlePath(film.id);
+  const hasSpeech = opts.video ? opts.subtitles !== undefined : film.subtitleUrls.length > 0;
+  if (!existsSync(video) || (hasSpeech && (!subs || !existsSync(subs)))) {
+    throw new Error(
+      opts.video
+        ? `Missing ${existsSync(video) ? subs : video}`
+        : `Missing media. Run: pnpm --filter @btl/scripts fetch-media ${film.id}`,
+    );
   }
-  // One install per film and mode keeps each run inside the API's $0.05/day install quota.
-  const installId = opts.installId ?? `batch-${film.id}-${opts.mode}`;
+  const tag = opts.concurrency > 1 ? `[${film.id}] ` : "";
+  const log = (line: string) => console.log(`${tag}${line}`);
+  const warn = (line: string) => console.warn(`${tag}${line}`);
+  // One install per film, mode and prompt keeps a run inside the API's $0.05/day install quota;
+  // a long quality run moves on to `-2`, `-3`… when one install's day is used up.
+  const baseInstallId = opts.installId ?? `batch-${film.id}-${opts.mode}-${PROMPT_VERSION}`;
+  let installRotation = 1;
+  const installId = () =>
+    installRotation === 1 ? baseInstallId : `${baseInstallId}-${installRotation}`;
 
   const started = performance.now();
   const duration = await probeDuration(video);
   const until = Math.min(duration, opts.limitSeconds ?? duration);
   // A video without speech is one long silence, split into narration windows at its cuts.
-  const captions = hasSpeech ? parseSubtitles(await readFile(subs, "utf8")) : [];
+  const captions = hasSpeech && subs ? parseSubtitles(await readFile(subs, "utf8")) : [];
   const keyframes = await detectKeyframes(video, until);
   const cuts = keyframes.filter((k) => k.kind === "cut").map((k) => k.timestamp);
 
   const rawGaps = planGaps(captions, { duration });
-  const gaps = splitLongGaps(rawGaps, cuts).filter((g) => g.end <= until);
+  const gaps = splitLongGaps(rawGaps, cuts, preset.split).filter((g) => g.end <= until);
   const planned: PlannedGap[] = [];
   let since = Number.NEGATIVE_INFINITY;
   for (const gap of gaps) {
-    const picked = selectKeyframesForGap(keyframes, gap, { since, max: framesForGap(gap) });
-    since = gap.end;
-    if (picked.length > 0) planned.push({ gap, keyframes: picked });
+    if (preset.span) {
+      const picked = spanFramesForGap(keyframes, gap, since, preset.span);
+      since = speakingSpanEnd(gap, preset.span.slackSeconds);
+      if (picked.length > 0 && gap.maxWords > 0) planned.push({ gap, keyframes: picked });
+    } else {
+      const picked = selectKeyframesForGap(keyframes, gap, { since, max: framesForGap(gap) });
+      since = gap.end;
+      if (picked.length > 0) planned.push({ gap, keyframes: picked });
+    }
   }
-  const calls: CallPlan[] = packCalls(planned).map((call) => {
+  const calls: CallPlan[] = packCalls(planned, preset.pack).map((call) => {
     const frames = callKeyframes(call);
     const first = Math.min(frames[0]?.timestamp ?? 0, call[0]?.gap.start ?? 0);
     const last = call.at(-1)?.gap.end ?? first;
@@ -267,7 +304,7 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
 
   const estimate = calls.reduce(
     (sum, c, i) => {
-      const u = estimateCallUsage(c.frames.length, c.planned.length, c.captions.length);
+      const u = estimateCallUsage(c.frames.length, c.planned.length, c.captions.length, preset);
       // The first call of a run may find the prefix cache cold.
       const usage = i === 0 ? { ...u, cachedTokens: 0 } : u;
       return { usage: addUsage(sum.usage, usage), cost: sum.cost + costUsd(usage) };
@@ -277,8 +314,11 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
   const minutes = until / 60;
   const describedSeconds = planned.reduce((s, p) => s + p.gap.end - p.gap.start, 0);
 
-  console.log(`${film.title} (${film.id}), mode ${opts.mode}, ${mmss(until)} of ${mmss(duration)}`);
-  console.log(
+  log(
+    `${film.title} (${film.id}), mode ${opts.mode}, preset ${opts.preset}, ` +
+      `${mmss(until)} of ${mmss(duration)}`,
+  );
+  log(
     [
       hasSpeech ? `captions ${captions.length}` : "no speech",
       `keyframes ${keyframes.length} (${cuts.length} cuts)`,
@@ -288,7 +328,7 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
       `frames sent ${calls.reduce((s, c) => s + c.frames.length, 0)}`,
     ].join(" · "),
   );
-  console.log(
+  log(
     `estimate ${usd(estimate.cost)} (${usd(estimate.cost / minutes)}/min), ` +
       `in ${estimate.usage.inputTokens} / cached ${estimate.usage.cachedTokens} / ` +
       `out ${estimate.usage.outputTokens} tokens`,
@@ -299,9 +339,9 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
       const gapList = c.planned
         .map((p) => `${p.gap.id} ${mmss(p.gap.start)}–${mmss(p.gap.end)} ≤${p.gap.maxWords}w`)
         .join(", ");
-      console.log(`  call ${i + 1}: ${c.frames.length} frames; ${gapList}`);
+      log(`  call ${i + 1}: ${c.frames.length} frames; ${gapList}`);
     }
-    console.log("Dry run: no Ember calls made.");
+    log("Dry run: no Ember calls made.");
     return {
       id: film.id,
       minutes,
@@ -313,15 +353,17 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
   }
 
   await checkApi(opts.api);
-  await mkdir(keyframeDir(film.id), { recursive: true });
+  await mkdir(frameCacheDir(film.id, preset.frameWidth), { recursive: true });
   const limit = pLimit(EXTRACT_CONCURRENCY);
   const times = [...new Set(calls.flatMap((c) => c.frames.map((f) => f.timestamp)))];
   const images = new Map(
     await Promise.all(
-      times.map((t) => limit(async () => [t, await keyframeImage(film, t)] as const)),
+      times.map((t) =>
+        limit(async () => [t, await keyframeImage(film, video, t, preset.frameWidth)] as const),
+      ),
     ),
   );
-  console.log(`extracted ${images.size} keyframe JPEGs; describing via ${opts.api}`);
+  log(`extracted ${images.size} keyframe JPEGs; describing via ${opts.api}`);
 
   let registry: RegistryEntry[] = [];
   let recentCues: string[] = [];
@@ -334,32 +376,50 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
   let aborted: string | undefined;
 
   for (const [i, call] of calls.entries()) {
-    const worst = worstCaseCallUsd(call.frames.length, call.planned.length, call.captions.length);
+    const worst = worstCaseCallUsd(
+      call.frames.length,
+      call.planned.length,
+      call.captions.length,
+      preset,
+    );
     if (spent + worst > opts.maxCostUsd) {
       aborted = `next call could exceed --max-cost ${usd(opts.maxCostUsd)} (spent ${usd(spent)})`;
       break;
     }
-    const body = DescribeRequest.parse({
-      videoId: film.id,
-      title: film.title,
-      mode: opts.mode,
-      registry,
-      recentCues,
-      captions: call.captions,
-      gaps: call.planned.map((p) => p.gap),
-      frames: call.frames.map((f) => ({ time: f.timestamp, image: images.get(f.timestamp) })),
-      installId,
-    });
-
-    const outcome = await postDescribe(opts.api, body);
+    const request = () =>
+      DescribeRequest.parse({
+        videoId: film.id,
+        title: film.title,
+        mode: opts.mode,
+        registry,
+        recentCues,
+        captions: call.captions,
+        gaps: call.planned.map((p) => p.gap),
+        frames: call.frames.map((f) => ({ time: f.timestamp, image: images.get(f.timestamp) })),
+        ...(preset.effort === "minimal" ? {} : { effort: preset.effort }),
+        installId: installId(),
+      });
+    let body = request();
+    let outcome = await postDescribe(opts.api, body);
+    while (!outcome.ok && outcome.code === "install_quota" && installRotation < 20) {
+      installRotation++;
+      warn(`  install quota used up; continuing as ${installId()}`);
+      body = request();
+      outcome = await postDescribe(opts.api, body);
+    }
     made++;
     const span = `${mmss(body.gaps[0]?.start ?? 0)}–${mmss(body.gaps.at(-1)?.end ?? 0)}`;
     if (!outcome.ok) {
       // A failed call may still have been billed; count its typical cost against the cap.
-      const u = estimateCallUsage(body.frames.length, body.gaps.length, body.captions.length);
+      const u = estimateCallUsage(
+        body.frames.length,
+        body.gaps.length,
+        body.captions.length,
+        preset,
+      );
       spent += costUsd(u);
       failures.push(`${span}: ${outcome.code}`);
-      console.warn(`call ${i + 1}/${calls.length} ${span} failed: ${outcome.code}`);
+      warn(`call ${i + 1}/${calls.length} ${span} failed: ${outcome.code}`);
       if (outcome.fatal) {
         aborted = `API refused: ${outcome.code}`;
         break;
@@ -377,12 +437,12 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
       response.cues.map((c) => c.text),
     );
     if (response.pause.needed) pauses++;
-    console.log(
+    log(
       `call ${i + 1}/${calls.length} ${span}: ${body.frames.length} frames, ` +
         `${response.cues.length}/${body.gaps.length} cues, ${usd(response.costUsd)}, ` +
         `${latencyMs} ms (total ${usd(spent)})`,
     );
-    for (const cue of response.cues) console.log(`    ${mmss(cue.start)} ${cue.text}`);
+    for (const cue of response.cues) log(`    ${mmss(cue.start)} ${cue.text}`);
   }
 
   const gapById = new Map(gaps.map((g) => [g.id, g]));
@@ -419,6 +479,7 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
     title: film.title,
     mode: opts.mode,
     pipelineVersion: PROMPT_VERSION,
+    preset: opts.preset,
     status: status === "complete" ? "complete" : "partial",
     attribution: film.attribution,
     license: film.license,
@@ -432,22 +493,28 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
       text,
       priority,
     })),
+    /** Every planned window and the frame times the model saw for it, for review sheets. */
+    windows: planned.map(({ gap, keyframes: frames }) => ({
+      ...gap,
+      frames: frames.map((f) => f.timestamp),
+    })),
+    frameWidth: preset.frameWidth,
   };
   const vttPath = trackPath(film.id, opts.mode, "vtt");
   await writeFile(vttPath, vtt);
   await writeFile(trackPath(film.id, opts.mode, "json"), `${JSON.stringify(track, null, 2)}\n`);
 
-  console.log(`\n${aborted ? `ABORTED: ${aborted}\n` : ""}Summary`);
-  console.log(
+  log(`${aborted ? `ABORTED: ${aborted}\n` : ""}Summary`);
+  log(
     `  gaps ${gaps.length}, with new keyframes ${planned.length}, described ${cues.length}, ` +
       `over word budget ${overBudget.length}`,
   );
-  console.log(`  calls ${made} (${failures.length} failed), pause suggestions ${pauses}`);
-  console.log(
+  log(`  calls ${made} (${failures.length} failed), pause suggestions ${pauses}`);
+  log(
     `  tokens in ${usage.inputTokens} / cached ${usage.cachedTokens} / out ${usage.outputTokens}`,
   );
-  console.log(`  cost ${usd(spent)} = ${usd(spent / minutes)} per minute of video`);
-  console.log(`  track ${status}; wrote ${vttPath} (+ .json)`);
+  log(`  cost ${usd(spent)} = ${usd(spent / minutes)} per minute of video`);
+  log(`  track ${status}; wrote ${vttPath} (+ .json)`);
   return {
     id: film.id,
     minutes,
@@ -457,7 +524,6 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
     status: aborted ? "aborted" : status,
   };
 }
-
 main(parseBatchArgs(process.argv.slice(2))).catch((err) => {
   console.error(err instanceof Error ? err.message : err);
   process.exit(1);

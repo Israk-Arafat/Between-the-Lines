@@ -7,7 +7,10 @@ import {
   type Gap,
   type KeyframeRef,
   MAX_FRAMES,
+  maxOutputTokens,
+  type ReasoningEffort,
   type Usage,
+  WORDS_PER_SECOND,
   wordBudget,
 } from "@btl/core";
 
@@ -17,14 +20,27 @@ export const LOCAL_API = "http://127.0.0.1:8787";
 export interface BatchOptions {
   film: string;
   mode: DescribeMode;
+  /** `quality` (default) for the published library; `standard` matches the live extension. */
+  preset: PresetName;
   dryRun: boolean;
   /** Only describe gaps that start before this many seconds. */
   limitSeconds?: number;
   maxCostUsd: number;
   api: string;
-  /** Defaults to `batch-<film>-<mode>` per video. */
+  /** Defaults to `batch-<film>-<mode>-<prompt version>` per video. */
   installId?: string;
+  /** A local video file to describe instead of `media/<film>.mp4` (a new, unlisted video). */
+  video?: string;
+  /** Its SRT or WebVTT subtitles; without them the video is treated as having no dialogue. */
+  subtitles?: string;
+  /** Title sent to the model for an unlisted video; defaults to the id. */
+  title?: string;
+  /** Videos described at once with `all`; each video's calls stay in order. */
+  concurrency: number;
 }
+
+export const PRESET_NAMES = ["quality", "standard"] as const;
+export type PresetName = (typeof PRESET_NAMES)[number];
 
 /**
  * `--api` alone (or `--api deployed`) targets the deployed Worker, `--api local` or no flag
@@ -41,21 +57,29 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
     allowPositionals: true,
     options: {
       mode: { type: "string", default: "essential" },
+      preset: { type: "string", default: "quality" },
       "dry-run": { type: "boolean", default: false },
       "limit-seconds": { type: "string" },
-      "max-cost": { type: "string", default: "0.10" },
+      "max-cost": { type: "string", default: "0.25" },
       api: { type: "string", default: "local" },
       "install-id": { type: "string" },
+      video: { type: "string" },
+      subtitles: { type: "string" },
+      title: { type: "string" },
+      concurrency: { type: "string", default: "1" },
     },
   });
 
   const mode = DescribeMode.safeParse(values.mode);
   if (!mode.success) throw new Error(`--mode must be one of ${DescribeMode.options.join(", ")}`);
+  const preset = PRESET_NAMES.find((p) => p === values.preset);
+  if (!preset) throw new Error(`--preset must be one of ${PRESET_NAMES.join(", ")}`);
   const limitSeconds =
     values["limit-seconds"] === undefined
       ? undefined
       : positiveNumber(values["limit-seconds"], "--limit-seconds");
   const maxCostUsd = positiveNumber(values["max-cost"], "--max-cost");
+  const concurrency = Math.floor(positiveNumber(values.concurrency, "--concurrency"));
   const film = positionals[0] ?? "tears-of-steel";
   const api =
     values.api === "deployed" ? DEPLOYED_API : values.api === "local" ? LOCAL_API : values.api;
@@ -64,14 +88,25 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
   if (installId !== undefined && !/^[A-Za-z0-9_-]{8,64}$/.test(installId)) {
     throw new Error("--install-id must be 8–64 letters, digits, _ or -");
   }
+  if (values.video !== undefined && !/^[a-z0-9-]{1,48}$/.test(film)) {
+    throw new Error("With --video, name the video with a lowercase id: batch my-video --video …");
+  }
+  if (values.subtitles !== undefined && values.video === undefined) {
+    throw new Error("--subtitles needs --video");
+  }
   return {
     film,
     mode: mode.data,
+    preset,
     dryRun: values["dry-run"],
     ...(limitSeconds === undefined ? {} : { limitSeconds }),
     maxCostUsd,
     api: api.replace(/\/+$/, ""),
     ...(installId === undefined ? {} : { installId }),
+    ...(values.video === undefined ? {} : { video: values.video }),
+    ...(values.subtitles === undefined ? {} : { subtitles: values.subtitles }),
+    ...(values.title === undefined ? {} : { title: values.title }),
+    concurrency,
   };
 }
 
@@ -165,6 +200,110 @@ export function framesForGap(gap: Pick<Gap, "start" | "end">): number {
   return Math.min(MAX_FRAMES, Math.max(2, Math.ceil((gap.end - gap.start) / 2.5)));
 }
 
+/**
+ * Narration windows for the quality preset: 3.5–8 s, so a cue spoken at a window's start is still
+ * about what is on screen; a 12 s window used to describe things up to 7 s before they appeared.
+ */
+export const QUALITY_SPLIT: SplitOptions = {
+  maxSeconds: 8,
+  minSeconds: 3.5,
+  talkShare: 0.7,
+  maxWordsPerPiece: 15,
+};
+
+export interface SpanFrameOptions {
+  /** Seconds between sampled frames inside the speaking span. */
+  stepSeconds: number;
+  /** Most sampled frames per gap (the first and last of the span are always kept). */
+  maxFrames: number;
+  /** The span runs this long past the cue's estimated speech. */
+  slackSeconds: number;
+  /** Detected keyframes from before the gap (since the last span) shown as lead-up context. */
+  earlier: number;
+}
+
+export interface Preset {
+  split: SplitOptions;
+  /** Keyframe JPEG width in pixels. */
+  frameWidth: number;
+  effort: ReasoningEffort;
+  /** Sample frames across each cue's speaking span; without it, send change-detector keyframes. */
+  span?: SpanFrameOptions;
+  pack: PackOptions;
+  /** Measured tokens of one keyframe at `frameWidth`, for estimates. */
+  frameTokens: number;
+  /** Measured output tokens per call beyond the JSON (reasoning), for estimates. */
+  reasoningTokens: number;
+}
+
+/** 4 gaps keeps the structured output well inside the worker's 700 output tokens. */
+export const DEFAULT_PACK: PackOptions = { maxFrames: MAX_FRAMES, maxGaps: 4 };
+
+export const PRESETS: Readonly<Record<PresetName, Preset>> = {
+  /** What prompt v4 shipped with, and what the extension does live: cheap and fast. */
+  standard: {
+    split: DEFAULT_SPLIT,
+    frameWidth: 512,
+    effort: "minimal",
+    pack: DEFAULT_PACK,
+    frameTokens: 215,
+    reasoningTokens: 0,
+  },
+  /** Offline library: short windows, frames from while the cue is spoken, 768 px, more thought. */
+  quality: {
+    split: QUALITY_SPLIT,
+    frameWidth: 768,
+    effort: "low",
+    span: { stepSeconds: 1.5, maxFrames: 4, slackSeconds: 1, earlier: 2 },
+    pack: { maxFrames: MAX_FRAMES, maxGaps: 3 },
+    frameTokens: 470,
+    reasoningTokens: 400,
+  },
+};
+
+/** When a gap's cue has been spoken (at 2.5 words per second) plus `slack`, within the gap. */
+export function speakingSpanEnd(gap: Gap, slackSeconds: number): number {
+  return Math.min(gap.end, gap.start + gap.maxWords / WORDS_PER_SECOND + slackSeconds);
+}
+
+/**
+ * Frames for one gap in the quality preset: pictures sampled every `stepSeconds` from just after
+ * the gap starts to the end of its speaking span (what is on screen while the cue is heard), plus
+ * up to `earlier` detected keyframes since the previous span as lead-up. Returns [] when the
+ * change detector saw nothing new since `since`, so static stretches are not re-described.
+ */
+export function spanFramesForGap(
+  keyframes: readonly KeyframeRef[],
+  gap: Gap,
+  since: number,
+  options: SpanFrameOptions,
+): KeyframeRef[] {
+  const spanEnd = speakingSpanEnd(gap, options.slackSeconds);
+  if (!keyframes.some((k) => k.timestamp > since && k.timestamp <= spanEnd)) return [];
+
+  const first = Math.min(gap.start + 0.25, spanEnd);
+  const times: number[] = [];
+  for (let t = first; t < spanEnd - 0.5; t += options.stepSeconds) times.push(t);
+  times.push(spanEnd);
+  const sampled = evenly(times, options.maxFrames).map(
+    (t): KeyframeRef => ({ timestamp: round2(t), kind: "drift", score: 0 }),
+  );
+  const lead = keyframes
+    .filter((k) => k.timestamp > since && k.timestamp <= gap.start - 0.3)
+    .slice(-options.earlier);
+  return [...lead, ...sampled].sort((a, b) => a.timestamp - b.timestamp);
+}
+
+/** Up to `n` items spread evenly, always keeping the first and the last. */
+function evenly<T>(items: readonly T[], n: number): T[] {
+  if (items.length <= n) return items.slice();
+  if (n <= 1) return items.slice(0, n);
+  return Array.from(
+    { length: n },
+    (_, i) => items[Math.round((i * (items.length - 1)) / (n - 1))] as T,
+  );
+}
+
 export interface PlannedGap<T extends KeyframeRef = KeyframeRef> {
   gap: Gap;
   keyframes: T[];
@@ -174,9 +313,6 @@ export interface PackOptions {
   maxFrames: number;
   maxGaps: number;
 }
-
-/** 4 gaps keeps the structured output well inside the worker's 700 output tokens. */
-export const DEFAULT_PACK: PackOptions = { maxFrames: MAX_FRAMES, maxGaps: 4 };
 
 /**
  * Groups consecutive gaps into describe calls of at most `maxFrames` distinct keyframes and
@@ -242,26 +378,44 @@ export function pushRecentCues(recent: readonly string[], texts: readonly string
 }
 
 /** Measured Dec 1: the stable prefix is ≈ 1.55K tokens and a 512 px keyframe ≈ 211 tokens. */
-const PREFIX_TOKENS = 1_600;
-const FRAME_TOKENS = 215;
+const PREFIX_TOKENS = 1_900;
 const GAP_TOKENS = 30;
-const CACHED_PREFIX_TOKENS = 1_500;
-const MAX_OUTPUT_TOKENS = 700;
+const CACHED_PREFIX_TOKENS = 1_800;
 
 /** Typical usage of one describe call with a warm prefix cache, for `--dry-run`. */
-export function estimateCallUsage(frames: number, gaps: number, captionChars: number): Usage {
+export function estimateCallUsage(
+  frames: number,
+  gaps: number,
+  captionChars: number,
+  preset: Preset = PRESETS.standard,
+): Usage {
   return {
     inputTokens:
-      PREFIX_TOKENS + 150 + FRAME_TOKENS * frames + GAP_TOKENS * gaps + Math.ceil(captionChars / 4),
+      PREFIX_TOKENS +
+      150 +
+      (preset.frameTokens + 15) * frames +
+      GAP_TOKENS * gaps +
+      Math.ceil(captionChars / 4),
     cachedTokens: CACHED_PREFIX_TOKENS,
-    outputTokens: 150 + 80 * gaps,
+    outputTokens: 150 + 80 * gaps + preset.reasoningTokens,
   };
 }
 
 /** The most one call can cost: nothing cached, full output, plus the worker's one retry. */
-export function worstCaseCallUsd(frames: number, gaps: number, captionChars: number): number {
-  const { inputTokens } = estimateCallUsage(frames, gaps, captionChars);
-  return 2 * costUsd({ inputTokens, cachedTokens: 0, outputTokens: MAX_OUTPUT_TOKENS });
+export function worstCaseCallUsd(
+  frames: number,
+  gaps: number,
+  captionChars: number,
+  preset: Preset = PRESETS.standard,
+): number {
+  const { inputTokens } = estimateCallUsage(frames, gaps, captionChars, preset);
+  return (
+    2 * costUsd({ inputTokens, cachedTokens: 0, outputTokens: maxOutputTokens(preset.effort) })
+  );
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
 }
 
 function round3(n: number): number {
