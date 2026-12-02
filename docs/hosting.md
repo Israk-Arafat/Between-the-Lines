@@ -20,17 +20,27 @@ R2's free tier covers 10 GB of storage and has no egress fees. The account is th
 
 ### In the bucket (2 Dec 2026)
 
-| Key                                 | Size    | Notes                                          |
-| ----------------------------------- | ------- | ---------------------------------------------- |
-| `afternoon-class.mp4`               | 9.6 MB  | 360p, 3:50                                     |
-| `blender-interface-overview.mp4`    | 14.0 MB | 360p, 11:12                                    |
-| `blender-interface-overview.en.srt` | 16 KB   | official English subtitles (not auto-captions) |
-| `koji.mp4`                          | 9.8 MB  | 360p, 4:50                                     |
-| `no-talk-marinara.mp4`              | 21.8 MB | 360p, 5:20                                     |
-| `origami-mouse.mp4`                 | 21.0 MB | 360p, 7:32                                     |
-| `fantasmagorie.mp4`                 | 4.8 MB  | public-domain smoke-test file                  |
+| Key                                 | Size    | Notes                                           |
+| ----------------------------------- | ------- | ----------------------------------------------- |
+| `afternoon-class.mp4`               | 9.6 MB  | 360p, 3:50                                      |
+| `blender-interface-overview.mp4`    | 14.0 MB | 360p, 11:12                                     |
+| `blender-interface-overview.en.srt` | 16 KB   | official English subtitles (not auto-captions)  |
+| `koji.mp4`                          | 9.8 MB  | 360p, 4:50                                      |
+| `no-talk-marinara.mp4`              | 21.8 MB | 360p, 5:20                                      |
+| `origami-mouse.mp4`                 | 21.0 MB | 360p, 7:32                                      |
+| `fantasmagorie.mp4`                 | 4.8 MB  | public-domain smoke-test file                   |
+| `steamboat-willie.mp4`              | 83.8 MB | full film, archive.org 1080p re-encoded to 720p |
+| `one-week.mp4`                      | 27.4 MB | excerpt 15:00–22:16 (the storm and the train)   |
+| `immigrant.mp4`                     | 30.6 MB | excerpt 0:00–8:25 (the crossing)                |
+| `felix-feline-follies.mp4`          | 11.1 MB | excerpt 0:00–4:01 (stops before the ending)     |
 
 Not uploaded: `wizard-in-the-woods` (optional pick).
+
+The public-domain clips were cut from the archive.org files in `media/candidates/` with ffmpeg
+(`-ss <start> -t <length>`, libx264 CRF 23, AAC 128k, `-movflags +faststart`) and saved as
+`media/<id>.mp4`, so the batch describes exactly the file the player streams and cue times match
+the clip. Coffee Run, The Skeleton Dance, Wing It! and the Perseverance landing animation stream
+straight from archive.org / NASA (same bytes as the local copies).
 
 The five YouTube videos were uploaded through the dashboard, so they have no `Cache-Control`
 header. The copies in `media/` were remuxed with `-movflags +faststart` and are a few KB

@@ -30,6 +30,8 @@ export const LibraryVideo = z.object({
   durationSeconds: z.number().positive(),
   /** Position in the gallery's "Best demos" row, 1 first. */
   featured: z.number().int().positive().optional(),
+  /** The mode the player opens in when none is requested; essential if unset. */
+  defaultMode: DescribeMode.optional(),
   tracks: z.array(LibraryTrack).min(1),
 });
 export type LibraryVideo = z.infer<typeof LibraryVideo>;
@@ -74,7 +76,10 @@ export function findVideo(library: Library, id: string): LibraryVideo | undefine
   return library.videos.find((v) => v.id === id);
 }
 
-/** The requested mode if the video has a track for it, else essential, else its first track. */
+/**
+ * The requested mode if the video has a track for it, else the video's default mode, else
+ * essential, else its first track.
+ */
 export function selectTrack(
   video: LibraryVideo,
   requested: string | null | undefined,
@@ -82,6 +87,7 @@ export function selectTrack(
   const tracks = video.tracks;
   return (
     tracks.find((t) => t.mode === requested) ??
+    tracks.find((t) => t.mode === video.defaultMode) ??
     tracks.find((t) => t.mode === "essential") ??
     (tracks[0] as LibraryTrack)
   );

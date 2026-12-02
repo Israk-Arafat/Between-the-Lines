@@ -75,6 +75,9 @@ async function main() {
       sourcePage: film.sourcePage,
       durationSeconds: film.durationSeconds,
       ...(film.featured ? { featured: film.featured } : {}),
+      ...(film.defaultMode && tracks.some((t) => t.mode === film.defaultMode)
+        ? { defaultMode: film.defaultMode }
+        : {}),
       tracks,
     });
     console.log(`✓ ${film.id}: ${tracks.map((t) => `${t.mode} ${t.cueCount} cues`).join(", ")}`);

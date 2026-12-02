@@ -75,6 +75,13 @@ describe("parseLibrary", () => {
 });
 
 describe("selectTrack", () => {
+  it("opens in the video's default mode unless another is requested", () => {
+    const v = { ...video(["essential", "cinematic"]), defaultMode: "cinematic" as const };
+    expect(selectTrack(v, null).mode).toBe("cinematic");
+    expect(selectTrack(v, "essential").mode).toBe("essential");
+    expect(selectTrack({ ...v, defaultMode: "learning" }, null).mode).toBe("essential");
+  });
+
   it("uses the requested mode when the video has it", () => {
     expect(selectTrack(video(["essential", "learning"]), "learning").mode).toBe("learning");
   });

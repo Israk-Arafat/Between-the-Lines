@@ -33,6 +33,8 @@ export interface Film {
    * prompt rule 8 lets the model take names from. Only for characters a title card names.
    */
   cast?: Record<string, string>;
+  /** The mode the player opens in, when not essential: the track that shows the video best. */
+  defaultMode?: "cinematic" | "learning";
 }
 
 const TOS_SUBTITLE_PATH = "blender/demo/movies/ToS/subtitles/TOS-en.srt";
@@ -249,6 +251,8 @@ const LIBRARY: Film[] = [
       "Steamboat Willie (1928), Walt Disney & Ub Iwerks. Public domain in the US. Source: archive.org (re-encoded to 720p)",
     sourcePage: "https://archive.org/details/steamboat-willie-1928_202406",
     featured: 1,
+    // The cinematic run named the cat and kept Minnie apart; essential confused them at 5:08.
+    defaultMode: "cinematic",
     // The opening title card reads "Mickey Mouse Sound Cartoon".
     cast: {
       "mouse in shorts, the boat's deckhand": "Mickey",
@@ -294,6 +298,7 @@ const LIBRARY: Film[] = [
     sourcePage: "https://www.youtube.com/watch?v=8XyIYRW_2xk",
     featured: 4,
     extendedDescription: true,
+    defaultMode: "learning",
   },
   {
     id: "afternoon-class",
@@ -378,6 +383,7 @@ const LIBRARY: Film[] = [
     attribution:
       "“Best Marinara Sauce Ever! – No Talk Recipe” by Connie's RAWsome Kitchen, CC BY, youtube.com/watch?v=sK3nnQLWwiA",
     sourcePage: "https://www.youtube.com/watch?v=sK3nnQLWwiA",
+    defaultMode: "learning",
   },
   {
     id: "origami-mouse",
@@ -390,6 +396,7 @@ const LIBRARY: Film[] = [
     attribution:
       "“How To Make an Origami Mouse” by Simple Folding, CC BY, youtube.com/watch?v=O1sJDMwjvpg",
     sourcePage: "https://www.youtube.com/watch?v=O1sJDMwjvpg",
+    defaultMode: "learning",
   },
   {
     id: "nasa-mars2020-edl",
