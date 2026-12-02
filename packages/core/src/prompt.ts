@@ -15,7 +15,7 @@ import {
 
 export const EMBER_MODEL = "muse-ember-1.0";
 /** Bump when the stable prefix changes so old cache entries and tracks are not reused. */
-export const PROMPT_VERSION = "v8";
+export const PROMPT_VERSION = "v9";
 
 /** Recommended Responses API settings for live describe calls (see docs/spike-results.md). */
 export const DESCRIBE_SETTINGS = {
@@ -173,6 +173,12 @@ export const MODE_GUIDES: Readonly<Record<DescribeMode, ModeGuide>> = {
           priority: "essential",
         },
       },
+      {
+        seconds: 3.2,
+        keyframe:
+          'the registry calls a person "a lone figure" from an earlier, distant shot. This close frame clearly shows a girl in a red coat gripping a staff, so the vague label is replaced: the registry update maps her to "the girl in red", used from now on.',
+        cue: { text: "The girl in red grips her staff.", priority: "helpful" },
+      },
     ],
   },
   cinematic: {
@@ -232,6 +238,15 @@ export const MODE_GUIDES: Readonly<Record<DescribeMode, ModeGuide>> = {
         cue: {
           text: "Shielding his face, a man stumbles through thick grey smoke.",
           priority: "essential",
+        },
+      },
+      {
+        seconds: 4,
+        keyframe:
+          'the registry calls a person "a small figure" from an earlier, distant shot. This close frame clearly shows a girl in a red coat with a staff, under falling snow, so the vague label is replaced by "the girl in red" from now on.',
+        cue: {
+          text: "Snow settles on the girl in red and her staff.",
+          priority: "helpful",
         },
       },
     ],

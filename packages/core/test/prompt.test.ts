@@ -137,10 +137,10 @@ describe("stable prefix", () => {
 });
 
 describe("few-shot examples", () => {
-  it.each(MODES)("%s has 6-8 examples, each within its own word budget", (mode) => {
+  it.each(MODES)("%s has 6-9 examples, each within its own word budget", (mode) => {
     const { examples } = MODE_GUIDES[mode];
     expect(examples.length).toBeGreaterThanOrEqual(6);
-    expect(examples.length).toBeLessThanOrEqual(8);
+    expect(examples.length).toBeLessThanOrEqual(9);
     expect(examples.some((example) => example.cue === null)).toBe(true);
     for (const example of examples) {
       if (example.cue) {
@@ -219,7 +219,7 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v8",
+      prompt_cache_key: "btl-describe-cinematic-v9",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });
@@ -230,7 +230,7 @@ describe("request bodies", () => {
     const body = buildDescribeBody(request({ effort: "low" }));
     expect(body.reasoning).toEqual({ effort: "low" });
     expect(body.max_output_tokens).toBeGreaterThan(700);
-    expect(body.prompt_cache_key).toBe("btl-describe-essential-v8");
+    expect(body.prompt_cache_key).toBe("btl-describe-essential-v9");
   });
 
   it("warms the same prefix under the same cache key", () => {
