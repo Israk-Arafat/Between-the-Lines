@@ -1,32 +1,39 @@
 {
   "videoId": "nasa-snowball-mars",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
-      "id": "g200",
-      "start": 0.2,
-      "end": 9.49,
-      "text": "A rocket launches from the pad, smoke billowing.",
+      "id": "g6490",
+      "start": 6.49,
+      "end": 12.49,
+      "text": "A rocket launches and climbs through clouds.",
       "priority": "essential"
     },
     {
-      "id": "g9490",
-      "start": 9.49,
+      "id": "g12490",
+      "start": 12.49,
       "end": 18.668,
-      "text": "A spacecraft separates above Earth in orbit.",
+      "text": "A spacecraft lands on a grey rocky surface.",
       "priority": "essential"
     },
     {
       "id": "g73168",
       "start": 73.168,
       "end": 75.634,
-      "text": "A woman presenter appears.",
+      "text": "Phase Changes. Unique Properties of Water.",
       "priority": "essential"
+    },
+    {
+      "id": "g420068",
+      "start": 420.068,
+      "end": 425.985,
+      "text": "The screen fades to NASA Launchpad credits.",
+      "priority": "helpful"
     }
   ],
-  "costUsd": 0.001310412,
-  "updatedAt": "2026-12-01T21:15:32.661Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from the pad, smoke billowing.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nA spacecraft separates above Earth in orbit.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nA woman presenter appears.\n"
+  "costUsd": 0.0028504600000000004,
+  "updatedAt": "2026-12-02T20:10:04.018Z",
+  "vtt": "WEBVTT\n\ng6490\n00:00:06.490 --> 00:00:12.490\nA rocket launches and climbs through clouds.\n\ng12490\n00:00:12.490 --> 00:00:18.668\nA spacecraft lands on a grey rocky surface.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nPhase Changes. Unique Properties of Water.\n\ng420068\n00:07:00.068 --> 00:07:05.985\nThe screen fades to NASA Launchpad credits.\n"
 }

@@ -1,32 +1,32 @@
 {
   "videoId": "nasa-iss-orbit",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 4.571,
+      "text": "A space station with solar panels orbits above Earth.",
+      "priority": "essential"
+    },
     {
       "id": "g32448",
       "start": 32.448,
       "end": 40.358,
-      "text": "A NASA vehicle fires blue thrust toward Earth, boosting orbit.",
+      "text": "Text: NASA's REAL WORLD MATHEMATICS. A spacecraft floats above Earth.",
       "priority": "essential"
     },
     {
       "id": "g296395",
       "start": 296.395,
       "end": 298.065,
-      "text": "Station orbits above Earth.",
-      "priority": "essential"
-    },
-    {
-      "id": "g326990",
-      "start": 326.99,
-      "end": 338.08,
-      "text": "Text: NASA's REAL WORLD MATHEMATICS.",
+      "text": "Spacecraft approaches the station.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.0007248080000000001,
-  "updatedAt": "2026-12-01T21:16:17.115Z",
-  "vtt": "WEBVTT\n\ng32448\n00:00:32.448 --> 00:00:40.358\nA NASA vehicle fires blue thrust toward Earth, boosting orbit.\n\ng296395\n00:04:56.395 --> 00:04:58.065\nStation orbits above Earth.\n\ng326990\n00:05:26.990 --> 00:05:38.080\nText: NASA's REAL WORLD MATHEMATICS.\n"
+  "costUsd": 0.00183382,
+  "updatedAt": "2026-12-02T20:10:27.304Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:04.571\nA space station with solar panels orbits above Earth.\n\ng32448\n00:00:32.448 --> 00:00:40.358\nText: NASA's REAL WORLD MATHEMATICS. A spacecraft floats above Earth.\n\ng296395\n00:04:56.395 --> 00:04:58.065\nSpacecraft approaches the station.\n"
 }

@@ -1,403 +1,543 @@
 {
   "videoId": "tears-of-steel",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
-      "id": "g8990",
-      "start": 8.99,
-      "end": 14.99,
-      "text": "Massive rocket engines ignite and launch upward.",
+      "id": "g7733",
+      "start": 7.733,
+      "end": 13.99,
+      "text": "A large rocket's engines ignite with bright flames.",
       "priority": "essential"
     },
     {
-      "id": "g14990",
-      "start": 14.99,
+      "id": "g18990",
+      "start": 18.99,
       "end": 22.8,
-      "text": "The rocket climbs above industrial towers into bright haze.",
+      "text": "Rocket rises above the city.",
       "priority": "essential"
     },
     {
       "id": "g45200",
       "start": 45.2,
       "end": 49.8,
-      "text": "Text: 40 YEARS LATER. The scene shows a ruined industrial interior.",
+      "text": "Text: 40 years later. Two holographic figures stand in ruins.",
       "priority": "essential"
     },
     {
       "id": "g53700",
       "start": 53.7,
       "end": 60.8,
-      "text": "A man with glasses works at glowing holograms. Text: SIMULATION READY...",
+      "text": "Scientists work around a brain on a plate, pinned and ringed by holograms.",
       "priority": "essential"
     },
     {
       "id": "g63200",
       "start": 63.2,
+      "end": 69.99,
+      "text": "Text: TEARS OF STEEL.",
+      "priority": "essential"
+    },
+    {
+      "id": "g69990",
+      "start": 69.99,
       "end": 73.99,
-      "text": "Text: TEARS OF STEEL. A ruined cityscape appears below storm clouds.",
+      "text": "A flying platform approaches the tower.",
       "priority": "essential"
     },
     {
       "id": "g73990",
       "start": 73.99,
-      "end": 81.99,
-      "text": "A hand holds a newspaper. Headline: Killer Robots.",
+      "end": 79.49,
+      "text": "Dark figures lie motionless on the floor inside.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g79490",
+      "start": 79.49,
+      "end": 84.99,
+      "text": "Headline: Roboticist creates killer robots. He aims rifle.",
       "priority": "essential"
     },
     {
-      "id": "g81990",
-      "start": 81.99,
+      "id": "g84990",
+      "start": 84.99,
       "end": 92.49,
-      "text": "Through a tunnel, a long dark machine studded with lights advances in fog.",
+      "text": "Through a scope, a large flying platform hovers over the city.",
       "priority": "essential"
     },
     {
       "id": "g92490",
       "start": 92.49,
-      "end": 102.49,
-      "text": "A man aims a rifle. Through its scope, a hovering craft nears over rooftops.",
+      "end": 97.99,
+      "text": "Through his scope, the platform's lights flare.",
       "priority": "essential"
+    },
+    {
+      "id": "g97990",
+      "start": 97.99,
+      "end": 102.49,
+      "text": "The lying man lowers his newspaper.",
+      "priority": "helpful"
     },
     {
       "id": "g102490",
       "start": 102.49,
       "end": 109.645,
-      "text": "The craft draws closer, its lights blazing.",
-      "priority": "helpful"
+      "text": "Through scope, figures fly from the platform.",
+      "priority": "essential"
     },
     {
       "id": "g109645",
       "start": 109.645,
       "end": 116.8,
-      "text": "The craft passes over rooftops and disappears.",
+      "text": "Through scope, the platform tilts and dives toward rooftops.",
       "priority": "essential"
     },
     {
       "id": "g119200",
       "start": 119.2,
+      "end": 126.99,
+      "text": "A grey-haired man lies beside the man aiming rifle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g126990",
+      "start": 126.99,
       "end": 130.8,
-      "text": "Behind the rifleman, a grey-haired man lies on a bed, wakes, sits up and rises to his feet.",
+      "text": "He rises, clutching his shoulder.",
       "priority": "essential"
     },
     {
       "id": "g133200",
       "start": 133.2,
       "end": 135.8,
-      "text": "Grey-haired man walks to a rope.",
-      "priority": "essential"
+      "text": "The grey-haired man sits down.",
+      "priority": "helpful"
     },
     {
       "id": "g138200",
       "start": 138.2,
+      "end": 143.49,
+      "text": "The man aiming rifle glances back.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g143490",
+      "start": 143.49,
       "end": 147.49,
-      "text": "He grips the rope and climbs down.",
+      "text": "The grey-haired man grips the rope.",
       "priority": "essential"
     },
     {
       "id": "g147490",
       "start": 147.49,
+      "end": 152.99,
+      "text": "The man aiming rifle sips juice, then winces.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g152990",
+      "start": 152.99,
       "end": 158.49,
-      "text": "In a ruined church, the grey-haired man descends a rope before large organ pipes.",
+      "text": "A man hangs before huge organ pipes.",
       "priority": "essential"
     },
     {
       "id": "g158490",
       "start": 158.49,
-      "end": 166.49,
-      "text": "The grey-haired man walks toward a glowing tunnel entrance.",
+      "end": 164.49,
+      "text": "The grey-haired man stands, clutching his shoulder.",
       "priority": "essential"
     },
     {
-      "id": "g166490",
-      "start": 166.49,
+      "id": "g164490",
+      "start": 164.49,
+      "end": 168.49,
+      "text": "He walks toward the machinery.",
+      "priority": "essential"
+    },
+    {
+      "id": "g168490",
+      "start": 168.49,
       "end": 175.49,
-      "text": "In a dim room, a lamp glows beside maps on a wall.",
+      "text": "The grey-haired man appears in a lamp-lit room doorway.",
       "priority": "essential"
     },
     {
       "id": "g175490",
       "start": 175.49,
-      "end": 183.49,
-      "text": "A woman in uniform stands beside the grey-haired man.",
+      "end": 180.49,
+      "text": "The woman in military jacket joins him.",
       "priority": "essential"
     },
     {
-      "id": "g183490",
-      "start": 183.49,
+      "id": "g180490",
+      "start": 180.49,
+      "end": 185.645,
+      "text": "The grey-haired man walks past her.",
+      "priority": "essential"
+    },
+    {
+      "id": "g185645",
+      "start": 185.645,
       "end": 190.8,
-      "text": "The grey-haired man walks into the ruined street.",
+      "text": "He stands outside, looking over a ruined street.",
       "priority": "essential"
     },
     {
       "id": "g195200",
       "start": 195.2,
       "end": 196.8,
-      "text": "Holding him.",
-      "priority": "essential"
+      "text": "Eyepatch man points upward.",
+      "priority": "helpful"
     },
     {
       "id": "g206700",
       "start": 206.7,
       "end": 207.8,
-      "text": "He shouts.",
+      "text": "Hands operate.",
       "priority": "essential"
     },
     {
       "id": "g217200",
       "start": 217.2,
       "end": 222.8,
-      "text": "A silhouetted man raises both arms in bright light.",
+      "text": "The eyepatch man raises his arms; a giant robot appears on a glowing street.",
       "priority": "essential"
     },
     {
       "id": "g227200",
       "start": 227.2,
       "end": 230.8,
-      "text": "A large robot stands on a bridge.",
+      "text": "The eyepatch man opens his mouth wide, shouting.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g238700",
+      "start": 238.7,
+      "end": 239.8,
+      "text": "Back indoors.",
       "priority": "essential"
     },
     {
       "id": "g248200",
       "start": 248.2,
-      "end": 257.99,
-      "text": "They turn toward the robot again.",
+      "end": 253.99,
+      "text": "The eyepatch man speaks, hand on his chest.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g253990",
+      "start": 253.99,
+      "end": 259.99,
+      "text": "They watch a holographic street with a giant robot.",
       "priority": "essential"
     },
     {
-      "id": "g257990",
-      "start": 257.99,
-      "end": 269.49,
-      "text": "A translucent figure flickers into view on a canal street, then solidifies.",
+      "id": "g259990",
+      "start": 259.99,
+      "end": 267.943,
+      "text": "The young man on the bridge flickers into solid form.",
       "priority": "essential"
     },
     {
-      "id": "g269490",
-      "start": 269.49,
-      "end": 278.49,
-      "text": "A dark-haired man in a blue jacket walks across a canal bridge.",
+      "id": "g267943",
+      "start": 267.943,
+      "end": 273.49,
+      "text": "The young man walks across the canal bridge.",
       "priority": "essential"
     },
     {
-      "id": "g278490",
-      "start": 278.49,
+      "id": "g279490",
+      "start": 279.49,
       "end": 285.49,
-      "text": "A large robot enters the frame beside him.",
+      "text": "He walks on as a giant robot appears.",
       "priority": "essential"
     },
     {
       "id": "g285490",
       "start": 285.49,
       "end": 291.8,
-      "text": "In a dim room, the eyepatch man sits.",
+      "text": "The young man stands facing the giant robot.",
       "priority": "essential"
     },
     {
       "id": "g295200",
       "start": 295.2,
       "end": 296.3,
-      "text": "Hand presses.",
-      "priority": "helpful"
+      "text": "Playback starts.",
+      "priority": "essential"
     },
     {
       "id": "g305200",
       "start": 305.2,
+      "end": 310.49,
+      "text": "A giant robot looms, then a woman appears.",
+      "priority": "essential"
+    },
+    {
+      "id": "g310490",
+      "start": 310.49,
       "end": 315.8,
-      "text": "A curly-haired man with glasses works at glowing holographic screens.",
+      "text": "The young man faces the woman.",
       "priority": "essential"
     },
     {
       "id": "g328200",
       "start": 328.2,
+      "end": 333.5,
+      "text": "Hazy skyline, domed rooftops, under a large sun.",
+      "priority": "essential"
+    },
+    {
+      "id": "g333500",
+      "start": 333.5,
       "end": 338.8,
-      "text": "A large robot crashes through rooftops in daylight.",
+      "text": "A giant robot rises over the rooftops.",
       "priority": "essential"
     },
     {
       "id": "g341200",
       "start": 341.2,
       "end": 342.8,
-      "text": "Man aims rifle.",
+      "text": "The eyepatch man turns.",
       "priority": "essential"
     },
     {
       "id": "g350200",
       "start": 350.2,
       "end": 355.8,
-      "text": "On a canal bridge, the woman holds her robot hand to the man's face.",
+      "text": "Three watch a hologram. Text: Celia, I love your robot hand.",
       "priority": "essential"
+    },
+    {
+      "id": "g363200",
+      "start": 363.2,
+      "end": 364.8,
+      "text": "The woman frowns.",
+      "priority": "helpful"
     },
     {
       "id": "g368700",
       "start": 368.7,
       "end": 371.3,
-      "text": "Robot hand covers him.",
+      "text": "A robot device clamps his mouth.",
       "priority": "essential"
     },
     {
       "id": "g375200",
       "start": 375.2,
       "end": 378.8,
-      "text": "The curly-haired man stares, mouth open.",
-      "priority": "helpful"
-    },
-    {
-      "id": "g397200",
-      "start": 397.2,
-      "end": 406.8,
-      "text": "In a dim room, the eyepatch man sits at a desk. A woman in uniform stands behind him.",
+      "text": "The young man gapes. Playback shows ERROR!!!",
       "priority": "essential"
     },
     {
       "id": "g411200",
       "start": 411.2,
       "end": 418.8,
-      "text": "The woman with robot hand holds his face, then turns translucent and dissolves.",
+      "text": "The eyepatch man grins. The hologram shows the young man outdoors, then a curly-haired man watches at a console.",
       "priority": "essential"
     },
     {
       "id": "g423200",
       "start": 423.2,
       "end": 427.8,
-      "text": "The man in red jacket holds a device and looks up.",
+      "text": "The curly-haired man looks up. The eyepatch man grips a device.",
       "priority": "essential"
     },
     {
       "id": "g431200",
       "start": 431.2,
+      "end": 436.99,
+      "text": "The man in tactical gear fires a rifle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g436990",
+      "start": 436.99,
       "end": 440.99,
-      "text": "On a rooftop, a man faces a large robot approaching.",
+      "text": "Robots swarm over a clock tower.",
       "priority": "essential"
     },
     {
       "id": "g440990",
       "start": 440.99,
-      "end": 449.99,
-      "text": "Robots fall from a tower. A young man holds a robot device.",
+      "end": 445.99,
+      "text": "A holographic arm enters a device.",
       "priority": "essential"
     },
     {
-      "id": "g458990",
-      "start": 458.99,
-      "end": 467.99,
-      "text": "Sparks burst, then large robots land amid debris.",
+      "id": "g445990",
+      "start": 445.99,
+      "end": 451.99,
+      "text": "The young man holds a white robotic device.",
+      "priority": "essential"
+    },
+    {
+      "id": "g457990",
+      "start": 457.99,
+      "end": 464.99,
+      "text": "The device locks onto him. Four people kneel, aiming guns.",
+      "priority": "essential"
+    },
+    {
+      "id": "g464990",
+      "start": 464.99,
+      "end": 470.99,
+      "text": "A giant robot crashes down among ruins.",
+      "priority": "essential"
+    },
+    {
+      "id": "g470990",
+      "start": 470.99,
+      "end": 478.99,
+      "text": "Robots surge forward as a giant robot rises before the kneeling gunmen.",
       "priority": "essential"
     },
     {
       "id": "g478990",
       "start": 478.99,
-      "end": 485.99,
-      "text": "A man lies on the ground, looking up.",
+      "end": 484.99,
+      "text": "The man in tactical gear reloads on a bridge.",
       "priority": "essential"
     },
     {
-      "id": "g485990",
-      "start": 485.99,
+      "id": "g484990",
+      "start": 484.99,
       "end": 492.8,
-      "text": "He swings on a rope, aiming a rifle.",
+      "text": "The man in tactical gear hangs as a giant robot closes in.",
       "priority": "essential"
     },
     {
       "id": "g494200",
       "start": 494.2,
       "end": 501.8,
-      "text": "A robot crashes through the organ pipes. The man climbs the rope.",
+      "text": "The man in tactical gear climbs the rope upward. A giant robot fills the ruined hall below.",
       "priority": "essential"
     },
     {
       "id": "g508200",
       "start": 508.2,
-      "end": 517.8,
-      "text": "On a canal bridge, the young man in white hoodie faces a huge wrecked robot.",
+      "end": 513,
+      "text": "Young man faces giant robot on bridge.",
       "priority": "essential"
     },
     {
       "id": "g520200",
       "start": 520.2,
-      "end": 526.99,
-      "text": "A robot smashes through rusted machinery in smoke.",
-      "priority": "helpful"
+      "end": 525.99,
+      "text": "Giant robot in ruined hall amid rusty machinery.",
+      "priority": "essential"
     },
     {
-      "id": "g526990",
-      "start": 526.99,
+      "id": "g525990",
+      "start": 525.99,
       "end": 533.8,
-      "text": "A giant robot looms, its lights glowing in smoke.",
+      "text": "A giant robot looms over machinery as a grey-haired man faces it.",
       "priority": "essential"
     },
     {
       "id": "g536200",
       "start": 536.2,
       "end": 537.8,
-      "text": "The grey-haired man speaks.",
-      "priority": "helpful"
+      "text": "Text: Memory overwrite 098.01%",
+      "priority": "essential"
     },
     {
       "id": "g539200",
       "start": 539.2,
-      "end": 549,
-      "text": "A holographic screen reads: Overwrite complete, 100.00%.",
+      "end": 542.99,
+      "text": "Curly-haired man lifts a device.",
       "priority": "essential"
     },
     {
-      "id": "g549000",
-      "start": 549,
-      "end": 558.8,
-      "text": "The grey-haired man touches a giant robot.",
+      "id": "g542990",
+      "start": 542.99,
+      "end": 550.895,
+      "text": "The grey-haired man embraces the robot, pressing his forehead to its head.",
       "priority": "essential"
     },
     {
       "id": "g560200",
       "start": 560.2,
       "end": 561.8,
-      "text": "He points.",
-      "priority": "helpful"
+      "text": "In a cluttered room.",
+      "priority": "essential"
+    },
+    {
+      "id": "g564200",
+      "start": 564.2,
+      "end": 565.8,
+      "text": "The woman stands nearby.",
+      "priority": "essential"
     },
     {
       "id": "g567200",
       "start": 567.2,
-      "end": 575.49,
-      "text": "A woman stands beside his desk.",
+      "end": 573.49,
+      "text": "The woman ducks as a giant robot crashes in.",
       "priority": "essential"
     },
     {
-      "id": "g575490",
-      "start": 575.49,
-      "end": 586.807,
-      "text": "The grey-haired man stands by the giant robot on a ruined bridge with wrecked robots.",
+      "id": "g573490",
+      "start": 573.49,
+      "end": 581.13,
+      "text": "On the cobblestone bridge, the grey-haired man gestures toward the fallen robot.",
       "priority": "essential"
     },
     {
-      "id": "g586807",
-      "start": 586.807,
-      "end": 594.99,
-      "text": "Written and Directed by IAN HUBERT.",
-      "priority": "essential"
-    },
-    {
-      "id": "g594990",
-      "start": 594.99,
-      "end": 604.49,
-      "text": "Produced by TON ROOSENDAAL.",
+      "id": "g581130",
+      "start": 581.13,
+      "end": 588.99,
+      "text": "The bridge is littered with fallen robots around the grey-haired man.",
       "priority": "helpful"
     },
     {
-      "id": "g709490",
-      "start": 709.49,
-      "end": 716.49,
-      "text": "A pile of wrecked robots fills the frame.",
+      "id": "g588990",
+      "start": 588.99,
+      "end": 594.99,
+      "text": "Text: Written and Directed by IAN HUBERT.",
       "priority": "essential"
     },
     {
-      "id": "g716490",
-      "start": 716.49,
-      "end": 725.21,
-      "text": "The dark-skinned man sits among the wrecked robots.",
+      "id": "g601490",
+      "start": 601.49,
+      "end": 605.49,
+      "text": "Text: Music and Sound JORAM LETWORY.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g605490",
+      "start": 605.49,
+      "end": 611.49,
+      "text": "Text: Cast. Old Thom DEREK DE LINT.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g657902",
+      "start": 657.902,
+      "end": 665.505,
+      "text": "Text: DVD PRE-SALE SPONSORS.",
+      "priority": "essential"
+    },
+    {
+      "id": "g715490",
+      "start": 715.49,
+      "end": 721.637,
+      "text": "The seated man sits among robots, holding a rifle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g721637",
+      "start": 721.637,
+      "end": 727.784,
+      "text": "The seated man lifts a small white device.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.012364631999999999,
-  "updatedAt": "2026-12-01T21:04:32.603Z",
-  "vtt": "WEBVTT\n\ng8990\n00:00:08.990 --> 00:00:14.990\nMassive rocket engines ignite and launch upward.\n\ng14990\n00:00:14.990 --> 00:00:22.800\nThe rocket climbs above industrial towers into bright haze.\n\ng45200\n00:00:45.200 --> 00:00:49.800\nText: 40 YEARS LATER. The scene shows a ruined industrial interior.\n\ng53700\n00:00:53.700 --> 00:01:00.800\nA man with glasses works at glowing holograms. Text: SIMULATION READY...\n\ng63200\n00:01:03.200 --> 00:01:13.990\nText: TEARS OF STEEL. A ruined cityscape appears below storm clouds.\n\ng73990\n00:01:13.990 --> 00:01:21.990\nA hand holds a newspaper. Headline: Killer Robots.\n\ng81990\n00:01:21.990 --> 00:01:32.490\nThrough a tunnel, a long dark machine studded with lights advances in fog.\n\ng92490\n00:01:32.490 --> 00:01:42.490\nA man aims a rifle. Through its scope, a hovering craft nears over rooftops.\n\ng102490\n00:01:42.490 --> 00:01:49.645\nThe craft draws closer, its lights blazing.\n\ng109645\n00:01:49.645 --> 00:01:56.800\nThe craft passes over rooftops and disappears.\n\ng119200\n00:01:59.200 --> 00:02:10.800\nBehind the rifleman, a grey-haired man lies on a bed, wakes, sits up and rises to his feet.\n\ng133200\n00:02:13.200 --> 00:02:15.800\nGrey-haired man walks to a rope.\n\ng138200\n00:02:18.200 --> 00:02:27.490\nHe grips the rope and climbs down.\n\ng147490\n00:02:27.490 --> 00:02:38.490\nIn a ruined church, the grey-haired man descends a rope before large organ pipes.\n\ng158490\n00:02:38.490 --> 00:02:46.490\nThe grey-haired man walks toward a glowing tunnel entrance.\n\ng166490\n00:02:46.490 --> 00:02:55.490\nIn a dim room, a lamp glows beside maps on a wall.\n\ng175490\n00:02:55.490 --> 00:03:03.490\nA woman in uniform stands beside the grey-haired man.\n\ng183490\n00:03:03.490 --> 00:03:10.800\nThe grey-haired man walks into the ruined street.\n\ng195200\n00:03:15.200 --> 00:03:16.800\nHolding him.\n\ng206700\n00:03:26.700 --> 00:03:27.800\nHe shouts.\n\ng217200\n00:03:37.200 --> 00:03:42.800\nA silhouetted man raises both arms in bright light.\n\ng227200\n00:03:47.200 --> 00:03:50.800\nA large robot stands on a bridge.\n\ng248200\n00:04:08.200 --> 00:04:17.990\nThey turn toward the robot again.\n\ng257990\n00:04:17.990 --> 00:04:29.490\nA translucent figure flickers into view on a canal street, then solidifies.\n\ng269490\n00:04:29.490 --> 00:04:38.490\nA dark-haired man in a blue jacket walks across a canal bridge.\n\ng278490\n00:04:38.490 --> 00:04:45.490\nA large robot enters the frame beside him.\n\ng285490\n00:04:45.490 --> 00:04:51.800\nIn a dim room, the eyepatch man sits.\n\ng295200\n00:04:55.200 --> 00:04:56.300\nHand presses.\n\ng305200\n00:05:05.200 --> 00:05:15.800\nA curly-haired man with glasses works at glowing holographic screens.\n\ng328200\n00:05:28.200 --> 00:05:38.800\nA large robot crashes through rooftops in daylight.\n\ng341200\n00:05:41.200 --> 00:05:42.800\nMan aims rifle.\n\ng350200\n00:05:50.200 --> 00:05:55.800\nOn a canal bridge, the woman holds her robot hand to the man's face.\n\ng368700\n00:06:08.700 --> 00:06:11.300\nRobot hand covers him.\n\ng375200\n00:06:15.200 --> 00:06:18.800\nThe curly-haired man stares, mouth open.\n\ng397200\n00:06:37.200 --> 00:06:46.800\nIn a dim room, the eyepatch man sits at a desk. A woman in uniform stands behind him.\n\ng411200\n00:06:51.200 --> 00:06:58.800\nThe woman with robot hand holds his face, then turns translucent and dissolves.\n\ng423200\n00:07:03.200 --> 00:07:07.800\nThe man in red jacket holds a device and looks up.\n\ng431200\n00:07:11.200 --> 00:07:20.990\nOn a rooftop, a man faces a large robot approaching.\n\ng440990\n00:07:20.990 --> 00:07:29.990\nRobots fall from a tower. A young man holds a robot device.\n\ng458990\n00:07:38.990 --> 00:07:47.990\nSparks burst, then large robots land amid debris.\n\ng478990\n00:07:58.990 --> 00:08:05.990\nA man lies on the ground, looking up.\n\ng485990\n00:08:05.990 --> 00:08:12.800\nHe swings on a rope, aiming a rifle.\n\ng494200\n00:08:14.200 --> 00:08:21.800\nA robot crashes through the organ pipes. The man climbs the rope.\n\ng508200\n00:08:28.200 --> 00:08:37.800\nOn a canal bridge, the young man in white hoodie faces a huge wrecked robot.\n\ng520200\n00:08:40.200 --> 00:08:46.990\nA robot smashes through rusted machinery in smoke.\n\ng526990\n00:08:46.990 --> 00:08:53.800\nA giant robot looms, its lights glowing in smoke.\n\ng536200\n00:08:56.200 --> 00:08:57.800\nThe grey-haired man speaks.\n\ng539200\n00:08:59.200 --> 00:09:09.000\nA holographic screen reads: Overwrite complete, 100.00%.\n\ng549000\n00:09:09.000 --> 00:09:18.800\nThe grey-haired man touches a giant robot.\n\ng560200\n00:09:20.200 --> 00:09:21.800\nHe points.\n\ng567200\n00:09:27.200 --> 00:09:35.490\nA woman stands beside his desk.\n\ng575490\n00:09:35.490 --> 00:09:46.807\nThe grey-haired man stands by the giant robot on a ruined bridge with wrecked robots.\n\ng586807\n00:09:46.807 --> 00:09:54.990\nWritten and Directed by IAN HUBERT.\n\ng594990\n00:09:54.990 --> 00:10:04.490\nProduced by TON ROOSENDAAL.\n\ng709490\n00:11:49.490 --> 00:11:56.490\nA pile of wrecked robots fills the frame.\n\ng716490\n00:11:56.490 --> 00:12:05.210\nThe dark-skinned man sits among the wrecked robots.\n"
+  "costUsd": 0.04115366399999998,
+  "updatedAt": "2026-12-02T20:12:51.286Z",
+  "vtt": "WEBVTT\n\ng7733\n00:00:07.733 --> 00:00:13.990\nA large rocket's engines ignite with bright flames.\n\ng18990\n00:00:18.990 --> 00:00:22.800\nRocket rises above the city.\n\ng45200\n00:00:45.200 --> 00:00:49.800\nText: 40 years later. Two holographic figures stand in ruins.\n\ng53700\n00:00:53.700 --> 00:01:00.800\nScientists work around a brain on a plate, pinned and ringed by holograms.\n\ng63200\n00:01:03.200 --> 00:01:09.990\nText: TEARS OF STEEL.\n\ng69990\n00:01:09.990 --> 00:01:13.990\nA flying platform approaches the tower.\n\ng73990\n00:01:13.990 --> 00:01:19.490\nDark figures lie motionless on the floor inside.\n\ng79490\n00:01:19.490 --> 00:01:24.990\nHeadline: Roboticist creates killer robots. He aims rifle.\n\ng84990\n00:01:24.990 --> 00:01:32.490\nThrough a scope, a large flying platform hovers over the city.\n\ng92490\n00:01:32.490 --> 00:01:37.990\nThrough his scope, the platform's lights flare.\n\ng97990\n00:01:37.990 --> 00:01:42.490\nThe lying man lowers his newspaper.\n\ng102490\n00:01:42.490 --> 00:01:49.645\nThrough scope, figures fly from the platform.\n\ng109645\n00:01:49.645 --> 00:01:56.800\nThrough scope, the platform tilts and dives toward rooftops.\n\ng119200\n00:01:59.200 --> 00:02:06.990\nA grey-haired man lies beside the man aiming rifle.\n\ng126990\n00:02:06.990 --> 00:02:10.800\nHe rises, clutching his shoulder.\n\ng133200\n00:02:13.200 --> 00:02:15.800\nThe grey-haired man sits down.\n\ng138200\n00:02:18.200 --> 00:02:23.490\nThe man aiming rifle glances back.\n\ng143490\n00:02:23.490 --> 00:02:27.490\nThe grey-haired man grips the rope.\n\ng147490\n00:02:27.490 --> 00:02:32.990\nThe man aiming rifle sips juice, then winces.\n\ng152990\n00:02:32.990 --> 00:02:38.490\nA man hangs before huge organ pipes.\n\ng158490\n00:02:38.490 --> 00:02:44.490\nThe grey-haired man stands, clutching his shoulder.\n\ng164490\n00:02:44.490 --> 00:02:48.490\nHe walks toward the machinery.\n\ng168490\n00:02:48.490 --> 00:02:55.490\nThe grey-haired man appears in a lamp-lit room doorway.\n\ng175490\n00:02:55.490 --> 00:03:00.490\nThe woman in military jacket joins him.\n\ng180490\n00:03:00.490 --> 00:03:05.645\nThe grey-haired man walks past her.\n\ng185645\n00:03:05.645 --> 00:03:10.800\nHe stands outside, looking over a ruined street.\n\ng195200\n00:03:15.200 --> 00:03:16.800\nEyepatch man points upward.\n\ng206700\n00:03:26.700 --> 00:03:27.800\nHands operate.\n\ng217200\n00:03:37.200 --> 00:03:42.800\nThe eyepatch man raises his arms; a giant robot appears on a glowing street.\n\ng227200\n00:03:47.200 --> 00:03:50.800\nThe eyepatch man opens his mouth wide, shouting.\n\ng238700\n00:03:58.700 --> 00:03:59.800\nBack indoors.\n\ng248200\n00:04:08.200 --> 00:04:13.990\nThe eyepatch man speaks, hand on his chest.\n\ng253990\n00:04:13.990 --> 00:04:19.990\nThey watch a holographic street with a giant robot.\n\ng259990\n00:04:19.990 --> 00:04:27.943\nThe young man on the bridge flickers into solid form.\n\ng267943\n00:04:27.943 --> 00:04:33.490\nThe young man walks across the canal bridge.\n\ng279490\n00:04:39.490 --> 00:04:45.490\nHe walks on as a giant robot appears.\n\ng285490\n00:04:45.490 --> 00:04:51.800\nThe young man stands facing the giant robot.\n\ng295200\n00:04:55.200 --> 00:04:56.300\nPlayback starts.\n\ng305200\n00:05:05.200 --> 00:05:10.490\nA giant robot looms, then a woman appears.\n\ng310490\n00:05:10.490 --> 00:05:15.800\nThe young man faces the woman.\n\ng328200\n00:05:28.200 --> 00:05:33.500\nHazy skyline, domed rooftops, under a large sun.\n\ng333500\n00:05:33.500 --> 00:05:38.800\nA giant robot rises over the rooftops.\n\ng341200\n00:05:41.200 --> 00:05:42.800\nThe eyepatch man turns.\n\ng350200\n00:05:50.200 --> 00:05:55.800\nThree watch a hologram. Text: Celia, I love your robot hand.\n\ng363200\n00:06:03.200 --> 00:06:04.800\nThe woman frowns.\n\ng368700\n00:06:08.700 --> 00:06:11.300\nA robot device clamps his mouth.\n\ng375200\n00:06:15.200 --> 00:06:18.800\nThe young man gapes. Playback shows ERROR!!!\n\ng411200\n00:06:51.200 --> 00:06:58.800\nThe eyepatch man grins. The hologram shows the young man outdoors, then a curly-haired man watches at a console.\n\ng423200\n00:07:03.200 --> 00:07:07.800\nThe curly-haired man looks up. The eyepatch man grips a device.\n\ng431200\n00:07:11.200 --> 00:07:16.990\nThe man in tactical gear fires a rifle.\n\ng436990\n00:07:16.990 --> 00:07:20.990\nRobots swarm over a clock tower.\n\ng440990\n00:07:20.990 --> 00:07:25.990\nA holographic arm enters a device.\n\ng445990\n00:07:25.990 --> 00:07:31.990\nThe young man holds a white robotic device.\n\ng457990\n00:07:37.990 --> 00:07:44.990\nThe device locks onto him. Four people kneel, aiming guns.\n\ng464990\n00:07:44.990 --> 00:07:50.990\nA giant robot crashes down among ruins.\n\ng470990\n00:07:50.990 --> 00:07:58.990\nRobots surge forward as a giant robot rises before the kneeling gunmen.\n\ng478990\n00:07:58.990 --> 00:08:04.990\nThe man in tactical gear reloads on a bridge.\n\ng484990\n00:08:04.990 --> 00:08:12.800\nThe man in tactical gear hangs as a giant robot closes in.\n\ng494200\n00:08:14.200 --> 00:08:21.800\nThe man in tactical gear climbs the rope upward. A giant robot fills the ruined hall below.\n\ng508200\n00:08:28.200 --> 00:08:33.000\nYoung man faces giant robot on bridge.\n\ng520200\n00:08:40.200 --> 00:08:45.990\nGiant robot in ruined hall amid rusty machinery.\n\ng525990\n00:08:45.990 --> 00:08:53.800\nA giant robot looms over machinery as a grey-haired man faces it.\n\ng536200\n00:08:56.200 --> 00:08:57.800\nText: Memory overwrite 098.01%\n\ng539200\n00:08:59.200 --> 00:09:02.990\nCurly-haired man lifts a device.\n\ng542990\n00:09:02.990 --> 00:09:10.895\nThe grey-haired man embraces the robot, pressing his forehead to its head.\n\ng560200\n00:09:20.200 --> 00:09:21.800\nIn a cluttered room.\n\ng564200\n00:09:24.200 --> 00:09:25.800\nThe woman stands nearby.\n\ng567200\n00:09:27.200 --> 00:09:33.490\nThe woman ducks as a giant robot crashes in.\n\ng573490\n00:09:33.490 --> 00:09:41.130\nOn the cobblestone bridge, the grey-haired man gestures toward the fallen robot.\n\ng581130\n00:09:41.130 --> 00:09:48.990\nThe bridge is littered with fallen robots around the grey-haired man.\n\ng588990\n00:09:48.990 --> 00:09:54.990\nText: Written and Directed by IAN HUBERT.\n\ng601490\n00:10:01.490 --> 00:10:05.490\nText: Music and Sound JORAM LETWORY.\n\ng605490\n00:10:05.490 --> 00:10:11.490\nText: Cast. Old Thom DEREK DE LINT.\n\ng657902\n00:10:57.902 --> 00:11:05.505\nText: DVD PRE-SALE SPONSORS.\n\ng715490\n00:11:55.490 --> 00:12:01.637\nThe seated man sits among robots, holding a rifle.\n\ng721637\n00:12:01.637 --> 00:12:07.784\nThe seated man lifts a small white device.\n"
 }

@@ -1,102 +1,137 @@
 {
   "videoId": "caminandes-gran-dillama",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 11.404,
-      "text": "A llama stands in dry grass among rocks, mountains behind. Text: Caminandes.",
+      "end": 7.866,
+      "text": "A dry, rocky landscape under blue mountains. Text: Caminandes.",
       "priority": "essential"
     },
     {
-      "id": "g11404",
-      "start": 11.404,
-      "end": 19.99,
-      "text": "The llama shakes its head, eyes bulging and blinking.",
+      "id": "g7866",
+      "start": 7.866,
+      "end": 14.49,
+      "text": "A reddish guanaco walks in, pausing and looking around.",
       "priority": "essential"
     },
     {
-      "id": "g19990",
-      "start": 19.99,
+      "id": "g14490",
+      "start": 14.49,
+      "end": 20.99,
+      "text": "The guanaco chews a strand of grass, eyes half-closed.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g20990",
+      "start": 20.99,
       "end": 27.99,
-      "text": "The llama walks along a wire fence, looking ahead.",
+      "text": "The guanaco bolts alongside a wire fence, then stops.",
       "priority": "essential"
     },
     {
       "id": "g27990",
       "start": 27.99,
-      "end": 36.99,
-      "text": "A bush with blue berries stands alone in the desert.",
+      "end": 33.99,
+      "text": "The guanaco stares, eyes wide, head tilted.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g33990",
+      "start": 33.99,
+      "end": 39.49,
+      "text": "A bush with blue berries stands alone.",
       "priority": "essential"
     },
     {
-      "id": "g36990",
-      "start": 36.99,
+      "id": "g39490",
+      "start": 39.49,
       "end": 46.49,
-      "text": "The llama walks along the fence, away.",
+      "text": "A metal gate with red and blue lights stands ahead.",
       "priority": "essential"
     },
     {
       "id": "g46490",
       "start": 46.49,
-      "end": 54.99,
-      "text": "The llama runs to the fence, face pressed through the wires.",
+      "end": 53.99,
+      "text": "The guanaco leaps mid-air, lands by the gate, then sits down staring.",
       "priority": "essential"
     },
     {
-      "id": "g54990",
-      "start": 54.99,
-      "end": 66.348,
-      "text": "The llama leaps over the fence post and rolls onto the ground.",
+      "id": "g53990",
+      "start": 53.99,
+      "end": 58.99,
+      "text": "The guanaco pulls faces behind the fence.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g58990",
+      "start": 58.99,
+      "end": 66.886,
+      "text": "The guanaco rolls over, then touches the fence and is shocked.",
       "priority": "essential"
     },
     {
-      "id": "g76990",
-      "start": 76.99,
-      "end": 86.49,
-      "text": "The llama gets up and stretches its long neck upward.",
+      "id": "g74782",
+      "start": 74.782,
+      "end": 82.678,
+      "text": "The guanaco lies motionless on its side by the fence.",
       "priority": "essential"
     },
     {
-      "id": "g86490",
-      "start": 86.49,
+      "id": "g82678",
+      "start": 82.678,
+      "end": 88.49,
+      "text": "The guanaco sits up, head drooping, beside the fence.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88490",
+      "start": 88.49,
       "end": 96.49,
-      "text": "Its face presses through wires, eyes bulging. Earth and the Moon appear.",
+      "text": "Earth hangs beside the sun. The guanaco is electrocuted on the fence.",
       "priority": "essential"
     },
     {
       "id": "g96490",
       "start": 96.49,
-      "end": 106.362,
-      "text": "A trail of smoke rises into the starry night sky.",
+      "end": 103.541,
+      "text": "The guanaco rockets into the night sky, leaving a smoke trail.",
       "priority": "essential"
     },
     {
-      "id": "g106362",
-      "start": 106.362,
+      "id": "g103541",
+      "start": 103.541,
+      "end": 110.99,
+      "text": "The guanaco lands in dust by the fence, sits up, and stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g110990",
+      "start": 110.99,
       "end": 114.49,
-      "text": "The llama lands, eyes bulging, and recoils as the bush explodes.",
+      "text": "The guanaco sits; bush blackens.",
       "priority": "essential"
     },
     {
-      "id": "g114490",
-      "start": 114.49,
-      "end": 124.943,
-      "text": "The llama sits by a fence in the desert.",
-      "priority": "essential"
+      "id": "g119490",
+      "start": 119.49,
+      "end": 126.08,
+      "text": "Credits roll. A Blender Institute Production 2013.",
+      "priority": "helpful"
     },
     {
-      "id": "g133490",
-      "start": 133.49,
-      "end": 139.67,
-      "text": "A rainbow arcs over the desert hills.",
-      "priority": "essential"
+      "id": "g132490",
+      "start": 132.49,
+      "end": 136.49,
+      "text": "A rainbow arches over berry bushes.",
+      "priority": "helpful"
     }
   ],
-  "costUsd": 0.002930652,
-  "updatedAt": "2026-12-01T21:14:43.688Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:11.404\nA llama stands in dry grass among rocks, mountains behind. Text: Caminandes.\n\ng11404\n00:00:11.404 --> 00:00:19.990\nThe llama shakes its head, eyes bulging and blinking.\n\ng19990\n00:00:19.990 --> 00:00:27.990\nThe llama walks along a wire fence, looking ahead.\n\ng27990\n00:00:27.990 --> 00:00:36.990\nA bush with blue berries stands alone in the desert.\n\ng36990\n00:00:36.990 --> 00:00:46.490\nThe llama walks along the fence, away.\n\ng46490\n00:00:46.490 --> 00:00:54.990\nThe llama runs to the fence, face pressed through the wires.\n\ng54990\n00:00:54.990 --> 00:01:06.348\nThe llama leaps over the fence post and rolls onto the ground.\n\ng76990\n00:01:16.990 --> 00:01:26.490\nThe llama gets up and stretches its long neck upward.\n\ng86490\n00:01:26.490 --> 00:01:36.490\nIts face presses through wires, eyes bulging. Earth and the Moon appear.\n\ng96490\n00:01:36.490 --> 00:01:46.362\nA trail of smoke rises into the starry night sky.\n\ng106362\n00:01:46.362 --> 00:01:54.490\nThe llama lands, eyes bulging, and recoils as the bush explodes.\n\ng114490\n00:01:54.490 --> 00:02:04.943\nThe llama sits by a fence in the desert.\n\ng133490\n00:02:13.490 --> 00:02:19.670\nA rainbow arcs over the desert hills.\n"
+  "costUsd": 0.010201252000000001,
+  "updatedAt": "2026-12-02T20:09:21.437Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:07.866\nA dry, rocky landscape under blue mountains. Text: Caminandes.\n\ng7866\n00:00:07.866 --> 00:00:14.490\nA reddish guanaco walks in, pausing and looking around.\n\ng14490\n00:00:14.490 --> 00:00:20.990\nThe guanaco chews a strand of grass, eyes half-closed.\n\ng20990\n00:00:20.990 --> 00:00:27.990\nThe guanaco bolts alongside a wire fence, then stops.\n\ng27990\n00:00:27.990 --> 00:00:33.990\nThe guanaco stares, eyes wide, head tilted.\n\ng33990\n00:00:33.990 --> 00:00:39.490\nA bush with blue berries stands alone.\n\ng39490\n00:00:39.490 --> 00:00:46.490\nA metal gate with red and blue lights stands ahead.\n\ng46490\n00:00:46.490 --> 00:00:53.990\nThe guanaco leaps mid-air, lands by the gate, then sits down staring.\n\ng53990\n00:00:53.990 --> 00:00:58.990\nThe guanaco pulls faces behind the fence.\n\ng58990\n00:00:58.990 --> 00:01:06.886\nThe guanaco rolls over, then touches the fence and is shocked.\n\ng74782\n00:01:14.782 --> 00:01:22.678\nThe guanaco lies motionless on its side by the fence.\n\ng82678\n00:01:22.678 --> 00:01:28.490\nThe guanaco sits up, head drooping, beside the fence.\n\ng88490\n00:01:28.490 --> 00:01:36.490\nEarth hangs beside the sun. The guanaco is electrocuted on the fence.\n\ng96490\n00:01:36.490 --> 00:01:43.541\nThe guanaco rockets into the night sky, leaving a smoke trail.\n\ng103541\n00:01:43.541 --> 00:01:50.990\nThe guanaco lands in dust by the fence, sits up, and stands.\n\ng110990\n00:01:50.990 --> 00:01:54.490\nThe guanaco sits; bush blackens.\n\ng119490\n00:01:59.490 --> 00:02:06.080\nCredits roll. A Blender Institute Production 2013.\n\ng132490\n00:02:12.490 --> 00:02:16.490\nA rainbow arches over berry bushes.\n"
 }

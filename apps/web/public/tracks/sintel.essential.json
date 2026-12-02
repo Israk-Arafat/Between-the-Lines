@@ -1,529 +1,732 @@
 {
   "videoId": "sintel",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 7.49,
-      "text": "Text: The Blender Foundation Presents.",
+      "end": 6.49,
+      "text": "Text: THE BLENDER FOUNDATION PRESENTS.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g6490",
+      "start": 6.49,
+      "end": 14.225,
+      "text": "Snowy peaks. Text: THE DURIAN OPEN MOVIE PROJECT.",
       "priority": "essential"
     },
     {
-      "id": "g7490",
-      "start": 7.49,
-      "end": 18.552,
-      "text": "Text: The Durian Open Movie Project. Snowy mountains loom in fog.",
+      "id": "g14225",
+      "start": 14.225,
+      "end": 21.96,
+      "text": "Text: A BLENDER INSTITUTE PRODUCTION.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g21960",
+      "start": 21.96,
+      "end": 29.695,
+      "text": "Text: THIS FILM WAS SUPPORTED BY THE NETHERLANDS FILM FUND.",
       "priority": "essential"
     },
     {
-      "id": "g18552",
-      "start": 18.552,
-      "end": 29.614,
-      "text": "Text: THE NETHERLANDS FILM FUND.",
+      "id": "g29695",
+      "start": 29.695,
+      "end": 37.49,
+      "text": "The woman with staff crosses the snow, leaving footprints.",
       "priority": "essential"
     },
     {
-      "id": "g29614",
-      "start": 29.614,
-      "end": 39.49,
-      "text": "A red-haired woman in snow clutches her cloak and looks up.",
+      "id": "g37490",
+      "start": 37.49,
+      "end": 43.49,
+      "text": "The woman with staff lowers her scarf and stares.",
       "priority": "essential"
     },
     {
-      "id": "g39490",
-      "start": 39.49,
-      "end": 48.49,
-      "text": "A large creature lunges at the red-haired woman.",
+      "id": "g43490",
+      "start": 43.49,
+      "end": 49.49,
+      "text": "The bald man attacks the woman with staff.",
       "priority": "essential"
     },
     {
-      "id": "g48490",
-      "start": 48.49,
-      "end": 57.49,
-      "text": "The red-haired woman struggles with a bald man.",
+      "id": "g49490",
+      "start": 49.49,
+      "end": 55.49,
+      "text": "The woman with staff blocks his blade.",
       "priority": "essential"
     },
     {
-      "id": "g57490",
-      "start": 57.49,
+      "id": "g55490",
+      "start": 55.49,
+      "end": 60.49,
+      "text": "She falls in snow. He recoils.",
+      "priority": "essential"
+    },
+    {
+      "id": "g60490",
+      "start": 60.49,
       "end": 65.49,
-      "text": "She falls in the snow, her spear beside her.",
+      "text": "She stares in shock, then turns away.",
       "priority": "essential"
     },
     {
       "id": "g65490",
       "start": 65.49,
+      "end": 69.49,
+      "text": "The bald man looms over her.",
+      "priority": "essential"
+    },
+    {
+      "id": "g69490",
+      "start": 69.49,
       "end": 74.49,
-      "text": "The bald man looms over the red-haired woman, a spear between them.",
+      "text": "She lifts her head, gripping his hand.",
       "priority": "essential"
     },
     {
       "id": "g74490",
       "start": 74.49,
       "end": 81.49,
-      "text": "She lies in snow, then opens her eyes.",
+      "text": "The woman with staff lies in the snow, eyes opening.",
       "priority": "essential"
     },
     {
       "id": "g81490",
       "start": 81.49,
-      "end": 88.49,
-      "text": "A lone shelter glows on a snowy mountainside.",
+      "end": 87.49,
+      "text": "A glowing cave sits in snowy mountains.",
       "priority": "essential"
     },
     {
-      "id": "g88490",
-      "start": 88.49,
-      "end": 97.77,
-      "text": "A gloved hand grips the spear's hilt.",
+      "id": "g87490",
+      "start": 87.49,
+      "end": 94.01,
+      "text": "She grips her staff and crosses the snow. Text: SINTEL.",
       "priority": "essential"
     },
     {
-      "id": "g97770",
-      "start": 97.77,
+      "id": "g100530",
+      "start": 100.53,
       "end": 107.05,
-      "text": "Inside a dark shelter, a fire burns in a pit.",
+      "text": "Inside, an overhead view shows a fire pit.",
       "priority": "essential"
     },
     {
       "id": "g116000",
       "start": 116,
       "end": 117.8,
-      "text": "She sits up inside.",
+      "text": "She watches him crouch.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145200",
+      "start": 145.2,
+      "end": 148.65,
+      "text": "She looks up as the tent darkens.",
       "priority": "helpful"
     },
     {
       "id": "g156070",
       "start": 156.07,
-      "end": 166.266,
-      "text": "She walks down a ruined narrow street between old houses.",
+      "end": 161.99,
+      "text": "The woman with staff walks through a ruined alley.",
       "priority": "essential"
     },
     {
-      "id": "g166266",
-      "start": 166.266,
+      "id": "g161990",
+      "start": 161.99,
+      "end": 169.99,
+      "text": "The woman with staff holds aside a dark cloth and looks down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g169990",
+      "start": 169.99,
       "end": 175.99,
-      "text": "The red-haired woman offers a red apple to a small creature below.",
+      "text": "She examines a fruit, then a spiky one.",
       "priority": "essential"
     },
     {
       "id": "g175990",
       "start": 175.99,
-      "end": 184.99,
-      "text": "On a roof, she finds the small creature injured and bleeding.",
+      "end": 181.99,
+      "text": "She runs and jumps onto a roof.",
       "priority": "essential"
     },
     {
-      "id": "g184990",
-      "start": 184.99,
+      "id": "g181990",
+      "start": 181.99,
+      "end": 187.99,
+      "text": "On the roof, she finds an injured baby dragon.",
+      "priority": "essential"
+    },
+    {
+      "id": "g187990",
+      "start": 187.99,
       "end": 194.99,
-      "text": "The small creature lies on the roof, wing bloody.",
+      "text": "She kneels beside the bleeding baby dragon.",
       "priority": "essential"
     },
     {
       "id": "g194990",
       "start": 194.99,
-      "end": 201.02,
-      "text": "She reaches toward the small creature.",
+      "end": 202.99,
+      "text": "The baby dragon lifts its head and looks up at her reaching hand.",
       "priority": "essential"
     },
     {
-      "id": "g201020",
-      "start": 201.02,
+      "id": "g202990",
+      "start": 202.99,
       "end": 207.05,
-      "text": "She holds the small creature indoors.",
-      "priority": "essential"
+      "text": "She smiles at the baby dragon.",
+      "priority": "helpful"
     },
     {
       "id": "g213700",
       "start": 213.7,
-      "end": 221.49,
-      "text": "Her hands set a bowl down.",
+      "end": 219.49,
+      "text": "She cradles the baby dragon in her arms.",
       "priority": "essential"
     },
     {
-      "id": "g221490",
-      "start": 221.49,
-      "end": 228.05,
-      "text": "The small creature's foot swipes near the bowl.",
+      "id": "g219490",
+      "start": 219.49,
+      "end": 224.49,
+      "text": "She places a bowl beside the dragon.",
       "priority": "essential"
     },
     {
       "id": "g232450",
       "start": 232.45,
-      "end": 241.49,
-      "text": "A large winged creature looms over the red-haired woman as she lies.",
+      "end": 239.49,
+      "text": "She sleeps in bed with the baby dragon beside her.",
       "priority": "essential"
     },
     {
-      "id": "g241490",
-      "start": 241.49,
+      "id": "g243490",
+      "start": 243.49,
       "end": 250.15,
-      "text": "The small creature chases a chicken down a ruined street.",
-      "priority": "essential"
+      "text": "The baby dragon holds her hand.",
+      "priority": "helpful"
     },
     {
       "id": "g254050",
       "start": 254.05,
+      "end": 259.49,
+      "text": "She leaps over a cart and runs away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g259490",
+      "start": 259.49,
       "end": 265.05,
-      "text": "The red-haired woman leaps through the ruined street market, chasing the small creature past carts and stalls.",
+      "text": "She jumps over a crate, spilling apples everywhere.",
       "priority": "essential"
     },
     {
       "id": "g268450",
       "start": 268.45,
-      "end": 275.49,
-      "text": "The small creature flies over wooden beams.",
+      "end": 273.49,
+      "text": "The baby dragon flies to her.",
       "priority": "essential"
     },
     {
-      "id": "g275490",
-      "start": 275.49,
+      "id": "g273490",
+      "start": 273.49,
+      "end": 279.49,
+      "text": "The baby dragon breathes fire; the woman smiles.",
+      "priority": "essential"
+    },
+    {
+      "id": "g279490",
+      "start": 279.49,
       "end": 283.49,
-      "text": "The small creature watches a flock of birds fly overhead.",
+      "text": "The baby dragon watches the birds.",
       "priority": "helpful"
     },
     {
       "id": "g283490",
       "start": 283.49,
-      "end": 292.49,
-      "text": "The red-haired woman runs across ruined rooftops.",
+      "end": 289.49,
+      "text": "She runs up a steep roof over ruined buildings.",
       "priority": "essential"
     },
     {
-      "id": "g292490",
-      "start": 292.49,
+      "id": "g289490",
+      "start": 289.49,
+      "end": 295.49,
+      "text": "She watches dragons fly over the ruined rooftop.",
+      "priority": "essential"
+    },
+    {
+      "id": "g295490",
+      "start": 295.49,
+      "end": 299.645,
+      "text": "She stands overlooking the ruined city.",
+      "priority": "essential"
+    },
+    {
+      "id": "g299645",
+      "start": 299.645,
       "end": 303.8,
-      "text": "The red-haired woman stops on the rooftops, watching two small winged creatures fly away.",
+      "text": "She covers her face.",
       "priority": "helpful"
     },
     {
       "id": "g307700",
       "start": 307.7,
-      "end": 316.49,
-      "text": "The red-haired woman smiles with clasped hands, then gasps, eyes wide.",
+      "end": 313.49,
+      "text": "She smiles upward as dragons fly over city.",
       "priority": "essential"
     },
     {
-      "id": "g316490",
-      "start": 316.49,
+      "id": "g313490",
+      "start": 313.49,
+      "end": 319.49,
+      "text": "The baby dragon tumbles. She stares, wide-eyed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g319490",
+      "start": 319.49,
       "end": 325.49,
-      "text": "The small creature tumbles, then a large creature dives down.",
+      "text": "A large dragon swoops past her over the rooftop.",
       "priority": "essential"
     },
     {
       "id": "g325490",
       "start": 325.49,
-      "end": 332.49,
-      "text": "A winged creature tumbles upside down before her hand.",
+      "end": 330.49,
+      "text": "The large dragon seizes the baby dragon.",
       "priority": "essential"
     },
     {
-      "id": "g332490",
-      "start": 332.49,
+      "id": "g330490",
+      "start": 330.49,
+      "end": 334.49,
+      "text": "She grabs the large dragon's tail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g334490",
+      "start": 334.49,
       "end": 338.55,
-      "text": "The large creature spreads its wings.",
+      "text": "It lands clutching the baby dragon.",
       "priority": "essential"
     },
     {
       "id": "g342200",
       "start": 342.2,
-      "end": 350.99,
-      "text": "The red-haired woman stares, mouth open, then runs.",
+      "end": 349.99,
+      "text": "The large dragon flies off with the baby dragon. She frowns.",
       "priority": "essential"
     },
     {
-      "id": "g350990",
-      "start": 350.99,
-      "end": 358.99,
-      "text": "A vast translucent shape rises over the barren plain.",
+      "id": "g349990",
+      "start": 349.99,
+      "end": 355.99,
+      "text": "She runs. A person watches. Desolate land at dusk.",
       "priority": "essential"
     },
     {
-      "id": "g358990",
-      "start": 358.99,
-      "end": 364.99,
-      "text": "Night falls over ruined towers and hillside.",
+      "id": "g355990",
+      "start": 355.99,
+      "end": 363.99,
+      "text": "Her face fades over the desolate land. Two figures stand on a ridge.",
       "priority": "essential"
     },
     {
-      "id": "g364990",
-      "start": 364.99,
-      "end": 376.513,
-      "text": "Daylight breaks. The woman walks alone across vast desert dunes.",
+      "id": "g363990",
+      "start": 363.99,
+      "end": 371.414,
+      "text": "Her face fades, leaving a lone figure crossing desert dunes.",
       "priority": "essential"
     },
     {
-      "id": "g376513",
-      "start": 376.513,
-      "end": 385.99,
-      "text": "In a dense bamboo forest, the small creature runs between stalks.",
+      "id": "g371414",
+      "start": 371.414,
+      "end": 377.99,
+      "text": "The woman's face overlays the dunes; she grips a staff.",
       "priority": "essential"
     },
     {
-      "id": "g385990",
-      "start": 385.99,
-      "end": 393.99,
-      "text": "A large striped creature lunges at the woman in rocky desert.",
+      "id": "g377990",
+      "start": 377.99,
+      "end": 383.99,
+      "text": "She emerges in a bamboo forest and leaps forward.",
       "priority": "essential"
     },
     {
-      "id": "g393990",
-      "start": 393.99,
+      "id": "g383990",
+      "start": 383.99,
+      "end": 389.99,
+      "text": "She grapples with a dragon in a rocky canyon.",
+      "priority": "essential"
+    },
+    {
+      "id": "g389990",
+      "start": 389.99,
+      "end": 396.99,
+      "text": "She clutches the baby dragon, then grips a staff in rain.",
+      "priority": "essential"
+    },
+    {
+      "id": "g396990",
+      "start": 396.99,
       "end": 404.99,
-      "text": "A figure stands on a rocky hill, gripping a long staff, overlooking a misty valley.",
+      "text": "In rain, she reaches forward, then bows her head, exhausted.",
       "priority": "essential"
     },
     {
       "id": "g404990",
       "start": 404.99,
-      "end": 415.49,
-      "text": "In rain, the woman grips her staff, then climbs a snow-covered mountain ridge.",
+      "end": 411.767,
+      "text": "She looks up, then climbs a snowy icy ridge.",
       "priority": "essential"
     },
     {
-      "id": "g415490",
-      "start": 415.49,
-      "end": 425.99,
-      "text": "She climbs over the ridge and trudges through deep snow in a whiteout.",
+      "id": "g411767",
+      "start": 411.767,
+      "end": 417.49,
+      "text": "She crests the snowy ridge, staff in hand.",
       "priority": "essential"
     },
     {
-      "id": "g425990",
-      "start": 425.99,
+      "id": "g417490",
+      "start": 417.49,
+      "end": 421.99,
+      "text": "She collapses face-down in the snow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g421990",
+      "start": 421.99,
+      "end": 427.99,
+      "text": "She walks across snowy plain, leaving footprints.",
+      "priority": "essential"
+    },
+    {
+      "id": "g427990",
+      "start": 427.99,
       "end": 434.49,
-      "text": "She crosses the snowy plain, leaving footprints, staff in hand.",
+      "text": "She stops in the snow, staring at a faint figure.",
       "priority": "essential"
     },
     {
       "id": "g434490",
       "start": 434.49,
+      "end": 437.99,
+      "text": "She lunges, swinging her staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g437990",
+      "start": 437.99,
       "end": 445.65,
-      "text": "In darkness, the red-haired woman looks down, then an old bearded man smokes a pipe.",
+      "text": "In darkness, she looks down. A bearded elder holds a pipe.",
       "priority": "essential"
     },
     {
       "id": "g447700",
       "start": 447.7,
       "end": 452.6,
-      "text": "The old bearded man leans toward the woman in darkness.",
-      "priority": "essential"
+      "text": "The bearded elder bows his head as the woman looks down.",
+      "priority": "helpful"
     },
     {
       "id": "g464200",
       "start": 464.2,
-      "end": 474.99,
-      "text": "The red-haired woman leans in, staring intently, mouth slightly open.",
+      "end": 471.967,
+      "text": "She touches a round medallion. Its tree engraving glows.",
       "priority": "essential"
     },
     {
-      "id": "g474990",
-      "start": 474.99,
+      "id": "g471967",
+      "start": 471.967,
+      "end": 477.99,
+      "text": "The medallion's tree becomes real; she lifts her head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g477990",
+      "start": 477.99,
       "end": 483.99,
-      "text": "The red-haired woman grips her sword and stares upward.",
+      "text": "She looks up at a tree under moonlight.",
       "priority": "essential"
     },
     {
       "id": "g483990",
       "start": 483.99,
-      "end": 491.99,
-      "text": "She walks through a dark cave toward glowing lights.",
+      "end": 490.99,
+      "text": "Through a cave mouth, she walks toward the moonlit tree.",
       "priority": "essential"
     },
     {
-      "id": "g491990",
-      "start": 491.99,
-      "end": 499.99,
-      "text": "She watches a large winged creature emerge among glowing crystals.",
+      "id": "g490990",
+      "start": 490.99,
+      "end": 496.99,
+      "text": "Blue crystals light her path through the cave.",
       "priority": "essential"
     },
     {
-      "id": "g499990",
-      "start": 499.99,
+      "id": "g496990",
+      "start": 496.99,
+      "end": 502.99,
+      "text": "She sees a dragon lying ahead in the cave.",
+      "priority": "essential"
+    },
+    {
+      "id": "g502990",
+      "start": 502.99,
       "end": 508.99,
-      "text": "A large dragon tears flesh, then flicks its tongue. She hides.",
+      "text": "A dragon licks a bloody wound. She touches it.",
       "priority": "essential"
     },
     {
       "id": "g508990",
       "start": 508.99,
       "end": 516.49,
-      "text": "In the cave, the large dragon lies still.",
+      "text": "She walks beneath a rocky arch, then her eyes widen in shock.",
       "priority": "essential"
     },
     {
       "id": "g516490",
       "start": 516.49,
-      "end": 523.49,
-      "text": "She crosses a fallen trunk spanning the cave.",
+      "end": 522.49,
+      "text": "The dragon's spiked back rises among the dark rocks.",
       "priority": "essential"
     },
     {
-      "id": "g523490",
-      "start": 523.49,
-      "end": 531.99,
-      "text": "She stands on a rock holding a long staff.",
+      "id": "g522490",
+      "start": 522.49,
+      "end": 528.99,
+      "text": "She crosses the dragon's back and climbs down toward it.",
       "priority": "essential"
     },
     {
-      "id": "g531990",
-      "start": 531.99,
-      "end": 540.99,
-      "text": "She approaches a nest; a small winged creature lies inside.",
+      "id": "g528990",
+      "start": 528.99,
+      "end": 533.99,
+      "text": "She approaches the dragon in its hollow.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g533990",
+      "start": 533.99,
+      "end": 539.99,
+      "text": "She reaches out as the dragon lifts its head.",
       "priority": "essential"
     },
     {
-      "id": "g540990",
-      "start": 540.99,
-      "end": 548.99,
-      "text": "The red-haired woman stares as the large dragon breathes fire.",
+      "id": "g539990",
+      "start": 539.99,
+      "end": 545.99,
+      "text": "She grapples with the dragon, climbs it, and collapses.",
       "priority": "essential"
     },
     {
-      "id": "g548990",
-      "start": 548.99,
+      "id": "g545990",
+      "start": 545.99,
+      "end": 551.99,
+      "text": "She peers around the dragon, gripping her staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g551990",
+      "start": 551.99,
       "end": 557.4,
-      "text": "She swings her blade at the dragon; it spreads its wings.",
+      "text": "She thrusts her staff as the dragon snarls.",
       "priority": "essential"
     },
     {
       "id": "g559700",
       "start": 559.7,
-      "end": 568.99,
-      "text": "The large dragon lunges at the red-haired woman; she falls back.",
+      "end": 565.99,
+      "text": "The dragon breathes fire, knocking the woman back.",
       "priority": "essential"
     },
     {
-      "id": "g568990",
-      "start": 568.99,
-      "end": 577.99,
-      "text": "She lies on the ground, staring up, then bows her head.",
+      "id": "g565990",
+      "start": 565.99,
+      "end": 570.99,
+      "text": "She lands on the dragon, gripping it.",
       "priority": "essential"
     },
     {
-      "id": "g577990",
-      "start": 577.99,
-      "end": 586.99,
-      "text": "The large dragon spreads its wings and rises into the dark.",
+      "id": "g570990",
+      "start": 570.99,
+      "end": 576.99,
+      "text": "She tumbles off the dragon onto the ground.",
       "priority": "essential"
     },
     {
-      "id": "g586990",
-      "start": 586.99,
-      "end": 595.99,
-      "text": "The large dragon looms close in the darkness.",
+      "id": "g576990",
+      "start": 576.99,
+      "end": 582.99,
+      "text": "She charges the dragon with her staff.",
       "priority": "essential"
     },
     {
-      "id": "g595990",
-      "start": 595.99,
+      "id": "g582990",
+      "start": 582.99,
+      "end": 588.99,
+      "text": "She lies motionless as the dragon swoops down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g588990",
+      "start": 588.99,
+      "end": 593.99,
+      "text": "The dragon looms over her, face close.",
+      "priority": "essential"
+    },
+    {
+      "id": "g593990",
+      "start": 593.99,
+      "end": 599.99,
+      "text": "The dragon lowers its head to the motionless woman.",
+      "priority": "essential"
+    },
+    {
+      "id": "g599990",
+      "start": 599.99,
       "end": 604.99,
-      "text": "She rises and swings her sword at the large dragon.",
+      "text": "She rises to face the dragon again.",
       "priority": "essential"
     },
     {
       "id": "g604990",
       "start": 604.99,
-      "end": 613.99,
-      "text": "She grips her sword, staring at the dragon.",
+      "end": 610.99,
+      "text": "The dragon tumbles back as she thrusts her staff.",
       "priority": "essential"
     },
     {
-      "id": "g613990",
-      "start": 613.99,
+      "id": "g610990",
+      "start": 610.99,
+      "end": 616.99,
+      "text": "She stares at the dragon's scaled wing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g616990",
+      "start": 616.99,
       "end": 621.4,
-      "text": "She faces the large dragon, eyes wide.",
+      "text": "The dragon lies still; she retreats.",
+      "priority": "essential"
+    },
+    {
+      "id": "g624200",
+      "start": 624.2,
+      "end": 626,
+      "text": "Its claw extends forward.",
       "priority": "essential"
     },
     {
       "id": "g630000",
       "start": 630,
-      "end": 639.99,
-      "text": "She stares, her hand rising to her mouth.",
-      "priority": "helpful"
+      "end": 636.99,
+      "text": "She lies on the ground, staring upward, eyes wide.",
+      "priority": "essential"
     },
     {
-      "id": "g639990",
-      "start": 639.99,
-      "end": 647.99,
-      "text": "She looks down at her raised hand, mouth open.",
-      "priority": "helpful"
+      "id": "g640990",
+      "start": 640.99,
+      "end": 646.99,
+      "text": "She raises her gloved hand and stares at it.",
+      "priority": "essential"
     },
     {
-      "id": "g647990",
-      "start": 647.99,
+      "id": "g646990",
+      "start": 646.99,
       "end": 654.99,
-      "text": "She stands on rocks, arms outstretched, in darkness.",
+      "text": "The dragon lies motionless; she steps toward it warily.",
       "priority": "essential"
     },
     {
       "id": "g654990",
       "start": 654.99,
-      "end": 662.99,
-      "text": "She looks down frowning. A glowing scale falls.",
+      "end": 660.99,
+      "text": "She looks up, eyes wide.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g660990",
+      "start": 660.99,
+      "end": 665.99,
+      "text": "The dragon's eye glows, then closes.",
       "priority": "essential"
     },
     {
-      "id": "g662990",
-      "start": 662.99,
+      "id": "g665990",
+      "start": 665.99,
       "end": 671.99,
-      "text": "The large dragon lies still. The woman stares, mouth open, in darkness.",
+      "text": "She stands over the motionless dragon, tears streaming.",
       "priority": "essential"
     },
     {
       "id": "g671990",
       "start": 671.99,
-      "end": 680.49,
-      "text": "Rocks crash down in the cave entrance.",
+      "end": 675.99,
+      "text": "She climbs toward bright cave opening.",
       "priority": "essential"
     },
     {
       "id": "g680490",
       "start": 680.49,
       "end": 687.99,
-      "text": "Daylight. The woman sits alone by a large tree.",
+      "text": "She emerges by a large tree onto a rocky ridge.",
       "priority": "essential"
     },
     {
       "id": "g687990",
       "start": 687.99,
-      "end": 699.747,
-      "text": "She sits on a cliff edge, legs dangling.",
+      "end": 695.985,
+      "text": "She sits on a cliff edge, head bowed, beside the motionless dragon.",
       "priority": "essential"
     },
     {
-      "id": "g699747",
-      "start": 699.747,
-      "end": 709.99,
-      "text": "She bows her head, then lifts it, eyes wide.",
+      "id": "g700490",
+      "start": 700.49,
+      "end": 708.297,
+      "text": "She uncovers her face and lifts her head.",
       "priority": "helpful"
     },
     {
-      "id": "g709990",
-      "start": 709.99,
-      "end": 721.848,
-      "text": "She walks across rocky ground past white flowers and snow patches.",
+      "id": "g708297",
+      "start": 708.297,
+      "end": 713.99,
+      "text": "A rusty belt lies on the rock.",
       "priority": "essential"
     },
     {
-      "id": "g721848",
-      "start": 721.848,
-      "end": 733.706,
-      "text": "The large dragon lies still on the left. The woman sits facing it.",
+      "id": "g713990",
+      "start": 713.99,
+      "end": 721.893,
+      "text": "She stands on the rocky ridge, facing distant mountains at sunrise.",
       "priority": "essential"
     },
     {
-      "id": "g745564",
-      "start": 745.564,
-      "end": 757.422,
-      "text": "Text: Directed By Colin Levy.",
+      "id": "g729796",
+      "start": 729.796,
+      "end": 737.699,
+      "text": "The dragon lands and lies down on the ridge beside her.",
       "priority": "essential"
+    },
+    {
+      "id": "g784490",
+      "start": 784.49,
+      "end": 792.442,
+      "text": "Credits roll over sketches and a curved blade on wood.",
+      "priority": "helpful"
     }
   ],
-  "costUsd": 0.013812539999999998,
-  "updatedAt": "2026-12-01T21:07:55.207Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:07.490\nText: The Blender Foundation Presents.\n\ng7490\n00:00:07.490 --> 00:00:18.552\nText: The Durian Open Movie Project. Snowy mountains loom in fog.\n\ng18552\n00:00:18.552 --> 00:00:29.614\nText: THE NETHERLANDS FILM FUND.\n\ng29614\n00:00:29.614 --> 00:00:39.490\nA red-haired woman in snow clutches her cloak and looks up.\n\ng39490\n00:00:39.490 --> 00:00:48.490\nA large creature lunges at the red-haired woman.\n\ng48490\n00:00:48.490 --> 00:00:57.490\nThe red-haired woman struggles with a bald man.\n\ng57490\n00:00:57.490 --> 00:01:05.490\nShe falls in the snow, her spear beside her.\n\ng65490\n00:01:05.490 --> 00:01:14.490\nThe bald man looms over the red-haired woman, a spear between them.\n\ng74490\n00:01:14.490 --> 00:01:21.490\nShe lies in snow, then opens her eyes.\n\ng81490\n00:01:21.490 --> 00:01:28.490\nA lone shelter glows on a snowy mountainside.\n\ng88490\n00:01:28.490 --> 00:01:37.770\nA gloved hand grips the spear's hilt.\n\ng97770\n00:01:37.770 --> 00:01:47.050\nInside a dark shelter, a fire burns in a pit.\n\ng116000\n00:01:56.000 --> 00:01:57.800\nShe sits up inside.\n\ng156070\n00:02:36.070 --> 00:02:46.266\nShe walks down a ruined narrow street between old houses.\n\ng166266\n00:02:46.266 --> 00:02:55.990\nThe red-haired woman offers a red apple to a small creature below.\n\ng175990\n00:02:55.990 --> 00:03:04.990\nOn a roof, she finds the small creature injured and bleeding.\n\ng184990\n00:03:04.990 --> 00:03:14.990\nThe small creature lies on the roof, wing bloody.\n\ng194990\n00:03:14.990 --> 00:03:21.020\nShe reaches toward the small creature.\n\ng201020\n00:03:21.020 --> 00:03:27.050\nShe holds the small creature indoors.\n\ng213700\n00:03:33.700 --> 00:03:41.490\nHer hands set a bowl down.\n\ng221490\n00:03:41.490 --> 00:03:48.050\nThe small creature's foot swipes near the bowl.\n\ng232450\n00:03:52.450 --> 00:04:01.490\nA large winged creature looms over the red-haired woman as she lies.\n\ng241490\n00:04:01.490 --> 00:04:10.150\nThe small creature chases a chicken down a ruined street.\n\ng254050\n00:04:14.050 --> 00:04:25.050\nThe red-haired woman leaps through the ruined street market, chasing the small creature past carts and stalls.\n\ng268450\n00:04:28.450 --> 00:04:35.490\nThe small creature flies over wooden beams.\n\ng275490\n00:04:35.490 --> 00:04:43.490\nThe small creature watches a flock of birds fly overhead.\n\ng283490\n00:04:43.490 --> 00:04:52.490\nThe red-haired woman runs across ruined rooftops.\n\ng292490\n00:04:52.490 --> 00:05:03.800\nThe red-haired woman stops on the rooftops, watching two small winged creatures fly away.\n\ng307700\n00:05:07.700 --> 00:05:16.490\nThe red-haired woman smiles with clasped hands, then gasps, eyes wide.\n\ng316490\n00:05:16.490 --> 00:05:25.490\nThe small creature tumbles, then a large creature dives down.\n\ng325490\n00:05:25.490 --> 00:05:32.490\nA winged creature tumbles upside down before her hand.\n\ng332490\n00:05:32.490 --> 00:05:38.550\nThe large creature spreads its wings.\n\ng342200\n00:05:42.200 --> 00:05:50.990\nThe red-haired woman stares, mouth open, then runs.\n\ng350990\n00:05:50.990 --> 00:05:58.990\nA vast translucent shape rises over the barren plain.\n\ng358990\n00:05:58.990 --> 00:06:04.990\nNight falls over ruined towers and hillside.\n\ng364990\n00:06:04.990 --> 00:06:16.513\nDaylight breaks. The woman walks alone across vast desert dunes.\n\ng376513\n00:06:16.513 --> 00:06:25.990\nIn a dense bamboo forest, the small creature runs between stalks.\n\ng385990\n00:06:25.990 --> 00:06:33.990\nA large striped creature lunges at the woman in rocky desert.\n\ng393990\n00:06:33.990 --> 00:06:44.990\nA figure stands on a rocky hill, gripping a long staff, overlooking a misty valley.\n\ng404990\n00:06:44.990 --> 00:06:55.490\nIn rain, the woman grips her staff, then climbs a snow-covered mountain ridge.\n\ng415490\n00:06:55.490 --> 00:07:05.990\nShe climbs over the ridge and trudges through deep snow in a whiteout.\n\ng425990\n00:07:05.990 --> 00:07:14.490\nShe crosses the snowy plain, leaving footprints, staff in hand.\n\ng434490\n00:07:14.490 --> 00:07:25.650\nIn darkness, the red-haired woman looks down, then an old bearded man smokes a pipe.\n\ng447700\n00:07:27.700 --> 00:07:32.600\nThe old bearded man leans toward the woman in darkness.\n\ng464200\n00:07:44.200 --> 00:07:54.990\nThe red-haired woman leans in, staring intently, mouth slightly open.\n\ng474990\n00:07:54.990 --> 00:08:03.990\nThe red-haired woman grips her sword and stares upward.\n\ng483990\n00:08:03.990 --> 00:08:11.990\nShe walks through a dark cave toward glowing lights.\n\ng491990\n00:08:11.990 --> 00:08:19.990\nShe watches a large winged creature emerge among glowing crystals.\n\ng499990\n00:08:19.990 --> 00:08:28.990\nA large dragon tears flesh, then flicks its tongue. She hides.\n\ng508990\n00:08:28.990 --> 00:08:36.490\nIn the cave, the large dragon lies still.\n\ng516490\n00:08:36.490 --> 00:08:43.490\nShe crosses a fallen trunk spanning the cave.\n\ng523490\n00:08:43.490 --> 00:08:51.990\nShe stands on a rock holding a long staff.\n\ng531990\n00:08:51.990 --> 00:09:00.990\nShe approaches a nest; a small winged creature lies inside.\n\ng540990\n00:09:00.990 --> 00:09:08.990\nThe red-haired woman stares as the large dragon breathes fire.\n\ng548990\n00:09:08.990 --> 00:09:17.400\nShe swings her blade at the dragon; it spreads its wings.\n\ng559700\n00:09:19.700 --> 00:09:28.990\nThe large dragon lunges at the red-haired woman; she falls back.\n\ng568990\n00:09:28.990 --> 00:09:37.990\nShe lies on the ground, staring up, then bows her head.\n\ng577990\n00:09:37.990 --> 00:09:46.990\nThe large dragon spreads its wings and rises into the dark.\n\ng586990\n00:09:46.990 --> 00:09:55.990\nThe large dragon looms close in the darkness.\n\ng595990\n00:09:55.990 --> 00:10:04.990\nShe rises and swings her sword at the large dragon.\n\ng604990\n00:10:04.990 --> 00:10:13.990\nShe grips her sword, staring at the dragon.\n\ng613990\n00:10:13.990 --> 00:10:21.400\nShe faces the large dragon, eyes wide.\n\ng630000\n00:10:30.000 --> 00:10:39.990\nShe stares, her hand rising to her mouth.\n\ng639990\n00:10:39.990 --> 00:10:47.990\nShe looks down at her raised hand, mouth open.\n\ng647990\n00:10:47.990 --> 00:10:54.990\nShe stands on rocks, arms outstretched, in darkness.\n\ng654990\n00:10:54.990 --> 00:11:02.990\nShe looks down frowning. A glowing scale falls.\n\ng662990\n00:11:02.990 --> 00:11:11.990\nThe large dragon lies still. The woman stares, mouth open, in darkness.\n\ng671990\n00:11:11.990 --> 00:11:20.490\nRocks crash down in the cave entrance.\n\ng680490\n00:11:20.490 --> 00:11:27.990\nDaylight. The woman sits alone by a large tree.\n\ng687990\n00:11:27.990 --> 00:11:39.747\nShe sits on a cliff edge, legs dangling.\n\ng699747\n00:11:39.747 --> 00:11:49.990\nShe bows her head, then lifts it, eyes wide.\n\ng709990\n00:11:49.990 --> 00:12:01.848\nShe walks across rocky ground past white flowers and snow patches.\n\ng721848\n00:12:01.848 --> 00:12:13.706\nThe large dragon lies still on the left. The woman sits facing it.\n\ng745564\n00:12:25.564 --> 00:12:37.422\nText: Directed By Colin Levy.\n"
+  "costUsd": 0.05475186399999999,
+  "updatedAt": "2026-12-02T20:15:01.042Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.490\nText: THE BLENDER FOUNDATION PRESENTS.\n\ng6490\n00:00:06.490 --> 00:00:14.225\nSnowy peaks. Text: THE DURIAN OPEN MOVIE PROJECT.\n\ng14225\n00:00:14.225 --> 00:00:21.960\nText: A BLENDER INSTITUTE PRODUCTION.\n\ng21960\n00:00:21.960 --> 00:00:29.695\nText: THIS FILM WAS SUPPORTED BY THE NETHERLANDS FILM FUND.\n\ng29695\n00:00:29.695 --> 00:00:37.490\nThe woman with staff crosses the snow, leaving footprints.\n\ng37490\n00:00:37.490 --> 00:00:43.490\nThe woman with staff lowers her scarf and stares.\n\ng43490\n00:00:43.490 --> 00:00:49.490\nThe bald man attacks the woman with staff.\n\ng49490\n00:00:49.490 --> 00:00:55.490\nThe woman with staff blocks his blade.\n\ng55490\n00:00:55.490 --> 00:01:00.490\nShe falls in snow. He recoils.\n\ng60490\n00:01:00.490 --> 00:01:05.490\nShe stares in shock, then turns away.\n\ng65490\n00:01:05.490 --> 00:01:09.490\nThe bald man looms over her.\n\ng69490\n00:01:09.490 --> 00:01:14.490\nShe lifts her head, gripping his hand.\n\ng74490\n00:01:14.490 --> 00:01:21.490\nThe woman with staff lies in the snow, eyes opening.\n\ng81490\n00:01:21.490 --> 00:01:27.490\nA glowing cave sits in snowy mountains.\n\ng87490\n00:01:27.490 --> 00:01:34.010\nShe grips her staff and crosses the snow. Text: SINTEL.\n\ng100530\n00:01:40.530 --> 00:01:47.050\nInside, an overhead view shows a fire pit.\n\ng116000\n00:01:56.000 --> 00:01:57.800\nShe watches him crouch.\n\ng145200\n00:02:25.200 --> 00:02:28.650\nShe looks up as the tent darkens.\n\ng156070\n00:02:36.070 --> 00:02:41.990\nThe woman with staff walks through a ruined alley.\n\ng161990\n00:02:41.990 --> 00:02:49.990\nThe woman with staff holds aside a dark cloth and looks down.\n\ng169990\n00:02:49.990 --> 00:02:55.990\nShe examines a fruit, then a spiky one.\n\ng175990\n00:02:55.990 --> 00:03:01.990\nShe runs and jumps onto a roof.\n\ng181990\n00:03:01.990 --> 00:03:07.990\nOn the roof, she finds an injured baby dragon.\n\ng187990\n00:03:07.990 --> 00:03:14.990\nShe kneels beside the bleeding baby dragon.\n\ng194990\n00:03:14.990 --> 00:03:22.990\nThe baby dragon lifts its head and looks up at her reaching hand.\n\ng202990\n00:03:22.990 --> 00:03:27.050\nShe smiles at the baby dragon.\n\ng213700\n00:03:33.700 --> 00:03:39.490\nShe cradles the baby dragon in her arms.\n\ng219490\n00:03:39.490 --> 00:03:44.490\nShe places a bowl beside the dragon.\n\ng232450\n00:03:52.450 --> 00:03:59.490\nShe sleeps in bed with the baby dragon beside her.\n\ng243490\n00:04:03.490 --> 00:04:10.150\nThe baby dragon holds her hand.\n\ng254050\n00:04:14.050 --> 00:04:19.490\nShe leaps over a cart and runs away.\n\ng259490\n00:04:19.490 --> 00:04:25.050\nShe jumps over a crate, spilling apples everywhere.\n\ng268450\n00:04:28.450 --> 00:04:33.490\nThe baby dragon flies to her.\n\ng273490\n00:04:33.490 --> 00:04:39.490\nThe baby dragon breathes fire; the woman smiles.\n\ng279490\n00:04:39.490 --> 00:04:43.490\nThe baby dragon watches the birds.\n\ng283490\n00:04:43.490 --> 00:04:49.490\nShe runs up a steep roof over ruined buildings.\n\ng289490\n00:04:49.490 --> 00:04:55.490\nShe watches dragons fly over the ruined rooftop.\n\ng295490\n00:04:55.490 --> 00:04:59.645\nShe stands overlooking the ruined city.\n\ng299645\n00:04:59.645 --> 00:05:03.800\nShe covers her face.\n\ng307700\n00:05:07.700 --> 00:05:13.490\nShe smiles upward as dragons fly over city.\n\ng313490\n00:05:13.490 --> 00:05:19.490\nThe baby dragon tumbles. She stares, wide-eyed.\n\ng319490\n00:05:19.490 --> 00:05:25.490\nA large dragon swoops past her over the rooftop.\n\ng325490\n00:05:25.490 --> 00:05:30.490\nThe large dragon seizes the baby dragon.\n\ng330490\n00:05:30.490 --> 00:05:34.490\nShe grabs the large dragon's tail.\n\ng334490\n00:05:34.490 --> 00:05:38.550\nIt lands clutching the baby dragon.\n\ng342200\n00:05:42.200 --> 00:05:49.990\nThe large dragon flies off with the baby dragon. She frowns.\n\ng349990\n00:05:49.990 --> 00:05:55.990\nShe runs. A person watches. Desolate land at dusk.\n\ng355990\n00:05:55.990 --> 00:06:03.990\nHer face fades over the desolate land. Two figures stand on a ridge.\n\ng363990\n00:06:03.990 --> 00:06:11.414\nHer face fades, leaving a lone figure crossing desert dunes.\n\ng371414\n00:06:11.414 --> 00:06:17.990\nThe woman's face overlays the dunes; she grips a staff.\n\ng377990\n00:06:17.990 --> 00:06:23.990\nShe emerges in a bamboo forest and leaps forward.\n\ng383990\n00:06:23.990 --> 00:06:29.990\nShe grapples with a dragon in a rocky canyon.\n\ng389990\n00:06:29.990 --> 00:06:36.990\nShe clutches the baby dragon, then grips a staff in rain.\n\ng396990\n00:06:36.990 --> 00:06:44.990\nIn rain, she reaches forward, then bows her head, exhausted.\n\ng404990\n00:06:44.990 --> 00:06:51.767\nShe looks up, then climbs a snowy icy ridge.\n\ng411767\n00:06:51.767 --> 00:06:57.490\nShe crests the snowy ridge, staff in hand.\n\ng417490\n00:06:57.490 --> 00:07:01.990\nShe collapses face-down in the snow.\n\ng421990\n00:07:01.990 --> 00:07:07.990\nShe walks across snowy plain, leaving footprints.\n\ng427990\n00:07:07.990 --> 00:07:14.490\nShe stops in the snow, staring at a faint figure.\n\ng434490\n00:07:14.490 --> 00:07:17.990\nShe lunges, swinging her staff.\n\ng437990\n00:07:17.990 --> 00:07:25.650\nIn darkness, she looks down. A bearded elder holds a pipe.\n\ng447700\n00:07:27.700 --> 00:07:32.600\nThe bearded elder bows his head as the woman looks down.\n\ng464200\n00:07:44.200 --> 00:07:51.967\nShe touches a round medallion. Its tree engraving glows.\n\ng471967\n00:07:51.967 --> 00:07:57.990\nThe medallion's tree becomes real; she lifts her head.\n\ng477990\n00:07:57.990 --> 00:08:03.990\nShe looks up at a tree under moonlight.\n\ng483990\n00:08:03.990 --> 00:08:10.990\nThrough a cave mouth, she walks toward the moonlit tree.\n\ng490990\n00:08:10.990 --> 00:08:16.990\nBlue crystals light her path through the cave.\n\ng496990\n00:08:16.990 --> 00:08:22.990\nShe sees a dragon lying ahead in the cave.\n\ng502990\n00:08:22.990 --> 00:08:28.990\nA dragon licks a bloody wound. She touches it.\n\ng508990\n00:08:28.990 --> 00:08:36.490\nShe walks beneath a rocky arch, then her eyes widen in shock.\n\ng516490\n00:08:36.490 --> 00:08:42.490\nThe dragon's spiked back rises among the dark rocks.\n\ng522490\n00:08:42.490 --> 00:08:48.990\nShe crosses the dragon's back and climbs down toward it.\n\ng528990\n00:08:48.990 --> 00:08:53.990\nShe approaches the dragon in its hollow.\n\ng533990\n00:08:53.990 --> 00:08:59.990\nShe reaches out as the dragon lifts its head.\n\ng539990\n00:08:59.990 --> 00:09:05.990\nShe grapples with the dragon, climbs it, and collapses.\n\ng545990\n00:09:05.990 --> 00:09:11.990\nShe peers around the dragon, gripping her staff.\n\ng551990\n00:09:11.990 --> 00:09:17.400\nShe thrusts her staff as the dragon snarls.\n\ng559700\n00:09:19.700 --> 00:09:25.990\nThe dragon breathes fire, knocking the woman back.\n\ng565990\n00:09:25.990 --> 00:09:30.990\nShe lands on the dragon, gripping it.\n\ng570990\n00:09:30.990 --> 00:09:36.990\nShe tumbles off the dragon onto the ground.\n\ng576990\n00:09:36.990 --> 00:09:42.990\nShe charges the dragon with her staff.\n\ng582990\n00:09:42.990 --> 00:09:48.990\nShe lies motionless as the dragon swoops down.\n\ng588990\n00:09:48.990 --> 00:09:53.990\nThe dragon looms over her, face close.\n\ng593990\n00:09:53.990 --> 00:09:59.990\nThe dragon lowers its head to the motionless woman.\n\ng599990\n00:09:59.990 --> 00:10:04.990\nShe rises to face the dragon again.\n\ng604990\n00:10:04.990 --> 00:10:10.990\nThe dragon tumbles back as she thrusts her staff.\n\ng610990\n00:10:10.990 --> 00:10:16.990\nShe stares at the dragon's scaled wing.\n\ng616990\n00:10:16.990 --> 00:10:21.400\nThe dragon lies still; she retreats.\n\ng624200\n00:10:24.200 --> 00:10:26.000\nIts claw extends forward.\n\ng630000\n00:10:30.000 --> 00:10:36.990\nShe lies on the ground, staring upward, eyes wide.\n\ng640990\n00:10:40.990 --> 00:10:46.990\nShe raises her gloved hand and stares at it.\n\ng646990\n00:10:46.990 --> 00:10:54.990\nThe dragon lies motionless; she steps toward it warily.\n\ng654990\n00:10:54.990 --> 00:11:00.990\nShe looks up, eyes wide.\n\ng660990\n00:11:00.990 --> 00:11:05.990\nThe dragon's eye glows, then closes.\n\ng665990\n00:11:05.990 --> 00:11:11.990\nShe stands over the motionless dragon, tears streaming.\n\ng671990\n00:11:11.990 --> 00:11:15.990\nShe climbs toward bright cave opening.\n\ng680490\n00:11:20.490 --> 00:11:27.990\nShe emerges by a large tree onto a rocky ridge.\n\ng687990\n00:11:27.990 --> 00:11:35.985\nShe sits on a cliff edge, head bowed, beside the motionless dragon.\n\ng700490\n00:11:40.490 --> 00:11:48.297\nShe uncovers her face and lifts her head.\n\ng708297\n00:11:48.297 --> 00:11:53.990\nA rusty belt lies on the rock.\n\ng713990\n00:11:53.990 --> 00:12:01.893\nShe stands on the rocky ridge, facing distant mountains at sunrise.\n\ng729796\n00:12:09.796 --> 00:12:17.699\nThe dragon lands and lies down on the ridge beside her.\n\ng784490\n00:13:04.490 --> 00:13:12.442\nCredits roll over sketches and a curved blade on wood.\n"
 }

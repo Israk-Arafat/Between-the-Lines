@@ -1,46 +1,53 @@
 {
   "videoId": "nasa-snowball-mars",
   "mode": "learning",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 9.49,
-      "text": "A rocket launches from the pad, climbing through clouds.",
+      "end": 6.49,
+      "text": "Text: NASA eClips.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g6490",
+      "start": 6.49,
+      "end": 12.49,
+      "text": "A rocket ascends through clouds, trailing bright flames.",
       "priority": "essential"
     },
     {
-      "id": "g9490",
-      "start": 9.49,
+      "id": "g12490",
+      "start": 12.49,
       "end": 18.668,
-      "text": "Text: NASA LAUNCHPAD. A spacecraft flies above Earth.",
-      "priority": "helpful"
+      "text": "A lander descends and lands on a grey surface.",
+      "priority": "essential"
     },
     {
       "id": "g73168",
       "start": 73.168,
       "end": 75.634,
-      "text": "Presenter stands before a moon.",
-      "priority": "helpful"
+      "text": "Text: 1. Phase Changes.",
+      "priority": "essential"
     },
     {
       "id": "g420068",
       "start": 420.068,
-      "end": 428.944,
-      "text": "The woman with long blond hair speaks against glowing green background.",
+      "end": 425.985,
+      "text": "Text: NASA LAUNCHPAD. Credits roll.",
       "priority": "helpful"
     },
     {
-      "id": "g428944",
-      "start": 428.944,
-      "end": 437.82,
-      "text": "NASA eClips logo appears on a black screen.",
+      "id": "g425985",
+      "start": 425.985,
+      "end": 433.49,
+      "text": "Text: Any opinions, findings, and conclusions or recommendations expressed in this",
       "priority": "helpful"
     }
   ],
-  "costUsd": 0.001506868,
-  "updatedAt": "2026-12-01T21:12:23.045Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA rocket launches from the pad, climbing through clouds.\n\ng9490\n00:00:09.490 --> 00:00:18.668\nText: NASA LAUNCHPAD. A spacecraft flies above Earth.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nPresenter stands before a moon.\n\ng420068\n00:07:00.068 --> 00:07:08.944\nThe woman with long blond hair speaks against glowing green background.\n\ng428944\n00:07:08.944 --> 00:07:17.820\nNASA eClips logo appears on a black screen.\n"
+  "costUsd": 0.003860812,
+  "updatedAt": "2026-12-02T20:08:55.820Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.490\nText: NASA eClips.\n\ng6490\n00:00:06.490 --> 00:00:12.490\nA rocket ascends through clouds, trailing bright flames.\n\ng12490\n00:00:12.490 --> 00:00:18.668\nA lander descends and lands on a grey surface.\n\ng73168\n00:01:13.168 --> 00:01:15.634\nText: 1. Phase Changes.\n\ng420068\n00:07:00.068 --> 00:07:05.985\nText: NASA LAUNCHPAD. Credits roll.\n\ng425985\n00:07:05.985 --> 00:07:13.490\nText: Any opinions, findings, and conclusions or recommendations expressed in this\n"
 }

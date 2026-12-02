@@ -1,25 +1,25 @@
 {
   "videoId": "nasa-biomining",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g37070",
       "start": 37.07,
       "end": 39.82,
-      "text": "Mars settlement with domes and modules.",
+      "text": "Martian base on barren rocky terrain.",
       "priority": "essential"
     },
     {
       "id": "g86360",
       "start": 86.36,
-      "end": 95.76,
-      "text": "Astronauts gather around a rover beside equipment on the Moon.",
+      "end": 91.06,
+      "text": "Text: Explore humans in space.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.000383404,
-  "updatedAt": "2026-12-01T21:14:52.145Z",
-  "vtt": "WEBVTT\n\ng37070\n00:00:37.070 --> 00:00:39.820\nMars settlement with domes and modules.\n\ng86360\n00:01:26.360 --> 00:01:35.760\nAstronauts gather around a rover beside equipment on the Moon.\n"
+  "costUsd": 0.00158748,
+  "updatedAt": "2026-12-02T20:09:11.282Z",
+  "vtt": "WEBVTT\n\ng37070\n00:00:37.070 --> 00:00:39.820\nMartian base on barren rocky terrain.\n\ng86360\n00:01:26.360 --> 00:01:31.060\nText: Explore humans in space.\n"
 }

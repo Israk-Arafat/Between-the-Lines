@@ -1,382 +1,564 @@
 {
   "videoId": "big-buck-bunny",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 12.122,
-      "text": "Morning light reveals green hills, trees and pink clouds.",
+      "end": 8.148,
+      "text": "A pink-clouded sky fades in over green hills and trees.",
       "priority": "essential"
     },
     {
-      "id": "g12122",
-      "start": 12.122,
+      "id": "g12490",
+      "start": 12.49,
+      "end": 15.99,
+      "text": "A flower-lined stream winds by.",
+      "priority": "essential"
+    },
+    {
+      "id": "g15990",
+      "start": 15.99,
       "end": 22.99,
-      "text": "A purple bird yawns on a branch, then flies away.",
+      "text": "A bird flies off. Text: The Peach Open Movie Project Presents.",
       "priority": "essential"
     },
     {
       "id": "g22990",
       "start": 22.99,
-      "end": 34.934,
-      "text": "Text: THE PEACH OPEN MOVIE PROJECT PRESENTS. Title: Big Buck Bunny.",
+      "end": 30.953,
+      "text": "A tree with a dark hole. Text: Big Buck Bunny.",
       "priority": "essential"
     },
     {
-      "id": "g34934",
-      "start": 34.934,
-      "end": 46.878,
-      "text": "A large rabbit sleeps curled inside a grassy burrow, then stirs awake.",
+      "id": "g30953",
+      "start": 30.953,
+      "end": 38.916,
+      "text": "Closer to the hole, a large dark shape sleeps curled inside.",
       "priority": "essential"
     },
     {
-      "id": "g46878",
-      "start": 46.878,
-      "end": 56.49,
-      "text": "The large rabbit opens its eyes, climbs out, stretches, and walks away.",
+      "id": "g38916",
+      "start": 38.916,
+      "end": 46.879,
+      "text": "The large bunny wakes and opens his eyes.",
       "priority": "essential"
     },
     {
-      "id": "g56490",
-      "start": 56.49,
-      "end": 64.49,
-      "text": "The large rabbit stands over the camera, looking down.",
+      "id": "g46879",
+      "start": 46.879,
+      "end": 54.842,
+      "text": "The large bunny emerges from the hole and stretches, yawning.",
       "priority": "essential"
+    },
+    {
+      "id": "g54842",
+      "start": 54.842,
+      "end": 60.49,
+      "text": "Large bunny tilts head up, eyes closed.",
+      "priority": "helpful"
     },
     {
       "id": "g64490",
       "start": 64.49,
-      "end": 73.49,
-      "text": "He sniffs flowers, hops away as a squirrel watches from a tree.",
+      "end": 69.99,
+      "text": "The large bunny approaches and sniffs the flowers.",
       "priority": "essential"
     },
     {
-      "id": "g73490",
-      "start": 73.49,
+      "id": "g69990",
+      "start": 69.99,
+      "end": 75.49,
+      "text": "Large bunny hops; a brown animal watches above.",
+      "priority": "essential"
+    },
+    {
+      "id": "g75490",
+      "start": 75.49,
       "end": 79.99,
-      "text": "A pink butterfly lands on the large rabbit.",
+      "text": "Bunny lies back; butterfly flies over.",
       "priority": "essential"
     },
     {
       "id": "g79990",
       "start": 79.99,
-      "end": 89.99,
-      "text": "The butterfly flies away. The rabbit holds a red apple.",
+      "end": 87.933,
+      "text": "The large bunny follows the pink butterfly; a red apple lies nearby.",
       "priority": "essential"
     },
     {
-      "id": "g89990",
-      "start": 89.99,
-      "end": 99.99,
-      "text": "The large rabbit looks up at red apples in a tree.",
+      "id": "g87933",
+      "start": 87.933,
+      "end": 91.49,
+      "text": "He picks up the apple.",
       "priority": "essential"
     },
     {
-      "id": "g99990",
-      "start": 99.99,
-      "end": 111.807,
-      "text": "A squirrel watches from above. A purple butterfly flutters by, and the rabbit smiles.",
+      "id": "g91490",
+      "start": 91.49,
+      "end": 99.378,
+      "text": "The large bunny carries the apple and walks off left.",
       "priority": "essential"
     },
     {
-      "id": "g111807",
-      "start": 111.807,
-      "end": 120.99,
-      "text": "A dark animal and a red squirrel appear. A tan squirrel joins.",
+      "id": "g99378",
+      "start": 99.378,
+      "end": 103.99,
+      "text": "A brown animal watches the bunny below.",
       "priority": "essential"
     },
     {
-      "id": "g120990",
-      "start": 120.99,
-      "end": 127.49,
-      "text": "The rabbit reaches for the butterfly.",
+      "id": "g103990",
+      "start": 103.99,
+      "end": 111.93,
+      "text": "The large bunny holds an orange flower; the pink butterfly flutters around.",
+      "priority": "essential"
+    },
+    {
+      "id": "g111930",
+      "start": 111.93,
+      "end": 117.99,
+      "text": "Bunny chases butterfly toward tree; brown animal watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g117990",
+      "start": 117.99,
+      "end": 123.49,
+      "text": "Three animals watch ahead; one holds a nut.",
       "priority": "essential"
     },
     {
       "id": "g127490",
       "start": 127.49,
-      "end": 139.21,
-      "text": "The rabbit looks up, startled. Squirrels cling to the tree around him.",
+      "end": 135.436,
+      "text": "The pink butterfly leaves; a brown animal appears on the tree.",
       "priority": "essential"
     },
     {
-      "id": "g139210",
-      "start": 139.21,
+      "id": "g135436",
+      "start": 135.436,
+      "end": 143.382,
+      "text": "The brown animal climbs above the bunny; the pink butterfly flies left.",
+      "priority": "essential"
+    },
+    {
+      "id": "g143382",
+      "start": 143.382,
       "end": 148.99,
-      "text": "The large rabbit walks away from the tree across the grass.",
+      "text": "The brown animal slides down the tree headfirst.",
       "priority": "essential"
     },
     {
       "id": "g148990",
       "start": 148.99,
       "end": 155.99,
-      "text": "A fox and a dark animal join the squirrel.",
+      "text": "The grey animal drops its nut; two others join it.",
       "priority": "essential"
     },
     {
       "id": "g155990",
       "start": 155.99,
-      "end": 165.99,
-      "text": "The squirrel, fox and dark animal crouch at the tree, grinning at the rabbit.",
+      "end": 162.49,
+      "text": "The large bunny looks around; the three animals stare ahead.",
       "priority": "essential"
     },
     {
-      "id": "g165990",
-      "start": 165.99,
-      "end": 176.49,
-      "text": "The large rabbit rises in the grass and looks back, mouth open.",
+      "id": "g162490",
+      "start": 162.49,
+      "end": 167.99,
+      "text": "The large bunny stares at the three animals.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g167990",
+      "start": 167.99,
+      "end": 175.922,
+      "text": "The three animals grin; the large bunny's eyes widen.",
       "priority": "essential"
     },
     {
-      "id": "g184990",
-      "start": 184.99,
-      "end": 194.49,
-      "text": "The squirrel raises a stone over the purple butterfly.",
+      "id": "g175922",
+      "start": 175.922,
+      "end": 180.49,
+      "text": "A pear flies toward the bunny.",
       "priority": "essential"
     },
     {
-      "id": "g194490",
-      "start": 194.49,
+      "id": "g180490",
+      "start": 180.49,
+      "end": 185.99,
+      "text": "The brown animal stares from the tree root.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g185990",
+      "start": 185.99,
+      "end": 191.99,
+      "text": "Brown animal aims a stone at the pink butterfly.",
+      "priority": "essential"
+    },
+    {
+      "id": "g191990",
+      "start": 191.99,
+      "end": 197.49,
+      "text": "The brown animal raises the stone; bunny gasps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g197490",
+      "start": 197.49,
       "end": 203.99,
-      "text": "The squirrel smashes the purple butterfly with a stone.",
+      "text": "Bunny recoils as brown animal grabs pink butterfly.",
       "priority": "essential"
     },
     {
       "id": "g203990",
       "start": 203.99,
-      "end": 212.99,
-      "text": "A fox holds the torn wings, then collapses in the grass.",
+      "end": 208.99,
+      "text": "The reddish animal holds the pink butterfly.",
       "priority": "essential"
     },
     {
-      "id": "g212990",
-      "start": 212.99,
-      "end": 221.49,
-      "text": "The squirrel holds torn purple wings; another holds a spiky chestnut.",
+      "id": "g208990",
+      "start": 208.99,
+      "end": 213.99,
+      "text": "The reddish animal dances, then hangs upside-down.",
       "priority": "essential"
     },
     {
-      "id": "g221490",
-      "start": 221.49,
-      "end": 230.49,
-      "text": "The large rabbit stares in shock, then slumps dazed against a tree.",
+      "id": "g213990",
+      "start": 213.99,
+      "end": 220.49,
+      "text": "Reddish animal stands with butterfly; brown animal holds spiky chestnut.",
       "priority": "essential"
     },
     {
-      "id": "g230490",
-      "start": 230.49,
-      "end": 241.99,
-      "text": "The large rabbit rises, stares around in shock, then walks away.",
+      "id": "g220490",
+      "start": 220.49,
+      "end": 226.49,
+      "text": "Bunny stands shocked in the meadow among fruit.",
       "priority": "essential"
     },
     {
-      "id": "g241990",
-      "start": 241.99,
-      "end": 250.99,
-      "text": "In the forest, the large rabbit walks forward clenching his fists.",
+      "id": "g226490",
+      "start": 226.49,
+      "end": 232.49,
+      "text": "At the tree, three animals sit in the grass.",
       "priority": "essential"
     },
     {
-      "id": "g250990",
-      "start": 250.99,
-      "end": 259.49,
-      "text": "The large rabbit sharpens a branch to a point.",
+      "id": "g232490",
+      "start": 232.49,
+      "end": 240.399,
+      "text": "The bunny turns from the tree, eyes wide, mouth open.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g240399",
+      "start": 240.399,
+      "end": 246.99,
+      "text": "Smirking, the bunny bounds across the meadow into the woods.",
       "priority": "essential"
     },
     {
-      "id": "g259490",
-      "start": 259.49,
+      "id": "g246990",
+      "start": 246.99,
+      "end": 252.99,
+      "text": "The bunny grips a vine rope and frowns.",
+      "priority": "essential"
+    },
+    {
+      "id": "g252990",
+      "start": 252.99,
+      "end": 258.49,
+      "text": "The bunny pulls the vine until it snaps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g258490",
+      "start": 258.49,
+      "end": 264.49,
+      "text": "Bunny hugs a tree, then holds a leafy stick.",
+      "priority": "essential"
+    },
+    {
+      "id": "g264490",
+      "start": 264.49,
       "end": 270.49,
-      "text": "The large rabbit finishes three leaf-tipped spears and sticks them into a stump.",
+      "text": "Spears stick from a stump. Bunny pulls green vine.",
       "priority": "essential"
     },
     {
       "id": "g270490",
       "start": 270.49,
-      "end": 279.49,
-      "text": "The large rabbit wraps a vine around a stake in the ground.",
+      "end": 275.99,
+      "text": "Bunny makes vine into a loop, smiling.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g275990",
+      "start": 275.99,
+      "end": 281.49,
+      "text": "The bunny ties the vine to a stake.",
       "priority": "essential"
     },
     {
-      "id": "g279490",
-      "start": 279.49,
-      "end": 291.224,
-      "text": "The large rabbit crouches over a leafy plant and smears dark marks under his eyes.",
+      "id": "g281490",
+      "start": 281.49,
+      "end": 289.36,
+      "text": "Bunny scowls. Three animals peek behind a rock, then duck down.",
       "priority": "essential"
     },
     {
-      "id": "g291224",
-      "start": 291.224,
+      "id": "g289360",
+      "start": 289.36,
+      "end": 295.49,
+      "text": "The grey animal ducks down. Bunny aims a bow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g295490",
+      "start": 295.49,
       "end": 300.49,
-      "text": "The large rabbit shoots a leaf-tipped spear into the tree.",
+      "text": "Bunny shoots his arrow into a tree.",
       "priority": "essential"
     },
     {
       "id": "g300490",
       "start": 300.49,
-      "end": 308.49,
-      "text": "The squirrel, fox and dark animal walk through tall grass.",
+      "end": 304.99,
+      "text": "Three animals run through tall grass.",
       "priority": "essential"
     },
     {
-      "id": "g308490",
-      "start": 308.49,
-      "end": 316.99,
-      "text": "The large rabbit draws a bow, nocking a spear.",
+      "id": "g304990",
+      "start": 304.99,
+      "end": 312.99,
+      "text": "Three animals cross a dirt path. Bunny watches them from above.",
       "priority": "essential"
     },
     {
-      "id": "g316990",
-      "start": 316.99,
+      "id": "g312990",
+      "start": 312.99,
+      "end": 319.49,
+      "text": "Bunny draws his bow, aiming at the three animals.",
+      "priority": "essential"
+    },
+    {
+      "id": "g319490",
+      "start": 319.49,
       "end": 323.49,
-      "text": "He aims his bow and shoots.",
+      "text": "Bunny releases the arrow.",
       "priority": "essential"
     },
     {
       "id": "g323490",
       "start": 323.49,
-      "end": 334.49,
-      "text": "The squirrel, fox and dark animal stare up terrified as something descends.",
+      "end": 331.285,
+      "text": "The three animals stare upward, eyes wide.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g331285",
+      "start": 331.285,
+      "end": 337.49,
+      "text": "Reddish animal holds acorn, eyes cross, staring up.",
       "priority": "essential"
     },
     {
-      "id": "g334490",
-      "start": 334.49,
+      "id": "g337490",
+      "start": 337.49,
       "end": 342.99,
-      "text": "The rabbit's eyes cross upward as an acorn falls.",
+      "text": "The acorn flies; a grey animal catches it.",
       "priority": "essential"
     },
     {
       "id": "g342990",
       "start": 342.99,
-      "end": 351.99,
-      "text": "The dark animal clutches an acorn beside a vine-wrapped rock.",
+      "end": 348.99,
+      "text": "The grey animal drops the acorn, retrieves it.",
       "priority": "essential"
     },
     {
-      "id": "g351990",
-      "start": 351.99,
+      "id": "g348990",
+      "start": 348.99,
+      "end": 354.99,
+      "text": "The grey animal carries the acorn away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g354990",
+      "start": 354.99,
       "end": 360.49,
-      "text": "The log trap rolls over. The large rabbit steps in.",
+      "text": "Grey animal exits log with acorn; bunny stands.",
       "priority": "essential"
     },
     {
       "id": "g360490",
       "start": 360.49,
-      "end": 370.99,
-      "text": "The large rabbit stands, hands on hips. The small animal walks away left.",
-      "priority": "helpful"
+      "end": 368.35,
+      "text": "The bunny scowls over the grey animal, then points down at it.",
+      "priority": "essential"
     },
     {
-      "id": "g370990",
-      "start": 370.99,
+      "id": "g368350",
+      "start": 368.35,
+      "end": 375.49,
+      "text": "A small dark object flies high into the sky.",
+      "priority": "essential"
+    },
+    {
+      "id": "g375490",
+      "start": 375.49,
       "end": 380.99,
-      "text": "An acorn drops through the sky. The squirrel climbs the tree trunk.",
+      "text": "Reddish animal stands at tree, eyes wide.",
       "priority": "essential"
     },
     {
       "id": "g380990",
       "start": 380.99,
-      "end": 391.49,
-      "text": "The purple bird flies off the empty branch.",
+      "end": 388.964,
+      "text": "A purple bird perches on a branch; reddish animal climbs up.",
       "priority": "essential"
     },
     {
-      "id": "g391490",
-      "start": 391.49,
-      "end": 399.49,
-      "text": "The squirrel crouches on a branch, peering down.",
+      "id": "g388964",
+      "start": 388.964,
+      "end": 394.49,
+      "text": "The purple bird flies off; bunny stands below.",
       "priority": "essential"
+    },
+    {
+      "id": "g394490",
+      "start": 394.49,
+      "end": 399.49,
+      "text": "The reddish animal scowls down.",
+      "priority": "helpful"
     },
     {
       "id": "g399490",
       "start": 399.49,
-      "end": 407.99,
-      "text": "The squirrel spreads its membrane and glides through the air.",
+      "end": 404.99,
+      "text": "The reddish animal spreads out and glides away.",
       "priority": "essential"
     },
     {
-      "id": "g407990",
-      "start": 407.99,
+      "id": "g404990",
+      "start": 404.99,
+      "end": 410.99,
+      "text": "Bunny scowls below as the reddish animal glides on.",
+      "priority": "essential"
+    },
+    {
+      "id": "g410990",
+      "start": 410.99,
       "end": 417.49,
-      "text": "The squirrel lands on a branch and peers down at the rabbit.",
+      "text": "Reddish animal lands on branch; arrow hits fruit.",
       "priority": "essential"
     },
     {
       "id": "g417490",
       "start": 417.49,
-      "end": 426.99,
-      "text": "Wooden stakes spring from the ground, impaling an apple.",
+      "end": 422.49,
+      "text": "An orange fruit falls onto sharpened stakes.",
       "priority": "essential"
     },
     {
-      "id": "g426990",
-      "start": 426.99,
-      "end": 435.49,
-      "text": "The squirrel glides overhead, membrane spread, above the forest.",
+      "id": "g422490",
+      "start": 422.49,
+      "end": 427.99,
+      "text": "The reddish animal glides through the sky.",
       "priority": "essential"
     },
     {
-      "id": "g435490",
-      "start": 435.49,
-      "end": 443.99,
-      "text": "The small dark animal falls screaming toward the wooden stakes.",
+      "id": "g433490",
+      "start": 433.49,
+      "end": 440.49,
+      "text": "The reddish animal glides face-on, eyes wide.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g440490",
+      "start": 440.49,
+      "end": 444.99,
+      "text": "It falls upside down, tail up.",
       "priority": "essential"
     },
     {
-      "id": "g443990",
-      "start": 443.99,
-      "end": 452.99,
-      "text": "The squirrel lands on a thin branch above the forest.",
+      "id": "g444990",
+      "start": 444.99,
+      "end": 451.99,
+      "text": "The reddish animal swings over sharpened stakes, clutching a branch.",
       "priority": "essential"
     },
     {
-      "id": "g452990",
-      "start": 452.99,
-      "end": 461.99,
-      "text": "The large rabbit grabs the squirrel and holds it up.",
+      "id": "g451990",
+      "start": 451.99,
+      "end": 458.49,
+      "text": "The bunny grabs the reddish animal off the branch.",
       "priority": "essential"
     },
     {
-      "id": "g461990",
-      "start": 461.99,
+      "id": "g458490",
+      "start": 458.49,
+      "end": 466.49,
+      "text": "The bunny holds the reddish animal face to face, grinning.",
+      "priority": "essential"
+    },
+    {
+      "id": "g466490",
+      "start": 466.49,
       "end": 471.99,
-      "text": "Day breaks over a grassy field and a large tree.",
+      "text": "The bunny sits alone beyond a large tree.",
       "priority": "essential"
     },
     {
       "id": "g471990",
       "start": 471.99,
-      "end": 480.49,
-      "text": "The large rabbit smiles and stands in the meadow.",
+      "end": 479.759,
+      "text": "The bunny's eyes widen as a pink butterfly flies past.",
       "priority": "essential"
     },
     {
-      "id": "g480490",
-      "start": 480.49,
-      "end": 488.49,
-      "text": "The squirrel's eyes cross and bulge.",
+      "id": "g479759",
+      "start": 479.759,
+      "end": 486.49,
+      "text": "The bunny flies the reddish animal like a kite.",
+      "priority": "essential"
+    },
+    {
+      "id": "g548490",
+      "start": 548.49,
+      "end": 552.49,
+      "text": "Credits roll.",
       "priority": "helpful"
     },
     {
-      "id": "g488490",
-      "start": 488.49,
-      "end": 500.469,
-      "text": "The large rabbit flies a kite in the meadow.",
+      "id": "g552490",
+      "start": 552.49,
+      "end": 559.792,
+      "text": "The reddish animal appears beside the rolling credits.",
       "priority": "essential"
     },
     {
       "id": "g580990",
       "start": 580.99,
       "end": 588.645,
-      "text": "Squirrel glides as purple bird flies past.",
+      "text": "The purple bird flies past the reddish animal as it glides.",
+      "priority": "essential"
+    },
+    {
+      "id": "g588645",
+      "start": 588.645,
+      "end": 596.3,
+      "text": "The purple bird circles back and lands on the reddish animal.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.010980232000000001,
-  "updatedAt": "2026-12-01T21:11:41.056Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:12.122\nMorning light reveals green hills, trees and pink clouds.\n\ng12122\n00:00:12.122 --> 00:00:22.990\nA purple bird yawns on a branch, then flies away.\n\ng22990\n00:00:22.990 --> 00:00:34.934\nText: THE PEACH OPEN MOVIE PROJECT PRESENTS. Title: Big Buck Bunny.\n\ng34934\n00:00:34.934 --> 00:00:46.878\nA large rabbit sleeps curled inside a grassy burrow, then stirs awake.\n\ng46878\n00:00:46.878 --> 00:00:56.490\nThe large rabbit opens its eyes, climbs out, stretches, and walks away.\n\ng56490\n00:00:56.490 --> 00:01:04.490\nThe large rabbit stands over the camera, looking down.\n\ng64490\n00:01:04.490 --> 00:01:13.490\nHe sniffs flowers, hops away as a squirrel watches from a tree.\n\ng73490\n00:01:13.490 --> 00:01:19.990\nA pink butterfly lands on the large rabbit.\n\ng79990\n00:01:19.990 --> 00:01:29.990\nThe butterfly flies away. The rabbit holds a red apple.\n\ng89990\n00:01:29.990 --> 00:01:39.990\nThe large rabbit looks up at red apples in a tree.\n\ng99990\n00:01:39.990 --> 00:01:51.807\nA squirrel watches from above. A purple butterfly flutters by, and the rabbit smiles.\n\ng111807\n00:01:51.807 --> 00:02:00.990\nA dark animal and a red squirrel appear. A tan squirrel joins.\n\ng120990\n00:02:00.990 --> 00:02:07.490\nThe rabbit reaches for the butterfly.\n\ng127490\n00:02:07.490 --> 00:02:19.210\nThe rabbit looks up, startled. Squirrels cling to the tree around him.\n\ng139210\n00:02:19.210 --> 00:02:28.990\nThe large rabbit walks away from the tree across the grass.\n\ng148990\n00:02:28.990 --> 00:02:35.990\nA fox and a dark animal join the squirrel.\n\ng155990\n00:02:35.990 --> 00:02:45.990\nThe squirrel, fox and dark animal crouch at the tree, grinning at the rabbit.\n\ng165990\n00:02:45.990 --> 00:02:56.490\nThe large rabbit rises in the grass and looks back, mouth open.\n\ng184990\n00:03:04.990 --> 00:03:14.490\nThe squirrel raises a stone over the purple butterfly.\n\ng194490\n00:03:14.490 --> 00:03:23.990\nThe squirrel smashes the purple butterfly with a stone.\n\ng203990\n00:03:23.990 --> 00:03:32.990\nA fox holds the torn wings, then collapses in the grass.\n\ng212990\n00:03:32.990 --> 00:03:41.490\nThe squirrel holds torn purple wings; another holds a spiky chestnut.\n\ng221490\n00:03:41.490 --> 00:03:50.490\nThe large rabbit stares in shock, then slumps dazed against a tree.\n\ng230490\n00:03:50.490 --> 00:04:01.990\nThe large rabbit rises, stares around in shock, then walks away.\n\ng241990\n00:04:01.990 --> 00:04:10.990\nIn the forest, the large rabbit walks forward clenching his fists.\n\ng250990\n00:04:10.990 --> 00:04:19.490\nThe large rabbit sharpens a branch to a point.\n\ng259490\n00:04:19.490 --> 00:04:30.490\nThe large rabbit finishes three leaf-tipped spears and sticks them into a stump.\n\ng270490\n00:04:30.490 --> 00:04:39.490\nThe large rabbit wraps a vine around a stake in the ground.\n\ng279490\n00:04:39.490 --> 00:04:51.224\nThe large rabbit crouches over a leafy plant and smears dark marks under his eyes.\n\ng291224\n00:04:51.224 --> 00:05:00.490\nThe large rabbit shoots a leaf-tipped spear into the tree.\n\ng300490\n00:05:00.490 --> 00:05:08.490\nThe squirrel, fox and dark animal walk through tall grass.\n\ng308490\n00:05:08.490 --> 00:05:16.990\nThe large rabbit draws a bow, nocking a spear.\n\ng316990\n00:05:16.990 --> 00:05:23.490\nHe aims his bow and shoots.\n\ng323490\n00:05:23.490 --> 00:05:34.490\nThe squirrel, fox and dark animal stare up terrified as something descends.\n\ng334490\n00:05:34.490 --> 00:05:42.990\nThe rabbit's eyes cross upward as an acorn falls.\n\ng342990\n00:05:42.990 --> 00:05:51.990\nThe dark animal clutches an acorn beside a vine-wrapped rock.\n\ng351990\n00:05:51.990 --> 00:06:00.490\nThe log trap rolls over. The large rabbit steps in.\n\ng360490\n00:06:00.490 --> 00:06:10.990\nThe large rabbit stands, hands on hips. The small animal walks away left.\n\ng370990\n00:06:10.990 --> 00:06:20.990\nAn acorn drops through the sky. The squirrel climbs the tree trunk.\n\ng380990\n00:06:20.990 --> 00:06:31.490\nThe purple bird flies off the empty branch.\n\ng391490\n00:06:31.490 --> 00:06:39.490\nThe squirrel crouches on a branch, peering down.\n\ng399490\n00:06:39.490 --> 00:06:47.990\nThe squirrel spreads its membrane and glides through the air.\n\ng407990\n00:06:47.990 --> 00:06:57.490\nThe squirrel lands on a branch and peers down at the rabbit.\n\ng417490\n00:06:57.490 --> 00:07:06.990\nWooden stakes spring from the ground, impaling an apple.\n\ng426990\n00:07:06.990 --> 00:07:15.490\nThe squirrel glides overhead, membrane spread, above the forest.\n\ng435490\n00:07:15.490 --> 00:07:23.990\nThe small dark animal falls screaming toward the wooden stakes.\n\ng443990\n00:07:23.990 --> 00:07:32.990\nThe squirrel lands on a thin branch above the forest.\n\ng452990\n00:07:32.990 --> 00:07:41.990\nThe large rabbit grabs the squirrel and holds it up.\n\ng461990\n00:07:41.990 --> 00:07:51.990\nDay breaks over a grassy field and a large tree.\n\ng471990\n00:07:51.990 --> 00:08:00.490\nThe large rabbit smiles and stands in the meadow.\n\ng480490\n00:08:00.490 --> 00:08:08.490\nThe squirrel's eyes cross and bulge.\n\ng488490\n00:08:08.490 --> 00:08:20.469\nThe large rabbit flies a kite in the meadow.\n\ng580990\n00:09:40.990 --> 00:09:48.645\nSquirrel glides as purple bird flies past.\n"
+  "costUsd": 0.040838019999999996,
+  "updatedAt": "2026-12-02T20:11:55.582Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.148\nA pink-clouded sky fades in over green hills and trees.\n\ng12490\n00:00:12.490 --> 00:00:15.990\nA flower-lined stream winds by.\n\ng15990\n00:00:15.990 --> 00:00:22.990\nA bird flies off. Text: The Peach Open Movie Project Presents.\n\ng22990\n00:00:22.990 --> 00:00:30.953\nA tree with a dark hole. Text: Big Buck Bunny.\n\ng30953\n00:00:30.953 --> 00:00:38.916\nCloser to the hole, a large dark shape sleeps curled inside.\n\ng38916\n00:00:38.916 --> 00:00:46.879\nThe large bunny wakes and opens his eyes.\n\ng46879\n00:00:46.879 --> 00:00:54.842\nThe large bunny emerges from the hole and stretches, yawning.\n\ng54842\n00:00:54.842 --> 00:01:00.490\nLarge bunny tilts head up, eyes closed.\n\ng64490\n00:01:04.490 --> 00:01:09.990\nThe large bunny approaches and sniffs the flowers.\n\ng69990\n00:01:09.990 --> 00:01:15.490\nLarge bunny hops; a brown animal watches above.\n\ng75490\n00:01:15.490 --> 00:01:19.990\nBunny lies back; butterfly flies over.\n\ng79990\n00:01:19.990 --> 00:01:27.933\nThe large bunny follows the pink butterfly; a red apple lies nearby.\n\ng87933\n00:01:27.933 --> 00:01:31.490\nHe picks up the apple.\n\ng91490\n00:01:31.490 --> 00:01:39.378\nThe large bunny carries the apple and walks off left.\n\ng99378\n00:01:39.378 --> 00:01:43.990\nA brown animal watches the bunny below.\n\ng103990\n00:01:43.990 --> 00:01:51.930\nThe large bunny holds an orange flower; the pink butterfly flutters around.\n\ng111930\n00:01:51.930 --> 00:01:57.990\nBunny chases butterfly toward tree; brown animal watches.\n\ng117990\n00:01:57.990 --> 00:02:03.490\nThree animals watch ahead; one holds a nut.\n\ng127490\n00:02:07.490 --> 00:02:15.436\nThe pink butterfly leaves; a brown animal appears on the tree.\n\ng135436\n00:02:15.436 --> 00:02:23.382\nThe brown animal climbs above the bunny; the pink butterfly flies left.\n\ng143382\n00:02:23.382 --> 00:02:28.990\nThe brown animal slides down the tree headfirst.\n\ng148990\n00:02:28.990 --> 00:02:35.990\nThe grey animal drops its nut; two others join it.\n\ng155990\n00:02:35.990 --> 00:02:42.490\nThe large bunny looks around; the three animals stare ahead.\n\ng162490\n00:02:42.490 --> 00:02:47.990\nThe large bunny stares at the three animals.\n\ng167990\n00:02:47.990 --> 00:02:55.922\nThe three animals grin; the large bunny's eyes widen.\n\ng175922\n00:02:55.922 --> 00:03:00.490\nA pear flies toward the bunny.\n\ng180490\n00:03:00.490 --> 00:03:05.990\nThe brown animal stares from the tree root.\n\ng185990\n00:03:05.990 --> 00:03:11.990\nBrown animal aims a stone at the pink butterfly.\n\ng191990\n00:03:11.990 --> 00:03:17.490\nThe brown animal raises the stone; bunny gasps.\n\ng197490\n00:03:17.490 --> 00:03:23.990\nBunny recoils as brown animal grabs pink butterfly.\n\ng203990\n00:03:23.990 --> 00:03:28.990\nThe reddish animal holds the pink butterfly.\n\ng208990\n00:03:28.990 --> 00:03:33.990\nThe reddish animal dances, then hangs upside-down.\n\ng213990\n00:03:33.990 --> 00:03:40.490\nReddish animal stands with butterfly; brown animal holds spiky chestnut.\n\ng220490\n00:03:40.490 --> 00:03:46.490\nBunny stands shocked in the meadow among fruit.\n\ng226490\n00:03:46.490 --> 00:03:52.490\nAt the tree, three animals sit in the grass.\n\ng232490\n00:03:52.490 --> 00:04:00.399\nThe bunny turns from the tree, eyes wide, mouth open.\n\ng240399\n00:04:00.399 --> 00:04:06.990\nSmirking, the bunny bounds across the meadow into the woods.\n\ng246990\n00:04:06.990 --> 00:04:12.990\nThe bunny grips a vine rope and frowns.\n\ng252990\n00:04:12.990 --> 00:04:18.490\nThe bunny pulls the vine until it snaps.\n\ng258490\n00:04:18.490 --> 00:04:24.490\nBunny hugs a tree, then holds a leafy stick.\n\ng264490\n00:04:24.490 --> 00:04:30.490\nSpears stick from a stump. Bunny pulls green vine.\n\ng270490\n00:04:30.490 --> 00:04:35.990\nBunny makes vine into a loop, smiling.\n\ng275990\n00:04:35.990 --> 00:04:41.490\nThe bunny ties the vine to a stake.\n\ng281490\n00:04:41.490 --> 00:04:49.360\nBunny scowls. Three animals peek behind a rock, then duck down.\n\ng289360\n00:04:49.360 --> 00:04:55.490\nThe grey animal ducks down. Bunny aims a bow.\n\ng295490\n00:04:55.490 --> 00:05:00.490\nBunny shoots his arrow into a tree.\n\ng300490\n00:05:00.490 --> 00:05:04.990\nThree animals run through tall grass.\n\ng304990\n00:05:04.990 --> 00:05:12.990\nThree animals cross a dirt path. Bunny watches them from above.\n\ng312990\n00:05:12.990 --> 00:05:19.490\nBunny draws his bow, aiming at the three animals.\n\ng319490\n00:05:19.490 --> 00:05:23.490\nBunny releases the arrow.\n\ng323490\n00:05:23.490 --> 00:05:31.285\nThe three animals stare upward, eyes wide.\n\ng331285\n00:05:31.285 --> 00:05:37.490\nReddish animal holds acorn, eyes cross, staring up.\n\ng337490\n00:05:37.490 --> 00:05:42.990\nThe acorn flies; a grey animal catches it.\n\ng342990\n00:05:42.990 --> 00:05:48.990\nThe grey animal drops the acorn, retrieves it.\n\ng348990\n00:05:48.990 --> 00:05:54.990\nThe grey animal carries the acorn away.\n\ng354990\n00:05:54.990 --> 00:06:00.490\nGrey animal exits log with acorn; bunny stands.\n\ng360490\n00:06:00.490 --> 00:06:08.350\nThe bunny scowls over the grey animal, then points down at it.\n\ng368350\n00:06:08.350 --> 00:06:15.490\nA small dark object flies high into the sky.\n\ng375490\n00:06:15.490 --> 00:06:20.990\nReddish animal stands at tree, eyes wide.\n\ng380990\n00:06:20.990 --> 00:06:28.964\nA purple bird perches on a branch; reddish animal climbs up.\n\ng388964\n00:06:28.964 --> 00:06:34.490\nThe purple bird flies off; bunny stands below.\n\ng394490\n00:06:34.490 --> 00:06:39.490\nThe reddish animal scowls down.\n\ng399490\n00:06:39.490 --> 00:06:44.990\nThe reddish animal spreads out and glides away.\n\ng404990\n00:06:44.990 --> 00:06:50.990\nBunny scowls below as the reddish animal glides on.\n\ng410990\n00:06:50.990 --> 00:06:57.490\nReddish animal lands on branch; arrow hits fruit.\n\ng417490\n00:06:57.490 --> 00:07:02.490\nAn orange fruit falls onto sharpened stakes.\n\ng422490\n00:07:02.490 --> 00:07:07.990\nThe reddish animal glides through the sky.\n\ng433490\n00:07:13.490 --> 00:07:20.490\nThe reddish animal glides face-on, eyes wide.\n\ng440490\n00:07:20.490 --> 00:07:24.990\nIt falls upside down, tail up.\n\ng444990\n00:07:24.990 --> 00:07:31.990\nThe reddish animal swings over sharpened stakes, clutching a branch.\n\ng451990\n00:07:31.990 --> 00:07:38.490\nThe bunny grabs the reddish animal off the branch.\n\ng458490\n00:07:38.490 --> 00:07:46.490\nThe bunny holds the reddish animal face to face, grinning.\n\ng466490\n00:07:46.490 --> 00:07:51.990\nThe bunny sits alone beyond a large tree.\n\ng471990\n00:07:51.990 --> 00:07:59.759\nThe bunny's eyes widen as a pink butterfly flies past.\n\ng479759\n00:07:59.759 --> 00:08:06.490\nThe bunny flies the reddish animal like a kite.\n\ng548490\n00:09:08.490 --> 00:09:12.490\nCredits roll.\n\ng552490\n00:09:12.490 --> 00:09:19.792\nThe reddish animal appears beside the rolling credits.\n\ng580990\n00:09:40.990 --> 00:09:48.645\nThe purple bird flies past the reddish animal as it glides.\n\ng588645\n00:09:48.645 --> 00:09:56.300\nThe purple bird circles back and lands on the reddish animal.\n"
 }

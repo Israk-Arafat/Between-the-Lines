@@ -1,312 +1,431 @@
 {
   "videoId": "cosmos-laundromat",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
-      "id": "g11833",
-      "start": 11.833,
-      "end": 23.466,
-      "text": "A black sheep stands on a rock, looking over green fields.",
+      "id": "g15712",
+      "start": 15.712,
+      "end": 23.468,
+      "text": "A black sheep stands on a rock, overlooking green hills at dusk.",
       "priority": "essential"
     },
     {
-      "id": "g23466",
-      "start": 23.466,
-      "end": 32.49,
-      "text": "The sheep jumps off the rock into the air.",
+      "id": "g23468",
+      "start": 23.468,
+      "end": 29.49,
+      "text": "The black sheep leaps off the rock.",
       "priority": "essential"
     },
     {
-      "id": "g44413",
-      "start": 44.413,
-      "end": 56.336,
-      "text": "The view rises over a floating, grassy rock island over water.",
+      "id": "g41084",
+      "start": 41.084,
+      "end": 46.49,
+      "text": "The black sheep walks out of frame.",
       "priority": "essential"
     },
     {
-      "id": "g56336",
-      "start": 56.336,
+      "id": "g46490",
+      "start": 46.49,
+      "end": 54.266,
+      "text": "A grassy rocky island sits in the sea.",
+      "priority": "essential"
+    },
+    {
+      "id": "g54266",
+      "start": 54.266,
+      "end": 60.49,
+      "text": "Text: cosmos laundromat",
+      "priority": "essential"
+    },
+    {
+      "id": "g60490",
+      "start": 60.49,
       "end": 65.49,
-      "text": "Text: cosmos laundromat.",
+      "text": "A rope tied to a branch lifts.",
       "priority": "essential"
     },
     {
       "id": "g65490",
       "start": 65.49,
       "end": 73.49,
-      "text": "The sheep stands tethered in a green field.",
+      "text": "The black sheep walks across the grassy field.",
       "priority": "essential"
     },
     {
-      "id": "g84542",
-      "start": 84.542,
-      "end": 93.49,
-      "text": "Close-up: the sheep opens its eyes.",
+      "id": "g73490",
+      "start": 73.49,
+      "end": 80.858,
+      "text": "Several dark round shapes stand in a line across the field.",
+      "priority": "essential"
+    },
+    {
+      "id": "g86490",
+      "start": 86.49,
+      "end": 91.49,
+      "text": "The black sheep opens its eyes.",
       "priority": "helpful"
     },
     {
-      "id": "g93490",
-      "start": 93.49,
-      "end": 99.49,
-      "text": "The sheep rolls onto its side.",
+      "id": "g91490",
+      "start": 91.49,
+      "end": 97.49,
+      "text": "The black sheep turns and looks back.",
       "priority": "essential"
     },
     {
-      "id": "g99490",
-      "start": 99.49,
-      "end": 109.99,
-      "text": "The sheep walks forward, tethered, toward the sunset.",
+      "id": "g97490",
+      "start": 97.49,
+      "end": 104.542,
+      "text": "The black sheep stands, turns away, and walks toward the sunset.",
       "priority": "essential"
     },
     {
-      "id": "g109990",
-      "start": 109.99,
-      "end": 118.99,
-      "text": "The sheep turns, looks down, and stops.",
-      "priority": "essential"
-    },
-    {
-      "id": "g118990",
-      "start": 118.99,
-      "end": 127.99,
-      "text": "The sheep pulls free; the rope lies loose by a rock.",
+      "id": "g114990",
+      "start": 114.99,
+      "end": 121.99,
+      "text": "The black sheep lowers its head toward the rope.",
       "priority": "essential"
     },
     {
       "id": "g127990",
       "start": 127.99,
-      "end": 139.8,
-      "text": "The sheep lowers its head and nuzzles the rope knot around the rock.",
+      "end": 131.99,
+      "text": "The black sheep nudges the rope.",
       "priority": "essential"
+    },
+    {
+      "id": "g131990",
+      "start": 131.99,
+      "end": 139.8,
+      "text": "The black sheep rests its head on the branch.",
+      "priority": "helpful"
     },
     {
       "id": "g142210",
       "start": 142.21,
       "end": 143.8,
-      "text": "A redhead waves.",
+      "text": "A man appears.",
       "priority": "essential"
+    },
+    {
+      "id": "g145205",
+      "start": 145.205,
+      "end": 146.8,
+      "text": "Sheep lifts head.",
+      "priority": "helpful"
     },
     {
       "id": "g158214",
       "start": 158.214,
-      "end": 168.8,
-      "text": "The sheep turns away, then faces the red-haired person and looks up.",
+      "end": 163.507,
+      "text": "The black sheep turns its back to him.",
       "priority": "essential"
+    },
+    {
+      "id": "g163507",
+      "start": 163.507,
+      "end": 168.8,
+      "text": "The black sheep turns to face him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g176200",
+      "start": 176.2,
+      "end": 177.8,
+      "text": "He stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g212200",
+      "start": 212.2,
+      "end": 214.8,
+      "text": "The black sheep squints at him.",
+      "priority": "helpful"
     },
     {
       "id": "g251200",
       "start": 251.2,
       "end": 257.99,
-      "text": "The sheep's eyes widen in close-up.",
-      "priority": "essential"
+      "text": "The black sheep slowly half-closes its eyes.",
+      "priority": "helpful"
     },
     {
       "id": "g257990",
       "start": 257.99,
       "end": 264.801,
-      "text": "The red-haired person kneels and bows his head.",
+      "text": "He leans toward it. The black sheep closes its eyes.",
       "priority": "essential"
     },
     {
       "id": "g294200",
       "start": 294.2,
       "end": 296.8,
-      "text": "A device covers the sheep's eye.",
+      "text": "The black sheep opens its mouth.",
       "priority": "essential"
     },
     {
       "id": "g323210",
       "start": 323.21,
       "end": 325.8,
-      "text": "The red-haired man stands looking surprised.",
-      "priority": "essential"
-    },
-    {
-      "id": "g327200",
-      "start": 327.2,
-      "end": 328.8,
-      "text": "The sheep faces him.",
+      "text": "He points toward the black sheep.",
       "priority": "helpful"
     },
     {
       "id": "g350210",
       "start": 350.21,
-      "end": 358.99,
-      "text": "The sheep's eyes roll white, device over one eye.",
+      "end": 357.99,
+      "text": "The black sheep's eyes widen at the device by its ear.",
       "priority": "essential"
     },
     {
-      "id": "g358990",
-      "start": 358.99,
-      "end": 367.99,
-      "text": "The red-haired man inserts a cassette into a player.",
+      "id": "g357990",
+      "start": 357.99,
+      "end": 363.99,
+      "text": "He puts on headphones and holds a cassette player.",
       "priority": "essential"
     },
     {
-      "id": "g367990",
-      "start": 367.99,
-      "end": 379.681,
-      "text": "The red-haired man stands with his back turned, listening, facing a grassy field.",
+      "id": "g363990",
+      "start": 363.99,
+      "end": 369.99,
+      "text": "He puts in the cassette and stands listening.",
+      "priority": "essential"
+    },
+    {
+      "id": "g369990",
+      "start": 369.99,
+      "end": 377.825,
+      "text": "The black sheep stares across the grass toward the sunset.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g377825",
+      "start": 377.825,
+      "end": 383.99,
+      "text": "A rope lies coiled in the grass beside it.",
       "priority": "essential"
     },
     {
       "id": "g388990",
       "start": 388.99,
+      "end": 393.99,
+      "text": "The red-haired man looks at his player.",
+      "priority": "essential"
+    },
+    {
+      "id": "g393990",
+      "start": 393.99,
       "end": 398.99,
-      "text": "The red-haired man turns, eyes wide, mouth open. Sheep graze in the field.",
+      "text": "He looks up, his mouth open.",
       "priority": "essential"
     },
     {
       "id": "g398990",
       "start": 398.99,
-      "end": 407.99,
-      "text": "The red-haired man looks up at dark clouds and spreads his hands.",
-      "priority": "essential"
+      "end": 406.881,
+      "text": "The red-haired man turns and stares up at dark clouds.",
+      "priority": "helpful"
     },
     {
-      "id": "g407990",
-      "start": 407.99,
+      "id": "g412990",
+      "start": 412.99,
       "end": 416.99,
-      "text": "He checks a wrist device with dials.",
+      "text": "A wrist device's dials spin.",
       "priority": "essential"
     },
     {
       "id": "g416990",
       "start": 416.99,
       "end": 422.99,
-      "text": "The sheep walks forward toward the camera.",
+      "text": "Its ear device glows blue; it lowers its head.",
       "priority": "essential"
     },
     {
       "id": "g422990",
       "start": 422.99,
-      "end": 431.49,
-      "text": "The sheep's device glows as its eyes widen.",
-      "priority": "essential"
+      "end": 429.49,
+      "text": "The black sheep rolls both eyes upward.",
+      "priority": "helpful"
     },
     {
-      "id": "g431490",
-      "start": 431.49,
+      "id": "g429490",
+      "start": 429.49,
+      "end": 434.99,
+      "text": "Dark clouds swirl; a faint orange glow emerges.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g434990",
+      "start": 434.99,
       "end": 442.99,
-      "text": "Through dark clouds, the sheep reappears, looking up with wide eyes.",
+      "text": "The black sheep stares up as colorful lights swirl in the clouds.",
       "priority": "essential"
     },
     {
       "id": "g442990",
       "start": 442.99,
-      "end": 450.99,
-      "text": "The red-haired man closes his eyes, faces a swirling portal.",
+      "end": 446.99,
+      "text": "The red-haired man closes his eyes.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g446990",
+      "start": 446.99,
+      "end": 452.99,
+      "text": "He faces a swirling opening filled with colorful lights.",
       "priority": "essential"
     },
     {
-      "id": "g450990",
-      "start": 450.99,
+      "id": "g452990",
+      "start": 452.99,
       "end": 459.99,
-      "text": "The sheep lies on grass as colours burst from the portal.",
+      "text": "A colorful cloud pours from the opening and expands downward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g459990",
+      "start": 459.99,
+      "end": 465.99,
+      "text": "The black sheep sits alone on a grassy hill.",
       "priority": "essential"
     },
     {
       "id": "g465990",
       "start": 465.99,
-      "end": 474.99,
-      "text": "The red-haired man stands among many sheep under dark clouds.",
+      "end": 471.99,
+      "text": "The red-haired man stands among many sheep.",
       "priority": "essential"
     },
     {
-      "id": "g474990",
-      "start": 474.99,
-      "end": 483.99,
-      "text": "A sheep turns, eyes wide, as colourful clouds swirl above.",
-      "priority": "helpful"
+      "id": "g471990",
+      "start": 471.99,
+      "end": 477.99,
+      "text": "The black sheep stares up at the colorful cloud.",
+      "priority": "essential"
     },
     {
       "id": "g483990",
       "start": 483.99,
-      "end": 492.99,
-      "text": "The sheep tumbles upward through the swirling colourful portal.",
+      "end": 489.99,
+      "text": "The black sheep rises into the colorful cloud.",
       "priority": "essential"
     },
     {
-      "id": "g492990",
-      "start": 492.99,
+      "id": "g489990",
+      "start": 489.99,
+      "end": 495.99,
+      "text": "The black sheep tumbles upside down in colorful cloud.",
+      "priority": "essential"
+    },
+    {
+      "id": "g495990",
+      "start": 495.99,
       "end": 501.99,
-      "text": "The red-haired man stands as colours burst above him.",
+      "text": "The black sheep tumbles through a swirling colorful vortex.",
       "priority": "essential"
     },
     {
       "id": "g501990",
       "start": 501.99,
-      "end": 510.49,
-      "text": "Many sheep open their mouths in the dark.",
+      "end": 507.49,
+      "text": "Red-haired man lies encircled by sheep on grass.",
       "priority": "essential"
     },
     {
-      "id": "g510490",
-      "start": 510.49,
-      "end": 519.49,
-      "text": "The sheep shrinks into the portal's bright centre.",
+      "id": "g512490",
+      "start": 512.49,
+      "end": 518.49,
+      "text": "The black sheep falls away; the red-haired man stares.",
       "priority": "essential"
     },
     {
-      "id": "g519490",
-      "start": 519.49,
-      "end": 527.99,
-      "text": "Pink blossom and red leaves fill the trees overhead.",
+      "id": "g523990",
+      "start": 523.99,
+      "end": 528.99,
+      "text": "Pink blossom trees fill the view.",
       "priority": "essential"
     },
     {
-      "id": "g527990",
-      "start": 527.99,
-      "end": 535.99,
-      "text": "A blue-green segmented creature crawls over purple ground.",
+      "id": "g534990",
+      "start": 534.99,
+      "end": 542.807,
+      "text": "The blue-green caterpillar crawls on purple leaves, then sits up, eyes closed.",
       "priority": "essential"
     },
     {
-      "id": "g535990",
-      "start": 535.99,
-      "end": 547.427,
-      "text": "The blue-green creature crawls across purple ground, then sits up with eyes closed.",
-      "priority": "essential"
+      "id": "g542807",
+      "start": 542.807,
+      "end": 550.624,
+      "text": "The blue-green caterpillar opens its eyes wide.",
+      "priority": "helpful"
     },
     {
-      "id": "g547427",
-      "start": 547.427,
+      "id": "g550624",
+      "start": 550.624,
       "end": 555.99,
-      "text": "The blue-green creature rests on a purple leaf amid pink flowers.",
+      "text": "The blue-green caterpillar shrinks among purple leaves.",
       "priority": "essential"
     },
     {
       "id": "g555990",
       "start": 555.99,
       "end": 561.99,
-      "text": "Pink vortex swirls in a round machine window.",
+      "text": "The pink vortex spins inside a washing machine door.",
       "priority": "essential"
     },
     {
       "id": "g561990",
       "start": 561.99,
-      "end": 573.219,
-      "text": "The machines line a laundromat. Their windows swirl with colour.",
+      "end": 569.646,
+      "text": "More washing machines appear in a row, each spinning.",
       "priority": "essential"
     },
     {
-      "id": "g573219",
-      "start": 573.219,
-      "end": 584.448,
-      "text": "In the laundromat, a washing machine door swings open in the distance.",
+      "id": "g569646",
+      "start": 569.646,
+      "end": 577.302,
+      "text": "Spinning washing machines line both sides of a laundromat aisle.",
       "priority": "essential"
     },
     {
-      "id": "g584448",
-      "start": 584.448,
-      "end": 595.677,
-      "text": "The red-haired man runs down the aisle, stops, and looks surprised.",
+      "id": "g577302",
+      "start": 577.302,
+      "end": 584.958,
+      "text": "The red-haired man tumbles from a washing machine onto the floor.",
       "priority": "essential"
+    },
+    {
+      "id": "g584958",
+      "start": 584.958,
+      "end": 592.614,
+      "text": "The red-haired man stands in the laundromat aisle, clutching his stomach.",
+      "priority": "essential"
+    },
+    {
+      "id": "g592614",
+      "start": 592.614,
+      "end": 600.27,
+      "text": "He puts a small white stick in his mouth.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g600270",
+      "start": 600.27,
+      "end": 607.926,
+      "text": "Text: to be continued...",
+      "priority": "essential"
+    },
+    {
+      "id": "g682915",
+      "start": 682.915,
+      "end": 690.833,
+      "text": "Credits roll over a black screen.",
+      "priority": "helpful"
     }
   ],
-  "costUsd": 0.008483704,
-  "updatedAt": "2026-12-01T21:10:21.970Z",
-  "vtt": "WEBVTT\n\ng11833\n00:00:11.833 --> 00:00:23.466\nA black sheep stands on a rock, looking over green fields.\n\ng23466\n00:00:23.466 --> 00:00:32.490\nThe sheep jumps off the rock into the air.\n\ng44413\n00:00:44.413 --> 00:00:56.336\nThe view rises over a floating, grassy rock island over water.\n\ng56336\n00:00:56.336 --> 00:01:05.490\nText: cosmos laundromat.\n\ng65490\n00:01:05.490 --> 00:01:13.490\nThe sheep stands tethered in a green field.\n\ng84542\n00:01:24.542 --> 00:01:33.490\nClose-up: the sheep opens its eyes.\n\ng93490\n00:01:33.490 --> 00:01:39.490\nThe sheep rolls onto its side.\n\ng99490\n00:01:39.490 --> 00:01:49.990\nThe sheep walks forward, tethered, toward the sunset.\n\ng109990\n00:01:49.990 --> 00:01:58.990\nThe sheep turns, looks down, and stops.\n\ng118990\n00:01:58.990 --> 00:02:07.990\nThe sheep pulls free; the rope lies loose by a rock.\n\ng127990\n00:02:07.990 --> 00:02:19.800\nThe sheep lowers its head and nuzzles the rope knot around the rock.\n\ng142210\n00:02:22.210 --> 00:02:23.800\nA redhead waves.\n\ng158214\n00:02:38.214 --> 00:02:48.800\nThe sheep turns away, then faces the red-haired person and looks up.\n\ng251200\n00:04:11.200 --> 00:04:17.990\nThe sheep's eyes widen in close-up.\n\ng257990\n00:04:17.990 --> 00:04:24.801\nThe red-haired person kneels and bows his head.\n\ng294200\n00:04:54.200 --> 00:04:56.800\nA device covers the sheep's eye.\n\ng323210\n00:05:23.210 --> 00:05:25.800\nThe red-haired man stands looking surprised.\n\ng327200\n00:05:27.200 --> 00:05:28.800\nThe sheep faces him.\n\ng350210\n00:05:50.210 --> 00:05:58.990\nThe sheep's eyes roll white, device over one eye.\n\ng358990\n00:05:58.990 --> 00:06:07.990\nThe red-haired man inserts a cassette into a player.\n\ng367990\n00:06:07.990 --> 00:06:19.681\nThe red-haired man stands with his back turned, listening, facing a grassy field.\n\ng388990\n00:06:28.990 --> 00:06:38.990\nThe red-haired man turns, eyes wide, mouth open. Sheep graze in the field.\n\ng398990\n00:06:38.990 --> 00:06:47.990\nThe red-haired man looks up at dark clouds and spreads his hands.\n\ng407990\n00:06:47.990 --> 00:06:56.990\nHe checks a wrist device with dials.\n\ng416990\n00:06:56.990 --> 00:07:02.990\nThe sheep walks forward toward the camera.\n\ng422990\n00:07:02.990 --> 00:07:11.490\nThe sheep's device glows as its eyes widen.\n\ng431490\n00:07:11.490 --> 00:07:22.990\nThrough dark clouds, the sheep reappears, looking up with wide eyes.\n\ng442990\n00:07:22.990 --> 00:07:30.990\nThe red-haired man closes his eyes, faces a swirling portal.\n\ng450990\n00:07:30.990 --> 00:07:39.990\nThe sheep lies on grass as colours burst from the portal.\n\ng465990\n00:07:45.990 --> 00:07:54.990\nThe red-haired man stands among many sheep under dark clouds.\n\ng474990\n00:07:54.990 --> 00:08:03.990\nA sheep turns, eyes wide, as colourful clouds swirl above.\n\ng483990\n00:08:03.990 --> 00:08:12.990\nThe sheep tumbles upward through the swirling colourful portal.\n\ng492990\n00:08:12.990 --> 00:08:21.990\nThe red-haired man stands as colours burst above him.\n\ng501990\n00:08:21.990 --> 00:08:30.490\nMany sheep open their mouths in the dark.\n\ng510490\n00:08:30.490 --> 00:08:39.490\nThe sheep shrinks into the portal's bright centre.\n\ng519490\n00:08:39.490 --> 00:08:47.990\nPink blossom and red leaves fill the trees overhead.\n\ng527990\n00:08:47.990 --> 00:08:55.990\nA blue-green segmented creature crawls over purple ground.\n\ng535990\n00:08:55.990 --> 00:09:07.427\nThe blue-green creature crawls across purple ground, then sits up with eyes closed.\n\ng547427\n00:09:07.427 --> 00:09:15.990\nThe blue-green creature rests on a purple leaf amid pink flowers.\n\ng555990\n00:09:15.990 --> 00:09:21.990\nPink vortex swirls in a round machine window.\n\ng561990\n00:09:21.990 --> 00:09:33.219\nThe machines line a laundromat. Their windows swirl with colour.\n\ng573219\n00:09:33.219 --> 00:09:44.448\nIn the laundromat, a washing machine door swings open in the distance.\n\ng584448\n00:09:44.448 --> 00:09:55.677\nThe red-haired man runs down the aisle, stops, and looks surprised.\n"
+  "costUsd": 0.033827067999999995,
+  "updatedAt": "2026-12-02T20:12:52.332Z",
+  "vtt": "WEBVTT\n\ng15712\n00:00:15.712 --> 00:00:23.468\nA black sheep stands on a rock, overlooking green hills at dusk.\n\ng23468\n00:00:23.468 --> 00:00:29.490\nThe black sheep leaps off the rock.\n\ng41084\n00:00:41.084 --> 00:00:46.490\nThe black sheep walks out of frame.\n\ng46490\n00:00:46.490 --> 00:00:54.266\nA grassy rocky island sits in the sea.\n\ng54266\n00:00:54.266 --> 00:01:00.490\nText: cosmos laundromat\n\ng60490\n00:01:00.490 --> 00:01:05.490\nA rope tied to a branch lifts.\n\ng65490\n00:01:05.490 --> 00:01:13.490\nThe black sheep walks across the grassy field.\n\ng73490\n00:01:13.490 --> 00:01:20.858\nSeveral dark round shapes stand in a line across the field.\n\ng86490\n00:01:26.490 --> 00:01:31.490\nThe black sheep opens its eyes.\n\ng91490\n00:01:31.490 --> 00:01:37.490\nThe black sheep turns and looks back.\n\ng97490\n00:01:37.490 --> 00:01:44.542\nThe black sheep stands, turns away, and walks toward the sunset.\n\ng114990\n00:01:54.990 --> 00:02:01.990\nThe black sheep lowers its head toward the rope.\n\ng127990\n00:02:07.990 --> 00:02:11.990\nThe black sheep nudges the rope.\n\ng131990\n00:02:11.990 --> 00:02:19.800\nThe black sheep rests its head on the branch.\n\ng142210\n00:02:22.210 --> 00:02:23.800\nA man appears.\n\ng145205\n00:02:25.205 --> 00:02:26.800\nSheep lifts head.\n\ng158214\n00:02:38.214 --> 00:02:43.507\nThe black sheep turns its back to him.\n\ng163507\n00:02:43.507 --> 00:02:48.800\nThe black sheep turns to face him.\n\ng176200\n00:02:56.200 --> 00:02:57.800\nHe stands.\n\ng212200\n00:03:32.200 --> 00:03:34.800\nThe black sheep squints at him.\n\ng251200\n00:04:11.200 --> 00:04:17.990\nThe black sheep slowly half-closes its eyes.\n\ng257990\n00:04:17.990 --> 00:04:24.801\nHe leans toward it. The black sheep closes its eyes.\n\ng294200\n00:04:54.200 --> 00:04:56.800\nThe black sheep opens its mouth.\n\ng323210\n00:05:23.210 --> 00:05:25.800\nHe points toward the black sheep.\n\ng350210\n00:05:50.210 --> 00:05:57.990\nThe black sheep's eyes widen at the device by its ear.\n\ng357990\n00:05:57.990 --> 00:06:03.990\nHe puts on headphones and holds a cassette player.\n\ng363990\n00:06:03.990 --> 00:06:09.990\nHe puts in the cassette and stands listening.\n\ng369990\n00:06:09.990 --> 00:06:17.825\nThe black sheep stares across the grass toward the sunset.\n\ng377825\n00:06:17.825 --> 00:06:23.990\nA rope lies coiled in the grass beside it.\n\ng388990\n00:06:28.990 --> 00:06:33.990\nThe red-haired man looks at his player.\n\ng393990\n00:06:33.990 --> 00:06:38.990\nHe looks up, his mouth open.\n\ng398990\n00:06:38.990 --> 00:06:46.881\nThe red-haired man turns and stares up at dark clouds.\n\ng412990\n00:06:52.990 --> 00:06:56.990\nA wrist device's dials spin.\n\ng416990\n00:06:56.990 --> 00:07:02.990\nIts ear device glows blue; it lowers its head.\n\ng422990\n00:07:02.990 --> 00:07:09.490\nThe black sheep rolls both eyes upward.\n\ng429490\n00:07:09.490 --> 00:07:14.990\nDark clouds swirl; a faint orange glow emerges.\n\ng434990\n00:07:14.990 --> 00:07:22.990\nThe black sheep stares up as colorful lights swirl in the clouds.\n\ng442990\n00:07:22.990 --> 00:07:26.990\nThe red-haired man closes his eyes.\n\ng446990\n00:07:26.990 --> 00:07:32.990\nHe faces a swirling opening filled with colorful lights.\n\ng452990\n00:07:32.990 --> 00:07:39.990\nA colorful cloud pours from the opening and expands downward.\n\ng459990\n00:07:39.990 --> 00:07:45.990\nThe black sheep sits alone on a grassy hill.\n\ng465990\n00:07:45.990 --> 00:07:51.990\nThe red-haired man stands among many sheep.\n\ng471990\n00:07:51.990 --> 00:07:57.990\nThe black sheep stares up at the colorful cloud.\n\ng483990\n00:08:03.990 --> 00:08:09.990\nThe black sheep rises into the colorful cloud.\n\ng489990\n00:08:09.990 --> 00:08:15.990\nThe black sheep tumbles upside down in colorful cloud.\n\ng495990\n00:08:15.990 --> 00:08:21.990\nThe black sheep tumbles through a swirling colorful vortex.\n\ng501990\n00:08:21.990 --> 00:08:27.490\nRed-haired man lies encircled by sheep on grass.\n\ng512490\n00:08:32.490 --> 00:08:38.490\nThe black sheep falls away; the red-haired man stares.\n\ng523990\n00:08:43.990 --> 00:08:48.990\nPink blossom trees fill the view.\n\ng534990\n00:08:54.990 --> 00:09:02.807\nThe blue-green caterpillar crawls on purple leaves, then sits up, eyes closed.\n\ng542807\n00:09:02.807 --> 00:09:10.624\nThe blue-green caterpillar opens its eyes wide.\n\ng550624\n00:09:10.624 --> 00:09:15.990\nThe blue-green caterpillar shrinks among purple leaves.\n\ng555990\n00:09:15.990 --> 00:09:21.990\nThe pink vortex spins inside a washing machine door.\n\ng561990\n00:09:21.990 --> 00:09:29.646\nMore washing machines appear in a row, each spinning.\n\ng569646\n00:09:29.646 --> 00:09:37.302\nSpinning washing machines line both sides of a laundromat aisle.\n\ng577302\n00:09:37.302 --> 00:09:44.958\nThe red-haired man tumbles from a washing machine onto the floor.\n\ng584958\n00:09:44.958 --> 00:09:52.614\nThe red-haired man stands in the laundromat aisle, clutching his stomach.\n\ng592614\n00:09:52.614 --> 00:10:00.270\nHe puts a small white stick in his mouth.\n\ng600270\n00:10:00.270 --> 00:10:07.926\nText: to be continued...\n\ng682915\n00:11:22.915 --> 00:11:30.833\nCredits roll over a black screen.\n"
 }

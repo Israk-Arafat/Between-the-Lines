@@ -1,60 +1,81 @@
 {
   "videoId": "caminandes-llama-drama",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 10.99,
-      "text": "A desert road leads toward misty mountains. A llama stands beside it.",
+      "end": 7.667,
+      "text": "Text: Caminandes. Snowy mountains loom above a dry plain.",
       "priority": "essential"
     },
     {
-      "id": "g10990",
-      "start": 10.99,
-      "end": 22.249,
-      "text": "The llama leaps high into the air and lands beside the road.",
+      "id": "g7667",
+      "start": 7.667,
+      "end": 15.134,
+      "text": "A brown llama appears beside the road and leaps across it.",
       "priority": "essential"
     },
     {
-      "id": "g22249",
-      "start": 22.249,
-      "end": 33.508,
-      "text": "The llama's hoof descends toward the road in close-up.",
+      "id": "g15134",
+      "start": 15.134,
+      "end": 22.601,
+      "text": "The brown llama lands beside the road and stands looking around.",
       "priority": "essential"
     },
     {
-      "id": "g33508",
-      "start": 33.508,
-      "end": 44.766,
-      "text": "The llama runs along the desert road.",
+      "id": "g22601",
+      "start": 22.601,
+      "end": 26.99,
+      "text": "A car passes. The llama startles.",
       "priority": "essential"
     },
     {
-      "id": "g44766",
-      "start": 44.766,
-      "end": 56.024,
-      "text": "A truck hits the llama, sending it flying through the air beside the road.",
+      "id": "g26990",
+      "start": 26.99,
+      "end": 34.841,
+      "text": "Low on the road, the brown llama's hoof lowers toward the ground.",
+      "priority": "essential"
+    },
+    {
+      "id": "g45820",
+      "start": 45.82,
+      "end": 49.99,
+      "text": "The brown llama flips backward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g49990",
+      "start": 49.99,
+      "end": 57.952,
+      "text": "The brown llama lands on its head, legs kicking in the air.",
       "priority": "essential"
     },
     {
       "id": "g65490",
       "start": 65.49,
+      "end": 71.568,
+      "text": "The brown llama rises, gazing toward the mountains.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g71568",
+      "start": 71.568,
       "end": 76.49,
-      "text": "The llama stands on the road, turns, and looks back.",
-      "priority": "essential"
+      "text": "The brown llama turns, facing forward.",
+      "priority": "helpful"
     },
     {
       "id": "g82990",
       "start": 82.99,
       "end": 89.8,
-      "text": "The llama turns, eyes wide, mouth open.",
+      "text": "The brown llama stands on the road, shaking its head.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.0014901279999999999,
-  "updatedAt": "2026-12-01T21:13:59.590Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:10.990\nA desert road leads toward misty mountains. A llama stands beside it.\n\ng10990\n00:00:10.990 --> 00:00:22.249\nThe llama leaps high into the air and lands beside the road.\n\ng22249\n00:00:22.249 --> 00:00:33.508\nThe llama's hoof descends toward the road in close-up.\n\ng33508\n00:00:33.508 --> 00:00:44.766\nThe llama runs along the desert road.\n\ng44766\n00:00:44.766 --> 00:00:56.024\nA truck hits the llama, sending it flying through the air beside the road.\n\ng65490\n00:01:05.490 --> 00:01:16.490\nThe llama stands on the road, turns, and looks back.\n\ng82990\n00:01:22.990 --> 00:01:29.800\nThe llama turns, eyes wide, mouth open.\n"
+  "costUsd": 0.004545488,
+  "updatedAt": "2026-12-02T20:08:54.514Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:07.667\nText: Caminandes. Snowy mountains loom above a dry plain.\n\ng7667\n00:00:07.667 --> 00:00:15.134\nA brown llama appears beside the road and leaps across it.\n\ng15134\n00:00:15.134 --> 00:00:22.601\nThe brown llama lands beside the road and stands looking around.\n\ng22601\n00:00:22.601 --> 00:00:26.990\nA car passes. The llama startles.\n\ng26990\n00:00:26.990 --> 00:00:34.841\nLow on the road, the brown llama's hoof lowers toward the ground.\n\ng45820\n00:00:45.820 --> 00:00:49.990\nThe brown llama flips backward.\n\ng49990\n00:00:49.990 --> 00:00:57.952\nThe brown llama lands on its head, legs kicking in the air.\n\ng65490\n00:01:05.490 --> 00:01:11.568\nThe brown llama rises, gazing toward the mountains.\n\ng71568\n00:01:11.568 --> 00:01:16.490\nThe brown llama turns, facing forward.\n\ng82990\n00:01:22.990 --> 00:01:29.800\nThe brown llama stands on the road, shaking its head.\n"
 }

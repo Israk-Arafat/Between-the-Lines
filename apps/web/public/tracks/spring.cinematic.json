@@ -1,333 +1,508 @@
 {
   "videoId": "spring",
   "mode": "cinematic",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
       "end": 6.99,
-      "text": "A dark stalk with knobby growths stands dripping.",
-      "priority": "helpful"
+      "text": "A fleshy stalk drips in a dark, icy forest.",
+      "priority": "essential"
     },
     {
       "id": "g6990",
       "start": 6.99,
-      "end": 15.49,
-      "text": "Icicles hang in icy blue light around the stalks.",
+      "end": 11.99,
+      "text": "Icicles hang over stalks in blue ice.",
       "priority": "helpful"
+    },
+    {
+      "id": "g11990",
+      "start": 11.99,
+      "end": 15.49,
+      "text": "Water drops from an icicle.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g15490",
+      "start": 15.49,
+      "end": 22.99,
+      "text": "Fleshy stalks drip in gold light. Text reads: Blender Animation Studio presents.",
+      "priority": "essential"
     },
     {
       "id": "g22990",
       "start": 22.99,
       "end": 30.49,
-      "text": "Sunlight strikes rocky peaks above a blue cloud-filled valley.",
-      "priority": "helpful"
+      "text": "Fog fills the valley between sunlit, snow-dusted mountain peaks.",
+      "priority": "essential"
     },
     {
       "id": "g30490",
       "start": 30.49,
-      "end": 42.206,
-      "text": "Sunlight gilds a grassy ridge as clouds drift below; a lone figure walks the crest.",
+      "end": 38.371,
+      "text": "Fog swirls around a sunlit ridge where a small dark figure walks.",
       "priority": "essential"
     },
     {
-      "id": "g42206",
-      "start": 42.206,
-      "end": 51.49,
-      "text": "Small scruffy dog trots carrying stick toward girl in red.",
+      "id": "g38371",
+      "start": 38.371,
+      "end": 43.49,
+      "text": "The figure crosses the sunlit grassy ridge.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g43490",
+      "start": 43.49,
+      "end": 48.49,
+      "text": "A small grey dog grabs a stick.",
       "priority": "essential"
     },
     {
-      "id": "g51490",
-      "start": 51.49,
+      "id": "g48490",
+      "start": 48.49,
+      "end": 52.49,
+      "text": "The dog drops its stick.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g52490",
+      "start": 52.49,
+      "end": 56.99,
+      "text": "She holds up a biscuit, smiling.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56990",
+      "start": 56.99,
       "end": 62.99,
-      "text": "The girl in red crouches, smiles, and lifts the stick the dog dropped.",
+      "text": "She throws the biscuit; the small grey dog watches.",
       "priority": "essential"
     },
     {
-      "id": "g71490",
-      "start": 71.49,
-      "end": 79.99,
-      "text": "Girl in red and small scruffy dog overlook cloud-filled valley.",
+      "id": "g62990",
+      "start": 62.99,
+      "end": 70.852,
+      "text": "The person in red coat grips a twisted staff, frowning.",
       "priority": "essential"
     },
     {
-      "id": "g79990",
-      "start": 79.99,
+      "id": "g70852",
+      "start": 70.852,
+      "end": 76.99,
+      "text": "She and the dog face a fog-filled valley.",
+      "priority": "essential"
+    },
+    {
+      "id": "g76990",
+      "start": 76.99,
+      "end": 83.49,
+      "text": "Person in red coat and small grey dog cross ridge.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g83490",
+      "start": 83.49,
       "end": 90.99,
-      "text": "Dark fog fills a forest; a nest with eggs sits in bare branches.",
+      "text": "Fog lifts around a bare tree holding a nest with pale eggs.",
       "priority": "essential"
     },
     {
       "id": "g90990",
       "start": 90.99,
       "end": 98.49,
-      "text": "Frost coats drooping dark flowers and leaves in blue night.",
-      "priority": "helpful"
+      "text": "Frost coats drooping stalks; below, the person in red coat stands alone.",
+      "priority": "essential"
     },
     {
       "id": "g98490",
       "start": 98.49,
-      "end": 107.49,
-      "text": "In icy forest, girl in red holds staff, looking upward.",
-      "priority": "essential"
-    },
-    {
-      "id": "g107490",
-      "start": 107.49,
-      "end": 115.99,
-      "text": "Girl in red frowns, gripping her staff in the dark forest.",
+      "end": 103.99,
+      "text": "The person in red coat looks up.",
       "priority": "helpful"
     },
     {
-      "id": "g115990",
-      "start": 115.99,
-      "end": 124.49,
-      "text": "The small scruffy dog trots away through foggy, rocky forest.",
+      "id": "g103990",
+      "start": 103.99,
+      "end": 110.99,
+      "text": "The person in red coat frowns under fog-filled bare branches.",
       "priority": "essential"
     },
     {
-      "id": "g124490",
-      "start": 124.49,
+      "id": "g110990",
+      "start": 110.99,
+      "end": 116.99,
+      "text": "The small grey dog drops stick, runs away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g116990",
+      "start": 116.99,
+      "end": 121.49,
+      "text": "The small grey dog nears stone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g121490",
+      "start": 121.49,
+      "end": 128.49,
+      "text": "Small grey dog digs at the dark stone's base.",
+      "priority": "essential"
+    },
+    {
+      "id": "g128490",
+      "start": 128.49,
       "end": 132.99,
-      "text": "Small scruffy dog barks beside a carved stone monolith in fog.",
+      "text": "Stone carvings glow in the fog.",
       "priority": "essential"
     },
     {
       "id": "g132990",
       "start": 132.99,
-      "end": 144.49,
-      "text": "Girl in red looks up, mouth open, holding twisted staff in dark forest.",
+      "end": 140.87,
+      "text": "The person in red coat holds staff, eyes wide, then closes them.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g140870",
+      "start": 140.87,
+      "end": 147.99,
+      "text": "The person in red coat grips staff, looks up by stone.",
       "priority": "essential"
     },
     {
-      "id": "g144490",
-      "start": 144.49,
+      "id": "g147990",
+      "start": 147.99,
       "end": 154.49,
-      "text": "Girl in red stands before huge carved stone, looking up as it glows.",
-      "priority": "essential"
+      "text": "The person in red coat looks up through foggy branches.",
+      "priority": "helpful"
     },
     {
       "id": "g154490",
       "start": 154.49,
-      "end": 166.393,
-      "text": "Girl in red watches dark rocks. A pale shape hangs upside down in fog.",
+      "end": 159.49,
+      "text": "Person in red coat studies frosted roots.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g159490",
+      "start": 159.49,
+      "end": 166.99,
+      "text": "A frost-covered form hangs upside down; pale flakes drift from the trunk.",
       "priority": "essential"
     },
     {
-      "id": "g166393",
-      "start": 166.393,
-      "end": 175.99,
-      "text": "A dark shape clings to a bare trunk in blue fog.",
+      "id": "g166990",
+      "start": 166.99,
+      "end": 174.805,
+      "text": "Person in red coat and dog look up at glowing foggy form.",
       "priority": "essential"
     },
     {
-      "id": "g175990",
-      "start": 175.99,
+      "id": "g174805",
+      "start": 174.805,
       "end": 181.99,
-      "text": "Huge blue face forms in fog, eyes glowing.",
+      "text": "A huge skeletal creature looms over the person and dog.",
       "priority": "essential"
     },
     {
       "id": "g181990",
       "start": 181.99,
       "end": 189.49,
-      "text": "The huge blue face opens into ribbed wings in fog.",
+      "text": "The skeletal creature's ribcage spreads wide as its skull lowers through fog.",
       "priority": "essential"
     },
     {
       "id": "g189490",
       "start": 189.49,
+      "end": 193.99,
+      "text": "She closes her eyes and bows.",
+      "priority": "essential"
+    },
+    {
+      "id": "g193990",
+      "start": 193.99,
       "end": 200.49,
-      "text": "Girl in red closes her eyes, then bows her head over her staff.",
+      "text": "The skeletal creature's eyes glow through the fog.",
       "priority": "essential"
     },
     {
       "id": "g200490",
       "start": 200.49,
       "end": 207.99,
-      "text": "The huge segmented creature looms over bowing girl in red.",
-      "priority": "essential"
+      "text": "Fog thins as the person in red coat grips staff, looking up.",
+      "priority": "helpful"
     },
     {
       "id": "g207990",
       "start": 207.99,
-      "end": 216.49,
-      "text": "Girl lifts head, eyes wide, gazing up at glowing spine.",
+      "end": 215.49,
+      "text": "The person in red grips her staff by carved stone, looking up.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g215490",
+      "start": 215.49,
+      "end": 220.49,
+      "text": "Glowing ribs arch over her twisted staff.",
       "priority": "essential"
     },
     {
-      "id": "g216490",
-      "start": 216.49,
-      "end": 228.275,
-      "text": "Girl in red holds her staff as blue light streams upward.",
+      "id": "g220490",
+      "start": 220.49,
+      "end": 228.344,
+      "text": "Lights glow in ridges; the person in red reaches into blue light.",
       "priority": "essential"
     },
     {
-      "id": "g228275",
-      "start": 228.275,
-      "end": 238.49,
-      "text": "Girl plants glowing staff in cracked stone; huge creature looms behind in fog.",
+      "id": "g228344",
+      "start": 228.344,
+      "end": 234.49,
+      "text": "Her staff's blue light turns warm orange.",
       "priority": "essential"
     },
     {
-      "id": "g238490",
-      "start": 238.49,
+      "id": "g234490",
+      "start": 234.49,
+      "end": 241.99,
+      "text": "Eyes closed, she hugs her staff. Orange sparks burst through fog below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g241990",
+      "start": 241.99,
       "end": 246.99,
-      "text": "Orange light glows through fog; blue-white sparks burst above it.",
+      "text": "In fog, the skeletal creature's feet descend.",
       "priority": "essential"
     },
     {
       "id": "g246990",
       "start": 246.99,
-      "end": 255.49,
-      "text": "Girl holds staff topped with glowing orange light in forest.",
+      "end": 254.739,
+      "text": "The person in red smiles up, raising her glowing staff.",
       "priority": "essential"
     },
     {
-      "id": "g255490",
-      "start": 255.49,
-      "end": 263.99,
-      "text": "A small glowing blue shape darts across rocky ground in fog.",
+      "id": "g254739",
+      "start": 254.739,
+      "end": 260.99,
+      "text": "The person in red looks up through foggy trees.",
       "priority": "helpful"
     },
     {
-      "id": "g263990",
-      "start": 263.99,
+      "id": "g260990",
+      "start": 260.99,
+      "end": 266.49,
+      "text": "The skeletal creature towers in fog over roots.",
+      "priority": "essential"
+    },
+    {
+      "id": "g266490",
+      "start": 266.49,
       "end": 272.99,
-      "text": "The huge creature watches the blue glow fade; the dog stares forward.",
-      "priority": "helpful"
+      "text": "Small grey dog looks up; person in red reaches down.",
+      "priority": "essential"
     },
     {
       "id": "g272990",
       "start": 272.99,
       "end": 278.99,
-      "text": "Small scruffy dog runs as blue glow passes.",
+      "text": "The small grey dog nears a glowing blue wisp.",
       "priority": "essential"
     },
     {
       "id": "g278990",
       "start": 278.99,
-      "end": 288.99,
-      "text": "Dog runs along rocky path; glowing blue shape follows behind.",
+      "end": 286.698,
+      "text": "In fog, the small grey dog follows the glowing blue wisp.",
       "priority": "essential"
     },
     {
-      "id": "g288990",
-      "start": 288.99,
+      "id": "g286698",
+      "start": 286.698,
+      "end": 292.49,
+      "text": "Wisp rises and settles; small grey dog climbs after.",
+      "priority": "essential"
+    },
+    {
+      "id": "g292490",
+      "start": 292.49,
       "end": 298.49,
-      "text": "A huge dark claw descends through fog toward the girl and dog.",
+      "text": "The person in red looks up wide-eyed; sparks fall.",
       "priority": "essential"
     },
     {
       "id": "g298490",
       "start": 298.49,
-      "end": 308.99,
-      "text": "Girl hammers her staff into rocky ground as the huge claw descends.",
+      "end": 306.37,
+      "text": "Wisp glows on rocky ground; person in red grips staff, looking up.",
       "priority": "essential"
     },
     {
-      "id": "g308990",
-      "start": 308.99,
+      "id": "g306370",
+      "start": 306.37,
+      "end": 311.99,
+      "text": "Before her, a huge foot descends in fog.",
+      "priority": "essential"
+    },
+    {
+      "id": "g311990",
+      "start": 311.99,
       "end": 318.49,
-      "text": "The girl holds her glowing staff upward, eyes widening then closing.",
+      "text": "The person in red studies the glowing, flowering staff.",
       "priority": "essential"
     },
     {
       "id": "g318490",
       "start": 318.49,
-      "end": 329.681,
-      "text": "Alone on a rocky cliff, the girl holds her orange-glowing staff in the dark forest.",
+      "end": 323.99,
+      "text": "The small grey dog sniffs rock, shakes head.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g323990",
+      "start": 323.99,
+      "end": 331.767,
+      "text": "She smiles at her staff, alone on a forest cliff.",
       "priority": "essential"
     },
     {
-      "id": "g329681",
-      "start": 329.681,
+      "id": "g331767",
+      "start": 331.767,
       "end": 338.49,
-      "text": "In fog, the huge segmented creature lunges forward, pale lights glowing.",
+      "text": "More skeletal creatures emerge in the fog.",
       "priority": "essential"
     },
     {
       "id": "g338490",
       "start": 338.49,
       "end": 345.99,
-      "text": "Sunlight tops mountains above a vast sea of clouds.",
-      "priority": "helpful"
+      "text": "Sunlight gilds mountains above sea of clouds; teal streaks race through mist.",
+      "priority": "essential"
     },
     {
       "id": "g345990",
       "start": 345.99,
-      "end": 354.99,
-      "text": "Dust bursts up. The girl walks with the dog, staff glowing.",
+      "end": 353.855,
+      "text": "The person in red and the small grey dog face glowing mist.",
       "priority": "essential"
     },
     {
-      "id": "g354990",
-      "start": 354.99,
-      "end": 364.49,
-      "text": "Tall smoke columns rise over the valley, puffing grey clouds beneath snowy peaks.",
+      "id": "g353855",
+      "start": 353.855,
+      "end": 361.49,
+      "text": "Person in red and small grey dog walk as pillars rise.",
       "priority": "essential"
     },
     {
-      "id": "g364490",
-      "start": 364.49,
+      "id": "g361490",
+      "start": 361.49,
+      "end": 367.99,
+      "text": "Smoke billows beside snowy peaks as sunlight flares through branches.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g367990",
+      "start": 367.99,
       "end": 371.99,
-      "text": "Sun brightens through bare, wintry branches.",
+      "text": "Icicles drip in warm golden light.",
       "priority": "helpful"
     },
     {
       "id": "g371990",
       "start": 371.99,
-      "end": 381.99,
-      "text": "Icicles drip, then purple foxgloves open among brown leaves.",
+      "end": 378.99,
+      "text": "Sunlight warms rocky ground; purple bell-shaped flowers curve in golden light.",
       "priority": "helpful"
     },
     {
-      "id": "g381990",
-      "start": 381.99,
-      "end": 393.701,
-      "text": "Girl with staff and small dog gaze across snow-capped mountains from a rocky perch.",
+      "id": "g378990",
+      "start": 378.99,
+      "end": 385.49,
+      "text": "Sunlit forest, mossy boulder; snowy peaks tower over valley.",
       "priority": "essential"
     },
     {
-      "id": "g393701",
-      "start": 393.701,
-      "end": 402.49,
-      "text": "Girl with staff and dog walk down rocky path toward green valley.",
+      "id": "g385490",
+      "start": 385.49,
+      "end": 393.338,
+      "text": "The person in red and small grey dog gaze over snowy peaks.",
       "priority": "essential"
     },
     {
-      "id": "g402490",
-      "start": 402.49,
-      "end": 412.737,
-      "text": "On a rocky cliff, the girl holds her dog beneath hanging golden plants.",
+      "id": "g393338",
+      "start": 393.338,
+      "end": 401.186,
+      "text": "The person in red climbs sunlit rocks with staff; the dog follows.",
+      "priority": "essential"
+    },
+    {
+      "id": "g401186",
+      "start": 401.186,
+      "end": 406.99,
+      "text": "Person in red studies pale shapes hanging on chain.",
       "priority": "helpful"
     },
     {
-      "id": "g412737",
-      "start": 412.737,
-      "end": 422.984,
-      "text": "Golden plants cover a sunlit mountainside. A title reads: SPRING.",
+      "id": "g406990",
+      "start": 406.99,
+      "end": 414.113,
+      "text": "The person in red lifts the small grey dog, looking up.",
       "priority": "essential"
     },
     {
-      "id": "g422984",
-      "start": 422.984,
-      "end": 433.231,
-      "text": "Credits roll over a grassy hillside in soft light.",
+      "id": "g414113",
+      "start": 414.113,
+      "end": 417.99,
+      "text": "Golden-draped rocky cliff.",
       "priority": "helpful"
     },
     {
-      "id": "g453724",
-      "start": 453.724,
+      "id": "g417990",
+      "start": 417.99,
+      "end": 425.653,
+      "text": "Wooden letters read: Spring, with a green sprout on the i.",
+      "priority": "essential"
+    },
+    {
+      "id": "g425653",
+      "start": 425.653,
+      "end": 433.316,
+      "text": "Credits read: directed by ANDY GORALCZYK over a grassy hillside.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g433316",
+      "start": 433.316,
+      "end": 440.98,
+      "text": "Credits read: music by TORIN BORROWDALE over a grassy hillside.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g440980",
+      "start": 440.98,
+      "end": 448.643,
+      "text": "Credits read: ANDY GORALCZYK, lighting, effects and layout.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g448643",
+      "start": 448.643,
+      "end": 456.307,
+      "text": "Credits read: special thanks to BLENDER CLOUD SUBSCRIBERS",
+      "priority": "helpful"
+    },
+    {
+      "id": "g456307",
+      "start": 456.307,
       "end": 463.97,
-      "text": "Credits read: made with BLENDER over dark mountain peaks.",
-      "priority": "helpful"
+      "text": "Text reads: CLOUD.BLENDER.ORG/SPRING, Licensed as Creative Commons Attribution 4.0.",
+      "priority": "essential"
     }
   ],
-  "costUsd": 0.009600736,
-  "updatedAt": "2026-12-01T21:10:44.380Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nA dark stalk with knobby growths stands dripping.\n\ng6990\n00:00:06.990 --> 00:00:15.490\nIcicles hang in icy blue light around the stalks.\n\ng22990\n00:00:22.990 --> 00:00:30.490\nSunlight strikes rocky peaks above a blue cloud-filled valley.\n\ng30490\n00:00:30.490 --> 00:00:42.206\nSunlight gilds a grassy ridge as clouds drift below; a lone figure walks the crest.\n\ng42206\n00:00:42.206 --> 00:00:51.490\nSmall scruffy dog trots carrying stick toward girl in red.\n\ng51490\n00:00:51.490 --> 00:01:02.990\nThe girl in red crouches, smiles, and lifts the stick the dog dropped.\n\ng71490\n00:01:11.490 --> 00:01:19.990\nGirl in red and small scruffy dog overlook cloud-filled valley.\n\ng79990\n00:01:19.990 --> 00:01:30.990\nDark fog fills a forest; a nest with eggs sits in bare branches.\n\ng90990\n00:01:30.990 --> 00:01:38.490\nFrost coats drooping dark flowers and leaves in blue night.\n\ng98490\n00:01:38.490 --> 00:01:47.490\nIn icy forest, girl in red holds staff, looking upward.\n\ng107490\n00:01:47.490 --> 00:01:55.990\nGirl in red frowns, gripping her staff in the dark forest.\n\ng115990\n00:01:55.990 --> 00:02:04.490\nThe small scruffy dog trots away through foggy, rocky forest.\n\ng124490\n00:02:04.490 --> 00:02:12.990\nSmall scruffy dog barks beside a carved stone monolith in fog.\n\ng132990\n00:02:12.990 --> 00:02:24.490\nGirl in red looks up, mouth open, holding twisted staff in dark forest.\n\ng144490\n00:02:24.490 --> 00:02:34.490\nGirl in red stands before huge carved stone, looking up as it glows.\n\ng154490\n00:02:34.490 --> 00:02:46.393\nGirl in red watches dark rocks. A pale shape hangs upside down in fog.\n\ng166393\n00:02:46.393 --> 00:02:55.990\nA dark shape clings to a bare trunk in blue fog.\n\ng175990\n00:02:55.990 --> 00:03:01.990\nHuge blue face forms in fog, eyes glowing.\n\ng181990\n00:03:01.990 --> 00:03:09.490\nThe huge blue face opens into ribbed wings in fog.\n\ng189490\n00:03:09.490 --> 00:03:20.490\nGirl in red closes her eyes, then bows her head over her staff.\n\ng200490\n00:03:20.490 --> 00:03:27.990\nThe huge segmented creature looms over bowing girl in red.\n\ng207990\n00:03:27.990 --> 00:03:36.490\nGirl lifts head, eyes wide, gazing up at glowing spine.\n\ng216490\n00:03:36.490 --> 00:03:48.275\nGirl in red holds her staff as blue light streams upward.\n\ng228275\n00:03:48.275 --> 00:03:58.490\nGirl plants glowing staff in cracked stone; huge creature looms behind in fog.\n\ng238490\n00:03:58.490 --> 00:04:06.990\nOrange light glows through fog; blue-white sparks burst above it.\n\ng246990\n00:04:06.990 --> 00:04:15.490\nGirl holds staff topped with glowing orange light in forest.\n\ng255490\n00:04:15.490 --> 00:04:23.990\nA small glowing blue shape darts across rocky ground in fog.\n\ng263990\n00:04:23.990 --> 00:04:32.990\nThe huge creature watches the blue glow fade; the dog stares forward.\n\ng272990\n00:04:32.990 --> 00:04:38.990\nSmall scruffy dog runs as blue glow passes.\n\ng278990\n00:04:38.990 --> 00:04:48.990\nDog runs along rocky path; glowing blue shape follows behind.\n\ng288990\n00:04:48.990 --> 00:04:58.490\nA huge dark claw descends through fog toward the girl and dog.\n\ng298490\n00:04:58.490 --> 00:05:08.990\nGirl hammers her staff into rocky ground as the huge claw descends.\n\ng308990\n00:05:08.990 --> 00:05:18.490\nThe girl holds her glowing staff upward, eyes widening then closing.\n\ng318490\n00:05:18.490 --> 00:05:29.681\nAlone on a rocky cliff, the girl holds her orange-glowing staff in the dark forest.\n\ng329681\n00:05:29.681 --> 00:05:38.490\nIn fog, the huge segmented creature lunges forward, pale lights glowing.\n\ng338490\n00:05:38.490 --> 00:05:45.990\nSunlight tops mountains above a vast sea of clouds.\n\ng345990\n00:05:45.990 --> 00:05:54.990\nDust bursts up. The girl walks with the dog, staff glowing.\n\ng354990\n00:05:54.990 --> 00:06:04.490\nTall smoke columns rise over the valley, puffing grey clouds beneath snowy peaks.\n\ng364490\n00:06:04.490 --> 00:06:11.990\nSun brightens through bare, wintry branches.\n\ng371990\n00:06:11.990 --> 00:06:21.990\nIcicles drip, then purple foxgloves open among brown leaves.\n\ng381990\n00:06:21.990 --> 00:06:33.701\nGirl with staff and small dog gaze across snow-capped mountains from a rocky perch.\n\ng393701\n00:06:33.701 --> 00:06:42.490\nGirl with staff and dog walk down rocky path toward green valley.\n\ng402490\n00:06:42.490 --> 00:06:52.737\nOn a rocky cliff, the girl holds her dog beneath hanging golden plants.\n\ng412737\n00:06:52.737 --> 00:07:02.984\nGolden plants cover a sunlit mountainside. A title reads: SPRING.\n\ng422984\n00:07:02.984 --> 00:07:13.231\nCredits roll over a grassy hillside in soft light.\n\ng453724\n00:07:33.724 --> 00:07:43.970\nCredits read: made with BLENDER over dark mountain peaks.\n"
+  "costUsd": 0.037960700000000014,
+  "updatedAt": "2026-12-02T20:12:01.253Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nA fleshy stalk drips in a dark, icy forest.\n\ng6990\n00:00:06.990 --> 00:00:11.990\nIcicles hang over stalks in blue ice.\n\ng11990\n00:00:11.990 --> 00:00:15.490\nWater drops from an icicle.\n\ng15490\n00:00:15.490 --> 00:00:22.990\nFleshy stalks drip in gold light. Text reads: Blender Animation Studio presents.\n\ng22990\n00:00:22.990 --> 00:00:30.490\nFog fills the valley between sunlit, snow-dusted mountain peaks.\n\ng30490\n00:00:30.490 --> 00:00:38.371\nFog swirls around a sunlit ridge where a small dark figure walks.\n\ng38371\n00:00:38.371 --> 00:00:43.490\nThe figure crosses the sunlit grassy ridge.\n\ng43490\n00:00:43.490 --> 00:00:48.490\nA small grey dog grabs a stick.\n\ng48490\n00:00:48.490 --> 00:00:52.490\nThe dog drops its stick.\n\ng52490\n00:00:52.490 --> 00:00:56.990\nShe holds up a biscuit, smiling.\n\ng56990\n00:00:56.990 --> 00:01:02.990\nShe throws the biscuit; the small grey dog watches.\n\ng62990\n00:01:02.990 --> 00:01:10.852\nThe person in red coat grips a twisted staff, frowning.\n\ng70852\n00:01:10.852 --> 00:01:16.990\nShe and the dog face a fog-filled valley.\n\ng76990\n00:01:16.990 --> 00:01:23.490\nPerson in red coat and small grey dog cross ridge.\n\ng83490\n00:01:23.490 --> 00:01:30.990\nFog lifts around a bare tree holding a nest with pale eggs.\n\ng90990\n00:01:30.990 --> 00:01:38.490\nFrost coats drooping stalks; below, the person in red coat stands alone.\n\ng98490\n00:01:38.490 --> 00:01:43.990\nThe person in red coat looks up.\n\ng103990\n00:01:43.990 --> 00:01:50.990\nThe person in red coat frowns under fog-filled bare branches.\n\ng110990\n00:01:50.990 --> 00:01:56.990\nThe small grey dog drops stick, runs away.\n\ng116990\n00:01:56.990 --> 00:02:01.490\nThe small grey dog nears stone.\n\ng121490\n00:02:01.490 --> 00:02:08.490\nSmall grey dog digs at the dark stone's base.\n\ng128490\n00:02:08.490 --> 00:02:12.990\nStone carvings glow in the fog.\n\ng132990\n00:02:12.990 --> 00:02:20.870\nThe person in red coat holds staff, eyes wide, then closes them.\n\ng140870\n00:02:20.870 --> 00:02:27.990\nThe person in red coat grips staff, looks up by stone.\n\ng147990\n00:02:27.990 --> 00:02:34.490\nThe person in red coat looks up through foggy branches.\n\ng154490\n00:02:34.490 --> 00:02:39.490\nPerson in red coat studies frosted roots.\n\ng159490\n00:02:39.490 --> 00:02:46.990\nA frost-covered form hangs upside down; pale flakes drift from the trunk.\n\ng166990\n00:02:46.990 --> 00:02:54.805\nPerson in red coat and dog look up at glowing foggy form.\n\ng174805\n00:02:54.805 --> 00:03:01.990\nA huge skeletal creature looms over the person and dog.\n\ng181990\n00:03:01.990 --> 00:03:09.490\nThe skeletal creature's ribcage spreads wide as its skull lowers through fog.\n\ng189490\n00:03:09.490 --> 00:03:13.990\nShe closes her eyes and bows.\n\ng193990\n00:03:13.990 --> 00:03:20.490\nThe skeletal creature's eyes glow through the fog.\n\ng200490\n00:03:20.490 --> 00:03:27.990\nFog thins as the person in red coat grips staff, looking up.\n\ng207990\n00:03:27.990 --> 00:03:35.490\nThe person in red grips her staff by carved stone, looking up.\n\ng215490\n00:03:35.490 --> 00:03:40.490\nGlowing ribs arch over her twisted staff.\n\ng220490\n00:03:40.490 --> 00:03:48.344\nLights glow in ridges; the person in red reaches into blue light.\n\ng228344\n00:03:48.344 --> 00:03:54.490\nHer staff's blue light turns warm orange.\n\ng234490\n00:03:54.490 --> 00:04:01.990\nEyes closed, she hugs her staff. Orange sparks burst through fog below.\n\ng241990\n00:04:01.990 --> 00:04:06.990\nIn fog, the skeletal creature's feet descend.\n\ng246990\n00:04:06.990 --> 00:04:14.739\nThe person in red smiles up, raising her glowing staff.\n\ng254739\n00:04:14.739 --> 00:04:20.990\nThe person in red looks up through foggy trees.\n\ng260990\n00:04:20.990 --> 00:04:26.490\nThe skeletal creature towers in fog over roots.\n\ng266490\n00:04:26.490 --> 00:04:32.990\nSmall grey dog looks up; person in red reaches down.\n\ng272990\n00:04:32.990 --> 00:04:38.990\nThe small grey dog nears a glowing blue wisp.\n\ng278990\n00:04:38.990 --> 00:04:46.698\nIn fog, the small grey dog follows the glowing blue wisp.\n\ng286698\n00:04:46.698 --> 00:04:52.490\nWisp rises and settles; small grey dog climbs after.\n\ng292490\n00:04:52.490 --> 00:04:58.490\nThe person in red looks up wide-eyed; sparks fall.\n\ng298490\n00:04:58.490 --> 00:05:06.370\nWisp glows on rocky ground; person in red grips staff, looking up.\n\ng306370\n00:05:06.370 --> 00:05:11.990\nBefore her, a huge foot descends in fog.\n\ng311990\n00:05:11.990 --> 00:05:18.490\nThe person in red studies the glowing, flowering staff.\n\ng318490\n00:05:18.490 --> 00:05:23.990\nThe small grey dog sniffs rock, shakes head.\n\ng323990\n00:05:23.990 --> 00:05:31.767\nShe smiles at her staff, alone on a forest cliff.\n\ng331767\n00:05:31.767 --> 00:05:38.490\nMore skeletal creatures emerge in the fog.\n\ng338490\n00:05:38.490 --> 00:05:45.990\nSunlight gilds mountains above sea of clouds; teal streaks race through mist.\n\ng345990\n00:05:45.990 --> 00:05:53.855\nThe person in red and the small grey dog face glowing mist.\n\ng353855\n00:05:53.855 --> 00:06:01.490\nPerson in red and small grey dog walk as pillars rise.\n\ng361490\n00:06:01.490 --> 00:06:07.990\nSmoke billows beside snowy peaks as sunlight flares through branches.\n\ng367990\n00:06:07.990 --> 00:06:11.990\nIcicles drip in warm golden light.\n\ng371990\n00:06:11.990 --> 00:06:18.990\nSunlight warms rocky ground; purple bell-shaped flowers curve in golden light.\n\ng378990\n00:06:18.990 --> 00:06:25.490\nSunlit forest, mossy boulder; snowy peaks tower over valley.\n\ng385490\n00:06:25.490 --> 00:06:33.338\nThe person in red and small grey dog gaze over snowy peaks.\n\ng393338\n00:06:33.338 --> 00:06:41.186\nThe person in red climbs sunlit rocks with staff; the dog follows.\n\ng401186\n00:06:41.186 --> 00:06:46.990\nPerson in red studies pale shapes hanging on chain.\n\ng406990\n00:06:46.990 --> 00:06:54.113\nThe person in red lifts the small grey dog, looking up.\n\ng414113\n00:06:54.113 --> 00:06:57.990\nGolden-draped rocky cliff.\n\ng417990\n00:06:57.990 --> 00:07:05.653\nWooden letters read: Spring, with a green sprout on the i.\n\ng425653\n00:07:05.653 --> 00:07:13.316\nCredits read: directed by ANDY GORALCZYK over a grassy hillside.\n\ng433316\n00:07:13.316 --> 00:07:20.980\nCredits read: music by TORIN BORROWDALE over a grassy hillside.\n\ng440980\n00:07:20.980 --> 00:07:28.643\nCredits read: ANDY GORALCZYK, lighting, effects and layout.\n\ng448643\n00:07:28.643 --> 00:07:36.307\nCredits read: special thanks to BLENDER CLOUD SUBSCRIBERS\n\ng456307\n00:07:36.307 --> 00:07:43.970\nText reads: CLOUD.BLENDER.ORG/SPRING, Licensed as Creative Commons Attribution 4.0.\n"
 }

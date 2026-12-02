@@ -1,81 +1,102 @@
 {
   "videoId": "nasa-shuttle-discovery",
   "mode": "essential",
-  "pipelineVersion": "v4",
+  "pipelineVersion": "v9",
   "status": "complete",
   "cues": [
     {
       "id": "g200",
       "start": 0.2,
-      "end": 9.49,
-      "text": "A space shuttle rolls into a tall metal gantry.",
+      "end": 7.731,
+      "text": "A space shuttle enters a large metal gantry at night.",
       "priority": "essential"
     },
     {
-      "id": "g9490",
-      "start": 9.49,
-      "end": 21.49,
-      "text": "Workers gather as the shuttle's nose faces forward under the gantry.",
+      "id": "g7731",
+      "start": 7.731,
+      "end": 15.262,
+      "text": "In daylight, a yellow gantry lifts the space shuttle.",
       "priority": "essential"
     },
     {
       "id": "g21490",
       "start": 21.49,
-      "end": 33.349,
-      "text": "The shuttle sits sideways under the gantry, viewed from outside.",
+      "end": 29.114,
+      "text": "In the gantry, a platform extends out beside the shuttle.",
       "priority": "essential"
     },
     {
-      "id": "g33349",
-      "start": 33.349,
+      "id": "g29114",
+      "start": 29.114,
+      "end": 36.738,
+      "text": "The gantry platform swings out beside the suspended shuttle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g36738",
+      "start": 36.738,
       "end": 41.49,
-      "text": "Night falls. Lights glow on the gantry around the shuttle.",
+      "text": "The shuttle hangs nose-first in the gantry.",
       "priority": "essential"
     },
     {
       "id": "g41490",
       "start": 41.49,
-      "end": 49.49,
-      "text": "The shuttle is seen head-on, then from above inside the gantry.",
+      "end": 46.49,
+      "text": "The shuttle hangs sideways in the gantry.",
       "priority": "essential"
     },
     {
-      "id": "g55490",
-      "start": 55.49,
-      "end": 63.99,
-      "text": "A carrier plane carrying the shuttle rolls head-on into the gantry.",
+      "id": "g46490",
+      "start": 46.49,
+      "end": 53.92,
+      "text": "The shuttle hangs high; a large white plane sits below.",
       "priority": "essential"
     },
     {
-      "id": "g70990",
-      "start": 70.99,
-      "end": 82.436,
-      "text": "In daylight, the carrier plane and shuttle sit inside the gantry.",
+      "id": "g53920",
+      "start": 53.92,
+      "end": 61.35,
+      "text": "The carrier plane taxis forward under the suspended shuttle.",
       "priority": "essential"
     },
     {
-      "id": "g82436",
-      "start": 82.436,
-      "end": 91.49,
-      "text": "Head-on, the plane's nose sits inside the gantry frame.",
+      "id": "g61350",
+      "start": 61.35,
+      "end": 68.78,
+      "text": "A wide view shows the full gantry tower around them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68780",
+      "start": 68.78,
+      "end": 76.21,
+      "text": "Side view: shuttle hangs in gantry above carrier plane.",
       "priority": "essential"
     },
     {
       "id": "g104490",
       "start": 104.49,
-      "end": 116.355,
-      "text": "Dawn light brightens the carrier plane and shuttle, now seen side-on in the gantry.",
+      "end": 112.4,
+      "text": "Floodlights illuminate the shuttle and carrier plane as the sky lightens.",
       "priority": "essential"
     },
     {
-      "id": "g116355",
-      "start": 116.355,
+      "id": "g119990",
+      "start": 119.99,
+      "end": 124.105,
+      "text": "Shuttle sits back on carrier plane.",
+      "priority": "essential"
+    },
+    {
+      "id": "g124105",
+      "start": 124.105,
       "end": 128.22,
-      "text": "The carrier plane and shuttle roll out of the gantry to the left.",
+      "text": "Carrier plane taxis away from gantry.",
       "priority": "essential"
     }
   ],
-  "costUsd": 0.00204534,
-  "updatedAt": "2026-12-01T21:16:37.622Z",
-  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:09.490\nA space shuttle rolls into a tall metal gantry.\n\ng9490\n00:00:09.490 --> 00:00:21.490\nWorkers gather as the shuttle's nose faces forward under the gantry.\n\ng21490\n00:00:21.490 --> 00:00:33.349\nThe shuttle sits sideways under the gantry, viewed from outside.\n\ng33349\n00:00:33.349 --> 00:00:41.490\nNight falls. Lights glow on the gantry around the shuttle.\n\ng41490\n00:00:41.490 --> 00:00:49.490\nThe shuttle is seen head-on, then from above inside the gantry.\n\ng55490\n00:00:55.490 --> 00:01:03.990\nA carrier plane carrying the shuttle rolls head-on into the gantry.\n\ng70990\n00:01:10.990 --> 00:01:22.436\nIn daylight, the carrier plane and shuttle sit inside the gantry.\n\ng82436\n00:01:22.436 --> 00:01:31.490\nHead-on, the plane's nose sits inside the gantry frame.\n\ng104490\n00:01:44.490 --> 00:01:56.355\nDawn light brightens the carrier plane and shuttle, now seen side-on in the gantry.\n\ng116355\n00:01:56.355 --> 00:02:08.220\nThe carrier plane and shuttle roll out of the gantry to the left.\n"
+  "costUsd": 0.006194924000000001,
+  "updatedAt": "2026-12-02T20:10:56.354Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:07.731\nA space shuttle enters a large metal gantry at night.\n\ng7731\n00:00:07.731 --> 00:00:15.262\nIn daylight, a yellow gantry lifts the space shuttle.\n\ng21490\n00:00:21.490 --> 00:00:29.114\nIn the gantry, a platform extends out beside the shuttle.\n\ng29114\n00:00:29.114 --> 00:00:36.738\nThe gantry platform swings out beside the suspended shuttle.\n\ng36738\n00:00:36.738 --> 00:00:41.490\nThe shuttle hangs nose-first in the gantry.\n\ng41490\n00:00:41.490 --> 00:00:46.490\nThe shuttle hangs sideways in the gantry.\n\ng46490\n00:00:46.490 --> 00:00:53.920\nThe shuttle hangs high; a large white plane sits below.\n\ng53920\n00:00:53.920 --> 00:01:01.350\nThe carrier plane taxis forward under the suspended shuttle.\n\ng61350\n00:01:01.350 --> 00:01:08.780\nA wide view shows the full gantry tower around them.\n\ng68780\n00:01:08.780 --> 00:01:16.210\nSide view: shuttle hangs in gantry above carrier plane.\n\ng104490\n00:01:44.490 --> 00:01:52.400\nFloodlights illuminate the shuttle and carrier plane as the sky lightens.\n\ng119990\n00:01:59.990 --> 00:02:04.105\nShuttle sits back on carrier plane.\n\ng124105\n00:02:04.105 --> 00:02:08.220\nCarrier plane taxis away from gantry.\n"
 }
