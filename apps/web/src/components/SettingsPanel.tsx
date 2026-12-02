@@ -6,67 +6,23 @@ interface Props {
   update: (patch: Partial<Settings>) => void;
   voices: readonly SpeechSynthesisVoice[];
   voiceAvailable: boolean;
-  /** False for a video without dialogue, which has no captions to toggle. */
   hasCaptions: boolean;
-  onRepeat: () => void;
 }
 
-export function SettingsPanel({
-  settings,
-  update,
-  voices,
-  voiceAvailable,
-  hasCaptions,
-  onRepeat,
-}: Props) {
+export function SettingsPanel({ settings, update, voices, voiceAvailable, hasCaptions }: Props) {
   const usingVoice = settings.output === "voice";
 
   return (
-    <section aria-labelledby="settings-heading" className="card space-y-5">
-      <h2 id="settings-heading" className="text-xl font-semibold">
-        Description settings
-      </h2>
-
-      <div className="flex flex-wrap gap-x-6 gap-y-3">
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={settings.descriptions}
-            onChange={(e) => update({ descriptions: e.target.checked })}
-            aria-keyshortcuts="D Alt+Shift+D"
-          />
-          Audio description <kbd>D</kbd>
-        </label>
-        {hasCaptions && (
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={settings.captions}
-              onChange={(e) => update({ captions: e.target.checked })}
-              aria-keyshortcuts="C Alt+Shift+C"
-            />
-            Captions <kbd>C</kbd>
-          </label>
-        )}
-        <label className="check">
-          <input
-            type="checkbox"
-            checked={settings.ducking}
-            onChange={(e) => update({ ducking: e.target.checked })}
-          />
-          Lower the video to {Math.round(DUCK_LEVEL * 100)}% while describing
-        </label>
-      </div>
-
+    <>
       <fieldset>
         <legend className="font-semibold">Speak descriptions with</legend>
-        <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
+        <div className="mt-1 flex flex-wrap gap-x-6">
           <label className="check">
             <input
               type="radio"
               name="output"
               value="voice"
-              checked={usingVoice}
+              checked={usingVoice && voiceAvailable}
               disabled={!voiceAvailable}
               onChange={() => update({ output: "voice" })}
             />
@@ -77,21 +33,21 @@ export function SettingsPanel({
               type="radio"
               name="output"
               value="screen-reader"
-              checked={!usingVoice}
+              checked={!usingVoice || !voiceAvailable}
               onChange={() => update({ output: "screen-reader" })}
             />
             My screen reader
           </label>
         </div>
-        <p className="mt-2 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-muted">
           {voiceAvailable
-            ? "“My screen reader” sends each description to NVDA, JAWS or VoiceOver through a live region, in your own voice and speed."
-            : "This browser has no built-in voice, so descriptions go to your screen reader."}
+            ? "Screen-reader output uses your own voice and speed settings."
+            : "Your browser has no built-in voice. Descriptions are sent to your screen reader."}
         </p>
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <label htmlFor="voice" className="block font-semibold">
             Voice
           </label>
@@ -99,44 +55,72 @@ export function SettingsPanel({
             id="voice"
             className="field mt-1 w-full"
             value={settings.voiceURI ?? ""}
-            disabled={!usingVoice || voices.length === 0}
-            onChange={(e) => update({ voiceURI: e.target.value || null })}
+            disabled={!usingVoice || !voiceAvailable || voices.length === 0}
+            onChange={(event) => update({ voiceURI: event.target.value || null })}
           >
             <option value="">Browser default</option>
-            {voices.map((v) => (
-              <option key={v.voiceURI} value={v.voiceURI}>
-                {v.name} ({v.lang})
+            {voices.map((voice) => (
+              <option key={voice.voiceURI} value={voice.voiceURI}>
+                {voice.name} ({voice.lang})
               </option>
             ))}
           </select>
         </div>
         <div>
           <label htmlFor="rate" className="block font-semibold">
-            Speech rate: <output htmlFor="rate">{settings.rate.toFixed(2)}×</output>
+            Speech rate <output htmlFor="rate">{settings.rate.toFixed(2)}×</output>
           </label>
           <input
             id="rate"
             type="range"
-            className="mt-3 w-full accent-amber-300"
+            className="mt-3 w-full accent-forest"
             min={MIN_RATE}
             max={MAX_RATE}
             step={0.05}
             value={settings.rate}
-            disabled={!usingVoice}
+            disabled={!usingVoice || !voiceAvailable}
             aria-valuetext={`${settings.rate.toFixed(2)} times normal speed`}
-            onChange={(e) => update({ rate: Number(e.target.value) })}
+            onChange={(event) => update({ rate: Number(event.target.value) })}
           />
         </div>
       </div>
 
-      <button
-        type="button"
-        className="button-secondary"
-        onClick={onRepeat}
-        aria-keyshortcuts="R Alt+Shift+R"
-      >
-        Repeat last description <kbd>R</kbd>
-      </button>
-    </section>
+      <label className="check">
+        <input
+          type="checkbox"
+          checked={settings.ducking}
+          onChange={(event) => update({ ducking: event.target.checked })}
+        />
+        Lower the video to {Math.round(DUCK_LEVEL * 100)}% while describing
+      </label>
+
+      <section aria-labelledby="keys-heading" className="border-t border-edge pt-3">
+        <h3 id="keys-heading" className="font-semibold">
+          Keyboard shortcuts
+        </h3>
+        <label className="check mt-1 text-sm">
+          <input
+            type="checkbox"
+            checked={settings.singleKeyShortcuts}
+            onChange={(event) => update({ singleKeyShortcuts: event.target.checked })}
+          />
+          Enable single-letter shortcuts
+        </label>
+        <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          <li>
+            <kbd>D</kbd> Audio description
+          </li>
+          <li>
+            <kbd>R</kbd> Repeat
+          </li>
+          {hasCaptions && (
+            <li>
+              <kbd>C</kbd> Captions
+            </li>
+          )}
+        </ul>
+        <p className="mt-3 text-sm text-muted">You can always use these letters with Alt+Shift.</p>
+      </section>
+    </>
   );
 }

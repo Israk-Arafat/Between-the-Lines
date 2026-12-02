@@ -6,8 +6,8 @@ import { Card, CardTitle } from "./ui/card.tsx";
 function Stat({ label, value, testId }: { label: string; value: string; testId?: string }) {
   return (
     <div>
-      <dt className="text-xs font-semibold tracking-wide text-slate-300 uppercase">{label}</dt>
-      <dd className="mt-0.5 text-lg font-bold text-white" data-testid={testId}>
+      <dt className="text-xs font-semibold tracking-wide text-muted uppercase">{label}</dt>
+      <dd className="mt-0.5 text-lg font-bold text-ink" data-testid={testId}>
         {value}
       </dd>
     </div>
@@ -29,7 +29,7 @@ export function CostMeter() {
       {description ? (
         <>
           {cost.fromCache && (
-            <p className="mt-2 rounded-md bg-emerald-950 px-3 py-2 text-sm text-emerald-100">
+            <p className="mt-2 rounded-md bg-sage px-3 py-2 text-sm text-forest">
               Loaded from the shared cache: <strong>$0</strong> for this video.
             </p>
           )}
@@ -47,7 +47,7 @@ export function CostMeter() {
             />
           </dl>
           {cost.medianLeadSeconds !== null && (
-            <p className="mt-2 text-sm text-slate-300">
+            <p className="mt-2 text-sm text-muted">
               Descriptions were ready a median of{" "}
               {cost.medianLeadSeconds >= 0
                 ? `${cost.medianLeadSeconds.toFixed(1)} s before their pause`
@@ -57,14 +57,14 @@ export function CostMeter() {
           )}
         </>
       ) : (
-        <p className="mt-2 text-sm text-slate-300">No video yet: nothing spent in this tab.</p>
+        <p className="mt-2 text-sm text-muted">No video yet: nothing spent in this tab.</p>
       )}
 
-      <h3 className="mt-4 text-sm font-bold text-white">Project budget (shared by everyone)</h3>
+      <h3 className="mt-4 text-sm font-bold text-ink">Project budget (shared by everyone)</h3>
       {budget ? (
         <>
-          <p className="mt-1 text-sm text-slate-100" data-testid="budget-spent">
-            <strong className="text-lg text-white">{formatUsd(budget.spentUsd)}</strong> of $
+          <p className="mt-1 text-sm text-ink" data-testid="budget-spent">
+            <strong className="text-lg text-ink">{formatUsd(budget.spentUsd)}</strong> of $
             {PROJECT_BUDGET_USD} spent · hard cap ${budget.capUsd.toFixed(2)}
           </p>
           <div className="relative mt-2">
@@ -78,7 +78,7 @@ export function CostMeter() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-y-0 w-0.5 bg-rose-300"
+              className="absolute inset-y-0 w-0.5 bg-clay"
               style={{ left: `${capShare * 100}%` }}
             />
           </div>
@@ -86,13 +86,13 @@ export function CostMeter() {
             <Stat label="Per minute" value={formatUsd(budget.avgCostPerMin)} />
             <Stat label="Minutes described" value={budget.minutesDescribed.toFixed(1)} />
           </dl>
-          <p className="mt-2 text-xs text-slate-300">
+          <p className="mt-2 text-xs text-muted">
             {budget.calls} Ember calls across every viewer and batch run.
             {updatedAt && ` Updated ${new Date(updatedAt).toLocaleTimeString()}.`}
           </p>
         </>
       ) : (
-        <p className="mt-1 text-sm text-slate-300">
+        <p className="mt-1 text-sm text-muted">
           {budgetError ? `The budget counter is unavailable (${budgetError}).` : "Loading…"}
         </p>
       )}
@@ -118,7 +118,7 @@ export function NarrationStats() {
           testId="talk-over"
         />
       </dl>
-      <p className="mt-2 text-sm text-slate-300">
+      <p className="mt-2 text-sm text-muted">
         {talk.rate === null
           ? output === "screen-reader"
             ? "Talk-over is measured for the built-in voice only; your screen reader sets its own pace."

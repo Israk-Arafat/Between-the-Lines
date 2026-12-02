@@ -6,13 +6,13 @@ import { Switch } from "./ui/switch.tsx";
 
 export function Keys({ shortcut }: { shortcut: string | undefined }) {
   const keys = shortcutKeys(shortcut);
-  if (keys.length === 0) return <span className="text-sm text-slate-300">Not set</span>;
+  if (keys.length === 0) return <span className="text-sm text-muted">Not set</span>;
   return (
     <span className="inline-flex items-center gap-0.5">
       {keys.map((key, i) => (
         <span key={key} className="inline-flex items-center gap-0.5">
           {i > 0 && (
-            <span aria-hidden="true" className="text-xs text-slate-300">
+            <span aria-hidden="true" className="text-xs text-muted">
               +
             </span>
           )}
@@ -29,7 +29,7 @@ export function StatusBadge({ status }: { status: PanelStatus }) {
       {status.tone === "busy" && (
         <span
           aria-hidden="true"
-          className="size-2 rounded-full bg-slate-950 motion-safe:animate-pulse"
+          className="size-2 rounded-full bg-forest-deep motion-safe:animate-pulse"
         />
       )}
       {status.label}
@@ -46,20 +46,25 @@ export function PanelHeader({ status }: { status: PanelStatus }) {
   );
 
   return (
-    <header className="space-y-3 border-b border-slate-700 px-4 pt-4 pb-3">
-      <div className="flex items-start justify-between gap-3">
-        <h1 className="text-lg leading-tight font-bold text-white">Between the Lines</h1>
-        <StatusBadge status={status} />
+    <header className="space-y-3 border-b border-edge bg-panel px-4 py-4">
+      <div className="flex items-center gap-2.5">
+        <img src="/icon/32.png" alt="" width={30} height={30} />
+        <h1 className="font-display text-[1.375rem] leading-tight font-bold tracking-tight">
+          Between the Lines
+        </h1>
       </div>
       {title && (
-        <p className="text-sm text-slate-200">
+        <p className="font-display text-xl leading-tight">
           <span className="sr-only">Video: </span>
           <span className="line-clamp-2 font-medium" data-testid="video-title">
             {title}
           </span>
         </p>
       )}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg bg-sage px-3 py-2">
+        <Label htmlFor="descriptions-enabled" className="py-1">
+          Audio descriptions
+        </Label>
         <Switch
           id="descriptions-enabled"
           checked={enabled}
@@ -67,12 +72,13 @@ export function PanelHeader({ status }: { status: PanelStatus }) {
           aria-describedby="status-detail"
           aria-keyshortcuts={shortcutKeys(toggleKeys).join("+") || undefined}
         />
-        <Label htmlFor="descriptions-enabled">Audio descriptions</Label>
-        <Keys shortcut={toggleKeys} />
       </div>
-      <p id="status-detail" className="text-sm text-slate-300">
-        {status.detail}
-      </p>
+      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+        <StatusBadge status={status} />
+        <p id="status-detail" className="min-w-0 text-sm text-muted">
+          {status.detail}
+        </p>
+      </div>
     </header>
   );
 }

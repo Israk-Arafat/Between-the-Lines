@@ -47,22 +47,17 @@ export function Player({ videoId, mode }: PlayerProps) {
 
   // One heading element across loading and loaded states keeps focus after a route change.
   return (
-    <div className="space-y-6">
-      <h1 tabIndex={-1} className="text-3xl font-bold">
-        {video ? (
-          <>
-            <cite className="not-italic">{video.title}</cite>, with audio description
-          </>
-        ) : state.status === "loading" ? (
-          "Loading the video…"
-        ) : (
-          "Video not found"
-        )}
+    <div className="watch-layout">
+      <Link to="/gallery" className="text-link">
+        <span aria-hidden="true">←</span> Gallery
+      </Link>
+      <h1 tabIndex={-1} className="watch-title">
+        {video?.title ?? (state.status === "loading" ? "Loading the video…" : "Video not found")}
       </h1>
       {video ? (
         <VideoPlayer video={video} entry={selectTrack(video, mode)} />
       ) : state.status === "error" ? (
-        <p role="alert" className="text-red-300">
+        <p role="alert" className="text-clay">
           Couldn't load the library: {state.error}. <Link to="/gallery">Back to the gallery</Link>
         </p>
       ) : state.status === "ready" ? (
@@ -273,7 +268,14 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.repeat) return;
       const chord = e.altKey && e.shiftKey;
-      if (!chord && (e.altKey || e.shiftKey || isTypingTarget(e.target))) return;
+      if (
+        !chord &&
+        (!settingsRef.current.singleKeyShortcuts ||
+          e.altKey ||
+          e.shiftKey ||
+          isTypingTarget(e.target))
+      )
+        return;
       const action = { KeyD: toggleDescriptions, KeyR: repeat, KeyC: toggleCaptions }[e.code];
       if (!action) return;
       e.preventDefault();
@@ -302,34 +304,23 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
   }, []);
 
   const modeLabel = MODE_INFO[entry.mode].label.toLowerCase();
+  const keyShortcut = (key: string) =>
+    settings.singleKeyShortcuts ? `${key} Alt+Shift+${key}` : `Alt+Shift+${key}`;
 
   return (
     <>
-      <div className="-mt-3 max-w-3xl space-y-2 text-slate-200">
-        <p className="text-sm text-slate-300">
-          {displayCategory(video)} · {formatClock(video.durationSeconds)}
-          {!video.hasDialogue && (
-            <>
-              {" "}
-              <span className="badge-dialogue whitespace-nowrap text-xs">No dialogue</span>
-            </>
-          )}
-        </p>
-        <p>
-          {video.hasDialogue
-            ? "Press play. Descriptions are spoken only in the pauses between lines of dialogue, and the video is lowered while they play."
-            : "Press play. This video has no dialogue, so descriptions are spoken in short windows that leave room for the music and sound, and the video is lowered while they play."}{" "}
-          Every description was written by Muse Ember.
-        </p>
-      </div>
+      <p className="-mt-2 text-sm font-semibold text-muted">
+        {displayCategory(video)} · {formatClock(video.durationSeconds)} ·{" "}
+        {video.hasDialogue ? "Audio description available" : "No dialogue"}
+      </p>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-        <div className="space-y-6">
-          <section aria-label="Video player">
+      <div className="watch-grid">
+        <div className="min-w-0 space-y-4">
+          <section aria-label="Video player" className="player-frame">
             {/* biome-ignore lint/a11y/useMediaCaption: videos without dialogue have no captions; the transcript lists every description. */}
             <video
               ref={videoRef}
-              className="aspect-video w-full rounded-lg bg-black"
+              aria-label={video.title}
               controls
               preload="metadata"
               playsInline
@@ -350,124 +341,118 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
               Your browser can't play this video.{" "}
               <a href={video.videoUrl}>Download {video.title}</a>.
             </video>
-            <p className="mt-2 text-sm text-slate-300" data-testid="credit">
-              <Credit video={video} />
-            </p>
+            <div className="player-toolbar">
+              <label className="check">
+                <input
+                  type="checkbox"
+                  checked={settings.descriptions}
+                  onChange={toggleDescriptions}
+                  aria-keyshortcuts={keyShortcut("D")}
+                />
+                Audio description
+              </label>
+              {hasCaptions && (
+                <label className="check">
+                  <input
+                    type="checkbox"
+                    checked={settings.captions}
+                    onChange={toggleCaptions}
+                    aria-keyshortcuts={keyShortcut("C")}
+                  />
+                  Captions
+                </label>
+              )}
+              <button
+                type="button"
+                className="text-link cursor-pointer"
+                onClick={repeat}
+                aria-keyshortcuts={keyShortcut("R")}
+              >
+                Repeat last description
+              </button>
+            </div>
           </section>
 
-          {video.tracks.length > 1 && (
-            <section className="card">
-              <fieldset>
-                <legend className="text-xl font-semibold">Description style</legend>
-                <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                  {video.tracks.map((t) => (
-                    <label key={t.mode} className="check items-start">
-                      <input
-                        type="radio"
-                        name="mode"
-                        value={t.mode}
-                        checked={t.mode === entry.mode}
-                        onChange={() => changeMode(t.mode)}
-                        className="mt-0.5 shrink-0"
-                      />
-                      <span>
-                        <span className="font-semibold">{MODE_INFO[t.mode].label}</span>
-                        <span className="block text-sm text-slate-300">
-                          {MODE_INFO[t.mode].summary} {plural(t.cueCount, "description")}.
-                        </span>
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-            </section>
-          )}
-
-          <section aria-labelledby="now-heading" className="card">
-            <h2 id="now-heading" className="stat-label">
-              {lastSpoken ? `Last description, at ${formatClock(lastSpoken.start)}` : "Description"}
+          <section aria-labelledby="now-heading" className="current-cue">
+            <h2 id="now-heading" className="text-sm font-semibold text-forest">
+              {lastSpoken
+                ? `Last description · ${formatClock(lastSpoken.start)}`
+                : "Audio description"}
             </h2>
-            <p id="now-describing" className="mt-1 text-lg">
+            <p id="now-describing" className="mt-1 leading-relaxed">
               {lastSpoken?.text ??
                 (settings.descriptions
-                  ? "Descriptions will appear here as they are spoken."
+                  ? "Descriptions appear here as they play."
                   : "Audio description is off.")}
             </p>
           </section>
 
-          <SettingsPanel
-            settings={settings}
-            update={update}
-            voices={voices}
-            voiceAvailable={voiceAvailable}
-            hasCaptions={hasCaptions}
-            onRepeat={repeat}
-          />
-
-          <section aria-labelledby="keys-heading" className="card">
-            <h2 id="keys-heading" className="text-xl font-semibold">
-              Keyboard shortcuts
-            </h2>
-            <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
-              <dt>
-                <kbd>D</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>
-              </dt>
-              <dd>Turn audio description on or off</dd>
-              <dt>
-                <kbd>R</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>
-              </dt>
-              <dd>Repeat the last description</dd>
-              {hasCaptions && (
-                <>
-                  <dt>
-                    <kbd>C</kbd> or <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>
-                  </dt>
-                  <dd>Turn captions on or off</dd>
-                </>
+          <details className="disclosure">
+            <summary>Playback settings</summary>
+            <div className="disclosure-content">
+              {video.tracks.length > 1 && (
+                <fieldset className="min-w-0">
+                  <legend className="font-semibold">Description style</legend>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    {video.tracks.map((t) => (
+                      <label key={t.mode} className="check items-start">
+                        <input
+                          type="radio"
+                          name="mode"
+                          value={t.mode}
+                          checked={t.mode === entry.mode}
+                          onChange={() => changeMode(t.mode)}
+                          className="mt-1"
+                        />
+                        <span>
+                          <strong>{MODE_INFO[t.mode].label}</strong>
+                          <span className="block text-sm text-muted">
+                            {MODE_INFO[t.mode].summary}
+                          </span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
               )}
-              <dt>
-                <kbd>Space</kbd>, arrows
-              </dt>
-              <dd>Play, pause and seek when the video has focus</dd>
-            </dl>
-            <p className="mt-3 text-sm text-slate-300">
-              Single letters work when focus isn't in a text field. In a screen reader's browse
-              mode, use the Alt+Shift versions.
-            </p>
-          </section>
+              <SettingsPanel
+                settings={settings}
+                update={update}
+                voices={voices}
+                voiceAvailable={voiceAvailable}
+                hasCaptions={hasCaptions}
+              />
+            </div>
+          </details>
+
+          <p className="text-xs leading-relaxed text-muted" data-testid="credit">
+            <Credit video={video} />
+          </p>
         </div>
 
-        <section aria-labelledby="transcript-heading" className="space-y-3">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 id="transcript-heading" className="text-xl font-semibold">
-              Transcript
-            </h2>
-            <label className="check text-sm">
-              <input
-                type="checkbox"
-                checked={autoScroll}
-                onChange={(e) => setAutoScroll(e.target.checked)}
-              />
-              Follow playback
-            </label>
+        <section aria-labelledby="transcript-heading" className="transcript-panel">
+          <div className="border-b border-edge px-4 py-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-x-4">
+              <h2 id="transcript-heading" className="font-display text-2xl tracking-tight">
+                Transcript
+              </h2>
+              <label className="check text-sm text-muted">
+                <input
+                  type="checkbox"
+                  checked={autoScroll}
+                  onChange={(event) => setAutoScroll(event.target.checked)}
+                />
+                Follow playback
+              </label>
+            </div>
+            <p className="text-sm text-muted">Choose a line to jump to that moment.</p>
           </div>
-          <p className="text-sm text-slate-300">
-            Select any line to jump there. Descriptions are marked in amber.
-          </p>
           {loadError ? (
-            <p role="alert" className="text-red-300">
+            <p role="alert" className="px-4 py-3 text-sm text-clay">
               Couldn't load the description track: {loadError}
             </p>
           ) : track ? (
             <>
-              <p className="text-sm text-slate-300" data-testid="track-source">
-                {plural(track.cues.length, `${modeLabel} description`)},{" "}
-                {source === "api"
-                  ? "loaded live from the Between the Lines API"
-                  : "from the copy bundled with this page (the API is unreachable)"}
-                . Prompt {track.pipelineVersion}, track {track.status}, written for{" "}
-                {formatUsd(track.costUsd)}.
-              </p>
               <Transcript
                 entries={entries}
                 time={time}
@@ -475,15 +460,25 @@ function VideoPlayer({ video, entry }: { video: LibraryVideo; entry: LibraryTrac
                 reducedMotion={reducedMotion}
                 onSeek={seek}
               />
+              <p
+                className="border-t border-edge px-4 py-3 text-xs text-muted"
+                data-testid="track-source"
+              >
+                {plural(track.cues.length, `${modeLabel} description`)} ·{" "}
+                {source === "api" ? "Shared track" : "Bundled track"} · {formatUsd(track.costUsd)}{" "}
+                in inference
+              </p>
             </>
           ) : (
-            <p className="text-slate-300">Loading the description track…</p>
+            <p role="status" className="px-4 py-3 text-sm text-muted">
+              Loading the description track…
+            </p>
           )}
         </section>
       </div>
 
       <div aria-live="polite" aria-atomic="true" className="sr-only">
-        {settings.output === "screen-reader" ? cueAnnouncement : ""}
+        {settings.output === "screen-reader" || !voiceAvailable ? cueAnnouncement : ""}
       </div>
       <div role="status" className="sr-only">
         {status}

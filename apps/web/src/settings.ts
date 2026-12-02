@@ -9,6 +9,7 @@ export interface Settings {
   voiceURI: string | null;
   rate: number;
   ducking: boolean;
+  singleKeyShortcuts: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -18,6 +19,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceURI: null,
   rate: 1.1,
   ducking: true,
+  singleKeyShortcuts: true,
 };
 
 export const MIN_RATE = 1;

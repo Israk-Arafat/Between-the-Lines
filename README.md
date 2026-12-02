@@ -12,8 +12,8 @@ player.
 
 ## Try it in 30 seconds
 
-- **Web demo (no install):** https://between-the-lines-app.pages.dev. Click **Watch the demo**,
-  press play on _Tears of Steel_ and listen to the narration fit between the dialogue.
+- **Web demo (no install):** https://between-the-lines-app.pages.dev. Click **Play sample**
+  to hear a 14-second excerpt from _Tears of Steel_, or **Watch the full film** to open the player.
 - **Gallery:** https://between-the-lines-app.pages.dev/gallery, 13 openly licensed films and NASA
   lessons with finished description tracks.
 - **Chrome extension for YouTube:**

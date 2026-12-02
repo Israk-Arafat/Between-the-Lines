@@ -39,13 +39,38 @@ export function App() {
       >
         {announcement}
       </div>
-      <main className="space-y-4 p-4">
+      <main className="space-y-4 px-4 pt-4 pb-6">
         <CapturePermission />
         {onVideoPage && <CueList />}
-        {onVideoPage && <NarrationStats />}
-        <CostMeter />
+        {!onVideoPage && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              className="panel-button"
+              href="https://www.youtube.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open YouTube <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              className="panel-link"
+              href="https://between-the-lines-app.pages.dev/gallery"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Browse the gallery <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        )}
         <SettingsPanel />
         {onVideoPage && <ExportSection />}
+        <details className="panel-disclosure">
+          <summary>Usage and diagnostics</summary>
+          <div className="space-y-4 pt-3">
+            {onVideoPage && <NarrationStats />}
+            <CostMeter />
+          </div>
+        </details>
       </main>
     </div>
   );

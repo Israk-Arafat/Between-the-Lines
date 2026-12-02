@@ -15,8 +15,8 @@ export function Switch({ checked, onCheckedChange, className, ...props }: Switch
       aria-checked={checked}
       onClick={() => onCheckedChange(!checked)}
       className={cn(
-        "relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border-2 motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60",
-        checked ? "border-amber-300 bg-amber-300" : "border-slate-400 bg-slate-700",
+        "relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border-2 motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+        checked ? "border-forest bg-forest" : "border-edge-strong bg-panel",
         className,
       )}
       {...props}
@@ -25,7 +25,7 @@ export function Switch({ checked, onCheckedChange, className, ...props }: Switch
         aria-hidden="true"
         className={cn(
           "block size-5 rounded-full shadow motion-safe:transition-transform",
-          checked ? "translate-x-5.5 bg-slate-950" : "translate-x-0.5 bg-slate-100",
+          checked ? "translate-x-5.5 bg-white" : "translate-x-0.5 bg-edge-strong",
         )}
       />
     </button>

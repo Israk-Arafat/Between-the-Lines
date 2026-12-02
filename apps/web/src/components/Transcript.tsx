@@ -29,11 +29,7 @@ export function Transcript({ entries, time, autoScroll, reducedMotion, onSeek }:
   }, [active, autoScroll, reducedMotion]);
 
   return (
-    <ol
-      ref={listRef}
-      aria-label="Transcript"
-      className="relative max-h-[32rem] space-y-1 overflow-y-auto rounded-lg border border-slate-700 p-2 lg:max-h-[calc(100vh-12rem)]"
-    >
+    <ol ref={listRef} aria-label="Transcript" className="transcript-list space-y-1">
       {entries.map((entry, i) => {
         const isActive = i === active;
         const isDescription = entry.kind === "description";
@@ -51,14 +47,14 @@ export function Transcript({ entries, time, autoScroll, reducedMotion, onSeek }:
             >
               <span className="flex items-center gap-2 text-xs">
                 <span className="sr-only">Jump to </span>
-                <span className="font-mono text-slate-300" aria-hidden="true">
+                <span className="font-mono text-muted" aria-hidden="true">
                   {formatClock(entry.start)}
                 </span>
                 <span className="sr-only">{spokenClock(entry.start)}, </span>
                 <span className={isDescription ? "badge-description" : "badge-dialogue"}>
                   {isDescription ? "Description" : "Dialogue"}
                 </span>
-                {isActive && <span className="font-semibold text-amber-200">Now</span>}
+                {isActive && <span className="font-semibold text-forest">Now</span>}
               </span>
               <span className={isDescription ? "mt-1 block italic" : "mt-1 block"}>
                 {entry.text}

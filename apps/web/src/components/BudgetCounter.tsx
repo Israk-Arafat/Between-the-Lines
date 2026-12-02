@@ -39,21 +39,18 @@ export function BudgetCounter() {
   const share = budget ? Math.min(1, budget.spentUsd / PROJECT_BUDGET_USD) : 0;
 
   return (
-    <section aria-labelledby="counter-heading" className="card">
-      <h2 id="counter-heading" className="text-xl font-semibold">
-        Live from the API
-      </h2>
+    <section aria-labelledby="counter-heading" className="budget-panel">
+      <h3 id="counter-heading" className="font-semibold">
+        Live Muse Ember spend
+      </h3>
       {budget ? (
         <>
-          <dl className="mt-4 grid gap-4 sm:grid-cols-3" data-testid="budget">
+          <dl className="budget-stats" data-testid="budget">
             <div>
               <dt className="stat-label">Spent so far</dt>
               <dd className="stat-value">
                 {formatUsd(budget.spentUsd)}
-                <span className="text-base font-normal text-slate-300">
-                  {" "}
-                  of ${PROJECT_BUDGET_USD}
-                </span>
+                <span className="text-sm font-normal text-muted"> of ${PROJECT_BUDGET_USD}</span>
               </dd>
             </div>
             <div>
@@ -65,24 +62,19 @@ export function BudgetCounter() {
               <dd className="stat-value">{formatUsd(budget.avgCostPerMin)}</dd>
             </div>
           </dl>
-          <div className="mt-4 h-2 overflow-hidden rounded bg-slate-800" aria-hidden="true">
-            <div
-              className="h-full bg-amber-300"
-              style={{ width: `${Math.max(0.5, share * 100)}%` }}
-            />
+          <div className="mt-4 h-1.5 overflow-hidden rounded bg-edge" aria-hidden="true">
+            <div className="h-full bg-forest" style={{ width: `${Math.max(0.5, share * 100)}%` }} />
           </div>
-          <p className="mt-2 text-sm text-slate-300">
-            {budget.calls} Ember calls in total, across every test, batch run and viewer. The API
-            refuses new calls at its ${budget.capUsd.toFixed(2)} hard cap.
+          <p className="mt-3 text-sm text-muted">
+            {budget.calls.toLocaleString("en-US")} calls recorded by the deployed API. Hard cap $
+            {budget.capUsd.toFixed(2)}.
             {updatedAt && <> Updated {updatedAt.toLocaleTimeString()}.</>}
           </p>
         </>
       ) : failed ? (
-        <p className="mt-4 text-slate-300">
-          The live counter is unavailable right now. The results below are from the last batch run.
-        </p>
+        <p className="mt-3 text-muted">The live counter is temporarily unavailable.</p>
       ) : (
-        <p className="mt-4 text-slate-300">Loading the live counter…</p>
+        <p className="mt-3 text-muted">Loading the live counter…</p>
       )}
     </section>
   );

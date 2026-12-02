@@ -14,7 +14,7 @@ export function ExportSection() {
   return (
     <Card aria-labelledby="export-heading">
       <CardTitle id="export-heading">Export</CardTitle>
-      <p className="mt-2 text-sm text-slate-300">
+      <p className="mt-2 text-sm text-muted">
         {vtt
           ? `Save the ${count} description${count === 1 ? "" : "s"} so far as a WebVTT track for any player that supports kind="descriptions".`
           : "The track can be saved once there are descriptions."}
@@ -40,9 +40,9 @@ export function CapturePermission() {
   const request = usePanel((s) => s.requestCapturePermission);
   if (!needed) return null;
   return (
-    <Card aria-labelledby="capture-heading" className="border-amber-300">
+    <Card aria-labelledby="capture-heading" className="border-clay">
       <CardTitle id="capture-heading">Frames can't be read on this page</CardTitle>
-      <p className="mt-2 text-sm text-slate-200">
+      <p className="mt-2 text-sm text-ink">
         This video can't be drawn to a canvas, and taking a screenshot of the tab was refused
         {error ? ` (${error})` : ""}. Allow screenshots of any page so descriptions can see the
         video. Clicking the toolbar icon on this tab also works until you leave it.

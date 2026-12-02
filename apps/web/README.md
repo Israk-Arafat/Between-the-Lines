@@ -10,13 +10,11 @@ suffix because `between-the-lines.pages.dev` was taken), still runs but is no lo
 
 ## Pages
 
-- **`/`**: the pitch (professional audio description ≈ $15/min, Between the Lines ≈ $0.001/min),
-  a live counter from `GET /v1/budget` (refreshed every 30 s), how it works, and the batch results
-  from `docs/batch-results.md`. "Watch the demo" opens _Tears of Steel_.
+- **`/`** hosts a 14-second _Tears of Steel_ sample with a narration toggle, selected films,
+  Chrome extension setup, and a live spend counter refreshed every 30 seconds.
 - **`/gallery`**: every video in [`public/library.json`](public/library.json) (the showcase
-  library, see `docs/showcase.md`) as a card with poster, category, length, a "No dialogue" badge,
-  and each mode's description count and cost; the library totals; and a credits section with every
-  video's attribution, source and license.
+  library, see `docs/showcase.md`) organized into films and NASA videos. Cards show the poster,
+  category, running time, and description styles. Credits include each video's source and license.
 - **`/watch/:id?mode=essential|cinematic|learning`**: the player. `/watch` is _Tears of Steel_.
   An unknown mode falls back to essential.
   - Videos stream from archive.org (they're over Pages' 25 MB file limit).
@@ -37,7 +35,8 @@ suffix because `between-the-lines.pages.dev` was taken), still runs but is no lo
     playback (unless focus is inside it) and seeks on click.
   - Shortcuts: <kbd>D</kbd> description on/off, <kbd>R</kbd> repeat the last description,
     <kbd>C</kbd> captions; each also works as <kbd>Alt</kbd>+<kbd>Shift</kbd>+key, which reaches
-    the page from a screen reader's browse mode.
+    the page from a screen reader's browse mode. Playback settings can turn off single-letter
+    shortcuts.
 
 Settings persist in `localStorage`. The API base URL can be overridden with `VITE_API_URL`.
 
@@ -54,12 +53,13 @@ from `library.json`:
 - `posters/<id>.webp`: a 480×270 frame (≈2–19 KB) from `media/<id>.mp4` with the batch scripts'
   ffmpeg (or `FFMPEG`); skipped if the video isn't downloaded.
 
-Existing files are kept unless `--force`.
+Existing files are kept unless `--force`. The homepage's credited film excerpt, still, and
+offset captions are in `public/demo/`.
 
 ## Accessibility
 
 Semantic landmarks and headings, a skip link, labeled controls, visible focus, focus moved to the
-new page's heading on navigation, high-contrast dark theme, and `prefers-reduced-motion` respected
+new page's heading on navigation, high-contrast light theme, and `prefers-reduced-motion` respected
 (no transitions, instant transcript scrolling). Each gallery card is one link (its title, stretched
 over the card), so the grid is one tab stop per video. `pnpm --filter @btl/web a11y [baseUrl]` runs
 axe-core (WCAG 2.2 A/AA + best practices) on the landing page, the gallery, three player pages and

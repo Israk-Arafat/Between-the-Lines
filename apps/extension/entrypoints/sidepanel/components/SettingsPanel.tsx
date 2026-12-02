@@ -3,7 +3,6 @@ import { MAX_RATE, MIN_RATE, type SmartPauseMode } from "../../../lib/narrate/se
 import { usePanel } from "./context.tsx";
 import { Keys } from "./PanelHeader.tsx";
 import { Button } from "./ui/button.tsx";
-import { Card, CardTitle } from "./ui/card.tsx";
 import { Label, Select, Slider } from "./ui/form.tsx";
 import { Switch } from "./ui/switch.tsx";
 
@@ -39,164 +38,166 @@ export function SettingsPanel() {
   const modeHint = MODES.find((m) => m.value === mode)?.hint;
 
   return (
-    <Card aria-labelledby="settings-heading" className="space-y-5">
-      <CardTitle id="settings-heading">Settings</CardTitle>
-
-      <fieldset>
-        <legend className="text-sm font-semibold text-slate-100">Speak descriptions with</legend>
-        <div className="mt-2 space-y-2">
-          {(
-            [
-              ["tts", "Built-in voice"],
-              ["screen-reader", "My screen reader"],
-            ] as const
-          ).map(([value, label]) => (
-            <label
-              key={value}
-              className="flex cursor-pointer items-center gap-2 text-sm text-slate-100"
-            >
-              <input
-                type="radio"
-                name="output"
-                value={value}
-                className="size-4 accent-amber-300"
-                checked={settings.output === value}
-                onChange={() => void update({ output: value })}
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-        <p className="mt-2 text-sm text-slate-300">
-          “My screen reader” sends each description to NVDA, JAWS or VoiceOver through a live
-          region, in your own voice and speed.
-        </p>
-      </fieldset>
-
-      <div className="space-y-1">
-        <Label htmlFor="voice">Voice</Label>
-        <Select
-          id="voice"
-          value={settings.voiceName}
-          disabled={!tts}
-          onChange={(e) => void update({ voiceName: e.target.value })}
-        >
-          <option value="">Default voice</option>
-          {settings.voiceName && !voices.some((v) => v.voiceName === settings.voiceName) && (
-            <option value={settings.voiceName}>{settings.voiceName} (unavailable)</option>
-          )}
-          {voices.map((v) => (
-            <option key={v.voiceName} value={v.voiceName}>
-              {v.voiceName}
-              {v.lang ? ` (${v.lang})` : ""}
-            </option>
-          ))}
-        </Select>
-      </div>
-
-      <div className="space-y-1">
-        <Label htmlFor="rate">
-          Speech rate: <output htmlFor="rate">{settings.rate.toFixed(2)}×</output>
-        </Label>
-        <Slider
-          id="rate"
-          min={MIN_RATE}
-          max={MAX_RATE}
-          step={0.05}
-          value={settings.rate}
-          disabled={!tts}
-          aria-valuetext={`${settings.rate.toFixed(2)} times normal speed`}
-          onChange={(e) => void update({ rate: Number(e.target.value) })}
-        />
-        <p className="text-xs text-slate-300">Faster speech fits longer descriptions in a pause.</p>
-      </div>
-
-      <div className="space-y-2">
-        <div className="flex items-center gap-3">
-          <Switch
-            id="ducking"
-            checked={settings.ducking}
-            onCheckedChange={(ducking) => void update({ ducking })}
-          />
-          <Label htmlFor="ducking">Lower the video while describing</Label>
-        </div>
-        <Label htmlFor="duck-level" className="block">
-          Video volume while describing:{" "}
-          <output htmlFor="duck-level">{Math.round(settings.duckLevel * 100)}%</output>
-        </Label>
-        <Slider
-          id="duck-level"
-          min={0}
-          max={1}
-          step={0.05}
-          value={settings.duckLevel}
-          disabled={!settings.ducking}
-          aria-valuetext={`${Math.round(settings.duckLevel * 100)} percent`}
-          onChange={(e) => void update({ duckLevel: Number(e.target.value) })}
-        />
-      </div>
-
-      <div className="space-y-1">
-        <Label htmlFor="mode">Description style</Label>
-        <Select
-          id="mode"
-          value={mode}
-          aria-describedby="mode-hint"
-          onChange={(e) => void changeMode(e.target.value as DescribeMode)}
-        >
-          {MODES.map((m) => (
-            <option key={m.value} value={m.value}>
-              {m.label}
-            </option>
-          ))}
-        </Select>
-        <p id="mode-hint" className="text-xs text-slate-300">
-          {modeHint} Changing it restarts the video's descriptions in the new style.
-        </p>
-      </div>
-
-      <div className="space-y-1">
-        <Label htmlFor="smart-pause">Pause the video for important visuals</Label>
-        <Select
-          id="smart-pause"
-          value={settings.smartPause}
-          aria-describedby="smart-pause-hint"
-          onChange={(e) => void update({ smartPause: e.target.value as SmartPauseMode })}
-        >
-          {SMART_PAUSE.map((m) => (
-            <option key={m.value} value={m.value}>
-              {m.label}
-            </option>
-          ))}
-        </Select>
-        <p id="smart-pause-hint" className="text-xs text-slate-300">
-          {SMART_PAUSE.find((m) => m.value === settings.smartPause)?.hint} Playback resumes by
-          itself; pressing play, seeking or any key cancels it.
-        </p>
-      </div>
-
-      <section aria-labelledby="shortcuts-heading">
-        <h3 id="shortcuts-heading" className="text-sm font-semibold text-slate-100">
-          Keyboard shortcuts
-        </h3>
-        {shortcuts.length > 0 ? (
-          <dl className="mt-2 space-y-2" data-testid="shortcuts">
-            {shortcuts.map((c) => (
-              <div key={c.name} className="flex items-center justify-between gap-3 text-sm">
-                <dt className="text-slate-100">{c.description || c.name}</dt>
-                <dd>
-                  <Keys shortcut={c.shortcut} />
-                </dd>
-              </div>
+    <details className="rounded-lg border border-edge bg-panel">
+      <summary className="cursor-pointer p-4 font-display text-xl tracking-tight">
+        Playback settings
+      </summary>
+      <div className="space-y-5 border-t border-edge p-4">
+        <fieldset>
+          <legend className="text-sm font-semibold text-ink">Speak descriptions with</legend>
+          <div className="mt-2 space-y-2">
+            {(
+              [
+                ["tts", "Built-in voice"],
+                ["screen-reader", "My screen reader"],
+              ] as const
+            ).map(([value, label]) => (
+              <label
+                key={value}
+                className="flex cursor-pointer items-center gap-2 text-sm text-ink"
+              >
+                <input
+                  type="radio"
+                  name="output"
+                  value={value}
+                  className="size-4 accent-forest"
+                  checked={settings.output === value}
+                  onChange={() => void update({ output: value })}
+                />
+                {label}
+              </label>
             ))}
-          </dl>
-        ) : (
-          <p className="mt-2 text-sm text-slate-300">No shortcuts registered.</p>
-        )}
-        <Button variant="link" className="mt-2 px-0" onClick={openShortcutSettings}>
-          Change shortcuts in Chrome
-        </Button>
-      </section>
-    </Card>
+          </div>
+          <p className="mt-2 text-sm text-muted">
+            Screen-reader output uses your own voice and speed settings.
+          </p>
+        </fieldset>
+
+        <div className="space-y-1">
+          <Label htmlFor="voice">Voice</Label>
+          <Select
+            id="voice"
+            value={settings.voiceName}
+            disabled={!tts}
+            onChange={(e) => void update({ voiceName: e.target.value })}
+          >
+            <option value="">Default voice</option>
+            {settings.voiceName && !voices.some((v) => v.voiceName === settings.voiceName) && (
+              <option value={settings.voiceName}>{settings.voiceName} (unavailable)</option>
+            )}
+            {voices.map((v) => (
+              <option key={v.voiceName} value={v.voiceName}>
+                {v.voiceName}
+                {v.lang ? ` (${v.lang})` : ""}
+              </option>
+            ))}
+          </Select>
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="rate">
+            Speech rate: <output htmlFor="rate">{settings.rate.toFixed(2)}×</output>
+          </Label>
+          <Slider
+            id="rate"
+            min={MIN_RATE}
+            max={MAX_RATE}
+            step={0.05}
+            value={settings.rate}
+            disabled={!tts}
+            aria-valuetext={`${settings.rate.toFixed(2)} times normal speed`}
+            onChange={(e) => void update({ rate: Number(e.target.value) })}
+          />
+          <p className="text-xs text-muted">Faster speech fits longer descriptions in a pause.</p>
+        </div>
+
+        <div className="space-y-2">
+          <div className="flex items-center gap-3">
+            <Switch
+              id="ducking"
+              checked={settings.ducking}
+              onCheckedChange={(ducking) => void update({ ducking })}
+            />
+            <Label htmlFor="ducking">Lower the video while describing</Label>
+          </div>
+          <Label htmlFor="duck-level" className="block">
+            Video volume while describing:{" "}
+            <output htmlFor="duck-level">{Math.round(settings.duckLevel * 100)}%</output>
+          </Label>
+          <Slider
+            id="duck-level"
+            min={0}
+            max={1}
+            step={0.05}
+            value={settings.duckLevel}
+            disabled={!settings.ducking}
+            aria-valuetext={`${Math.round(settings.duckLevel * 100)} percent`}
+            onChange={(e) => void update({ duckLevel: Number(e.target.value) })}
+          />
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="mode">Description style</Label>
+          <Select
+            id="mode"
+            value={mode}
+            aria-describedby="mode-hint"
+            onChange={(e) => void changeMode(e.target.value as DescribeMode)}
+          >
+            {MODES.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </Select>
+          <p id="mode-hint" className="text-xs text-muted">
+            {modeHint} Changing it restarts the video's descriptions in the new style.
+          </p>
+        </div>
+
+        <div className="space-y-1">
+          <Label htmlFor="smart-pause">Pause the video for important visuals</Label>
+          <Select
+            id="smart-pause"
+            value={settings.smartPause}
+            aria-describedby="smart-pause-hint"
+            onChange={(e) => void update({ smartPause: e.target.value as SmartPauseMode })}
+          >
+            {SMART_PAUSE.map((m) => (
+              <option key={m.value} value={m.value}>
+                {m.label}
+              </option>
+            ))}
+          </Select>
+          <p id="smart-pause-hint" className="text-xs text-muted">
+            {SMART_PAUSE.find((m) => m.value === settings.smartPause)?.hint} Playback resumes by
+            itself; pressing play, seeking or any key cancels it.
+          </p>
+        </div>
+
+        <section aria-labelledby="shortcuts-heading">
+          <h2 id="shortcuts-heading" className="text-sm font-semibold text-ink">
+            Keyboard shortcuts
+          </h2>
+          {shortcuts.length > 0 ? (
+            <dl className="mt-2 space-y-2" data-testid="shortcuts">
+              {shortcuts.map((c) => (
+                <div key={c.name} className="flex items-center justify-between gap-3 text-sm">
+                  <dt className="text-ink">{c.description || c.name}</dt>
+                  <dd>
+                    <Keys shortcut={c.shortcut} />
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          ) : (
+            <p className="mt-2 text-sm text-muted">No shortcuts registered.</p>
+          )}
+          <Button variant="link" className="mt-2 px-0" onClick={openShortcutSettings}>
+            Change shortcuts in Chrome
+          </Button>
+        </section>
+      </div>
+    </details>
   );
 }

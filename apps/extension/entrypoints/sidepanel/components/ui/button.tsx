@@ -3,14 +3,14 @@ import type { ComponentProps } from "react";
 import { cn } from "../../../../lib/utils.ts";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-md font-semibold motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60",
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-semibold motion-safe:transition-colors disabled:cursor-not-allowed disabled:opacity-60",
   {
     variants: {
       variant: {
-        default: "bg-amber-300 text-slate-950 hover:bg-amber-200",
-        secondary: "border border-slate-500 bg-slate-800 text-white hover:bg-slate-700",
-        ghost: "text-slate-100 hover:bg-slate-800",
-        link: "text-amber-200 underline underline-offset-2 hover:text-amber-100",
+        default: "bg-forest text-white hover:bg-forest-deep",
+        secondary: "border border-edge-strong bg-panel text-ink hover:bg-sage",
+        ghost: "text-ink hover:bg-sage",
+        link: "text-forest underline underline-offset-2 hover:text-forest-deep",
       },
       size: {
         default: "min-h-10 px-4 py-2 text-sm",

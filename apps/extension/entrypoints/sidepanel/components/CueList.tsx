@@ -14,14 +14,14 @@ import { Badge } from "./ui/badge.tsx";
 import { Card, CardTitle } from "./ui/card.tsx";
 
 const STATE_CLASS: Record<CueState, string> = {
-  speaking: "text-sky-200",
-  spoken: "text-emerald-200",
-  "skipped-late": "text-amber-200",
-  "skipped-overlap": "text-amber-200",
-  "skipped-rate": "text-amber-200",
-  interrupted: "text-rose-200",
-  "paused-description": "text-violet-200",
-  upcoming: "text-slate-300",
+  speaking: "text-forest",
+  spoken: "text-forest",
+  "skipped-late": "text-clay",
+  "skipped-overlap": "text-clay",
+  "skipped-rate": "text-clay",
+  interrupted: "text-clay",
+  "paused-description": "text-clay",
+  upcoming: "text-muted",
 };
 
 const prefersReducedMotion = () =>
@@ -51,13 +51,13 @@ function CueRow({
         onClick={() => onSeek(item.start)}
         aria-current={current ? "true" : undefined}
         className={cn(
-          "block w-full rounded-md border-l-4 px-3 py-2 text-left text-sm hover:bg-slate-800",
-          description ? "border-amber-300/80 text-amber-50" : "border-transparent text-slate-100",
-          current && "bg-slate-800 ring-2 ring-amber-300",
+          "block w-full cursor-pointer rounded-md border-l-3 px-3 py-2 text-left text-sm hover:bg-paper focus-visible:outline-offset-[-2px]",
+          description ? "border-clay/55 text-ink" : "border-transparent text-ink",
+          current && "bg-sage ring-1 ring-inset ring-forest/50",
         )}
       >
         <span className="flex flex-wrap items-center gap-2">
-          <span aria-hidden="true" className="font-mono text-xs text-slate-300">
+          <span aria-hidden="true" className="font-mono text-xs text-muted">
             {formatTime(item.start)}
           </span>
           <span className="sr-only">{spokenTime(item.start)}:</span>
@@ -77,7 +77,7 @@ function CueRow({
         </span>
         <span className="mt-1 block">
           {item.kind === "pending" ? (
-            <span className="text-slate-300 italic">Writing a description…</span>
+            <span className="text-muted italic">Writing a description…</span>
           ) : (
             item.text
           )}
@@ -153,11 +153,11 @@ export function CueList() {
   return (
     <Card aria-labelledby="cues-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <CardTitle id="cues-heading">Cues</CardTitle>
-        <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-slate-100">
+        <CardTitle id="cues-heading">Transcript</CardTitle>
+        <label className="inline-flex cursor-pointer items-center gap-2 text-sm text-ink">
           <input
             type="checkbox"
-            className="size-4 accent-amber-300"
+            className="size-4 accent-forest"
             checked={showDialogue}
             onChange={(e) => setShowDialogue(e.target.checked)}
           />
@@ -165,7 +165,7 @@ export function CueList() {
         </label>
       </div>
       {speaking && (
-        <p className="mt-2 rounded-md bg-sky-950 px-3 py-2 text-sm text-sky-100">
+        <p className="mt-2 rounded-md bg-sage px-3 py-2 text-sm text-forest-deep">
           <span className="font-semibold">
             {speaking.repeat
               ? "Repeating: "
@@ -176,7 +176,7 @@ export function CueList() {
           {speaking.text}
         </p>
       )}
-      <p className="mt-2 text-sm text-slate-300">
+      <p className="mt-2 text-sm text-muted">
         {description
           ? `${descriptions} description${descriptions === 1 ? "" : "s"} so far. Choose a cue to jump the video there; arrow keys move between cues.`
           : "Descriptions appear here as the video plays."}

@@ -3,17 +3,17 @@ import type { ComponentProps } from "react";
 import { cn } from "../../../../lib/utils.ts";
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap",
+  "inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-xs font-semibold",
   {
     variants: {
       tone: {
-        neutral: "bg-slate-700 text-slate-50",
-        busy: "bg-sky-300 text-slate-950",
-        good: "bg-emerald-300 text-slate-950",
-        warn: "bg-amber-300 text-slate-950",
-        error: "bg-rose-300 text-slate-950",
-        description: "rounded bg-amber-300 text-slate-950",
-        dialogue: "rounded bg-slate-700 text-slate-50",
+        neutral: "bg-paper text-muted",
+        busy: "bg-sage text-forest-deep",
+        good: "bg-sage text-forest-deep",
+        warn: "bg-peach text-clay",
+        error: "bg-peach text-clay",
+        description: "bg-peach text-clay",
+        dialogue: "bg-sage text-forest",
       },
     },
     defaultVariants: { tone: "neutral" },

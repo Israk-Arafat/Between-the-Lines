@@ -1,13 +1,14 @@
 @import "tailwindcss";
+@import "../../../../assets/theme.css";
 
 @layer base {
   html {
-    color-scheme: dark;
-    @apply bg-slate-950 text-slate-100 antialiased;
+    color-scheme: light;
+    @apply bg-paper text-ink antialiased;
   }
 
   :focus-visible {
-    @apply rounded-sm outline-3 outline-offset-2 outline-amber-300;
+    @apply outline-2 outline-offset-2 outline-forest;
   }
 
   [tabindex="-1"]:focus:not(:focus-visible) {
@@ -16,17 +17,32 @@
 }
 
 @layer components {
-  /* Native <meter> for the budget, styled like the web demo's bar. */
+  .panel-link {
+    @apply inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-forest underline underline-offset-4;
+  }
+
+  .panel-button {
+    @apply inline-flex min-h-10 items-center gap-2 rounded-md bg-forest px-3 text-sm font-semibold text-white hover:bg-forest-deep;
+  }
+
+  .panel-disclosure {
+    @apply border-t border-edge pt-2;
+  }
+
+  .panel-disclosure > summary {
+    @apply cursor-pointer py-2 text-sm font-semibold text-forest;
+  }
+
   .budget-meter {
     appearance: none;
     background: none;
   }
   .budget-meter::-webkit-meter-bar {
-    @apply h-3 rounded-full border border-slate-500 bg-slate-800;
+    @apply h-3 rounded-full border border-edge-strong bg-sage;
   }
   .budget-meter::-webkit-meter-optimum-value,
   .budget-meter::-webkit-meter-suboptimum-value,
   .budget-meter::-webkit-meter-even-less-good-value {
-    @apply rounded-full bg-amber-300;
+    @apply rounded-full bg-forest;
   }
 }

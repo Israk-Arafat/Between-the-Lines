@@ -1,0 +1,15 @@
+@theme {
+  --font-sans: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --color-paper: #f8f6ef;
+  --color-panel: #fffdf8;
+  --color-ink: #202b24;
+  --color-muted: #555e54;
+  --color-edge: #dedccf;
+  --color-edge-strong: #858a7e;
+  --color-forest: #244939;
+  --color-forest-deep: #193529;
+  --color-sage: #e7ede3;
+  --color-clay: #804333;
+  --color-peach: #f6e5da;
+}
