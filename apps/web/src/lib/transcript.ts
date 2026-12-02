@@ -36,6 +36,16 @@ function rank(kind: EntryKind): number {
   return kind === "dialogue" ? 0 : 1;
 }
 
+/**
+ * The cues that start inside an excerpt [from, to) of a longer video, moved onto the excerpt's
+ * own clock (from becomes 0) and cut at its end.
+ */
+export function excerptCues<T extends Timed>(cues: readonly T[], from: number, to: number): T[] {
+  return cues
+    .filter((c) => c.start >= from && c.start < to)
+    .map((c) => ({ ...c, start: c.start - from, end: Math.min(c.end, to) - from }));
+}
+
 /** `m:ss` or `h:mm:ss`. */
 export function formatClock(seconds: number): string {
   const total = Math.max(0, Math.floor(seconds));

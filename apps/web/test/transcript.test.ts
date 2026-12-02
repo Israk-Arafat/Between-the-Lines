@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildTranscript, formatClock, formatUsd, spokenClock } from "../src/lib/transcript.ts";
+import {
+  buildTranscript,
+  excerptCues,
+  formatClock,
+  formatUsd,
+  spokenClock,
+} from "../src/lib/transcript.ts";
 
 describe("buildTranscript", () => {
   it("interleaves by start time, dialogue first on ties, and drops empty text", () => {
@@ -34,5 +40,20 @@ describe("formatting", () => {
     expect(formatUsd(0.029123)).toBe("$0.029");
     expect(formatUsd(0.00111)).toBe("$0.0011");
     expect(formatUsd(9)).toBe("$9.00");
+  });
+});
+
+describe("excerptCues", () => {
+  it("keeps cues starting inside the excerpt, on its clock, cut at its end", () => {
+    const cues = [
+      { start: 45.2, end: 49.8, text: "before" },
+      { start: 53.7, end: 60.8, text: "inside" },
+      { start: 73.99, end: 79.49, text: "runs past the end" },
+      { start: 79.49, end: 85, text: "after" },
+    ];
+    expect(excerptCues(cues, 50, 77.5)).toEqual([
+      { start: expect.closeTo(3.7), end: expect.closeTo(10.8), text: "inside" },
+      { start: expect.closeTo(23.99), end: 27.5, text: "runs past the end" },
+    ]);
   });
 });

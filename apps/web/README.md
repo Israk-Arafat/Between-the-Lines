@@ -10,7 +10,7 @@ suffix because `between-the-lines.pages.dev` was taken), still runs but is no lo
 
 ## Pages
 
-- **`/`** hosts a 14-second _Tears of Steel_ sample with a narration toggle, selected films,
+- **`/`** hosts a 27-second _Tears of Steel_ sample (0:50–1:17, dialogue and descriptions taking turns, cues from the live track) with a narration toggle, selected films,
   Chrome extension setup, and a live spend counter refreshed every 30 seconds.
 - **`/gallery`**: every video in [`public/library.json`](public/library.json) (the showcase
   library, see `docs/showcase.md`) organized into films and NASA videos. Cards show the poster,

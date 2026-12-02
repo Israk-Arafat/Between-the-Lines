@@ -1,19 +1,64 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { loadCaptions, loadTrack, useLibrary } from "../api.ts";
+import { captionsPath, DEMO_VIDEO_ID, findVideo, selectTrack } from "../lib/library.ts";
 import { Ducker, Narrator } from "../lib/narrator.ts";
-import { CueScheduler } from "../lib/scheduler.ts";
+import { CueScheduler, lastStartedIndex } from "../lib/scheduler.ts";
+import {
+  buildTranscript,
+  excerptCues,
+  formatClock,
+  type TranscriptEntry,
+} from "../lib/transcript.ts";
 import { createScreenReaderPort, createVoicePort, speechSupported } from "../speech.ts";
 
-const SAMPLE_CUE = {
-  start: 3.7,
-  end: 10.8,
-  text: "A man with glasses works at glowing holograms. Text: SIMULATION READY...",
-};
+/**
+ * Where `/demo/tears-of-steel.mp4` was cut from the showcase film: dialogue and descriptions
+ * take turns here. The cut ends after the 1:13 description is spoken, before the next at 1:19.
+ */
+const SAMPLE_START = 50;
+const SAMPLE_END = 77.5;
 
-/** One short, locally served excerpt from 0:50 in the showcase film. */
+/** The excerpt's dialogue and descriptions, on its own clock, from the film's live track. */
+function useSampleTranscript(): TranscriptEntry[] {
+  const state = useLibrary();
+  const [entries, setEntries] = useState<TranscriptEntry[]>([]);
+  useEffect(() => {
+    const video = state.status === "ready" ? findVideo(state.library, DEMO_VIDEO_ID) : undefined;
+    if (!video) return;
+    let cancelled = false;
+    const captions = captionsPath(video);
+    Promise.all([
+      loadTrack(video.id, selectTrack(video, "essential")),
+      captions ? loadCaptions(captions).catch(() => []) : [],
+    ])
+      .then(([{ track }, dialogue]) => {
+        if (cancelled) return;
+        setEntries(
+          buildTranscript(
+            excerptCues(dialogue, SAMPLE_START, SAMPLE_END),
+            excerptCues(track.cues, SAMPLE_START, SAMPLE_END),
+          ),
+        );
+      })
+      .catch((e: unknown) => console.warn("Sample descriptions unavailable", e));
+    return () => {
+      cancelled = true;
+    };
+  }, [state]);
+  return entries;
+}
+
+/** A 27-second, locally served excerpt of the showcase film, from 0:50. */
 export function FilmSample() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const narratorRef = useRef<Narrator | null>(null);
-  const scheduler = useRef(new CueScheduler([SAMPLE_CUE]));
+  const entries = useSampleTranscript();
+  const scheduler = useMemo(
+    () => new CueScheduler(entries.filter((e) => e.kind === "description")),
+    [entries],
+  );
+  const [time, setTime] = useState(0);
+  const active = lastStartedIndex(entries, time);
   const [descriptions, setDescriptions] = useState(true);
   const [started, setStarted] = useState(false);
   const [announcement, setAnnouncement] = useState("");
@@ -63,16 +108,14 @@ export function FilmSample() {
           tabIndex={started ? 0 : -1}
           onTimeUpdate={(event) => {
             const video = event.currentTarget;
+            setTime(video.currentTime);
             if (video.paused || video.seeking) return;
-            const cue = scheduler.current.update(video.currentTime);
+            const cue = scheduler.update(video.currentTime);
             if (cue && descriptions) narratorRef.current?.say(cue);
-            if (video.currentTime >= SAMPLE_CUE.end && narratorRef.current?.speaking) {
-              narratorRef.current.stop();
-            }
           }}
           onSeeking={(event) => {
             narratorRef.current?.stop();
-            scheduler.current.reset(event.currentTarget.currentTime);
+            scheduler.reset(event.currentTarget.currentTime);
             setAnnouncement("");
           }}
           onPause={() => narratorRef.current?.stop()}
@@ -93,7 +136,7 @@ export function FilmSample() {
               Tears of Steel
             </p>
             <p className="text-sm text-muted">
-              14-second excerpt · Blender Foundation ·{" "}
+              27-second excerpt from 0:50 · Blender Foundation ·{" "}
               <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>
             </p>
           </div>
@@ -112,10 +155,30 @@ export function FilmSample() {
             Audio description
           </label>
         </div>
-        <p className="sample-quote">
-          <span className="description-label">Description</span>
-          <span>{SAMPLE_CUE.text}</span>
-        </p>
+        {entries.length > 0 && (
+          <ol aria-label="Excerpt transcript" className="sample-transcript">
+            {entries.map((entry, i) => {
+              const isDescription = entry.kind === "description";
+              return (
+                <li
+                  key={entry.key}
+                  aria-current={started && i === active ? "true" : undefined}
+                  className={`sample-line ${started && i === active ? "transcript-active" : ""}`}
+                >
+                  <span className="font-mono text-xs text-muted">
+                    {formatClock(SAMPLE_START + entry.start)}
+                  </span>
+                  <span
+                    className={`text-xs ${isDescription ? "badge-description" : "badge-dialogue"}`}
+                  >
+                    {isDescription ? "Description" : "Dialogue"}
+                  </span>
+                  <span className={isDescription ? "italic" : ""}>{entry.text}</span>
+                </li>
+              );
+            })}
+          </ol>
+        )}
         <p className="sr-only" role="status" aria-atomic="true">
           {announcement}
         </p>

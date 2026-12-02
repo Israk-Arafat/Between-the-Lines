@@ -188,12 +188,12 @@
     @apply p-4 sm:p-5;
   }
 
-  .sample-quote {
-    @apply mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-edge pt-3 text-sm leading-relaxed text-ink;
+  .sample-transcript {
+    @apply mt-4 space-y-1 border-t border-edge pt-3 text-sm leading-snug text-ink;
   }
 
-  .description-label {
-    @apply text-xs font-bold tracking-wide text-clay uppercase;
+  .sample-line {
+    @apply flex items-baseline gap-2 rounded px-1.5 py-1;
   }
 
   .home-section {
