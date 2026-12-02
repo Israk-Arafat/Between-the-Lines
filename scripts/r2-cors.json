@@ -1,0 +1,21 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": [
+          "https://between-the-lines-app.pages.dev",
+          "https://between-the-lines-ehy.pages.dev",
+          "http://localhost:5173",
+          "http://localhost:4173",
+          "http://localhost:3000",
+          "http://localhost:8080",
+          "http://localhost:8787"
+        ],
+        "methods": ["GET", "HEAD"],
+        "headers": ["Range"]
+      },
+      "exposeHeaders": ["Content-Length", "Content-Range", "Accept-Ranges", "Content-Type", "ETag"],
+      "maxAgeSeconds": 86400
+    }
+  ]
+}

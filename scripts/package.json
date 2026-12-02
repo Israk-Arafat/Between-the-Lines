@@ -11,6 +11,7 @@
     "review": "tsx review.ts",
     "logo": "tsx logo.ts",
     "release-extension": "tsx release-extension.ts",
+    "upload-r2": "tsx upload-r2.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
