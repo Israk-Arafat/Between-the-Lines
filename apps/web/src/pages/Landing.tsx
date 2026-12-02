@@ -1,5 +1,5 @@
 import { useLibrary } from "../api.ts";
-import { BudgetCounter } from "../components/BudgetCounter.tsx";
+import { BenchmarkResults } from "../components/BenchmarkResults.tsx";
 import { FilmSample } from "../components/FilmSample.tsx";
 import { VideoCard } from "../components/VideoCard.tsx";
 import { DEMO_VIDEO_ID, findVideo, type LibraryVideo } from "../lib/library.ts";
@@ -108,7 +108,7 @@ export function Landing() {
             </p>
           )}
         </div>
-        <BudgetCounter />
+        <BenchmarkResults />
       </section>
     </div>
   );

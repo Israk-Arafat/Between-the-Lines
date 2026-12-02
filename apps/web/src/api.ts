@@ -1,6 +1,5 @@
-import { BudgetStatus, type CaptionCue, parseSubtitles, Track } from "@btl/core";
+import { type CaptionCue, parseSubtitles, Track } from "@btl/core";
 import { useEffect, useState } from "react";
-import { API_BASE } from "./config.ts";
 import { fallbackTrackPath, type Library, type LibraryTrack, parseLibrary } from "./lib/library.ts";
 
 export type TrackSource = "api" | "bundled";
@@ -31,10 +30,6 @@ export async function loadCaptions(url: string): Promise<CaptionCue[]> {
   const res = await fetch(url);
   if (!res.ok) throw new Error(`${res.status} loading captions`);
   return parseSubtitles(await res.text());
-}
-
-export async function loadBudget(): Promise<BudgetStatus> {
-  return BudgetStatus.parse(await fetchJson(`${API_BASE}/v1/budget`));
 }
 
 let libraryPromise: Promise<Library> | null = null;
