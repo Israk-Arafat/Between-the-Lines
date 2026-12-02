@@ -25,7 +25,10 @@ const WRANGLER = join(ROOT, "apps", "web", "node_modules", "wrangler", "bin", "w
 /** wrangler's limit for `r2 object put`; bigger files need the S3 API (multipart). */
 const WRANGLER_MAX_BYTES = 300 * 1024 * 1024;
 
-/** CC BY YouTube downloads that we host ourselves (docs/demo-candidates.md, "Please download"). */
+/**
+ * Videos we host ourselves: CC BY YouTube downloads (docs/demo-candidates.md, "Please
+ * download") and public-domain films trimmed or re-encoded to clips (docs/hosting.md).
+ */
 export const R2_FILMS = [
   "afternoon-class",
   "blender-interface-overview",
@@ -33,6 +36,10 @@ export const R2_FILMS = [
   "no-talk-marinara",
   "origami-mouse",
   "wizard-in-the-woods",
+  "steamboat-willie",
+  "one-week",
+  "felix-feline-follies",
+  "immigrant",
 ];
 
 const TYPES: Record<string, { type: string; cache: string }> = {
