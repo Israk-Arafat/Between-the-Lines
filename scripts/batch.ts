@@ -7,17 +7,22 @@
  *   pnpm --filter @btl/scripts batch --api                 # full film through the deployed API
  *
  *   pnpm --filter @btl/scripts batch all --dry-run --api  # whole library, with a total
+ *   pnpm --filter @btl/scripts batch my-clip --video D:\clips\my-clip.mp4 [--subtitles my-clip.srt] --api
  *
- * Flags: [film-id|all] --mode essential|cinematic|learning, --dry-run, --limit-seconds N,
- * --max-cost USD (default 0.10, per video), --api [local|deployed|URL] (default local
- * `wrangler dev`), --install-id ID (default batch-<film>-<mode>).
+ * Flags: [film-id|all] --mode essential|cinematic|learning, --preset quality|standard (default
+ * quality), --dry-run, --limit-seconds N, --max-cost USD (default 0.25, per video), --api
+ * [local|deployed|URL] (default local `wrangler dev`), --install-id ID (default
+ * batch-<film>-<mode>-<prompt>), --video/--subtitles/--title for a video not in films.ts,
+ * --concurrency N (videos at once with `all`).
  *
  * Pipeline: ffmpeg samples 2 fps 64×36 gray thumbnails → core's ChangeDetector picks keyframes
  * (exactly as the extension does live) → subtitles (none for a video without speech) → planGaps
- * → long silences split at cuts into 6–12 s windows that may talk for 60% of their time →
- * selectKeyframesForGap → gaps packed into ordered calls (≤ 8 frames, ≤ 4 gaps) → POST
- * /v1/describe sequentially so the registry and recent cues carry forward → WebVTT + JSON in
- * media/, and the API's track is frozen as complete after a clean full-film run.
+ * → long silences split at cuts into narration windows (quality: 3.5–8 s, may talk for 70%) →
+ * frames: quality samples 768 px pictures across each cue's speaking span (what is on screen
+ * while it is heard) plus lead-up keyframes; standard uses selectKeyframesForGap at 512 px →
+ * gaps packed into ordered calls (≤ 8 frames) → POST /v1/describe sequentially so the registry
+ * and recent cues carry forward → WebVTT + JSON in media/ (the JSON also records each window's
+ * frames for `review`), and the API's track is frozen as complete after a clean full-film run.
  */
 import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -247,7 +252,7 @@ function localFilm(opts: BatchOptions): Film {
 }
 
 async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult> {
-  const preset = PRESETS[opts.preset];
+  const preset = { ...PRESETS[opts.preset], ...(opts.effort ? { effort: opts.effort } : {}) };
   const video = opts.video ?? videoPath(film.id);
   const subs = opts.video ? opts.subtitles : subtitlePath(film.id);
   const hasSpeech = opts.video ? opts.subtitles !== undefined : film.subtitleUrls.length > 0;
@@ -500,9 +505,14 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
     })),
     frameWidth: preset.frameWidth,
   };
-  const vttPath = trackPath(film.id, opts.mode, "vtt");
+  const outPath = (ext: "vtt" | "json") =>
+    opts.out
+      ? join(opts.out, `${film.id}.${opts.mode}.${ext}`)
+      : trackPath(film.id, opts.mode, ext);
+  if (opts.out) await mkdir(opts.out, { recursive: true });
+  const vttPath = outPath("vtt");
   await writeFile(vttPath, vtt);
-  await writeFile(trackPath(film.id, opts.mode, "json"), `${JSON.stringify(track, null, 2)}\n`);
+  await writeFile(outPath("json"), `${JSON.stringify(track, null, 2)}\n`);
 
   log(`${aborted ? `ABORTED: ${aborted}\n` : ""}Summary`);
   log(

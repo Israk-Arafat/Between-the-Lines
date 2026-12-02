@@ -27,7 +27,7 @@ interface LocalTrack {
 }
 
 async function apiTrack(id: string, mode: string) {
-  const res = await fetch(`${DEPLOYED_API}/v1/tracks/${id}?mode=${mode}`);
+  const res = await fetch(`${DEPLOYED_API}/v1/tracks/${id}?mode=${mode}&version=${PROMPT_VERSION}`);
   if (!res.ok) return undefined;
   return (await res.json()) as { status: string; pipelineVersion: string; cues: unknown[] };
 }
@@ -46,7 +46,8 @@ async function main() {
         console.warn(`! ${film.id} ${mode}: API track missing, partial or different; skipped`);
         continue;
       }
-      const base = `${DEPLOYED_API}/v1/tracks/${film.id}?mode=${mode}`;
+      // Pinned, so a later prompt version cannot leave the published gallery without tracks.
+      const base = `${DEPLOYED_API}/v1/tracks/${film.id}?mode=${mode}&version=${PROMPT_VERSION}`;
       tracks.push({
         mode,
         status: "complete",

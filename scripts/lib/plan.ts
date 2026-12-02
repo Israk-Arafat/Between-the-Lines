@@ -8,7 +8,7 @@ import {
   type KeyframeRef,
   MAX_FRAMES,
   maxOutputTokens,
-  type ReasoningEffort,
+  ReasoningEffort,
   type Usage,
   WORDS_PER_SECOND,
   wordBudget,
@@ -37,6 +37,10 @@ export interface BatchOptions {
   title?: string;
   /** Videos described at once with `all`; each video's calls stay in order. */
   concurrency: number;
+  /** Overrides the preset's reasoning effort, for A/B runs. */
+  effort?: ReasoningEffort;
+  /** Writes the track files here instead of media/, for A/B runs. */
+  out?: string;
 }
 
 export const PRESET_NAMES = ["quality", "standard"] as const;
@@ -67,6 +71,8 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
       subtitles: { type: "string" },
       title: { type: "string" },
       concurrency: { type: "string", default: "1" },
+      effort: { type: "string" },
+      out: { type: "string" },
     },
   });
 
@@ -91,6 +97,7 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
   if (values.video !== undefined && !/^[a-z0-9-]{1,48}$/.test(film)) {
     throw new Error("With --video, name the video with a lowercase id: batch my-video --video …");
   }
+  const effort = values.effort === undefined ? undefined : ReasoningEffort.parse(values.effort);
   if (values.subtitles !== undefined && values.video === undefined) {
     throw new Error("--subtitles needs --video");
   }
@@ -107,6 +114,8 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
     ...(values.subtitles === undefined ? {} : { subtitles: values.subtitles }),
     ...(values.title === undefined ? {} : { title: values.title }),
     concurrency,
+    ...(effort === undefined ? {} : { effort }),
+    ...(values.out === undefined ? {} : { out: values.out }),
   };
 }
 
