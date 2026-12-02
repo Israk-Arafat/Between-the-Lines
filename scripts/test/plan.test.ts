@@ -4,6 +4,7 @@ import {
   captionContext,
   DEFAULT_SPLIT,
   DEPLOYED_API,
+  extendedGaps,
   framesForGap,
   LOCAL_API,
   PRESETS,
@@ -35,6 +36,7 @@ describe("parseBatchArgs", () => {
       maxCostUsd: 0.25,
       api: LOCAL_API,
       concurrency: 1,
+      extended: false,
     });
     expect(parseBatchArgs(["all", "--install-id", "batch-xyz"])).toMatchObject({
       film: "all",
@@ -244,4 +246,39 @@ describe("pushRecentCues", () => {
   it("keeps the last five, oldest first", () => {
     expect(pushRecentCues(["a", "b", "c", "d"], ["e", "f"])).toEqual(["b", "c", "d", "e", "f"]);
   });
+});
+
+describe("extendedGaps", () => {
+  const line = (start: number, end: number, text: string) => ({ start, end, text });
+  const talk = [
+    line(0, 4, "Click the editor type menu."),
+    line(4, 9, "Then pick the outliner"),
+    line(9, 12, "from this list."),
+    line(12.6, 20, "Now drag this corner."),
+    line(20, 30, "It splits the area."),
+    line(30, 40, "[Music]"),
+  ];
+
+  it("adds full-budget windows at sentence ends where the picture changed", () => {
+    expect(
+      extendedGaps(talk, [kf(2), kf(11), kf(19)], [], { ...opts, minSpacingSeconds: 5 }),
+    ).toEqual([
+      { id: "g4000", start: 4, end: 4.3, maxWords: 12 },
+      { id: "g12000", start: 12, end: 12.6, maxWords: 12 },
+      { id: "g20000", start: 20, end: 20.3, maxWords: 12 },
+    ]);
+  });
+
+  it("skips sentences without a new picture, too close together or near a real gap", () => {
+    expect(extendedGaps(talk, [kf(2)], [], { ...opts, minSpacingSeconds: 5 })).toHaveLength(1);
+    expect(extendedGaps(talk, [kf(2), kf(11), kf(19)], [], opts)).toEqual([
+      { id: "g4000", start: 4, end: 4.3, maxWords: 12 },
+      { id: "g20000", start: 20, end: 20.3, maxWords: 12 },
+    ]);
+    expect(extendedGaps(talk, [kf(2), kf(11), kf(19)], [gap(13, 14)], opts)).toEqual([
+      { id: "g30000", start: 30, end: 30.3, maxWords: 12 },
+    ]);
+  });
+
+  const opts = { minSpacingSeconds: 15, maxWords: 12, minSeconds: 0.3 };
 });

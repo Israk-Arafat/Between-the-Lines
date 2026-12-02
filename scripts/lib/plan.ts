@@ -5,6 +5,7 @@ import {
   costUsd,
   DescribeMode,
   type Gap,
+  isNonSpeech,
   type KeyframeRef,
   MAX_FRAMES,
   maxOutputTokens,
@@ -41,6 +42,8 @@ export interface BatchOptions {
   effort?: ReasoningEffort;
   /** Writes the track files here instead of media/, for A/B runs. */
   out?: string;
+  /** Adds extended-description windows ({@link extendedGaps}); films can also set it. */
+  extended: boolean;
 }
 
 export const PRESET_NAMES = ["quality", "standard"] as const;
@@ -73,6 +76,7 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
       concurrency: { type: "string", default: "1" },
       effort: { type: "string" },
       out: { type: "string" },
+      extended: { type: "boolean", default: false },
     },
   });
 
@@ -116,6 +120,7 @@ export function parseBatchArgs(argv: readonly string[]): BatchOptions {
     concurrency,
     ...(effort === undefined ? {} : { effort }),
     ...(values.out === undefined ? {} : { out: values.out }),
+    extended: values.extended,
   };
 }
 
@@ -301,6 +306,58 @@ export function spanFramesForGap(
     .filter((k) => k.timestamp > since && k.timestamp <= gap.start - 0.3)
     .slice(-options.earlier);
   return [...lead, ...sampled].sort((a, b) => a.timestamp - b.timestamp);
+}
+
+export interface ExtendedOptions {
+  /** Least time between two windows, and between a window and a real gap. */
+  minSpacingSeconds: number;
+  /** Word budget of each window, whatever its length. */
+  maxWords: number;
+  /** Shortest window, for sentences that run straight into the next one. */
+  minSeconds: number;
+}
+
+export const EXTENDED: ExtendedOptions = { minSpacingSeconds: 15, maxWords: 12, minSeconds: 0.3 };
+
+const SENTENCE_END = /[.!?…]["'”’)\]]*$/;
+
+/**
+ * Extended audio description (WCAG 1.2.7) for videos whose speech leaves no room, such as a
+ * screen tutorial that keeps saying "click here": windows at the end of a spoken sentence where
+ * the picture changed since the last window or gap. Each lasts as long as the pause after the
+ * sentence (at least `minSeconds`) but carries a full word budget, so its cue usually does not fit;
+ * the web player pauses the video while such a cue is spoken. Returns only the new windows.
+ */
+export function extendedGaps(
+  captions: readonly CaptionCue[],
+  keyframes: readonly KeyframeRef[],
+  gaps: readonly Gap[],
+  options: ExtendedOptions = EXTENDED,
+): Gap[] {
+  const speech = captions
+    .filter((c) => c.end > c.start && !isNonSpeech(c.text))
+    .slice()
+    .sort((a, b) => a.start - b.start);
+  const taken = new Set(gaps.map((g) => g.id));
+  const added: Gap[] = [];
+  let last = Number.NEGATIVE_INFINITY;
+  for (const [i, cue] of speech.entries()) {
+    if (!SENTENCE_END.test(cue.text.trim())) continue;
+    const start = round3(cue.end);
+    const near = (g: Gap) =>
+      Math.abs(g.start - start) < options.minSpacingSeconds || (g.start <= start && start <= g.end);
+    if (start - last < options.minSpacingSeconds || gaps.some(near)) continue;
+    const since = Math.max(last, ...gaps.filter((g) => g.end <= start).map((g) => g.end));
+    if (!keyframes.some((k) => k.timestamp > since && k.timestamp <= start)) continue;
+    const next = speech[i + 1]?.start ?? start + options.minSeconds;
+    const end = round3(start + Math.max(options.minSeconds, Math.min(next - start, 1.5)));
+    const id = `g${Math.round(start * 1000)}`;
+    if (taken.has(id)) continue;
+    taken.add(id);
+    added.push({ id, start, end, maxWords: options.maxWords });
+    last = start;
+  }
+  return added;
 }
 
 /** Up to `n` items spread evenly, always keeping the first and the last. */

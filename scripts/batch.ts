@@ -57,6 +57,7 @@ import {
   callKeyframes,
   captionContext,
   estimateCallUsage,
+  extendedGaps,
   framesForGap,
   type PlannedGap,
   PRESETS,
@@ -282,7 +283,12 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
   const cuts = keyframes.filter((k) => k.kind === "cut").map((k) => k.timestamp);
 
   const rawGaps = planGaps(captions, { duration });
-  const gaps = splitLongGaps(rawGaps, cuts, preset.split).filter((g) => g.end <= until);
+  const split = splitLongGaps(rawGaps, cuts, preset.split);
+  const extended = opts.extended || film.extendedDescription === true;
+  const gaps = (extended ? [...split, ...extendedGaps(captions, keyframes, split)] : split)
+    .sort((a, b) => a.start - b.start)
+    .filter((g) => g.end <= until);
+  const extendedCount = extended ? gaps.length - split.filter((g) => g.end <= until).length : 0;
   const planned: PlannedGap[] = [];
   let since = Number.NEGATIVE_INFINITY;
   for (const gap of gaps) {
@@ -327,7 +333,8 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
     [
       hasSpeech ? `captions ${captions.length}` : "no speech",
       `keyframes ${keyframes.length} (${cuts.length} cuts)`,
-      `gaps ${rawGaps.filter((g) => g.end <= until).length} → ${gaps.length} after splitting`,
+      `gaps ${rawGaps.filter((g) => g.end <= until).length} → ${gaps.length} after splitting` +
+        (extended ? ` (${extendedCount} extended)` : ""),
       `with new keyframes ${planned.length} (${describedSeconds.toFixed(0)} s)`,
       `calls ${calls.length}`,
       `frames sent ${calls.reduce((s, c) => s + c.frames.length, 0)}`,
