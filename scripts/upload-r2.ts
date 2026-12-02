@@ -73,8 +73,9 @@ async function remoteSize(url: string): Promise<number | null> {
   }
 }
 
-/** The video plus any subtitle files that sit next to it. */
+/** The video plus any subtitle files that sit next to it (a subtitle file passed directly stands alone). */
 function filesFor(video: string): string[] {
+  if (extname(video).toLowerCase() !== ".mp4") return [video];
   const dir = dirname(video);
   const id = basename(video, extname(video));
   const subs = [`${id}.vtt`, `${id}.srt`, `${id}.en.vtt`, `${id}.en.srt`]

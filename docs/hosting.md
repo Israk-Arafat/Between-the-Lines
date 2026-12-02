@@ -18,6 +18,26 @@ Object keys are flat file names: `koji.mp4`, `blender-interface-overview.en.srt`
 R2's free tier covers 10 GB of storage and has no egress fees. The account is the one
 `wrangler login` uses for Pages (`between-the-lines-app`).
 
+### In the bucket (2 Dec 2026)
+
+| Key | Size | Notes |
+|---|---|---|
+| `afternoon-class.mp4` | 9.6 MB | 360p, 3:50 |
+| `blender-interface-overview.mp4` | 14.0 MB | 360p, 11:12 |
+| `blender-interface-overview.en.srt` | 16 KB | official English subtitles (not auto-captions) |
+| `koji.mp4` | 9.8 MB | 360p, 4:50 |
+| `no-talk-marinara.mp4` | 21.8 MB | 360p, 5:20 |
+| `origami-mouse.mp4` | 21.0 MB | 360p, 7:32 |
+| `fantasmagorie.mp4` | 4.8 MB | public-domain smoke-test file |
+
+Not uploaded: `wizard-in-the-woods` (optional pick).
+
+The five YouTube videos were uploaded through the dashboard, so they have no `Cache-Control`
+header. The copies in `media/` were remuxed with `-movflags +faststart` and are a few KB
+bigger, so `upload-r2 all` would re-upload them. That's harmless: it's the same picture and
+sound, and it adds cache headers. Both versions already have `moov` before `mdat`, so playback
+starts without fetching the end of the file.
+
 ## Uploading
 
 1. Download into `media/` (gitignored), named as in docs/demo-candidates.md, e.g.
