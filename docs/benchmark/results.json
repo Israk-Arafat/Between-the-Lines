@@ -1,0 +1,992 @@
+{
+  "generatedAt": "2026-12-02T22:00:47.750Z",
+  "clips": [
+    {
+      "film": "tears-of-steel",
+      "category": "Dialogue film",
+      "from": 30,
+      "to": 180,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "big-buck-bunny",
+      "category": "Wordless animation",
+      "from": 60,
+      "to": 210,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "one-week",
+      "category": "Silent film (intertitles)",
+      "from": 120,
+      "to": 270,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "no-talk-marinara",
+      "category": "Watch-me-do-it tutorial",
+      "from": 30,
+      "to": 180,
+      "mode": "learning",
+      "extended": false
+    },
+    {
+      "film": "blender-interface-overview",
+      "category": "Talk-heavy tutorial",
+      "from": 0,
+      "to": 150,
+      "mode": "learning",
+      "extended": true
+    },
+    {
+      "film": "sintel",
+      "category": "Dialogue film",
+      "from": 120,
+      "to": 270,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "coffee-run",
+      "category": "Wordless animation",
+      "from": 20,
+      "to": 170,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "steamboat-willie",
+      "category": "Silent film (intertitles)",
+      "from": 60,
+      "to": 210,
+      "mode": "essential",
+      "extended": false
+    },
+    {
+      "film": "origami-mouse",
+      "category": "Watch-me-do-it tutorial",
+      "from": 30,
+      "to": 180,
+      "mode": "learning",
+      "extended": false
+    },
+    {
+      "film": "nasa-iss-orbit",
+      "category": "Talk-heavy tutorial",
+      "from": 0,
+      "to": 150,
+      "mode": "learning",
+      "extended": true
+    }
+  ],
+  "arms": [
+    {
+      "arm": "live-minimal-512",
+      "label": "Live (minimal, 512 px)",
+      "effort": "minimal",
+      "frameWidth": 512,
+      "minutes": 50,
+      "calls": 146,
+      "failedCalls": 1,
+      "retries": 2,
+      "costUsd": 0.0499,
+      "costPerMinUsd": 0.001,
+      "tokens": {
+        "input": 642837,
+        "cached": 413588,
+        "output": 50645,
+        "reasoning": 34644
+      },
+      "latencyMs": {
+        "p50": 1542,
+        "p90": 3242
+      },
+      "cues": 224,
+      "wordsPerMin": 47.96,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 4,
+      "ttsMeasured": 205,
+      "inGapCues": 205,
+      "coverage": 0.4327,
+      "windowsNarrated": 0.9579,
+      "frameReachAhead": {
+        "median": 3.11,
+        "p90": 6.054
+      },
+      "timing": {
+        "n": 223,
+        "medianAbs": 0,
+        "p90Abs": 1.41,
+        "over": 0.0628,
+        "late": 0.0135,
+        "early": 0.0493
+      },
+      "graded": 224,
+      "accuracy": {
+        "correct": 0.5848,
+        "partly_wrong": 0.4107,
+        "invented": 0.0045
+      },
+      "correctCi": [0.5194, 0.6474],
+      "contentCorrect": 0.7857,
+      "timingFlagged": 0.3482,
+      "issues": {
+        "wrong_action_or_detail": 45,
+        "not_yet_on_screen": 74,
+        "wrong_text": 3,
+        "already_gone": 4,
+        "invented_object": 3
+      },
+      "judgeUsd": 0.1515
+    },
+    {
+      "arm": "q-minimal",
+      "label": "Quality, minimal",
+      "effort": "minimal",
+      "frameWidth": 768,
+      "minutes": 50,
+      "calls": 304,
+      "failedCalls": 0,
+      "retries": 8,
+      "costUsd": 0.1055,
+      "costPerMinUsd": 0.0021,
+      "tokens": {
+        "input": 1536618,
+        "cached": 902840,
+        "output": 76947,
+        "reasoning": 51967
+      },
+      "latencyMs": {
+        "p50": 1195,
+        "p90": 2180
+      },
+      "cues": 323,
+      "wordsPerMin": 57.46,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 5,
+      "ttsMeasured": 303,
+      "inGapCues": 303,
+      "coverage": 0.5079,
+      "windowsNarrated": 0.9348,
+      "frameReachAhead": {
+        "median": 1.4,
+        "p90": 2.2
+      },
+      "timing": {
+        "n": 322,
+        "medianAbs": 0,
+        "p90Abs": 0.001,
+        "over": 0.0031,
+        "late": 0,
+        "early": 0.0031
+      },
+      "graded": 323,
+      "accuracy": {
+        "correct": 0.7616,
+        "partly_wrong": 0.2353,
+        "invented": 0.0031
+      },
+      "correctCi": [0.7122, 0.8048],
+      "contentCorrect": 0.9102,
+      "timingFlagged": 0.1981,
+      "issues": {
+        "wrong_action_or_detail": 23,
+        "not_yet_on_screen": 63,
+        "invented_object": 3,
+        "wrong_text": 4,
+        "already_gone": 1,
+        "wrong_name": 2
+      },
+      "judgeUsd": 0.2006
+    },
+    {
+      "arm": "q-low",
+      "label": "Quality, low",
+      "effort": "low",
+      "frameWidth": 768,
+      "minutes": 50,
+      "calls": 296,
+      "failedCalls": 0,
+      "retries": 0,
+      "costUsd": 0.1444,
+      "costPerMinUsd": 0.0029,
+      "tokens": {
+        "input": 1495020,
+        "cached": 880676,
+        "output": 158874,
+        "reasoning": 134155
+      },
+      "latencyMs": {
+        "p50": 1830,
+        "p90": 3131
+      },
+      "cues": 338,
+      "wordsPerMin": 60,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 5,
+      "ttsMeasured": 316,
+      "inGapCues": 316,
+      "coverage": 0.5295,
+      "windowsNarrated": 0.9752,
+      "frameReachAhead": {
+        "median": 1.4,
+        "p90": 2.2
+      },
+      "timing": {
+        "n": 338,
+        "medianAbs": 0,
+        "p90Abs": 0,
+        "over": 0.0059,
+        "late": 0,
+        "early": 0.0059
+      },
+      "graded": 338,
+      "accuracy": {
+        "correct": 0.7041,
+        "partly_wrong": 0.2959,
+        "invented": 0
+      },
+      "correctCi": [0.6534, 0.7503],
+      "contentCorrect": 0.8905,
+      "timingFlagged": 0.2367,
+      "issues": {
+        "wrong_action_or_detail": 34,
+        "not_yet_on_screen": 80,
+        "invented_object": 1,
+        "invented_person_or_creature": 1,
+        "wrong_name": 2,
+        "wrong_text": 1
+      },
+      "judgeUsd": 0.2135
+    },
+    {
+      "arm": "q-medium",
+      "label": "Quality, medium (offline)",
+      "effort": "medium",
+      "frameWidth": 768,
+      "minutes": 50,
+      "calls": 297,
+      "failedCalls": 1,
+      "retries": 1,
+      "costUsd": 0.1848,
+      "costPerMinUsd": 0.0037,
+      "tokens": {
+        "input": 1500524,
+        "cached": 896884,
+        "output": 241764,
+        "reasoning": 217376
+      },
+      "latencyMs": {
+        "p50": 2484,
+        "p90": 4412
+      },
+      "cues": 324,
+      "wordsPerMin": 57.86,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 3,
+      "ttsMeasured": 302,
+      "inGapCues": 302,
+      "coverage": 0.5064,
+      "windowsNarrated": 0.9317,
+      "frameReachAhead": {
+        "median": 1.4,
+        "p90": 2.2
+      },
+      "timing": {
+        "n": 324,
+        "medianAbs": 0,
+        "p90Abs": 0.75,
+        "over": 0.0062,
+        "late": 0,
+        "early": 0.0062
+      },
+      "graded": 324,
+      "accuracy": {
+        "correct": 0.716,
+        "partly_wrong": 0.284,
+        "invented": 0
+      },
+      "correctCi": [0.6646, 0.7624],
+      "contentCorrect": 0.8951,
+      "timingFlagged": 0.2377,
+      "issues": {
+        "not_yet_on_screen": 76,
+        "wrong_action_or_detail": 32,
+        "already_gone": 1,
+        "wrong_name": 1,
+        "wrong_text": 1,
+        "invented_object": 2
+      },
+      "judgeUsd": 0.2076
+    },
+    {
+      "arm": "q-high",
+      "label": "Quality, high",
+      "effort": "high",
+      "frameWidth": 768,
+      "minutes": 50,
+      "calls": 297,
+      "failedCalls": 0,
+      "retries": 1,
+      "costUsd": 0.2358,
+      "costPerMinUsd": 0.0047,
+      "tokens": {
+        "input": 1501548,
+        "cached": 897256,
+        "output": 343534,
+        "reasoning": 319046
+      },
+      "latencyMs": {
+        "p50": 3170,
+        "p90": 5982
+      },
+      "cues": 329,
+      "wordsPerMin": 58.74,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 5,
+      "ttsMeasured": 307,
+      "inGapCues": 307,
+      "coverage": 0.5159,
+      "windowsNarrated": 0.9472,
+      "frameReachAhead": {
+        "median": 1.4,
+        "p90": 2.2
+      },
+      "timing": {
+        "n": 329,
+        "medianAbs": 0,
+        "p90Abs": 0,
+        "over": 0.0122,
+        "late": 0,
+        "early": 0.0122
+      },
+      "graded": 329,
+      "accuracy": {
+        "correct": 0.7416,
+        "partly_wrong": 0.2584,
+        "invented": 0
+      },
+      "correctCi": [0.6917, 0.786],
+      "contentCorrect": 0.9149,
+      "timingFlagged": 0.2188,
+      "issues": {
+        "not_yet_on_screen": 72,
+        "wrong_action_or_detail": 27,
+        "wrong_text": 1
+      },
+      "judgeUsd": 0.2045
+    },
+    {
+      "arm": "q-max",
+      "label": "Quality, max (3 clips)",
+      "effort": "max",
+      "frameWidth": 768,
+      "minutes": 7.5,
+      "calls": 51,
+      "failedCalls": 0,
+      "retries": 0,
+      "costUsd": 0.0937,
+      "costPerMinUsd": 0.0125,
+      "tokens": {
+        "input": 245885,
+        "cached": 149568,
+        "output": 167010,
+        "reasoning": 162681
+      },
+      "latencyMs": {
+        "p50": 8425,
+        "p90": 16631
+      },
+      "cues": 59,
+      "wordsPerMin": 67.0667,
+      "overBudget": 0,
+      "talkOverEstimated": 0,
+      "talkOverTts": 1,
+      "ttsMeasured": 59,
+      "inGapCues": 59,
+      "coverage": 0.5176,
+      "windowsNarrated": 0.9365,
+      "frameReachAhead": {
+        "median": 1,
+        "p90": 2.2
+      },
+      "timing": {
+        "n": 59,
+        "medianAbs": 0,
+        "p90Abs": 0,
+        "over": 0.0339,
+        "late": 0,
+        "early": 0.0339
+      },
+      "graded": 59,
+      "accuracy": {
+        "correct": 0.7288,
+        "partly_wrong": 0.2712,
+        "invented": 0
+      },
+      "correctCi": [0.604, 0.8256],
+      "contentCorrect": 0.8983,
+      "timingFlagged": 0.2373,
+      "issues": {
+        "not_yet_on_screen": 14,
+        "wrong_action_or_detail": 6
+      },
+      "judgeUsd": 0.0362
+    }
+  ],
+  "perClip": {
+    "live-minimal-512/tears-of-steel": {
+      "cues": 26,
+      "costPerMinUsd": 0.001107,
+      "accuracy": {
+        "correct": 0.5384615384615384,
+        "partly_wrong": 0.46153846153846156,
+        "invented": 0
+      },
+      "graded": 26
+    },
+    "live-minimal-512/big-buck-bunny": {
+      "cues": 27,
+      "costPerMinUsd": 0.00142,
+      "accuracy": {
+        "correct": 0.48148148148148145,
+        "partly_wrong": 0.5185185185185185,
+        "invented": 0
+      },
+      "graded": 27
+    },
+    "live-minimal-512/one-week": {
+      "cues": 24,
+      "costPerMinUsd": 0.001294,
+      "accuracy": {
+        "correct": 0.6666666666666666,
+        "partly_wrong": 0.3333333333333333,
+        "invented": 0
+      },
+      "graded": 24
+    },
+    "live-minimal-512/no-talk-marinara": {
+      "cues": 23,
+      "costPerMinUsd": 0.001477,
+      "accuracy": {
+        "correct": 0.7391304347826086,
+        "partly_wrong": 0.2608695652173913,
+        "invented": 0
+      },
+      "graded": 23
+    },
+    "live-minimal-512/blender-interface-overview": {
+      "cues": 11,
+      "costPerMinUsd": 0.000329,
+      "accuracy": {
+        "correct": 0.36363636363636365,
+        "partly_wrong": 0.6363636363636364,
+        "invented": 0
+      },
+      "graded": 11
+    },
+    "live-minimal-512/sintel": {
+      "cues": 23,
+      "costPerMinUsd": 0.00096,
+      "accuracy": {
+        "correct": 0.6086956521739131,
+        "partly_wrong": 0.391304347826087,
+        "invented": 0
+      },
+      "graded": 23
+    },
+    "live-minimal-512/coffee-run": {
+      "cues": 30,
+      "costPerMinUsd": 0.001232,
+      "accuracy": {
+        "correct": 0.5333333333333333,
+        "partly_wrong": 0.4666666666666667,
+        "invented": 0
+      },
+      "graded": 30
+    },
+    "live-minimal-512/steamboat-willie": {
+      "cues": 22,
+      "costPerMinUsd": 0.000825,
+      "accuracy": {
+        "correct": 0.2727272727272727,
+        "partly_wrong": 0.6818181818181818,
+        "invented": 0.045454545454545456
+      },
+      "graded": 22
+    },
+    "live-minimal-512/origami-mouse": {
+      "cues": 28,
+      "costPerMinUsd": 0.001061,
+      "accuracy": {
+        "correct": 0.8214285714285714,
+        "partly_wrong": 0.17857142857142858,
+        "invented": 0
+      },
+      "graded": 28
+    },
+    "live-minimal-512/nasa-iss-orbit": {
+      "cues": 10,
+      "costPerMinUsd": 0.000276,
+      "accuracy": {
+        "correct": 0.8,
+        "partly_wrong": 0.2,
+        "invented": 0
+      },
+      "graded": 10
+    },
+    "q-minimal/tears-of-steel": {
+      "cues": 39,
+      "costPerMinUsd": 0.002636,
+      "accuracy": {
+        "correct": 0.7692307692307693,
+        "partly_wrong": 0.23076923076923078,
+        "invented": 0
+      },
+      "graded": 39
+    },
+    "q-minimal/big-buck-bunny": {
+      "cues": 48,
+      "costPerMinUsd": 0.00339,
+      "accuracy": {
+        "correct": 0.7083333333333334,
+        "partly_wrong": 0.2916666666666667,
+        "invented": 0
+      },
+      "graded": 48
+    },
+    "q-minimal/one-week": {
+      "cues": 36,
+      "costPerMinUsd": 0.001564,
+      "accuracy": {
+        "correct": 0.7777777777777778,
+        "partly_wrong": 0.2222222222222222,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-minimal/no-talk-marinara": {
+      "cues": 28,
+      "costPerMinUsd": 0.002429,
+      "accuracy": {
+        "correct": 0.6785714285714286,
+        "partly_wrong": 0.2857142857142857,
+        "invented": 0.03571428571428571
+      },
+      "graded": 28
+    },
+    "q-minimal/blender-interface-overview": {
+      "cues": 12,
+      "costPerMinUsd": 0.000563,
+      "accuracy": {
+        "correct": 0.8333333333333334,
+        "partly_wrong": 0.16666666666666666,
+        "invented": 0
+      },
+      "graded": 12
+    },
+    "q-minimal/sintel": {
+      "cues": 31,
+      "costPerMinUsd": 0.002096,
+      "accuracy": {
+        "correct": 0.9032258064516129,
+        "partly_wrong": 0.0967741935483871,
+        "invented": 0
+      },
+      "graded": 31
+    },
+    "q-minimal/coffee-run": {
+      "cues": 44,
+      "costPerMinUsd": 0.003118,
+      "accuracy": {
+        "correct": 0.7727272727272727,
+        "partly_wrong": 0.22727272727272727,
+        "invented": 0
+      },
+      "graded": 44
+    },
+    "q-minimal/steamboat-willie": {
+      "cues": 36,
+      "costPerMinUsd": 0.002317,
+      "accuracy": {
+        "correct": 0.5833333333333334,
+        "partly_wrong": 0.4166666666666667,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-minimal/origami-mouse": {
+      "cues": 37,
+      "costPerMinUsd": 0.002145,
+      "accuracy": {
+        "correct": 0.8378378378378378,
+        "partly_wrong": 0.16216216216216217,
+        "invented": 0
+      },
+      "graded": 37
+    },
+    "q-minimal/nasa-iss-orbit": {
+      "cues": 12,
+      "costPerMinUsd": 0.000836,
+      "accuracy": {
+        "correct": 0.9166666666666666,
+        "partly_wrong": 0.08333333333333333,
+        "invented": 0
+      },
+      "graded": 12
+    },
+    "q-low/tears-of-steel": {
+      "cues": 40,
+      "costPerMinUsd": 0.00348,
+      "accuracy": {
+        "correct": 0.7,
+        "partly_wrong": 0.3,
+        "invented": 0
+      },
+      "graded": 40
+    },
+    "q-low/big-buck-bunny": {
+      "cues": 48,
+      "costPerMinUsd": 0.004313,
+      "accuracy": {
+        "correct": 0.6666666666666666,
+        "partly_wrong": 0.3333333333333333,
+        "invented": 0
+      },
+      "graded": 48
+    },
+    "q-low/one-week": {
+      "cues": 36,
+      "costPerMinUsd": 0.002429,
+      "accuracy": {
+        "correct": 0.75,
+        "partly_wrong": 0.25,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-low/no-talk-marinara": {
+      "cues": 34,
+      "costPerMinUsd": 0.003478,
+      "accuracy": {
+        "correct": 0.6470588235294118,
+        "partly_wrong": 0.35294117647058826,
+        "invented": 0
+      },
+      "graded": 34
+    },
+    "q-low/blender-interface-overview": {
+      "cues": 12,
+      "costPerMinUsd": 0.000638,
+      "accuracy": {
+        "correct": 1,
+        "partly_wrong": 0,
+        "invented": 0
+      },
+      "graded": 12
+    },
+    "q-low/sintel": {
+      "cues": 32,
+      "costPerMinUsd": 0.002769,
+      "accuracy": {
+        "correct": 0.71875,
+        "partly_wrong": 0.28125,
+        "invented": 0
+      },
+      "graded": 32
+    },
+    "q-low/coffee-run": {
+      "cues": 48,
+      "costPerMinUsd": 0.004749,
+      "accuracy": {
+        "correct": 0.7291666666666666,
+        "partly_wrong": 0.2708333333333333,
+        "invented": 0
+      },
+      "graded": 48
+    },
+    "q-low/steamboat-willie": {
+      "cues": 36,
+      "costPerMinUsd": 0.002967,
+      "accuracy": {
+        "correct": 0.3888888888888889,
+        "partly_wrong": 0.6111111111111112,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-low/origami-mouse": {
+      "cues": 38,
+      "costPerMinUsd": 0.002873,
+      "accuracy": {
+        "correct": 0.868421052631579,
+        "partly_wrong": 0.13157894736842105,
+        "invented": 0
+      },
+      "graded": 38
+    },
+    "q-low/nasa-iss-orbit": {
+      "cues": 14,
+      "costPerMinUsd": 0.001183,
+      "accuracy": {
+        "correct": 0.8571428571428571,
+        "partly_wrong": 0.14285714285714285,
+        "invented": 0
+      },
+      "graded": 14
+    },
+    "q-medium/tears-of-steel": {
+      "cues": 39,
+      "costPerMinUsd": 0.004015,
+      "accuracy": {
+        "correct": 0.717948717948718,
+        "partly_wrong": 0.28205128205128205,
+        "invented": 0
+      },
+      "graded": 39
+    },
+    "q-medium/big-buck-bunny": {
+      "cues": 44,
+      "costPerMinUsd": 0.005746,
+      "accuracy": {
+        "correct": 0.6136363636363636,
+        "partly_wrong": 0.38636363636363635,
+        "invented": 0
+      },
+      "graded": 44
+    },
+    "q-medium/one-week": {
+      "cues": 36,
+      "costPerMinUsd": 0.003796,
+      "accuracy": {
+        "correct": 0.7222222222222222,
+        "partly_wrong": 0.2777777777777778,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-medium/no-talk-marinara": {
+      "cues": 31,
+      "costPerMinUsd": 0.004582,
+      "accuracy": {
+        "correct": 0.7419354838709677,
+        "partly_wrong": 0.25806451612903225,
+        "invented": 0
+      },
+      "graded": 31
+    },
+    "q-medium/blender-interface-overview": {
+      "cues": 12,
+      "costPerMinUsd": 0.000737,
+      "accuracy": {
+        "correct": 1,
+        "partly_wrong": 0,
+        "invented": 0
+      },
+      "graded": 12
+    },
+    "q-medium/sintel": {
+      "cues": 33,
+      "costPerMinUsd": 0.003466,
+      "accuracy": {
+        "correct": 0.7878787878787878,
+        "partly_wrong": 0.21212121212121213,
+        "invented": 0
+      },
+      "graded": 33
+    },
+    "q-medium/coffee-run": {
+      "cues": 44,
+      "costPerMinUsd": 0.005907,
+      "accuracy": {
+        "correct": 0.7045454545454546,
+        "partly_wrong": 0.29545454545454547,
+        "invented": 0
+      },
+      "graded": 44
+    },
+    "q-medium/steamboat-willie": {
+      "cues": 35,
+      "costPerMinUsd": 0.003669,
+      "accuracy": {
+        "correct": 0.45714285714285713,
+        "partly_wrong": 0.5428571428571428,
+        "invented": 0
+      },
+      "graded": 35
+    },
+    "q-medium/origami-mouse": {
+      "cues": 36,
+      "costPerMinUsd": 0.003556,
+      "accuracy": {
+        "correct": 0.8055555555555556,
+        "partly_wrong": 0.19444444444444445,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-medium/nasa-iss-orbit": {
+      "cues": 14,
+      "costPerMinUsd": 0.001492,
+      "accuracy": {
+        "correct": 1,
+        "partly_wrong": 0,
+        "invented": 0
+      },
+      "graded": 14
+    },
+    "q-high/tears-of-steel": {
+      "cues": 39,
+      "costPerMinUsd": 0.0054,
+      "accuracy": {
+        "correct": 0.5641025641025641,
+        "partly_wrong": 0.4358974358974359,
+        "invented": 0
+      },
+      "graded": 39
+    },
+    "q-high/big-buck-bunny": {
+      "cues": 47,
+      "costPerMinUsd": 0.007429,
+      "accuracy": {
+        "correct": 0.6382978723404256,
+        "partly_wrong": 0.3617021276595745,
+        "invented": 0
+      },
+      "graded": 47
+    },
+    "q-high/one-week": {
+      "cues": 36,
+      "costPerMinUsd": 0.00375,
+      "accuracy": {
+        "correct": 0.8611111111111112,
+        "partly_wrong": 0.1388888888888889,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-high/no-talk-marinara": {
+      "cues": 30,
+      "costPerMinUsd": 0.005766,
+      "accuracy": {
+        "correct": 0.7666666666666667,
+        "partly_wrong": 0.23333333333333334,
+        "invented": 0
+      },
+      "graded": 30
+    },
+    "q-high/blender-interface-overview": {
+      "cues": 12,
+      "costPerMinUsd": 0.000923,
+      "accuracy": {
+        "correct": 1,
+        "partly_wrong": 0,
+        "invented": 0
+      },
+      "graded": 12
+    },
+    "q-high/sintel": {
+      "cues": 30,
+      "costPerMinUsd": 0.004642,
+      "accuracy": {
+        "correct": 0.8,
+        "partly_wrong": 0.2,
+        "invented": 0
+      },
+      "graded": 30
+    },
+    "q-high/coffee-run": {
+      "cues": 47,
+      "costPerMinUsd": 0.008275,
+      "accuracy": {
+        "correct": 0.723404255319149,
+        "partly_wrong": 0.2765957446808511,
+        "invented": 0
+      },
+      "graded": 47
+    },
+    "q-high/steamboat-willie": {
+      "cues": 36,
+      "costPerMinUsd": 0.004373,
+      "accuracy": {
+        "correct": 0.5,
+        "partly_wrong": 0.5,
+        "invented": 0
+      },
+      "graded": 36
+    },
+    "q-high/origami-mouse": {
+      "cues": 38,
+      "costPerMinUsd": 0.004394,
+      "accuracy": {
+        "correct": 0.9736842105263158,
+        "partly_wrong": 0.02631578947368421,
+        "invented": 0
+      },
+      "graded": 38
+    },
+    "q-high/nasa-iss-orbit": {
+      "cues": 14,
+      "costPerMinUsd": 0.002204,
+      "accuracy": {
+        "correct": 0.9285714285714286,
+        "partly_wrong": 0.07142857142857142,
+        "invented": 0
+      },
+      "graded": 14
+    },
+    "q-max/tears-of-steel": {
+      "cues": 20,
+      "costPerMinUsd": 0.010553,
+      "accuracy": {
+        "correct": 0.75,
+        "partly_wrong": 0.25,
+        "invented": 0
+      },
+      "graded": 20
+    },
+    "q-max/big-buck-bunny": {
+      "cues": 22,
+      "costPerMinUsd": 0.017626,
+      "accuracy": {
+        "correct": 0.6363636363636364,
+        "partly_wrong": 0.36363636363636365,
+        "invented": 0
+      },
+      "graded": 22
+    },
+    "q-max/one-week": {
+      "cues": 17,
+      "costPerMinUsd": 0.009315,
+      "accuracy": {
+        "correct": 0.8235294117647058,
+        "partly_wrong": 0.17647058823529413,
+        "invented": 0
+      },
+      "graded": 17
+    }
+  },
+  "spend": {
+    "spentUsd": 1.9179797079999996,
+    "calls": 3132,
+    "byPhase": {
+      "sweep": 0.8141122479999997,
+      "judge": 1.0139661039999996,
+      "probe": 0.0002959,
+      "judge-second": 0.08960545600000006
+    }
+  },
+  "judgeConsistency": {
+    "n": 141,
+    "agree": 0.9290780141843972,
+    "kappa": 0.8464386843824875
+  }
+}

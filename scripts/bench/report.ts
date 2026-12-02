@@ -13,6 +13,7 @@ import { ARMS, BENCH_CACHE, BENCH_DOCS, CLIPS } from "./config.ts";
 import { readLedger } from "./ember.ts";
 import { loadRuns } from "./judge.ts";
 import {
+  agreement,
   contentCorrect,
   frameReach,
   gapCoverage,
@@ -66,8 +67,8 @@ export interface ArmSummary {
 
 const round = (n: number, d = 4) => (Number.isFinite(n) ? Math.round(n * 10 ** d) / 10 ** d : null);
 
-async function loadGrades(): Promise<GradeFile[]> {
-  const root = join(BENCH_CACHE, "grades");
+async function loadGrades(dir = "grades"): Promise<GradeFile[]> {
+  const root = join(BENCH_CACHE, dir);
   if (!existsSync(root)) return [];
   const files: GradeFile[] = [];
   for (const arm of await readdir(root)) {
@@ -162,11 +163,19 @@ const COLORS: Record<string, string> = {
   "q-low": "#1a7f37",
   "q-medium": "#0969da",
   "q-high": "#cf222e",
+  "q-max": "#57606a",
 };
 const FONT = `font-family="system-ui, -apple-system, Segoe UI, sans-serif"`;
 
+/** "Live", "minimal", "low"… for chart labels. */
+const shortLabel = (a: ArmSummary) =>
+  a.arm.startsWith("live")
+    ? "Live (minimal)"
+    : a.label.replace(/^Quality, /, "").replace(/ \(.*\)/, "");
+
 function svg(width: number, height: number, title: string, body: string) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" ${FONT} font-size="12">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" ${FONT} font-size="12" role="img">
+<title>${title}</title>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="${width / 2}" y="22" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">${title}</text>
 ${body}
@@ -175,15 +184,15 @@ ${body}
 }
 
 function accuracyVsCost(arms: ArmSummary[]): string {
-  const W = 640;
+  const W = 680;
   const H = 400;
   const L = 70;
-  const R = 30;
+  const R = 120;
   const T = 45;
   const B = 55;
   const maxX = Math.max(...arms.map((a) => a.costPerMinUsd)) * 1.15;
-  const ys = arms.map((a) => a.accuracy.correct * 100);
-  const minY = Math.max(0, Math.floor((Math.min(...ys) - 10) / 10) * 10);
+  const ys = arms.map((a) => a.correctCi[0] * 100);
+  const minY = Math.max(0, Math.floor((Math.min(...ys) - 5) / 10) * 10);
   const x = (v: number) => L + (v / maxX) * (W - L - R);
   const y = (v: number) => H - B - ((v - minY) / (100 - minY)) * (H - T - B);
   let body = "";
@@ -199,9 +208,13 @@ function accuracyVsCost(arms: ArmSummary[]): string {
   for (const a of arms) {
     const cx = x(a.costPerMinUsd);
     const cy = y(a.accuracy.correct * 100);
-    body += `<circle cx="${cx}" cy="${cy}" r="7" fill="${COLORS[a.arm] ?? "#57606a"}"/>`;
-    body += `<text x="${cx + 10}" y="${cy - 8}" fill="#1f2328">${a.label} · ${(a.accuracy.correct * 100).toFixed(0)}%</text>`;
+    const color = COLORS[a.arm] ?? "#57606a";
+    body += `<line x1="${cx}" x2="${cx}" y1="${y(a.correctCi[0] * 100)}" y2="${y(a.correctCi[1] * 100)}" stroke="${color}" stroke-width="2" stroke-opacity="0.5"/>`;
+    body += `<circle cx="${cx}" cy="${y(a.contentCorrect * 100)}" r="5" fill="none" stroke="${color}" stroke-width="2"/>`;
+    body += `<circle cx="${cx}" cy="${cy}" r="7" fill="${color}"/>`;
+    body += `<text x="${cx + 11}" y="${cy + 4}" fill="#1f2328">${shortLabel(a)} ${(a.accuracy.correct * 100).toFixed(0)}%</text>`;
   }
+  body += `<text x="${(L + W - R) / 2}" y="${T + 4}" text-anchor="middle" fill="#59636e" font-size="11">Filled: graded correct, with 95% interval · Ring: content right (timing-only issues forgiven)</text>`;
   return svg(W, H, "Accuracy vs cost per arm (judge: Ember high)", body);
 }
 
@@ -229,7 +242,7 @@ function latencyChart(arms: ArmSummary[]): string {
     body += `<rect x="${x0 + bw + 4}" y="${y(p90)}" width="${bw}" height="${y(0) - y(p90)}" fill="${c}" fill-opacity="0.45"/>`;
     body += `<text x="${x0 + bw / 2}" y="${y(p50) - 4}" text-anchor="middle" fill="#1f2328">${p50.toFixed(1)}</text>`;
     body += `<text x="${x0 + bw * 1.5 + 4}" y="${y(p90) - 4}" text-anchor="middle" fill="#1f2328">${p90.toFixed(1)}</text>`;
-    body += `<text x="${x0 + bw + 2}" y="${H - B + 18}" text-anchor="middle" fill="#1f2328">${a.label.replace(/ \(.*\)/, "")}</text>`;
+    body += `<text x="${x0 + bw + 2}" y="${H - B + 18}" text-anchor="middle" fill="#1f2328">${shortLabel(a)}</text>`;
   });
   body += `<text x="${W / 2}" y="${H - 18}" text-anchor="middle" fill="#59636e">Solid: p50 · Faded: p90 · seconds per describe call (≤ 8 frames)</text>`;
   return svg(W, H, "Describe-call latency by reasoning effort", body);
@@ -251,7 +264,7 @@ function timingChart(arms: ArmSummary[], offsetsByArm: Map<string, number[]>): s
   }
   arms.forEach((a, i) => {
     const cy = T + i * rowH + rowH / 2;
-    body += `<text x="${L - 10}" y="${cy + 4}" text-anchor="end" fill="#1f2328">${a.label.replace(/ \(.*\)/, "")}</text>`;
+    body += `<text x="${L - 10}" y="${cy + 4}" text-anchor="end" fill="#1f2328">${shortLabel(a)}</text>`;
     const offsets = offsetsByArm.get(a.arm) ?? [];
     offsets.forEach((o, j) => {
       const jitter = ((j * 37) % 17) - 8;
@@ -259,17 +272,23 @@ function timingChart(arms: ArmSummary[], offsetsByArm: Map<string, number[]>): s
     });
   });
   body += `<text x="${(L + W - R) / 2}" y="${H - 22}" text-anchor="middle" fill="#1f2328">Seconds between the cue's speech and the nearest frame showing what it describes</text>`;
-  body += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" fill="#59636e">0 = on screen while spoken · negative = described before it appears · positive = after it was shown · dashed = ±2 s</text>`;
+  body += `<text x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle" fill="#59636e">0 = on screen while spoken · left: described before it appears · right: after it left · dashed: ±2 s</text>`;
   return svg(W, H, "Timing error per cue (judge evidence frames)", body);
 }
 
 // ---------- tables ----------
 
 const pct = (n: number) => `${(n * 100).toFixed(0)}%`;
+const pct1 = (n: number) => `${(n * 100).toFixed(1)}%`;
 const usd = (n: number, d = 5) => `$${n.toFixed(d)}`;
 const s1 = (n: number) => (Number.isFinite(n) ? n.toFixed(1) : "–");
 
-function tables(arms: ArmSummary[], perClip: Map<string, ArmSummary>, totals: string): string {
+function tables(
+  arms: ArmSummary[],
+  perClip: Map<string, ArmSummary>,
+  totals: string,
+  maxClips?: { films: readonly string[]; arms: ArmSummary[] },
+): string {
   const lines: string[] = [];
   lines.push("### Per arm", "");
   lines.push(
@@ -278,7 +297,7 @@ function tables(arms: ArmSummary[], perClip: Map<string, ArmSummary>, totals: st
   );
   for (const a of arms) {
     lines.push(
-      `| ${a.label} | ${usd(a.costPerMinUsd)} | ${a.cues} | ${a.wordsPerMin.toFixed(0)} | ${pct(a.accuracy.correct)} (${pct(a.correctCi[0])}–${pct(a.correctCi[1])}) | ${pct(a.contentCorrect)} | ${pct(a.accuracy.partly_wrong)} | ${pct(a.accuracy.invented)} | ${s1(a.latencyMs.p50 / 1000)} s / ${s1(a.latencyMs.p90 / 1000)} s | ${a.talkOverEstimated} / ${a.talkOverTts} of ${a.inGapCues} | ${a.overBudget} | ${pct(a.coverage)} | ${pct(a.timingFlagged)} | ${pct(a.timing.over)} (${pct(a.timing.early)} / ${pct(a.timing.late)}) |`,
+      `| ${a.label} | ${usd(a.costPerMinUsd)} | ${a.cues} | ${a.wordsPerMin.toFixed(0)} | ${pct(a.accuracy.correct)} (${pct(a.correctCi[0])}–${pct(a.correctCi[1])}) | ${pct(a.contentCorrect)} | ${pct(a.accuracy.partly_wrong)} | ${pct1(a.accuracy.invented)} | ${s1(a.latencyMs.p50 / 1000)} s / ${s1(a.latencyMs.p90 / 1000)} s | ${a.talkOverEstimated} / ${a.talkOverTts} of ${a.inGapCues} | ${a.overBudget} | ${pct(a.coverage)} | ${pct(a.timingFlagged)} | ${pct(a.timing.over)} (${pct(a.timing.early)} / ${pct(a.timing.late)}) |`,
     );
   }
   lines.push(
@@ -310,6 +329,22 @@ function tables(arms: ArmSummary[], perClip: Map<string, ArmSummary>, totals: st
     lines.push(
       `| ${clip.category}: _${clip.film}_ ${fmt(clip.from)}–${fmt(clip.to)} | ${cells.join(" | ")} |`,
     );
+  }
+  if (maxClips) {
+    lines.push(
+      "",
+      `### Diminishing returns: every arm on the ${maxClips.films.length} clips the max arm ran (${maxClips.films.join(", ")})`,
+      "",
+    );
+    lines.push(
+      "| Arm | Cost/min | Cues | Correct (95% CI) | Content right | Latency p50 / p90 | Reasoning tokens/call |",
+      "| --- | --- | --- | --- | --- | --- | --- |",
+    );
+    for (const a of maxClips.arms) {
+      lines.push(
+        `| ${a.label} | ${usd(a.costPerMinUsd)} | ${a.cues} | ${pct(a.accuracy.correct)} (${pct(a.correctCi[0])}–${pct(a.correctCi[1])}) | ${pct(a.contentCorrect)} | ${s1(a.latencyMs.p50 / 1000)} s / ${s1(a.latencyMs.p90 / 1000)} s | ${Math.round(a.tokens.reasoning / (a.calls || 1))} |`,
+      );
+    }
   }
   lines.push("", totals);
   return lines.join("\n");
@@ -386,12 +421,41 @@ async function main() {
     }),
   );
 
+  const maxArm = ARMS.find((a) => a.clips && runs.some((r) => r.arm === a.id));
+  const maxClips = maxArm?.clips
+    ? {
+        films: maxArm.clips,
+        arms: armIds.map((id) =>
+          summarizeArm(
+            id,
+            runs.filter((r) => r.arm === id && maxArm.clips?.includes(r.film)),
+            grades.filter((g) => g.arm === id && maxArm.clips?.includes(g.film)),
+            tts,
+          ),
+        ),
+      }
+    : undefined;
+
   const ledger = await readLedger();
-  const totals = `Benchmark Meta spend (local ledger of direct Ember calls): **${usd(ledger.spentUsd, 4)}** in ${ledger.calls} calls (${Object.entries(
-    ledger.byPhase,
-  )
-    .map(([k, v]) => `${k} ${usd(v, 4)}`)
-    .join(", ")}).`;
+  const key = (g: CueGrade) => `${g.arm}/${g.film}/${g.rep ?? 1}/${g.gapId}`;
+  const first = new Map(grades.flatMap((g) => g.grades).map((g) => [key(g), g.verdict]));
+  const consistency = agreement(
+    (await loadGrades("grades-second")).flatMap((f) =>
+      f.grades.flatMap((g) => {
+        const a = first.get(key(g));
+        return a ? [{ a, b: g.verdict }] : [];
+      }),
+    ),
+  );
+  const totals = [
+    `Judge consistency (the same cues graded twice): **${pct(consistency.agree)}** agreement, Cohen's κ ${consistency.kappa.toFixed(2)}, n = ${consistency.n}.`,
+    "",
+    `Benchmark Meta spend (local ledger of direct Ember calls): **${usd(ledger.spentUsd, 4)}** in ${ledger.calls} calls (${Object.entries(
+      ledger.byPhase,
+    )
+      .map(([k, v]) => `${k} ${usd(v, 4)}`)
+      .join(", ")}).`,
+  ].join("\n");
 
   await mkdir(BENCH_DOCS, { recursive: true });
   await writeFile(
@@ -415,20 +479,21 @@ async function main() {
           ]),
         ),
         spend: ledger,
+        judgeConsistency: consistency,
       },
       null,
       2,
     )}\n`,
   );
   await writeFile(join(BENCH_DOCS, "cues.json"), `${JSON.stringify(cueRows, null, 1)}\n`);
-  const graded = arms.filter((a) => a.graded > 0);
+  const graded = arms.filter((a) => a.graded > 0 && !ARMS.find((x) => x.id === a.arm)?.clips);
   if (graded.length > 0) {
     await writeFile(join(BENCH_DOCS, "accuracy-vs-cost.svg"), accuracyVsCost(graded));
     await writeFile(join(BENCH_DOCS, "timing-error.svg"), timingChart(graded, offsetsByArm));
   }
   await writeFile(join(BENCH_DOCS, "latency.svg"), latencyChart(arms));
 
-  const md = tables(arms, perClip, totals);
+  const md = tables(arms, perClip, totals, maxClips);
   const docPath = join(REPO_ROOT, "docs", "benchmark.md");
   const start = "<!-- bench:tables:start -->";
   const end = "<!-- bench:tables:end -->";
