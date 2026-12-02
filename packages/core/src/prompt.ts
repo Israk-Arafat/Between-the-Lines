@@ -1,11 +1,12 @@
 import { countWords } from "./budget.ts";
-import { WORDS_PER_SECOND } from "./gaps.ts";
+import { type Gap, WORDS_PER_SECOND } from "./gaps.ts";
 import { mergeRegistry, serializeRegistry } from "./registry.ts";
 import {
   DESCRIBE_TEXT_FORMAT,
   type DescribeMode,
   type DescribeRequest,
   MAX_FRAMES,
+  type ReasoningEffort,
 } from "./schemas.ts";
 
 // ---------------------------------------------------------------------------
@@ -14,9 +15,9 @@ import {
 
 export const EMBER_MODEL = "muse-ember-1.0";
 /** Bump when the stable prefix changes so old cache entries and tracks are not reused. */
-export const PROMPT_VERSION = "v4";
+export const PROMPT_VERSION = "v5";
 
-/** Recommended Responses API settings for describe calls (see docs/spike-results.md). */
+/** Recommended Responses API settings for live describe calls (see docs/spike-results.md). */
 export const DESCRIBE_SETTINGS = {
   model: EMBER_MODEL,
   reasoning: { effort: "minimal" },
@@ -25,6 +26,20 @@ export const DESCRIBE_SETTINGS = {
   store: false,
   prompt_cache_retention: "24h",
 } as const;
+
+/** Reasoning above `minimal` needs room for its thinking tokens on top of the JSON. */
+export function maxOutputTokens(effort: ReasoningEffort = "minimal"): number {
+  return effort === "minimal" ? DESCRIBE_SETTINGS.max_output_tokens : 2_500;
+}
+
+/** {@link DESCRIBE_SETTINGS} at the request's reasoning effort. */
+export function describeSettings(effort: ReasoningEffort = "minimal") {
+  return {
+    ...DESCRIBE_SETTINGS,
+    reasoning: { effort },
+    max_output_tokens: maxOutputTokens(effort),
+  };
+}
 
 /** One prompt cache key per mode, so each mode's stable prefix stays warm. */
 export function promptCacheKey(
@@ -48,8 +63,8 @@ export const SYSTEM_PROMPT = `You are the narrator for "Between the Lines", an a
 4. Read on-screen text verbatim when it matters: titles, signs, labels, captions burned into the picture, slides and credits. Introduce it briefly: "A sign reads: Closed." Read only words that are clearly legible in a keyframe, letter for letter. Never summarize, shorten or paraphrase on-screen text: read the printed words exactly or not at all. If the text is too long for the gap, read its opening words exactly and stop at a natural break, or skip it. Never build on-screen text from the dialogue, the title or the registry: if the words are not printed in a frame, there is no "Text:". If text is small, blurry, moving, cut off or you are unsure of any word in it, do not guess: leave it out, or mention it without reading it ("Credits roll.").
 5. Be specific and concrete. Prefer "a red-haired woman in a grey flight jacket" to "a person" and "a cracked concrete bridge" to "a structure". Use precise verbs: "lunges", "staggers", "glances", "slams". Be specific only about what is clearly visible.
 6. Describe only what is clearly visible in the keyframes. Never add a place, name, date or object that is not shown. Name a city, country or landmark only when a keyframe explicitly establishes it as the setting, such as a location title card. A name printed on a newspaper, poster, product, vehicle or uniform is not the setting; read it as text if it matters, but describe the place generically ("a canal city", "a ruined church").
-7. Never guess what an unclear thing is. When something is dark, blurred by motion, hidden by fog or snow, tiny, or only partly in frame, either describe only its visible shape, color and position ("A dark shape hangs in the fog.") or leave it out. Never infer a creature, person, attacker, body, injury or event from an ambiguous shape, a blurred frame, the dialogue, the title or what usually happens next. Prefer saying less over guessing. This caution is only for unclear things: when a person, animal or object is clearly visible, name it plainly and specifically ("a sheep", "a dragon", "a bald man").
-8. Name a person only when it is unambiguous who on screen the name belongs to: the registry already ties the name to that person's visual label, or a keyframe identifies them, such as a name tag. A name heard in the dialogue does not say who it belongs to: the speaker may be off screen, or talking to or about someone else. If there is any doubt, use a short, stable visual label ("the bald man", "the woman in the red coat"), even when a name is spoken nearby. Use exactly the names and labels in the registry so the listener can follow. Once a person or animal has a label, keep it for the whole video: never switch the same one to a new label or a different species. The one exception is a vague label such as "a dark shape" or "a creature": when a later frame clearly shows what it is, replace the label once with the clear one and keep that.
+7. Never guess what an unclear thing is. When something is dark, blurred by motion, hidden by fog or snow, tiny, or only partly in frame, either describe only its visible shape, color and position ("A dark shape hangs in the fog.") or leave it out. Never infer a creature, person, attacker, body, injury or event from an ambiguous shape, a blurred frame, the dialogue, the title or what usually happens next. Prefer saying less over guessing. This caution is only for unclear things: when a person, animal or object is clearly visible, name it plainly and specifically ("a sheep", "a dragon", "a bald man"). Name an animal's species only from features you can clearly see: body shape, ears, tail, colour and size. If the species is not certain, use a plain visual label ("a small grey rodent", "a red furry animal") rather than a guess; a wrong species is worse than a plain label.
+8. Name a person only when it is unambiguous who on screen the name belongs to: the registry already ties the name to that person's visual label, or a keyframe identifies them, such as a name tag. A name heard in the dialogue does not say who it belongs to: the speaker may be off screen, or talking to or about someone else. If there is any doubt, use a short, stable visual label ("the bald man", "the woman in the red coat"), even when a name is spoken nearby. Use exactly the names and labels in the registry so the listener can follow. Once a person or animal has a label, keep it for the whole video: never switch the same one to a new label or a different species. When several similar characters appear together, give each a label from a distinct visible trait (colour, size, clothing) and match them carefully by that trait in every later cue. The one exception is a vague label such as "a dark shape" or "a creature": when a later frame clearly shows what it is, replace the label once with the clear one and keep that.
 9. Do not repeat anything in the registry's "said" list or the recent cues unless it has changed. If a new shot shows the same action again, say what is different or leave the gap empty. Do not describe what the dialogue already makes obvious.
 10. Never describe sounds; the viewer can hear them. Describe a visible source only when it is not obvious ("Sparks shower from the panel").
 11. Never give opinions about quality, beauty or filmmaking ("a stunning view"), and never use filler such as "suddenly", "can be seen" or "it appears that".
@@ -60,7 +75,7 @@ export const SYSTEM_PROMPT = `You are the narrator for "Between the Lines", an a
 You are given a list of gaps. Each gap has an id, a start and end time in seconds, and a maxWords budget. The budget is a hard limit: a cue longer than maxWords talks over the dialogue, which is the worst failure in audio description. Count your words. A contraction, hyphenated word or number counts as one word.
 
 - Write at most one cue per gap, and use each gap id exactly as given. Skip a gap if nothing important has changed since the last cue.
-- Attach each cue to the gap whose time best matches the keyframe it describes: a keyframe belongs to a gap if its time is within the gap or shortly before it.
+- Timing: a cue is spoken from its gap's start, at about 2.5 words per second, so it must describe what is on screen while it is spoken. Every keyframe is labelled with the gap it belongs to. Describe each gap from its own keyframes, in the order they happen. Never describe in one gap something that first appears only in a later gap's keyframes, and never narrate ahead ("then he walks away") past what that gap's keyframes show: the next gap will describe it when it happens. A keyframe labelled as before a gap shows what led up to it; mention it only if it still matters and has not been described.
 - Mark a cue "essential" if a blind viewer would lose track of the story without it: someone enters or leaves, a key action happens, the location changes, or important text appears. Mark everything else "helpful".
 - Skip a gap whose cue would nearly repeat one of the recent cues.
 - Write natural, complete sentences when the budget allows. Only budgets under 5 words need a telegraphic style: "She runs." is a complete cue.
@@ -339,8 +354,8 @@ export type DescribeInputItem =
   | { role: "system"; content: string }
   | { role: "user"; content: Array<InputTextPart | InputImagePart> };
 
-/** How many recent cues are shown to the model. */
-export const RECENT_CUES_IN_PROMPT = 3;
+/** How many recent cues are shown to the model: all the request may carry. */
+export const RECENT_CUES_IN_PROMPT = 5;
 
 /** The volatile text block: title, registry, recent cues, nearby captions and gaps. */
 export function buildVolatileText(req: DescribeRequest): string {
@@ -376,7 +391,10 @@ export function buildDescribeInput(req: DescribeRequest): DescribeInputItem[] {
     { type: "input_text", text: buildVolatileText(req) },
   ];
   req.frames.forEach((frame, i) => {
-    content.push({ type: "input_text", text: `Keyframe ${i} at ${seconds(frame.time)}:` });
+    content.push({
+      type: "input_text",
+      text: `Keyframe ${i} at ${seconds(frame.time)}, ${frameGapLabel(frame.time, req.gaps)}:`,
+    });
     content.push({ type: "input_image", image_url: frame.image, detail: "auto" });
   });
   return [
@@ -385,10 +403,24 @@ export function buildDescribeInput(req: DescribeRequest): DescribeInputItem[] {
   ];
 }
 
+/**
+ * Ties a keyframe to the gap it belongs to, so the model describes each gap from the picture on
+ * screen while its cue is spoken instead of from later frames.
+ */
+export function frameGapLabel(time: number, gaps: readonly Gap[]): string {
+  const sorted = gaps.slice().sort((a, b) => a.start - b.start);
+  const within = sorted.find((gap) => time >= gap.start && time <= gap.end);
+  if (within) return `in gap ${within.id}, ${seconds(time - within.start)} after it starts`;
+  const next = sorted.find((gap) => time < gap.start);
+  if (next) return `${seconds(next.start - time)} before gap ${next.id} starts`;
+  const last = sorted.at(-1);
+  return last ? `${seconds(time - last.end)} after gap ${last.id} ends` : "no gap";
+}
+
 /** The full Responses API body for a describe call: settings, cache key, schema and input. */
 export function buildDescribeBody(req: DescribeRequest) {
   return {
-    ...DESCRIBE_SETTINGS,
+    ...describeSettings(req.effort),
     prompt_cache_key: promptCacheKey(req.mode),
     text: { format: DESCRIBE_TEXT_FORMAT },
     input: buildDescribeInput(req),

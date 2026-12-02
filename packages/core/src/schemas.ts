@@ -8,6 +8,13 @@ import { z } from "zod";
 export const DescribeMode = z.enum(["essential", "cinematic", "learning"]);
 export type DescribeMode = z.infer<typeof DescribeMode>;
 
+/**
+ * Ember reasoning effort. Live describing uses `minimal` for latency; the offline batch's quality
+ * preset uses `low`, which reads pictures more carefully for a few more output tokens.
+ */
+export const ReasoningEffort = z.enum(["minimal", "low", "medium"]);
+export type ReasoningEffort = z.infer<typeof ReasoningEffort>;
+
 export const CuePriority = z.enum(["essential", "helpful"]);
 export type CuePriority = z.infer<typeof CuePriority>;
 
@@ -137,6 +144,8 @@ export const DescribeRequest = z.object({
   captions: z.string().max(2000),
   gaps: z.array(GapSchema).min(1).max(MAX_GAPS),
   frames: z.array(Frame).min(1).max(MAX_FRAMES),
+  /** Defaults to `minimal`. */
+  effort: ReasoningEffort.optional(),
   installId: z
     .string()
     .min(8)

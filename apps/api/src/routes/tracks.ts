@@ -50,8 +50,10 @@ export function tracksRoute(deps: TracksDeps) {
 function trackKey(c: Ctx): TrackKey | null {
   const videoId = c.req.param("videoId") ?? "";
   const mode = DescribeMode.safeParse(c.req.query("mode") ?? "essential");
-  if (!videoId || videoId.length > 64 || !mode.success) return null;
-  return { videoId, mode: mode.data, pipelineVersion: PIPELINE_VERSION };
+  // `?version=` pins a pipeline version, so a published library keeps working across prompt bumps.
+  const version = c.req.query("version") ?? PIPELINE_VERSION;
+  if (!videoId || videoId.length > 64 || !mode.success || !/^v\d{1,3}$/.test(version)) return null;
+  return { videoId, mode: mode.data, pipelineVersion: version };
 }
 
 function wantsVtt(c: Ctx): boolean {

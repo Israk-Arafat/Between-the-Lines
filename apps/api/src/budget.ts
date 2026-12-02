@@ -3,7 +3,7 @@
  * estimate with a single conditional UPDATE, then settles to what Meta actually billed, so
  * concurrent calls can never push spend past the cap by more than their in-flight overshoot.
  */
-import { costUsd, DESCRIBE_SETTINGS, type DescribeRequest, MAX_FRAMES } from "@btl/core";
+import { costUsd, type DescribeRequest, MAX_FRAMES, maxOutputTokens } from "@btl/core";
 import { and, eq, sql } from "drizzle-orm";
 import type { Db } from "./db/client.ts";
 import { budget, installs } from "./db/schema.ts";
@@ -28,7 +28,7 @@ export function estimateCallUsd(req: DescribeRequest): number {
   return costUsd({
     inputTokens,
     cachedTokens: 0,
-    outputTokens: DESCRIBE_SETTINGS.max_output_tokens,
+    outputTokens: maxOutputTokens(req.effort),
   });
 }
 

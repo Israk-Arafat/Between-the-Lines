@@ -51,6 +51,13 @@ const get = (path: string, headers: Record<string, string> = {}) =>
   app.request(path, { headers }, env);
 
 describe("track cache", () => {
+  it("serves a pinned pipeline version and rejects a malformed one", async () => {
+    await describeCall(describeOutput());
+    expect((await get(`/v1/tracks/tears-of-steel?version=${PROMPT_VERSION}`)).status).toBe(200);
+    expect((await get("/v1/tracks/tears-of-steel?version=v1")).status).toBe(404);
+    expect((await get("/v1/tracks/tears-of-steel?version=latest")).status).toBe(400);
+  });
+
   it("returns 404 before a video has been described", async () => {
     const res = await get("/v1/tracks/tears-of-steel");
     expect(res.status).toBe(404);

@@ -5,6 +5,7 @@ import {
   buildDescribeInput,
   buildWarmupBody,
   fewShotMaxWords,
+  frameGapLabel,
   type InputImagePart,
   type InputTextPart,
   MODE_GUIDES,
@@ -174,18 +175,28 @@ describe("buildDescribeInput", () => {
     expect(volatile).toContain("- g4200: 4.2s to 7.8s, maxWords 8");
     expect(volatile).toContain("- g12050: 12.05s to 14.1s, maxWords 4");
     expect(frames).toEqual([
-      { type: "input_text", text: "Keyframe 0 at 4.5s:" },
+      { type: "input_text", text: "Keyframe 0 at 4.5s, in gap g4200, 0.3s after it starts:" },
       { type: "input_image", image_url: image("A"), detail: "auto" },
-      { type: "input_text", text: "Keyframe 1 at 12.25s:" },
+      { type: "input_text", text: "Keyframe 1 at 12.25s, in gap g12050, 0.2s after it starts:" },
       { type: "input_image", image_url: image("B"), detail: "auto" },
     ]);
     expect(STABLE_PREFIXES.essential).not.toContain("Rooftop chase");
   });
 
-  it("shows only the last three recent cues", () => {
-    const volatile = (userParts(request())[0] as InputTextPart).text;
-    expect(volatile).not.toContain("Cue one.");
-    expect(volatile).toContain("- Cue two.\n- Cue three.\n- Cue four.");
+  it("labels keyframes before, between and after the gaps", () => {
+    const gaps = request().gaps;
+    expect(frameGapLabel(3.7, gaps)).toBe("0.5s before gap g4200 starts");
+    expect(frameGapLabel(9, gaps)).toBe("3.05s before gap g12050 starts");
+    expect(frameGapLabel(15, gaps)).toBe("0.9s after gap g12050 ends");
+  });
+
+  it("shows the last five recent cues", () => {
+    const volatile = (
+      userParts(
+        request({ recentCues: ["Cue zero.", "Cue one.", "Cue two.", "Cue three."] }),
+      )[0] as InputTextPart
+    ).text;
+    expect(volatile).toContain("- Cue zero.\n- Cue one.\n- Cue two.\n- Cue three.");
   });
 
   it("says when there are no recent cues", () => {
@@ -208,11 +219,18 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v4",
+      prompt_cache_key: "btl-describe-cinematic-v5",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });
     expect(body.input).toEqual(buildDescribeInput(request({ mode: "cinematic" })));
+  });
+
+  it("raises the output cap when the batch asks for more reasoning", () => {
+    const body = buildDescribeBody(request({ effort: "low" }));
+    expect(body.reasoning).toEqual({ effort: "low" });
+    expect(body.max_output_tokens).toBeGreaterThan(700);
+    expect(body.prompt_cache_key).toBe("btl-describe-essential-v5");
   });
 
   it("warms the same prefix under the same cache key", () => {
