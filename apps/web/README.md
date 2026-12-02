@@ -75,6 +75,20 @@ pnpm --filter @btl/web preview    # http://localhost:4173, then: pnpm --filter @
 pnpm --filter @btl/web run deploy # vite build + wrangler pages deploy to project between-the-lines-app
 ```
 
+### Production deployment
+
+After lint, type checks, tests, and builds pass, a push to `main` deploys the web build to
+<https://between-the-lines-app.pages.dev/>. The deployment step is in the
+[CI workflow](../../.github/workflows/ci.yml).
+
+Add two GitHub Actions repository secrets to enable the deployment:
+
+- `CLOUDFLARE_ACCOUNT_ID` for the Cloudflare account that owns `between-the-lines-app`.
+- `CLOUDFLARE_API_TOKEN` with **Account → Cloudflare Pages → Edit** for that account.
+
+See [Cloudflare's CI setup guide](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/)
+for where to find the account ID and create the token.
+
 Pure logic (scheduling, ducking, transcript, library parsing, mode selection, SRT→WebVTT, routes)
 is tested with Vitest in `test/`; run `pnpm test` from the repo root.
 
