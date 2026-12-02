@@ -7,7 +7,7 @@ import { formatUsd } from "../lib/transcript.ts";
 import { Link, watchHref } from "../router.tsx";
 
 const RELEASE_URL = "https://github.com/Israk-Arafat/Between-the-Lines/releases/latest";
-const FEATURED = ["big-buck-bunny", "spring", "nasa-shuttle-discovery"];
+const FEATURED = ["steamboat-willie", "coffee-run", "one-week"];
 
 export function Landing() {
   const state = useLibrary();
@@ -48,7 +48,7 @@ export function Landing() {
                 Find something to watch
               </h2>
               <p className="section-intro">
-                Open films and NASA videos with audio description ready to play.
+                Films where the story is told in pictures, with audio description ready to play.
               </p>
             </div>
             <Link to="/gallery" className="text-link">
