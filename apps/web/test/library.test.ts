@@ -4,6 +4,7 @@ import {
   captionsPath,
   displayCategory,
   findVideo,
+  gallerySections,
   type LibraryVideo,
   parseLibrary,
   selectTrack,
@@ -146,5 +147,31 @@ describe("subtitlesToVtt", () => {
     expect(subtitlesToVtt(srt)).toBe(
       "WEBVTT\n\n00:00:00.500 --> 00:00:01.500\nFirst\n\n00:00:05.000 --> 00:00:06.000\nLater\n",
     );
+  });
+});
+
+describe("gallerySections", () => {
+  const make = (id: string, patch: Partial<LibraryVideo>): LibraryVideo => ({
+    ...video(["essential"], false),
+    id,
+    ...patch,
+  });
+
+  it("puts featured videos first by rank and talk-heavy lessons last, each once", () => {
+    const videos = [
+      make("nasa-lesson", { hasDialogue: true, durationSeconds: 420 }),
+      make("film", {}),
+      make("tutorial", { category: "Software tutorial", featured: 2 }),
+      make("hero", { featured: 1 }),
+      make("recipe", { category: "Cooking how-to" }),
+      make("nasa-timelapse", {}),
+    ];
+    expect(gallerySections(videos).map((s) => [s.id, s.videos.map((v) => v.id)])).toEqual([
+      ["best", ["hero", "tutorial"]],
+      ["films", ["film"]],
+      ["how-to", ["recipe"]],
+      ["nasa", ["nasa-timelapse"]],
+      ["talk-heavy", ["nasa-lesson"]],
+    ]);
   });
 });

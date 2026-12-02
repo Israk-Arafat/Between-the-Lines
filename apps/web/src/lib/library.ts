@@ -28,6 +28,8 @@ export const LibraryVideo = z.object({
   attribution: z.string(),
   sourcePage: z.string().url(),
   durationSeconds: z.number().positive(),
+  /** Position in the gallery's "Best demos" row, 1 first. */
+  featured: z.number().int().positive().optional(),
   tracks: z.array(LibraryTrack).min(1),
 });
 export type LibraryVideo = z.infer<typeof LibraryVideo>;
@@ -129,4 +131,57 @@ export function subtitlesToVtt(subtitles: string): string {
 /** Plural-aware count, e.g. "1 description", "57 descriptions". */
 export function plural(count: number, noun: string): string {
   return `${count.toLocaleString("en-US")} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+export interface GallerySection {
+  id: string;
+  title: string;
+  intro?: string;
+  videos: LibraryVideo[];
+}
+
+/**
+ * Fewer descriptions than this per minute, with dialogue, marks a talk-heavy video: its narrator
+ * already says what is on screen, so it shows off little description.
+ */
+export const TALK_HEAVY_CUES_PER_MINUTE = 1;
+
+export function isTalkHeavy(video: LibraryVideo): boolean {
+  const cues = Math.max(...video.tracks.map((t) => t.cueCount));
+  return video.hasDialogue && cues / (video.durationSeconds / 60) < TALK_HEAVY_CUES_PER_MINUTE;
+}
+
+/**
+ * The gallery's shelves: the featured "Best demos" by rank, then films, how-tos and NASA
+ * footage, and last the talk-heavy lessons. Each video appears once; empty shelves are dropped.
+ */
+export function gallerySections(videos: readonly LibraryVideo[]): GallerySection[] {
+  const rest = videos.filter((v) => v.featured === undefined);
+  const howTo = (v: LibraryVideo) => /tutorial|how-to/i.test(v.category);
+  const nasa = (v: LibraryVideo) => v.id.startsWith("nasa-");
+  const sections: GallerySection[] = [
+    {
+      id: "best",
+      title: "Best demos",
+      intro:
+        "Start here. In these videos the story, the gag or the step is shown, not said, so the descriptions carry it.",
+      videos: videos
+        .filter((v) => v.featured !== undefined)
+        .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0)),
+    },
+    {
+      id: "films",
+      title: "Films",
+      videos: rest.filter((v) => !howTo(v) && !nasa(v) && !isTalkHeavy(v)),
+    },
+    { id: "how-to", title: "How-to", videos: rest.filter((v) => howTo(v) && !isTalkHeavy(v)) },
+    { id: "nasa", title: "NASA", videos: rest.filter((v) => nasa(v) && !isTalkHeavy(v)) },
+    {
+      id: "talk-heavy",
+      title: "Talk-heavy lessons",
+      intro: "The narrator already says what is on screen, so these need only a few descriptions.",
+      videos: rest.filter(isTalkHeavy),
+    },
+  ];
+  return sections.filter((s) => s.videos.length > 0);
 }

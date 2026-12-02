@@ -74,6 +74,7 @@ async function main() {
       attribution: film.attribution,
       sourcePage: film.sourcePage,
       durationSeconds: film.durationSeconds,
+      ...(film.featured ? { featured: film.featured } : {}),
       tracks,
     });
     console.log(`✓ ${film.id}: ${tracks.map((t) => `${t.mode} ${t.cueCount} cues`).join(", ")}`);
