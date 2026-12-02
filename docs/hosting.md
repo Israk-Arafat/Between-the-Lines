@@ -4,9 +4,9 @@ Where the demo videos live, and how to add one.
 
 ## Two homes
 
-| Where | What | URL pattern |
-|---|---|---|
-| **archive.org / NASA** (the source) | Blender open movies, public-domain silent films, NASA clips: anything with a stable direct MP4 URL. `scripts/films.ts` points straight at it, so we don't host it. | `https://archive.org/download/<item>/<file>.mp4` |
+| Where                                               | What                                                                                                                                                                         | URL pattern                                                    |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| **archive.org / NASA** (the source)                 | Blender open movies, public-domain silent films, NASA clips: anything with a stable direct MP4 URL. `scripts/films.ts` points straight at it, so we don't host it.           | `https://archive.org/download/<item>/<file>.mp4`               |
 | **Cloudflare R2**, bucket `between-the-lines-media` | CC BY videos that exist only on YouTube (docs/demo-candidates.md, "Please download"). YouTube can't be embedded in our own `<video>` player, so we download and rehost them. | `https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/<id>.mp4` |
 
 **Public base URL:** `https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev`
@@ -20,15 +20,15 @@ R2's free tier covers 10 GB of storage and has no egress fees. The account is th
 
 ### In the bucket (2 Dec 2026)
 
-| Key | Size | Notes |
-|---|---|---|
-| `afternoon-class.mp4` | 9.6 MB | 360p, 3:50 |
-| `blender-interface-overview.mp4` | 14.0 MB | 360p, 11:12 |
-| `blender-interface-overview.en.srt` | 16 KB | official English subtitles (not auto-captions) |
-| `koji.mp4` | 9.8 MB | 360p, 4:50 |
-| `no-talk-marinara.mp4` | 21.8 MB | 360p, 5:20 |
-| `origami-mouse.mp4` | 21.0 MB | 360p, 7:32 |
-| `fantasmagorie.mp4` | 4.8 MB | public-domain smoke-test file |
+| Key                                 | Size    | Notes                                          |
+| ----------------------------------- | ------- | ---------------------------------------------- |
+| `afternoon-class.mp4`               | 9.6 MB  | 360p, 3:50                                     |
+| `blender-interface-overview.mp4`    | 14.0 MB | 360p, 11:12                                    |
+| `blender-interface-overview.en.srt` | 16 KB   | official English subtitles (not auto-captions) |
+| `koji.mp4`                          | 9.8 MB  | 360p, 4:50                                     |
+| `no-talk-marinara.mp4`              | 21.8 MB | 360p, 5:20                                     |
+| `origami-mouse.mp4`                 | 21.0 MB | 360p, 7:32                                     |
+| `fantasmagorie.mp4`                 | 4.8 MB  | public-domain smoke-test file                  |
 
 Not uploaded: `wizard-in-the-woods` (optional pick).
 
