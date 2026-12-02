@@ -3,37 +3,42 @@
 Thirteen openly licensed videos with finished audio-description tracks, written offline by
 `scripts/batch.ts` with the same `@btl/core` pipeline the extension uses live and served by the
 deployed API. Run on Tue Dec 1, 2026, first with prompt `v3` (T12a) and then with prompt `v4`
-(T12e, [stricter about what is visible](#prompt-v4-describe-only-what-is-clearly-visible)). The
-served tracks are `v4`. The gallery's machine-readable manifest is
+(T12e, [stricter about what is visible](#prompt-v4-describe-only-what-is-clearly-visible)), and
+re-run on Wed Dec 2 with prompt `v9` and the batch's quality preset, which fixed cues that
+described things seconds before they appeared
+([timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9)). The served
+tracks are `v9`. The gallery's machine-readable manifest is
 [`apps/web/public/library.json`](../apps/web/public/library.json).
 
 ## The library
 
 | Video                                                     | Category                          | Length | Licence       | Mode      | Cues | Narrated | Cost     |
 | --------------------------------------------------------- | --------------------------------- | ------ | ------------- | --------- | ---- | -------- | -------- |
-| _Tears of Steel_                                          | Live-action sci-fi                | 12:14  | CC BY 3.0     | essential | 56   | 27%      | $0.01372 |
-| _Sintel_                                                  | Animated fantasy                  | 14:48  | CC BY 3.0     | essential | 74   | 31%      | $0.01529 |
-|                                                           |                                   |        |               | cinematic | 80   | 37%      | $0.01638 |
-| _Cosmos Laundromat: First Cycle_                          | Animated drama                    | 12:10  | CC BY 4.0     | essential | 43   | 21%      | $0.00995 |
-| _Big Buck Bunny_                                          | Animated comedy, no dialogue      | 9:56   | CC BY 3.0     | essential | 53   | 37%      | $0.01137 |
-|                                                           |                                   |        |               | cinematic | 54   | 41%      | $0.01217 |
-| _Spring_                                                  | Animated fantasy, no dialogue     | 7:44   | CC BY 4.0     | essential | 43   | 39%      | $0.00848 |
-|                                                           |                                   |        |               | cinematic | 46   | 43%      | $0.00960 |
-| _Caminandes 1: Llama Drama_                               | Animated short, no dialogue       | 1:30   | CC BY 3.0     | essential | 7    | 32%      | $0.00149 |
-| _Caminandes 2: Gran Dillama_                              | Animated short, no dialogue       | 2:26   | CC BY 3.0     | essential | 13   | 35%      | $0.00293 |
-| _Biomining in Space_                                      | Science explainer (NASA)          | 1:36   | Public domain | essential | 2    | 7%       | $0.00038 |
-| _Real World: Calculating Shuttle Launch Windows_          | Math lesson (NASA eClips)         | 6:48   | Public domain | essential | 2    | 3%       | $0.00078 |
-|                                                           |                                   |        |               | learning  | 3    | 3%       | $0.00126 |
-| _Launchpad: Phase Diagrams … Snowball on Mars_            | Science lesson (NASA eClips)      | 7:18   | Public domain | essential | 3    | 2%       | $0.00155 |
-|                                                           |                                   |        |               | learning  | 5    | 4%       | $0.00151 |
-| _Real World: Keeping the ISS in Orbit_                    | Math lesson (NASA eClips)         | 5:38   | Public domain | essential | 3    | 2%       | $0.00072 |
-| _Timelapse: Space Shuttle Discovery … Mate/Demate Device_ | Space footage (NASA), no dialogue | 2:08   | Public domain | essential | 10   | 34%      | $0.00226 |
-| _Time Lapse: Mobile Launcher Moves_                       | Space footage (NASA), no dialogue | 4:18   | Public domain | essential | 20   | 33%      | $0.00436 |
+| _Tears of Steel_                                          | Live-action sci-fi                | 12:14  | CC BY 3.0     | essential | 76   | 32%      | $0.05162 |
+| _Sintel_                                                  | Animated fantasy                  | 14:48  | CC BY 3.0     | essential | 103  | 38%      | $0.05935 |
+|                                                           |                                   |        |               | cinematic | 116  | 45%      | $0.06279 |
+| _Cosmos Laundromat: First Cycle_                          | Animated drama                    | 12:10  | CC BY 4.0     | essential | 60   | 26%      | $0.04343 |
+| _Big Buck Bunny_                                          | Animated comedy, no dialogue      | 9:56   | CC BY 3.0     | essential | 79   | 45%      | $0.04314 |
+|                                                           |                                   |        |               | cinematic | 86   | 50%      | $0.04407 |
+| _Spring_                                                  | Animated fantasy, no dialogue     | 7:44   | CC BY 4.0     | essential | 66   | 49%      | $0.03563 |
+|                                                           |                                   |        |               | cinematic | 71   | 57%      | $0.03796 |
+| _Caminandes 1: Llama Drama_                               | Animated short, no dialogue       | 1:30   | CC BY 3.0     | essential | 10   | 40%      | $0.00496 |
+| _Caminandes 2: Gran Dillama_                              | Animated short, no dialogue       | 2:26   | CC BY 3.0     | essential | 18   | 44%      | $0.01080 |
+| _Biomining in Space_                                      | Science explainer (NASA)          | 1:36   | Public domain | essential | 2    | 5%       | $0.00159 |
+| _Real World: Calculating Shuttle Launch Windows_          | Math lesson (NASA eClips)         | 6:48   | Public domain | essential | 2    | 1%       | $0.00190 |
+|                                                           |                                   |        |               | learning  | 4    | 2%       | $0.00257 |
+| _Launchpad: Phase Diagrams … Snowball on Mars_            | Science lesson (NASA eClips)      | 7:18   | Public domain | essential | 4    | 3%       | $0.00344 |
+|                                                           |                                   |        |               | learning  | 6    | 4%       | $0.00386 |
+| _Real World: Keeping the ISS in Orbit_                    | Math lesson (NASA eClips)         | 5:38   | Public domain | essential | 3    | 3%       | $0.00328 |
+| _Timelapse: Space Shuttle Discovery … Mate/Demate Device_ | Space footage (NASA), no dialogue | 2:08   | Public domain | essential | 13   | 35%      | $0.00861 |
+| _Time Lapse: Mobile Launcher Moves_                       | Space footage (NASA), no dialogue | 4:18   | Public domain | essential | 21   | 32%      | $0.01683 |
 
-**Totals (`v4`):** 13 videos, 88.6 minutes, 18 tracks, 517 cues, **zero cues over their word
-budget**, zero failed calls, zero pause suggestions, $0.1142. "Narrated" is the share of the
+**Totals (`v9`, quality preset):** 13 videos, 88.6 minutes, 18 tracks, 740 cues, **zero cues over
+their word budget**, zero failed calls, $0.4358 ($0.0049/min). "Narrated" is the share of the
 running time the cues take to speak at 2.5 words per second. All 18 tracks are `complete`
-(pipeline `v4`) on the deployed API. The `v3` library had 516 cues for $0.1108.
+(pipeline `v9`) on the deployed API. The `v4` library (standard preset) had 517 cues for $0.1142;
+see [timing and accuracy](#timing-and-accuracy-the-quality-preset-and-prompts-v5v9) for why the
+library moved to the quality preset.
 
 Credits, as the gallery must show them (also in `library.json`):
 
@@ -54,16 +59,20 @@ found, so gaps would be wrong), _Sprite Fright_ (no English subtitles), _Agent 3
 
 ## Spend
 
-| Run                                               | Cost                                                                     |
-| ------------------------------------------------- | ------------------------------------------------------------------------ |
-| `--dry-run`, whole library, essential             | free (est. $0.07769 for all 13, incl. the already-done _Tears of Steel_) |
-| 12 new essential tracks                           | $0.05697                                                                 |
-| 3 cinematic + 2 learning tracks                   | $0.04086                                                                 |
-| **T12a total** (`/v1/budget` $0.06586 → $0.16370) | **$0.09784**                                                             |
-| T12e A/B runs through local `wrangler dev`        | $0.01542 (not on the deployed ledger)                                    |
-| T12e first `v4` pass, all 18 tracks (discarded)   | $0.11227                                                                 |
-| T12e final `v4` pass, all 18 tracks               | $0.11525                                                                 |
-| **T12e total** (`/v1/budget` $0.16370 → $0.39122) | **$0.24294** incl. the local A/B runs                                    |
+| Run                                                                                                                | Cost                                                                     |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `--dry-run`, whole library, essential                                                                              | free (est. $0.07769 for all 13, incl. the already-done _Tears of Steel_) |
+| 12 new essential tracks                                                                                            | $0.05697                                                                 |
+| 3 cinematic + 2 learning tracks                                                                                    | $0.04086                                                                 |
+| **T12a total** (`/v1/budget` $0.06586 → $0.16370)                                                                  | **$0.09784**                                                             |
+| T12e A/B runs through local `wrangler dev`                                                                         | $0.01542 (not on the deployed ledger)                                    |
+| T12e first `v4` pass, all 18 tracks (discarded)                                                                    | $0.11227                                                                 |
+| T12e final `v4` pass, all 18 tracks                                                                                | $0.11525                                                                 |
+| **T12e total** (`/v1/budget` $0.16370 → $0.39122)                                                                  | **$0.24294** incl. the local A/B runs                                    |
+| Dec 2 `v5`–`v8` A/B runs (_Big Buck Bunny_ ×5, _Spring_), deployed API, plus a discarded partial `v8` library pass | $0.44                                                                    |
+| Dec 2 A/B runs through local `wrangler dev` (`v6` medium, `v9` first 3:30 of two films)                            | $0.07699 (not on the deployed ledger)                                    |
+| Dec 2 final `v9` pass, all 18 tracks, quality preset                                                               | $0.43583                                                                 |
+| **Dec 2 total** (`/v1/budget` $0.39444 → $1.27258)                                                                 | **$0.95513** incl. the local A/B runs                                    |
 
 The `v3` _Tears of Steel_ track was the run from T11b ($0.01300); `v4` re-ran it with the rest.
 Films cost $0.0008–0.0013 per minute; the NASA lessons cost $0.0001–0.0002 per minute because their
@@ -75,37 +84,117 @@ mostly served from the prefix cache) made the library 3% dearer ($0.1142 vs $0.1
 ## Videos without dialogue
 
 With no subtitles, `planGaps` sees the whole video as one silence. `splitLongGaps`
-(`scripts/lib/plan.ts`) splits every silence over 12 s into **narration windows of 6–12 s** that
-start just before a shot cut from the change detector (the cut nearest ¾ of the way into the
-window), or evenly when a shot has no cut. A window may talk for only **60% of its time, at most
-15 words** (12 s → 15 words, 8 s → 11, 6 s → 8), so music and sound effects keep the rest. Windows
-whose keyframes add nothing new since the last window are skipped, and the model may also stay
-silent. Gaps up to 12 s between lines of dialogue keep their full budget. Unit tests:
-`scripts/test/plan.test.ts` ("a film without dialogue").
+(`scripts/lib/plan.ts`) splits every long silence into narration windows that start just before a
+shot cut from the change detector (the cut nearest ¾ of the way into the window), or evenly when a
+shot has no cut. The `quality` preset (the default since `v5`) uses **3.5–8 s windows that may
+talk for 70% of their time, at most 15 words** (8 s → 13 words, 6 s → 9); the `standard` preset
+keeps `v4`'s 6–12 s windows at 60%. Windows whose keyframes add nothing new are skipped, and the
+model may also stay silent. Unit tests: `scripts/test/plan.test.ts`.
 
-Result: the dialogue-free films are narrated 27–43% of the time (_Big Buck Bunny_ 63 windows → 51
-cues, typically 8–13 words every 9–10 s) instead of one long cue or wall-to-wall talking. Before
-this change, a 12 s piece could take 29 words.
+## Timing and accuracy: the quality preset and prompts `v5`–`v9`
+
+**The timing bug.** The `v4` _Big Buck Bunny_ track described things seconds before they
+happened ("A large rabbit sleeps curled inside a grassy burrow, then stirs awake." is spoken at
+0:35, but he stirs around 0:40). Checked with evidence, not guesses:
+
+- **Not the video.** The streamed archive.org file is the file the batch used: same duration
+  (9:56.50), codec and bitrate, and ffmpeg frame MD5s at 1:00, 5:00 and 9:10 are identical.
+- **Not the player.** `CueScheduler` fires a cue on the first 100 ms tick after its start, and
+  the cue start is the window start; speech starts within a few hundred milliseconds.
+- **The pipeline.** Each 8–12 s window was narrated from its start but given keyframes from
+  across the whole window, and `selectKeyframesForGap` breaks ties towards the _latest_ frames.
+  Re-planning the `v4` run showed every cue's frames against its speech: **the last frame came a
+  median 3.0 s after the cue finished speaking, more than 2 s after for 72% of cues, up to 6.8 s.**
+
+**The fix (quality preset, `batch --preset quality`, the default).** Shorter 3.5–8 s windows;
+frames are **sampled every 1.5 s across each cue's speaking span** (window start + its word budget
+at 2.5 words/s + 1 s) instead of across the window, plus up to two detected keyframes from just
+before the window as lead-up; the prompt (`v5`) labels every keyframe with its gap and offset
+("Keyframe 3 at 35.18s, in gap g34930, 0.25s after it starts") and says a cue must describe what
+is on screen while it is spoken, never later frames. Result on _Big Buck Bunny_: the last frame
+comes a **median 1.4 s after the cue's speech (over 2 s for 9% of cues, max 3.0 s)**; those late
+frames are only ones a shorter-than-budget cue does not use.
+
+**Accuracy.** The preset also sends 768 px frames (512 px live), shows the model all five recent
+cues, and asks for `reasoning.effort: "medium"` (live stays `minimal`; the API accepts an
+`effort` field). Prompt changes, each A/B tested on _Big Buck Bunny_ and committed separately:
+
+| Version | Change                                                                                                   | What the A/B showed on _Big Buck Bunny_                                                                                   |
+| ------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `v5`    | Keyframes tied to gaps; never narrate ahead; species only from clear features                            | Timing fixed, but the squirrels became "the brown / red / grey animal"                                                    |
+| `v6`    | Name an animal's kind when its shape makes it clear                                                      | `low` effort: the dim first frame made the rabbit "the large animal" for the whole film; `medium`: "the rabbit" from 0:46 |
+| `v7`    | Labels without a kind are temporary; name kinds (squirrel, chinchilla); `medium` effort in the preset    | Squirrel named, but the rabbit drifted "brown rabbit" → "the grey animal" (the chinchilla's label) → "large white rabbit" |
+| `v8`    | A label that names the kind is final, colour included; match characters by kind first                    | Stable labels, but _Spring_'s girl stayed "the lone figure" all film (she first appears tiny on a ridge)                  |
+| `v9`    | A few-shot per mode shows a vague registry label ("a lone figure") replaced once a close frame shows her | _Spring_: "The girl in red offers food." by 0:52; _Big Buck Bunny_: "the large rabbit", "the brown squirrel"              |
+
+Before (`v4`, standard preset) and after (`v9`, quality preset, the published track), checked
+against the frames:
+
+| _Big Buck Bunny_ | `v4`                                                                                                 | `v9`                                                                                                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0:31–0:47        | 0:35 "A large rabbit sleeps curled inside a grassy burrow, then stirs awake." (he stirs ~5 s later)  | 0:31 "Closer to the hole, a large dark shape sleeps curled inside." 0:39 "The large bunny wakes and opens his eyes." 0:47 "The large bunny emerges from the hole and stretches, yawning." |
+| 0:15–0:23        | 0:23 "Text: THE PEACH OPEN MOVIE PROJECT PRESENTS. Title: Big Buck Bunny." (first card already gone) | 0:16 "A bird flies off. Text: The Peach Open Movie Project Presents." 0:23 "A tree with a dark hole. Text: Big Buck Bunny."                                                               |
+| 0:56             | "The large rabbit stands over the camera, looking down." (camera language)                           | 0:55 "Large bunny tilts head up, eyes closed."                                                                                                                                            |
+| 2:07–2:29        | 2:29 "A fox and a dark animal join the squirrel." (there is no fox)                                  | 2:07 "The pink butterfly leaves; a brown animal appears on the tree."                                                                                                                     |
+| 3:06–3:18        | 3:14 "The squirrel smashes the purple butterfly with a stone." (frames up to 6 s later)              | 3:06 "Brown animal aims a stone at the pink butterfly." 3:12 "The brown animal raises the stone; bunny gasps." 3:17 "Bunny recoils as brown animal grabs pink butterfly."                 |
+
+Timing on _Big Buck Bunny_ after `v9`: the last frame comes a median 1.4 s after the cue's
+speech, over 2 s for 9% of cues, at most 3.0 s. Still imperfect: runs vary (the `v9` run calls the
+flying squirrel "the brown animal", where the `v8` run said "the squirrel"), and at 6:21 it calls
+the climbing squirrel "the reddish animal". The quality preset costs **$0.0043 per minute** on
+_Big Buck Bunny_ ($0.0431 for the film), about 4× `v4`'s $0.0011/min, and is still about four
+cents per ten-minute film.
+Review sheets: `pnpm --filter @btl/scripts review [film|all] [--mode M] [--out DIR]` writes one
+self-contained HTML page per track: every window, its cue, the frames the model saw as thumbnails
+(green: on screen while the cue is spoken, grey: lead-up, red: more than 1 s after the cue ends),
+the previous track's cue (`--before`, default `media/v4`), and highlights on risky words, names and
+on-screen text.
 
 ## How to run
 
 ```powershell
 pnpm --filter @btl/scripts fetch-media all                       # ~1.3 GB into media/ (gitignored)
 pnpm --filter @btl/scripts batch all --dry-run --api             # per-video plan + library total
-pnpm --filter @btl/scripts batch spring --api                    # one video, essential
+pnpm --filter @btl/scripts batch spring --api                    # one video, essential, quality preset
 pnpm --filter @btl/scripts batch sintel --mode cinematic --api   # another mode
+pnpm --filter @btl/scripts batch sintel,spring --api --concurrency 2   # several videos at once
+pnpm --filter @btl/scripts review all --out C:\review            # HTML review sheets
 pnpm --filter @btl/scripts library                               # rewrite apps/web/public/library.json
+pnpm --filter @btl/web bundle-library                            # bundled fallback tracks + posters
 ```
 
-Each run uses install id `batch-<video>-<mode>`, so it stays inside the API's $0.05/day per-install
-quota. `library` lists only tracks the API serves as `complete` with the same cue count as the
-local file.
+Each run uses install id `batch-<video>-<mode>-<prompt version>` and moves on to `-2`, `-3`… if a
+long quality run uses up the API's $0.05/day per-install quota (the $9 project cap still applies).
+`library` lists only tracks the API serves as `complete` with the same cue count as the local
+file, with URLs pinned to the pipeline version (`?version=v8`), so a later prompt bump cannot
+leave the published gallery without tracks. `--preset standard` reproduces the `v4` settings
+(512 px, `minimal`, 6–12 s windows); `--effort` and `--out DIR` exist for A/B runs.
+
+### Adding a new video
+
+A new local file (for example an MP4 you downloaded, with or without subtitles) needs no code to
+describe and review:
+
+```powershell
+# no dialogue: the whole video is split into narration windows at its cuts
+pnpm --filter @btl/scripts batch my-clip --video D:\clips\my-clip.mp4 --title "My Clip" --api
+# with dialogue: SRT or WebVTT subtitles define the gaps between lines
+pnpm --filter @btl/scripts batch my-talk --video D:\clips\talk.mp4 --subtitles D:\clips\talk.en.srt --title "My Talk" --api
+pnpm --filter @btl/scripts review my-clip --out C:\review
+```
+
+The id (`my-clip`, lowercase letters, digits and dashes) becomes the API `videoId`; the track
+lands in `media/my-clip.essential.json` and `.vtt` and is frozen as `complete` on the API. To
+publish it in the gallery, copy the file to `media/<id>.mp4` (and subtitles to
+`media/<id>.en.srt`), add an entry to `scripts/films.ts` with the public `videoUrls` the browser
+will stream and the licence and credit, then run `batch <id> --api` (without `--video`),
+`library` and `bundle-library`. Only add videos whose licence allows hosting and describing them.
 
 ## `library.json`
 
 ```jsonc
 {
-  "generatedAt", "api", "pipelineVersion": "v4",
+  "generatedAt", "api", "pipelineVersion": "v9",
   "totals": { "videos", "tracks", "minutes", "cues", "costUsd" },
   "videos": [{
     "id", "title", "category", "videoUrl", "subtitleUrl"?, "hasDialogue",
