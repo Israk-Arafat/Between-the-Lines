@@ -258,15 +258,15 @@ export const PRESETS: Readonly<Record<PresetName, Preset>> = {
     frameTokens: 215,
     reasoningTokens: 0,
   },
-  /** Offline library: short windows, frames from while the cue is spoken, 768 px, more thought. */
+  /** Offline library: short windows, frames from while the cue is spoken, 768 px, medium effort. */
   quality: {
     split: QUALITY_SPLIT,
     frameWidth: 768,
-    effort: "low",
+    effort: "medium",
     span: { stepSeconds: 1.5, maxFrames: 4, slackSeconds: 1, earlier: 2 },
     pack: { maxFrames: MAX_FRAMES, maxGaps: 3 },
     frameTokens: 470,
-    reasoningTokens: 400,
+    reasoningTokens: 700,
   },
 };
 

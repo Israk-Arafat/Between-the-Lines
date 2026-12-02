@@ -219,7 +219,7 @@ describe("request bodies", () => {
       reasoning: { effort: "minimal" },
       max_output_tokens: 700,
       store: false,
-      prompt_cache_key: "btl-describe-cinematic-v6",
+      prompt_cache_key: "btl-describe-cinematic-v7",
       prompt_cache_retention: "24h",
       text: { format: DESCRIBE_TEXT_FORMAT },
     });
@@ -230,7 +230,7 @@ describe("request bodies", () => {
     const body = buildDescribeBody(request({ effort: "low" }));
     expect(body.reasoning).toEqual({ effort: "low" });
     expect(body.max_output_tokens).toBeGreaterThan(700);
-    expect(body.prompt_cache_key).toBe("btl-describe-essential-v6");
+    expect(body.prompt_cache_key).toBe("btl-describe-essential-v7");
   });
 
   it("warms the same prefix under the same cache key", () => {
