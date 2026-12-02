@@ -377,7 +377,10 @@ async function describeFilm(film: Film, opts: BatchOptions): Promise<FilmResult>
   );
   log(`extracted ${images.size} keyframe JPEGs; describing via ${opts.api}`);
 
-  let registry: RegistryEntry[] = [];
+  let registry: RegistryEntry[] = Object.entries(film.cast ?? {}).map(([key, value]) => ({
+    key,
+    value,
+  }));
   let recentCues: string[] = [];
   let usage: Usage = { inputTokens: 0, cachedTokens: 0, outputTokens: 0 };
   let spent = 0;

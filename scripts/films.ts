@@ -28,6 +28,11 @@ export interface Film {
    * at sentence ends and the player pauses the video while they are spoken.
    */
   extendedDescription?: boolean;
+  /**
+   * Who is who, as a human describer's cast list: visual label → name. Seeds the registry, which
+   * prompt rule 8 lets the model take names from. Only for characters a title card names.
+   */
+  cast?: Record<string, string>;
 }
 
 const TOS_SUBTITLE_PATH = "blender/demo/movies/ToS/subtitles/TOS-en.srt";
@@ -244,6 +249,12 @@ const LIBRARY: Film[] = [
       "Steamboat Willie (1928), Walt Disney & Ub Iwerks. Public domain in the US. Source: archive.org (re-encoded to 720p)",
     sourcePage: "https://archive.org/details/steamboat-willie-1928_202406",
     featured: 1,
+    // The opening title card reads "Mickey Mouse Sound Cartoon".
+    cast: {
+      "mouse in shorts, the boat's deckhand": "Mickey",
+      "mouse in a skirt and flowered hat": "Minnie",
+      "big black cat, the captain": "Pete",
+    },
   },
   {
     id: "coffee-run",
