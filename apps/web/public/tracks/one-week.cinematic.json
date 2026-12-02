@@ -1,0 +1,459 @@
+{
+  "videoId": "one-week",
+  "mode": "cinematic",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 4.49,
+      "text": "The umbrella man gestures indoors, exits.",
+      "priority": "essential"
+    },
+    {
+      "id": "g4490",
+      "start": 4.49,
+      "end": 11.99,
+      "text": "The umbrella man circles table; three women watch.",
+      "priority": "essential"
+    },
+    {
+      "id": "g11990",
+      "start": 11.99,
+      "end": 19.853,
+      "text": "Outside, the umbrella man steps out as wind rips away his umbrella.",
+      "priority": "essential"
+    },
+    {
+      "id": "g19853",
+      "start": 19.853,
+      "end": 26.49,
+      "text": "The umbrella man turns from the window to the door.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g26490",
+      "start": 26.49,
+      "end": 33.49,
+      "text": "Wind batters the house; the umbrella man braces against its door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g33490",
+      "start": 33.49,
+      "end": 41.394,
+      "text": "Snow swirls around the house as its walls lean and twist.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41394",
+      "start": 41.394,
+      "end": 47.49,
+      "text": "The house twists and turns in swirling dust.",
+      "priority": "essential"
+    },
+    {
+      "id": "g47490",
+      "start": 47.49,
+      "end": 52.99,
+      "text": "Inside, four people stagger as the house shakes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g52990",
+      "start": 52.99,
+      "end": 58.99,
+      "text": "Inside, they are thrown across the shaking room.",
+      "priority": "essential"
+    },
+    {
+      "id": "g58990",
+      "start": 58.99,
+      "end": 62.99,
+      "text": "House twists; umbrella man struggles outside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g62990",
+      "start": 62.99,
+      "end": 68.99,
+      "text": "He braces against walls, circling the storm-tossed house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68990",
+      "start": 68.99,
+      "end": 74.99,
+      "text": "Inside, people stagger; outside, a figure leaves the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g74990",
+      "start": 74.99,
+      "end": 81.49,
+      "text": "Inside, four people form a line, staggering together.",
+      "priority": "essential"
+    },
+    {
+      "id": "g81490",
+      "start": 81.49,
+      "end": 87.49,
+      "text": "Figure enters house; inside, people spin, stagger, and fall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g87490",
+      "start": 87.49,
+      "end": 93.49,
+      "text": "Hurled against the wall, the man steadies, arms outstretched.",
+      "priority": "essential"
+    },
+    {
+      "id": "g93490",
+      "start": 93.49,
+      "end": 99.49,
+      "text": "Thrown out, the umbrella man lands in dust, rises.",
+      "priority": "essential"
+    },
+    {
+      "id": "g99490",
+      "start": 99.49,
+      "end": 105.99,
+      "text": "Curtains whip as plaid-dressed woman clings to the piano.",
+      "priority": "essential"
+    },
+    {
+      "id": "g105990",
+      "start": 105.99,
+      "end": 109.99,
+      "text": "People struggle outside house in dust.",
+      "priority": "essential"
+    },
+    {
+      "id": "g109990",
+      "start": 109.99,
+      "end": 115.99,
+      "text": "The plaid-dressed woman reaches as others fall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g115990",
+      "start": 115.99,
+      "end": 121.49,
+      "text": "The plaid-dressed woman staggers along the house, reaching.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g121490",
+      "start": 121.49,
+      "end": 127.49,
+      "text": "Plaid-dressed woman and a man embrace against the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127490",
+      "start": 127.49,
+      "end": 130.99,
+      "text": "Two men shake hands outside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g130990",
+      "start": 130.99,
+      "end": 138.826,
+      "text": "A card reads: 'I've had a lovely afternoon on your merry-go-round.'",
+      "priority": "essential"
+    },
+    {
+      "id": "g138826",
+      "start": 138.826,
+      "end": 145.49,
+      "text": "The men part; one joins the plaid-dressed woman, arms outstretched.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145490",
+      "start": 145.49,
+      "end": 153.358,
+      "text": "Holding hands in dust, they kneel by a suitcase and sit together.",
+      "priority": "essential"
+    },
+    {
+      "id": "g153358",
+      "start": 153.358,
+      "end": 160.99,
+      "text": "Rain soaks them; the man bows his head, then lifts it.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g160990",
+      "start": 160.99,
+      "end": 168.865,
+      "text": "Calendar flips: TO-DAY IS FRIDAY 13, then SATURDAY 14.",
+      "priority": "essential"
+    },
+    {
+      "id": "g168865",
+      "start": 168.865,
+      "end": 175.49,
+      "text": "A title reads: — And after the storm.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175490",
+      "start": 175.49,
+      "end": 183.402,
+      "text": "The plaid-dressed woman and the man rise before the twisted house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g196990",
+      "start": 196.99,
+      "end": 202.99,
+      "text": "A title reads: Now look at the darned thing!",
+      "priority": "essential"
+    },
+    {
+      "id": "g202990",
+      "start": 202.99,
+      "end": 210.49,
+      "text": "A title reads: I guess it's not used to the climate.",
+      "priority": "essential"
+    },
+    {
+      "id": "g210490",
+      "start": 210.49,
+      "end": 217.99,
+      "text": "A man flips his sign from 99 to 66 before the couple.",
+      "priority": "essential"
+    },
+    {
+      "id": "g217990",
+      "start": 217.99,
+      "end": 222.99,
+      "text": "Title reads: \"You're on the wrong lot.\"",
+      "priority": "essential"
+    },
+    {
+      "id": "g222990",
+      "start": 222.99,
+      "end": 230.901,
+      "text": "The uniformed man leaves. The plaid-dressed woman drops down; the man gestures.",
+      "priority": "essential"
+    },
+    {
+      "id": "g230901",
+      "start": 230.901,
+      "end": 238.49,
+      "text": "He helps the plaid-dressed woman stand; they turn to the twisted house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g238490",
+      "start": 238.49,
+      "end": 241.99,
+      "text": "She rushes to the car.",
+      "priority": "essential"
+    },
+    {
+      "id": "g241990",
+      "start": 241.99,
+      "end": 249.49,
+      "text": "The man crouches at the twisted house's base, working on its steps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g249490",
+      "start": 249.49,
+      "end": 257.286,
+      "text": "The plaid-dressed woman ducks into the car, then sits beside him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g257286",
+      "start": 257.286,
+      "end": 263.49,
+      "text": "The plaid-dressed woman hammers a stake anchoring the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g263490",
+      "start": 263.49,
+      "end": 271.359,
+      "text": "The man pushes a barrel under the twisted house's porch.",
+      "priority": "essential"
+    },
+    {
+      "id": "g275990",
+      "start": 275.99,
+      "end": 280.99,
+      "text": "A calendar reads: TA-DAY IS SUNDAY 15.",
+      "priority": "essential"
+    },
+    {
+      "id": "g280990",
+      "start": 280.99,
+      "end": 288.771,
+      "text": "A car tows the twisted house across dirt, dust rising around them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g288771",
+      "start": 288.771,
+      "end": 292.99,
+      "text": "Plaid-dressed woman clings to porch railing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g292990",
+      "start": 292.99,
+      "end": 300.968,
+      "text": "The tilted house rolls past the lumber company, pulled by the car.",
+      "priority": "essential"
+    },
+    {
+      "id": "g300968",
+      "start": 300.968,
+      "end": 304.99,
+      "text": "Plaid-dressed woman pushes the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g304990",
+      "start": 304.99,
+      "end": 310.49,
+      "text": "The car stops in front of the building.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g310490",
+      "start": 310.49,
+      "end": 315.49,
+      "text": "The car stops at house; man stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g315490",
+      "start": 315.49,
+      "end": 323.059,
+      "text": "The man sits on the porch couch, pulling at its cushion.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323059",
+      "start": 323.059,
+      "end": 328.49,
+      "text": "He hammers the couch, then smooths it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g328490",
+      "start": 328.49,
+      "end": 332.49,
+      "text": "Plaid-dressed woman braces against post, straining.",
+      "priority": "essential"
+    },
+    {
+      "id": "g332490",
+      "start": 332.49,
+      "end": 339.926,
+      "text": "A man sits in the car beside the house.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g339926",
+      "start": 339.926,
+      "end": 347.362,
+      "text": "The car drives off, leaving the man standing beside the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g352490",
+      "start": 352.49,
+      "end": 360.136,
+      "text": "The plaid-dressed woman pushes the rolling house; the man gestures beside her.",
+      "priority": "essential"
+    },
+    {
+      "id": "g360136",
+      "start": 360.136,
+      "end": 366.99,
+      "text": "Man points at tilted house; plaid-dressed woman stands beside him.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g366990",
+      "start": 366.99,
+      "end": 374.724,
+      "text": "Train steams closer; the man and woman tumble backward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g374724",
+      "start": 374.724,
+      "end": 382.459,
+      "text": "The couple flees, then the plaid-dressed woman pushes the twisted house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g390193",
+      "start": 390.193,
+      "end": 393.99,
+      "text": "Train looms behind the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g393990",
+      "start": 393.99,
+      "end": 401.092,
+      "text": "The train passes behind the twisted house, kicking up dust.",
+      "priority": "essential"
+    },
+    {
+      "id": "g401092",
+      "start": 401.092,
+      "end": 408.49,
+      "text": "The startled couple drop their hands and gape in shock.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g408490",
+      "start": 408.49,
+      "end": 414.99,
+      "text": "Train smashes the house; the couple dive aside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g414990",
+      "start": 414.99,
+      "end": 419.99,
+      "text": "They rise beside the smashed house.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g419990",
+      "start": 419.99,
+      "end": 423.49,
+      "text": "They turn; she dashes off.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g423490",
+      "start": 423.49,
+      "end": 428.99,
+      "text": "He plants a sign: FOR SALE.",
+      "priority": "essential"
+    },
+    {
+      "id": "g428990",
+      "start": 428.99,
+      "end": 436.6,
+      "text": "A hand holds a card reading: DIRECTIONS.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.025886335999999992,
+  "updatedAt": "2026-12-02T20:52:46.943Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:04.490\nThe umbrella man gestures indoors, exits.\n\ng4490\n00:00:04.490 --> 00:00:11.990\nThe umbrella man circles table; three women watch.\n\ng11990\n00:00:11.990 --> 00:00:19.853\nOutside, the umbrella man steps out as wind rips away his umbrella.\n\ng19853\n00:00:19.853 --> 00:00:26.490\nThe umbrella man turns from the window to the door.\n\ng26490\n00:00:26.490 --> 00:00:33.490\nWind batters the house; the umbrella man braces against its door.\n\ng33490\n00:00:33.490 --> 00:00:41.394\nSnow swirls around the house as its walls lean and twist.\n\ng41394\n00:00:41.394 --> 00:00:47.490\nThe house twists and turns in swirling dust.\n\ng47490\n00:00:47.490 --> 00:00:52.990\nInside, four people stagger as the house shakes.\n\ng52990\n00:00:52.990 --> 00:00:58.990\nInside, they are thrown across the shaking room.\n\ng58990\n00:00:58.990 --> 00:01:02.990\nHouse twists; umbrella man struggles outside.\n\ng62990\n00:01:02.990 --> 00:01:08.990\nHe braces against walls, circling the storm-tossed house.\n\ng68990\n00:01:08.990 --> 00:01:14.990\nInside, people stagger; outside, a figure leaves the house.\n\ng74990\n00:01:14.990 --> 00:01:21.490\nInside, four people form a line, staggering together.\n\ng81490\n00:01:21.490 --> 00:01:27.490\nFigure enters house; inside, people spin, stagger, and fall.\n\ng87490\n00:01:27.490 --> 00:01:33.490\nHurled against the wall, the man steadies, arms outstretched.\n\ng93490\n00:01:33.490 --> 00:01:39.490\nThrown out, the umbrella man lands in dust, rises.\n\ng99490\n00:01:39.490 --> 00:01:45.990\nCurtains whip as plaid-dressed woman clings to the piano.\n\ng105990\n00:01:45.990 --> 00:01:49.990\nPeople struggle outside house in dust.\n\ng109990\n00:01:49.990 --> 00:01:55.990\nThe plaid-dressed woman reaches as others fall.\n\ng115990\n00:01:55.990 --> 00:02:01.490\nThe plaid-dressed woman staggers along the house, reaching.\n\ng121490\n00:02:01.490 --> 00:02:07.490\nPlaid-dressed woman and a man embrace against the house.\n\ng127490\n00:02:07.490 --> 00:02:10.990\nTwo men shake hands outside.\n\ng130990\n00:02:10.990 --> 00:02:18.826\nA card reads: 'I've had a lovely afternoon on your merry-go-round.'\n\ng138826\n00:02:18.826 --> 00:02:25.490\nThe men part; one joins the plaid-dressed woman, arms outstretched.\n\ng145490\n00:02:25.490 --> 00:02:33.358\nHolding hands in dust, they kneel by a suitcase and sit together.\n\ng153358\n00:02:33.358 --> 00:02:40.990\nRain soaks them; the man bows his head, then lifts it.\n\ng160990\n00:02:40.990 --> 00:02:48.865\nCalendar flips: TO-DAY IS FRIDAY 13, then SATURDAY 14.\n\ng168865\n00:02:48.865 --> 00:02:55.490\nA title reads: — And after the storm.\n\ng175490\n00:02:55.490 --> 00:03:03.402\nThe plaid-dressed woman and the man rise before the twisted house.\n\ng196990\n00:03:16.990 --> 00:03:22.990\nA title reads: Now look at the darned thing!\n\ng202990\n00:03:22.990 --> 00:03:30.490\nA title reads: I guess it's not used to the climate.\n\ng210490\n00:03:30.490 --> 00:03:37.990\nA man flips his sign from 99 to 66 before the couple.\n\ng217990\n00:03:37.990 --> 00:03:42.990\nTitle reads: \"You're on the wrong lot.\"\n\ng222990\n00:03:42.990 --> 00:03:50.901\nThe uniformed man leaves. The plaid-dressed woman drops down; the man gestures.\n\ng230901\n00:03:50.901 --> 00:03:58.490\nHe helps the plaid-dressed woman stand; they turn to the twisted house.\n\ng238490\n00:03:58.490 --> 00:04:01.990\nShe rushes to the car.\n\ng241990\n00:04:01.990 --> 00:04:09.490\nThe man crouches at the twisted house's base, working on its steps.\n\ng249490\n00:04:09.490 --> 00:04:17.286\nThe plaid-dressed woman ducks into the car, then sits beside him.\n\ng257286\n00:04:17.286 --> 00:04:23.490\nThe plaid-dressed woman hammers a stake anchoring the house.\n\ng263490\n00:04:23.490 --> 00:04:31.359\nThe man pushes a barrel under the twisted house's porch.\n\ng275990\n00:04:35.990 --> 00:04:40.990\nA calendar reads: TA-DAY IS SUNDAY 15.\n\ng280990\n00:04:40.990 --> 00:04:48.771\nA car tows the twisted house across dirt, dust rising around them.\n\ng288771\n00:04:48.771 --> 00:04:52.990\nPlaid-dressed woman clings to porch railing.\n\ng292990\n00:04:52.990 --> 00:05:00.968\nThe tilted house rolls past the lumber company, pulled by the car.\n\ng300968\n00:05:00.968 --> 00:05:04.990\nPlaid-dressed woman pushes the house.\n\ng304990\n00:05:04.990 --> 00:05:10.490\nThe car stops in front of the building.\n\ng310490\n00:05:10.490 --> 00:05:15.490\nThe car stops at house; man stands.\n\ng315490\n00:05:15.490 --> 00:05:23.059\nThe man sits on the porch couch, pulling at its cushion.\n\ng323059\n00:05:23.059 --> 00:05:28.490\nHe hammers the couch, then smooths it.\n\ng328490\n00:05:28.490 --> 00:05:32.490\nPlaid-dressed woman braces against post, straining.\n\ng332490\n00:05:32.490 --> 00:05:39.926\nA man sits in the car beside the house.\n\ng339926\n00:05:39.926 --> 00:05:47.362\nThe car drives off, leaving the man standing beside the house.\n\ng352490\n00:05:52.490 --> 00:06:00.136\nThe plaid-dressed woman pushes the rolling house; the man gestures beside her.\n\ng360136\n00:06:00.136 --> 00:06:06.990\nMan points at tilted house; plaid-dressed woman stands beside him.\n\ng366990\n00:06:06.990 --> 00:06:14.724\nTrain steams closer; the man and woman tumble backward.\n\ng374724\n00:06:14.724 --> 00:06:22.459\nThe couple flees, then the plaid-dressed woman pushes the twisted house.\n\ng390193\n00:06:30.193 --> 00:06:33.990\nTrain looms behind the house.\n\ng393990\n00:06:33.990 --> 00:06:41.092\nThe train passes behind the twisted house, kicking up dust.\n\ng401092\n00:06:41.092 --> 00:06:48.490\nThe startled couple drop their hands and gape in shock.\n\ng408490\n00:06:48.490 --> 00:06:54.990\nTrain smashes the house; the couple dive aside.\n\ng414990\n00:06:54.990 --> 00:06:59.990\nThey rise beside the smashed house.\n\ng419990\n00:06:59.990 --> 00:07:03.490\nThey turn; she dashes off.\n\ng423490\n00:07:03.490 --> 00:07:08.990\nHe plants a sign: FOR SALE.\n\ng428990\n00:07:08.990 --> 00:07:16.600\nA hand holds a card reading: DIRECTIONS.\n"
+}

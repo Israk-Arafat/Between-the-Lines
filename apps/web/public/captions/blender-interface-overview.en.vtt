@@ -1,0 +1,424 @@
+WEBVTT
+
+00:00:00.480 --> 00:00:06.080
+Blender provides a lot of information with its interface and can be flexible enough to fit the workflow you need.
+
+00:00:06.420 --> 00:00:11.320
+Let's go over some of the basics on how to interpret and interact with Blender's UI.
+
+00:00:12.220 --> 00:00:18.660
+Before we begin, I want to point out that there is a very handy display at the very bottom of the user interface.
+
+00:00:18.720 --> 00:00:25.460
+This is an informative display that lets you know what each click can do in the context your cursor is at the moment.
+
+00:00:25.720 --> 00:00:32.040
+It also applies to when certain hotkeys are being held down to change the function of certain clicks.
+
+00:00:32.040 --> 00:00:37.140
+For example, if you hold Shift, you can see the information at the bottom changing.
+
+00:00:37.140 --> 00:00:41.920
+It tells us that without holding Shift, your middle mouse button rotates your perspective,
+
+00:00:41.920 --> 00:00:44.750
+but holding Shift pans your perspective.
+
+00:00:44.750 --> 00:00:49.300
+Feel free to refer to this display at any time while watching this series
+
+00:00:49.300 --> 00:00:52.400
+or playing around with Blender to learn more of its features.
+
+00:00:52.400 --> 00:00:56.700
+As a quick reference, here are what some of the mouse icons translate to.
+
+00:00:57.300 --> 00:01:03.560
+Now, the next big thing you'll notice is that each important section of the UI is separated into panels.
+
+00:01:03.560 --> 00:01:10.100
+These panels are scalable if you click and drag any of the boundaries, and they can also be whatever you'd like them to be.
+
+00:01:10.600 --> 00:01:16.650
+Simply click the drop down menu in the top-left or bottom-left of a panel and select a different type of editor.
+
+00:01:17.140 --> 00:01:20.520
+You can also create more panels by right-clicking a boundary,
+
+00:01:20.520 --> 00:01:25.380
+clicking split area, and then left clicking at a position of the screen you desire.
+
+00:01:26.170 --> 00:01:33.089
+To delete a panel, simply right-click a boundary, click Join Area and left-click over the panel you'd like to overwrite.
+
+00:01:34.080 --> 00:01:41.180
+Additionally, if you would ever like to maximize a panel to focus on it, simply mouse over an area and press Ctrl-Space
+
+00:01:41.180 --> 00:01:44.120
+You can also press Ctrl-Space again to return.
+
+00:01:44.800 --> 00:01:48.740
+While this is extremely powerful, Blender also provides default workspaces
+
+00:01:48.740 --> 00:01:53.000
+you can choose from that set up the appropriate editors for specific workflows.
+
+00:01:53.000 --> 00:01:55.960
+You can find these workspace options in the tabs above.
+
+00:01:55.960 --> 00:02:00.940
+For hotkey users, you can press Ctrl-PageUp or Ctrl-PageDown
+
+00:02:00.940 --> 00:02:03.960
+We will be going over each of these workspaces in future videos.
+
+00:02:03.980 --> 00:02:09.280
+However, for this video, we will focus on the primary editors of the layout workspace.
+
+00:02:09.280 --> 00:02:13.240
+Further introduction of other editors will be given in editor-specific videos.
+
+00:02:14.080 --> 00:02:20.140
+So, let's begin. If you saw our Viewport Navigation video, then you already know what the viewport is.
+
+00:02:20.140 --> 00:02:22.940
+This is where our 3D scene is displayed.
+
+00:02:22.940 --> 00:02:28.200
+In this editor, you can perform a variety of tasks that interact with your 3D scene and its objects.
+
+00:02:28.620 --> 00:02:33.740
+However, it's important to note that there are two helpful quick menus in the viewport.
+
+00:02:33.740 --> 00:02:40.860
+Simply press T (as in "tools") or left-click this arrow here to expand the quick tools menu for the viewport.
+
+00:02:40.860 --> 00:02:46.600
+This includes tools such as the Select Box, Move, Rotate and Scale.
+
+00:02:46.600 --> 00:02:53.480
+For hotkey users, keep in mind you can also use Shift-Space at any time to bring up the same Tools menu
+
+00:02:53.489 --> 00:02:56.039
+but labeled, and at your cursor location.
+
+00:02:56.740 --> 00:03:02.760
+This works similarly to a pie menu in that you have the option to hold the Shift-Space hotkey,
+
+00:03:02.760 --> 00:03:07.240
+move your cursor to the tool you want and release the hotkey to select a tool.
+
+00:03:07.240 --> 00:03:15.000
+You can also press N (as in "number") or left-click the arrow on the right to open additional quick settings, which include
+
+00:03:15.000 --> 00:03:19.660
+your item's transformation data, tool specific settings and other viewport options.
+
+00:03:20.100 --> 00:03:25.080
+You'll notice here there is an option for the 3D cursor, and this is a very powerful tool
+
+00:03:25.080 --> 00:03:26.520
+which you can see right here.
+
+00:03:27.120 --> 00:03:33.840
+This red-and-white circle acts as the spawning point for any new objects and can be used as a reference for pivoting,
+
+00:03:33.840 --> 00:03:35.900
+which we'll go over in another video.
+
+00:03:35.900 --> 00:03:39.340
+To place it around your scene simply hold Shift and right-click
+
+00:03:39.340 --> 00:03:46.080
+To recenter the cursor simply press Shift-S and select Cursor to World Origin from the pie menu or
+
+00:03:46.080 --> 00:03:50.200
+adjust the location and rotation settings in the right-hand side quick menu.
+
+00:03:50.200 --> 00:03:54.660
+Now, this feels like a good time to explain what pie menus are for those who are unfamiliar.
+
+00:03:55.240 --> 00:04:00.440
+Pie menus are quick wheel menus that appear around your cursor after a hotkey is pressed.
+
+00:04:00.440 --> 00:04:03.360
+You have three options when navigating a pie menu.
+
+00:04:03.360 --> 00:04:07.780
+The first option is to right-click to cancel in case you changed your mind.
+
+00:04:07.780 --> 00:04:12.400
+The second option is to press and hold the hotkey to initiate the pie menu,
+
+00:04:12.400 --> 00:04:14.700
+drag your cursor to your desired choice,
+
+00:04:14.700 --> 00:04:18.940
+then let go of the hotkey to select, with no clicking necessary.
+
+00:04:18.940 --> 00:04:24.220
+Or, the third option is to let go of the hotkey that initiated the pie menu before moving your cursor.
+
+00:04:24.220 --> 00:04:27.900
+Then use your cursor to left-click select the option you like.
+
+00:04:27.900 --> 00:04:29.980
+After you get used to where each option is,
+
+00:04:29.980 --> 00:04:35.260
+this can greatly speed up your workflow while also making several options available with less keystrokes.
+
+00:04:35.260 --> 00:04:39.340
+Throughout the series, you will see pie menus quite often for various different contexts.
+
+00:04:40.200 --> 00:04:45.300
+Now, below the viewport we have the Timeline. This controls playback of your animation.
+
+00:04:45.300 --> 00:04:50.300
+You can zoom in and out with your scroll wheel, drag the timeline with your middle mouse button,
+
+00:04:50.300 --> 00:04:57.440
+change the start and end frames for your output, and create and manipulate keyframes. All of which we'll go over in another video.
+
+00:04:59.200 --> 00:05:03.840
+The Properties Editor contains several tabs vertically to display the properties of your scene,
+
+00:05:03.840 --> 00:05:07.040
+your current tool, and whatever object you have selected.
+
+00:05:07.050 --> 00:05:08.160
+To start at the top,
+
+00:05:08.160 --> 00:05:13.099
+this first tab represents the options your currently selected tool in the viewport may have.
+
+00:05:13.470 --> 00:05:18.829
+In this case, the Select Box tool gives you a few different selection options. The next few tabs
+
+00:05:18.830 --> 00:05:22.970
+which you can see are separated by a small gap, contain your scene specific properties.
+
+00:05:23.460 --> 00:05:27.229
+Just to clarify, your scene refers to your entire 3D scene.
+
+00:05:27.539 --> 00:05:31.669
+However, you can create more than one scene in a single Blender file by clicking up here.
+
+00:05:32.340 --> 00:05:36.760
+You can also select a scene from existing scenes using this drop-down.
+
+00:05:38.060 --> 00:05:40.980
+This back-facing camera icon is your Render tab.
+
+00:05:41.160 --> 00:05:45.940
+This allows you to change render engines, sampling, engine specific properties
+
+00:05:45.940 --> 00:05:50.120
+and other properties that affect your final image and how it's interpreted from the 3D scene.
+
+00:05:50.460 --> 00:05:54.560
+The next icon looks like a printer, and this is your Output tab.
+
+00:05:54.930 --> 00:06:02.449
+This is where all of your output settings can be tweaked before render. Resolution, frame rate, file path, file type, and much more.
+
+00:06:03.479 --> 00:06:09.829
+The icon that looks like a stack of photos is the View Layer tab and is similar to what used to be called Render Layers.
+
+00:06:10.199 --> 00:06:17.149
+View layers are typically used to separate background and character passes. For example, for easy compositing after render.
+
+00:06:17.460 --> 00:06:17.960
+However,
+
+00:06:17.960 --> 00:06:25.460
+you'll notice this is only the Pass properties, not the Objects, and is for only one view layer, the one we're currently in.
+
+00:06:25.740 --> 00:06:31.729
+To select a different view layer to change its properties, you'll need to go up here, similar to creating a new scene.
+
+00:06:31.949 --> 00:06:35.059
+You can create and select existing view layers here.
+
+00:06:35.760 --> 00:06:36.919
+While we're on the topic,
+
+00:06:36.920 --> 00:06:39.960
+I'd like to point out what this panel above properties is for.
+
+00:06:39.960 --> 00:06:44.440
+In order to specify which collections of objects are rendered out in each view layer,
+
+00:06:44.440 --> 00:06:49.100
+you can check and uncheck collections here in what's called the Outliner.
+
+00:06:49.100 --> 00:06:55.820
+I highly recommend using descriptive names for your collections and view layers by double-clicking them, but we will go over this in another video.
+
+00:06:56.610 --> 00:06:58.500
+Next, we have the General Scene tab.
+
+00:06:58.500 --> 00:07:04.819
+This has other miscellaneous scene properties that affect your scene, such as your active camera, your units, and rigid body settings.
+
+00:07:05.700 --> 00:07:10.720
+Finally, the globe icon is the final tab of this section and is called the World tab.
+
+00:07:10.720 --> 00:07:15.300
+This includes properties for the sky and air of your scene. In other words,
+
+00:07:15.300 --> 00:07:19.620
+the surface option for your world is the shader used for your sky or background color,
+
+00:07:19.620 --> 00:07:25.640
+while Volume allows for volumetric lighting throughout the atmosphere of your scene as a whole, such as fog or mist.
+
+00:07:26.849 --> 00:07:31.789
+For the next section, the property tabs will be specific to the active object you have selected.
+
+00:07:31.820 --> 00:07:34.660
+So in this case, I will select the cube.
+
+00:07:34.900 --> 00:07:37.420
+Our first tab is the Object tab.
+
+00:07:37.420 --> 00:07:42.460
+This contains basic information such as Location, Rotation, and Scale of the object.
+
+00:07:42.680 --> 00:07:48.460
+You can also specify parent-child relationships, which collections it belongs to, and visibility of the object.
+
+00:07:49.139 --> 00:07:52.189
+The next tab is a very important tab for Blender.
+
+00:07:52.700 --> 00:07:59.420
+Represented by a wrench icon, the Modifiers tab allows for powerful manipulation of objects using predefined modifiers.
+
+00:07:59.420 --> 00:08:03.600
+Simply select a modifier from the drop-down menu to add it to the stack below.
+
+00:08:03.600 --> 00:08:05.720
+You can use as many modifiers as you like,
+
+00:08:05.720 --> 00:08:10.840
+and change the order or application of these modifications using these arrows.
+
+00:08:10.840 --> 00:08:14.680
+For example, the Subdivision Surface modifier and the Bevel modifier.
+
+00:08:15.220 --> 00:08:17.640
+This next tab is the Particles tab.
+
+00:08:17.640 --> 00:08:22.480
+You can see the icon looks like an object shooting particles out from its main body.
+
+00:08:22.480 --> 00:08:26.320
+In here, you can create particle systems and add them to the object you have selected.
+
+00:08:27.020 --> 00:08:31.500
+Next is the Physics tab which looks like an orbiting planet icon.
+
+00:08:31.500 --> 00:08:36.340
+This contains several different types of physics simulations and physics manipulators including cloth,
+
+00:08:36.870 --> 00:08:41.630
+rigid body, smoke, fluid, collision, and force fields, such as wind.
+
+00:08:42.180 --> 00:08:45.440
+The next icon looks like two objects wrapped together.
+
+00:08:45.959 --> 00:08:50.809
+This represents the Constraints tab. This tab is very similar to the Modifiers tab
+
+00:08:50.819 --> 00:08:57.169
+but deals more so with relationships of the objects you have selected with other objects or values, rather than
+
+00:08:57.420 --> 00:09:04.480
+manipulating the object by itself. You can have an object copy the location of another object with the Copy Location constraint,
+
+00:09:04.480 --> 00:09:10.620
+stay above the ground with the Floor constraint, or point at another object with the Tracking constraints.
+
+00:09:11.420 --> 00:09:15.800
+The green triangle icon is for your Object's Mesh Data.
+
+00:09:15.800 --> 00:09:20.460
+To explain what mesh data is, I can tell you that the reason why our cube is a cube is
+
+00:09:20.460 --> 00:09:21.800
+because of the mesh data.
+
+00:09:21.800 --> 00:09:27.160
+If I were to take this exact same object and change the mesh data, its shape would not be the same
+
+00:09:27.160 --> 00:09:31.220
+but its object properties, such as its location, would remain the same.
+
+00:09:31.220 --> 00:09:35.020
+Here, you can manipulate your Vertex Groups, also known as Weight Maps,
+
+00:09:35.020 --> 00:09:37.560
+your Shape Keys, also known as Blend Shapes,
+
+00:09:37.560 --> 00:09:42.400
+and your UV maps. Other geometry-specific settings belong here as well.
+
+00:09:43.280 --> 00:09:48.740
+And finally, we have our Material tab. This is represented by a material sphere icon,
+
+00:09:48.740 --> 00:09:53.060
+and is where you control much of how your object is shaded during render.
+
+00:09:53.060 --> 00:10:00.400
+The material you choose here will affect how shiny your object is, what color it is, and how rough it may appear to be.
+
+00:10:00.920 --> 00:10:04.600
+The final tab is actually in a different section, as you can see.
+
+00:10:04.600 --> 00:10:06.140
+There's a small gap there.
+
+00:10:06.140 --> 00:10:12.400
+This is the Texture tab, represented with a checkered canvas icon, and is not object specific.
+
+00:10:12.680 --> 00:10:19.080
+Textures exist as separate entities that can be referenced for a number of things including the World (AKA skybox),
+
+00:10:19.080 --> 00:10:24.980
+materials or brushes. Because of this ubiquity, they are in a separate section.
+
+00:10:25.620 --> 00:10:30.040
+Before we move on, let's go ahead and left-click to select our Lamp object.
+
+00:10:30.040 --> 00:10:33.520
+This is the dotted circular thing you see next to our cube.
+
+00:10:33.930 --> 00:10:38.810
+Once you have that selected, you'll have access to its Lamp Properties, which looks like a light bulb.
+
+00:10:39.300 --> 00:10:44.640
+This is where you can tweak its brightness, the radius of lights, whether or not it casts shadows,
+
+00:10:44.640 --> 00:10:46.420
+and what type of lamp it is.
+
+00:10:46.420 --> 00:10:49.560
+We can also left-click to select our camera object,
+
+00:10:49.560 --> 00:10:53.480
+which is this sideways rectangular pyramid shape we have here.
+
+00:10:53.480 --> 00:10:56.100
+Now you should have access to the Camera options
+
+00:10:56.100 --> 00:10:59.820
+which include focal length, perspective type, and much more.
+
+00:11:00.280 --> 00:11:04.060
+And that's the summary for the default layout workspace we see when we open Blender.
+
+00:11:04.069 --> 00:11:09.149
+I hope this is helpful for you and I'll be going into more detail about the other workspaces
+
+00:11:09.149 --> 00:11:12.119
+and what each editor does in separate videos.

@@ -1,0 +1,424 @@
+{
+  "videoId": "origami-mouse",
+  "mode": "learning",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.126,
+      "text": "A yellow origami mouse with a wavy tail. Text: Origami mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g8126",
+      "start": 8.126,
+      "end": 16.052,
+      "text": "Hands fold a corner of beige paper diagonally down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g16052",
+      "start": 16.052,
+      "end": 22.99,
+      "text": "Hands fold the other corner in, forming a long pointed triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 30.935,
+      "text": "Hands turn the paper sideways and unfold a flap.",
+      "priority": "essential"
+    },
+    {
+      "id": "g30935",
+      "start": 30.935,
+      "end": 37.49,
+      "text": "Hands fold the long edge over and press it flat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g37490",
+      "start": 37.49,
+      "end": 42.99,
+      "text": "Hands fold the point down, narrowing it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g42990",
+      "start": 42.99,
+      "end": 48.99,
+      "text": "Hands fold the other side, forming a long point.",
+      "priority": "essential"
+    },
+    {
+      "id": "g48990",
+      "start": 48.99,
+      "end": 56.49,
+      "text": "Hands fold the paper lengthwise, making it narrower.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56490",
+      "start": 56.49,
+      "end": 64.4,
+      "text": "Hands fold the narrow tip over, forming a longer point.",
+      "priority": "essential"
+    },
+    {
+      "id": "g64400",
+      "start": 64.4,
+      "end": 72.31,
+      "text": "Hands fold the small tip, then fold the paper in half.",
+      "priority": "essential"
+    },
+    {
+      "id": "g72310",
+      "start": 72.31,
+      "end": 80.22,
+      "text": "Hands unfold the paper, then fold the small tip down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g80220",
+      "start": 80.22,
+      "end": 88.13,
+      "text": "Hands fold the pointed end up, forming a small upright triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88130",
+      "start": 88.13,
+      "end": 96.04,
+      "text": "Hands turn the paper over and fold the triangle down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g96040",
+      "start": 96.04,
+      "end": 103.95,
+      "text": "Hands turn the paper over and back, adjusting the triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g103950",
+      "start": 103.95,
+      "end": 111.86,
+      "text": "Hands fold the upright triangle over, then fold the small tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g111860",
+      "start": 111.86,
+      "end": 119.77,
+      "text": "Hands open the triangular flap, then fold it back down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g119770",
+      "start": 119.77,
+      "end": 127.68,
+      "text": "Hands fold the long point over and tuck in its tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127680",
+      "start": 127.68,
+      "end": 135.59,
+      "text": "Hands fold the small triangular tip up and inward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g135590",
+      "start": 135.59,
+      "end": 143.501,
+      "text": "Hands pinch the tip, then flatten the folded paper.",
+      "priority": "essential"
+    },
+    {
+      "id": "g143501",
+      "start": 143.501,
+      "end": 151.411,
+      "text": "Hands fold the wide end over, then fold a small corner down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g151411",
+      "start": 151.411,
+      "end": 159.322,
+      "text": "Hands fold the small corners inward, forming a pointed head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g159322",
+      "start": 159.322,
+      "end": 167.232,
+      "text": "Hands fold the tip down and flatten the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g167232",
+      "start": 167.232,
+      "end": 175.143,
+      "text": "Hands fold the upright ear down over the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175143",
+      "start": 175.143,
+      "end": 180.99,
+      "text": "Hands fold one ear down over the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g180990",
+      "start": 180.99,
+      "end": 188.961,
+      "text": "Hands fold the other ear down over the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g188961",
+      "start": 188.961,
+      "end": 196.932,
+      "text": "Hands fold a small flap down behind the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g196932",
+      "start": 196.932,
+      "end": 204.903,
+      "text": "Hands fold and crease a small tip on the paper mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g204903",
+      "start": 204.903,
+      "end": 212.874,
+      "text": "Hands fold the small tip outward at the mouse's head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g212874",
+      "start": 212.874,
+      "end": 219.49,
+      "text": "Hands hold the long pointed mouse and fold it over.",
+      "priority": "essential"
+    },
+    {
+      "id": "g219490",
+      "start": 219.49,
+      "end": 224.49,
+      "text": "Fingers fold the small tip inward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g224490",
+      "start": 224.49,
+      "end": 232.336,
+      "text": "Hands turn the paper mouse over and pinch its head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g232336",
+      "start": 232.336,
+      "end": 240.182,
+      "text": "Hands lift the mouse, displaying its head, ears, and tail.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g240182",
+      "start": 240.182,
+      "end": 248.027,
+      "text": "Hands fold the small tip down at the head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g248027",
+      "start": 248.027,
+      "end": 255.872,
+      "text": "Hands fold the paper mouse over at the middle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g255872",
+      "start": 255.872,
+      "end": 262.49,
+      "text": "Hands hold the mouse upright with its tail hanging down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g265990",
+      "start": 265.99,
+      "end": 273.741,
+      "text": "Hands fold the long tail over the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g273741",
+      "start": 273.741,
+      "end": 281.492,
+      "text": "Hands fold the tail back against the mouse's body.",
+      "priority": "essential"
+    },
+    {
+      "id": "g281492",
+      "start": 281.492,
+      "end": 289.243,
+      "text": "Hands pull the long tail out from the mouse's body.",
+      "priority": "essential"
+    },
+    {
+      "id": "g289243",
+      "start": 289.243,
+      "end": 296.994,
+      "text": "Hands fold the tail down, then pull it out again.",
+      "priority": "essential"
+    },
+    {
+      "id": "g296994",
+      "start": 296.994,
+      "end": 304.745,
+      "text": "Hands hold the mouse upright, its long tail pointing up.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g310490",
+      "start": 310.49,
+      "end": 318.352,
+      "text": "Hands fold the tip of the tail down and crease it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g318352",
+      "start": 318.352,
+      "end": 324.49,
+      "text": "Hands fold the tail over the mouse, creasing it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g324490",
+      "start": 324.49,
+      "end": 332.46,
+      "text": "Hands fold and curl the tip of the mouse's tail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g332460",
+      "start": 332.46,
+      "end": 340.43,
+      "text": "Hands fold the tail, then pull it straight out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g340430",
+      "start": 340.43,
+      "end": 347.49,
+      "text": "Hands fold the tail down over the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g347490",
+      "start": 347.49,
+      "end": 354.956,
+      "text": "Hands pull the tail out straight.",
+      "priority": "essential"
+    },
+    {
+      "id": "g354956",
+      "start": 354.956,
+      "end": 362.422,
+      "text": "Hands lift the tail upright, then fold it down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g362422",
+      "start": 362.422,
+      "end": 369.888,
+      "text": "Hands fold the tip of the tail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g369888",
+      "start": 369.888,
+      "end": 377.354,
+      "text": "Hands fold the tail tip, forming a long pointed tail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g377354",
+      "start": 377.354,
+      "end": 384.82,
+      "text": "Hands turn the mouse and fold its tail flat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g384820",
+      "start": 384.82,
+      "end": 392.286,
+      "text": "Hands fold the tail tip, curling the tail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g392286",
+      "start": 392.286,
+      "end": 399.752,
+      "text": "Hands pull the tail straight, unfolding it to full length.",
+      "priority": "essential"
+    },
+    {
+      "id": "g399752",
+      "start": 399.752,
+      "end": 407.217,
+      "text": "Hands turn the mouse to show its side profile.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g407217",
+      "start": 407.217,
+      "end": 414.683,
+      "text": "Hands fold the tail tip down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g414683",
+      "start": 414.683,
+      "end": 422.148,
+      "text": "Hands pull the tail up, then press its tip down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g422148",
+      "start": 422.148,
+      "end": 429.614,
+      "text": "Hands curl the tail upward and pinch its tip again.",
+      "priority": "essential"
+    },
+    {
+      "id": "g429614",
+      "start": 429.614,
+      "end": 437.079,
+      "text": "Hands release the mouse, its tail curled upright in an S shape.",
+      "priority": "essential"
+    },
+    {
+      "id": "g437079",
+      "start": 437.079,
+      "end": 444.545,
+      "text": "Yellow and beige mice sit side by side, tails curled.",
+      "priority": "essential"
+    },
+    {
+      "id": "g444545",
+      "start": 444.545,
+      "end": 452.01,
+      "text": "Text: THANK FOR WATCHING. And don't forget to subscrible!",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.029132355999999998,
+  "updatedAt": "2026-12-02T20:53:00.393Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.126\nA yellow origami mouse with a wavy tail. Text: Origami mouse.\n\ng8126\n00:00:08.126 --> 00:00:16.052\nHands fold a corner of beige paper diagonally down.\n\ng16052\n00:00:16.052 --> 00:00:22.990\nHands fold the other corner in, forming a long pointed triangle.\n\ng22990\n00:00:22.990 --> 00:00:30.935\nHands turn the paper sideways and unfold a flap.\n\ng30935\n00:00:30.935 --> 00:00:37.490\nHands fold the long edge over and press it flat.\n\ng37490\n00:00:37.490 --> 00:00:42.990\nHands fold the point down, narrowing it.\n\ng42990\n00:00:42.990 --> 00:00:48.990\nHands fold the other side, forming a long point.\n\ng48990\n00:00:48.990 --> 00:00:56.490\nHands fold the paper lengthwise, making it narrower.\n\ng56490\n00:00:56.490 --> 00:01:04.400\nHands fold the narrow tip over, forming a longer point.\n\ng64400\n00:01:04.400 --> 00:01:12.310\nHands fold the small tip, then fold the paper in half.\n\ng72310\n00:01:12.310 --> 00:01:20.220\nHands unfold the paper, then fold the small tip down.\n\ng80220\n00:01:20.220 --> 00:01:28.130\nHands fold the pointed end up, forming a small upright triangle.\n\ng88130\n00:01:28.130 --> 00:01:36.040\nHands turn the paper over and fold the triangle down.\n\ng96040\n00:01:36.040 --> 00:01:43.950\nHands turn the paper over and back, adjusting the triangle.\n\ng103950\n00:01:43.950 --> 00:01:51.860\nHands fold the upright triangle over, then fold the small tip.\n\ng111860\n00:01:51.860 --> 00:01:59.770\nHands open the triangular flap, then fold it back down.\n\ng119770\n00:01:59.770 --> 00:02:07.680\nHands fold the long point over and tuck in its tip.\n\ng127680\n00:02:07.680 --> 00:02:15.590\nHands fold the small triangular tip up and inward.\n\ng135590\n00:02:15.590 --> 00:02:23.501\nHands pinch the tip, then flatten the folded paper.\n\ng143501\n00:02:23.501 --> 00:02:31.411\nHands fold the wide end over, then fold a small corner down.\n\ng151411\n00:02:31.411 --> 00:02:39.322\nHands fold the small corners inward, forming a pointed head.\n\ng159322\n00:02:39.322 --> 00:02:47.232\nHands fold the tip down and flatten the head.\n\ng167232\n00:02:47.232 --> 00:02:55.143\nHands fold the upright ear down over the head.\n\ng175143\n00:02:55.143 --> 00:03:00.990\nHands fold one ear down over the head.\n\ng180990\n00:03:00.990 --> 00:03:08.961\nHands fold the other ear down over the head.\n\ng188961\n00:03:08.961 --> 00:03:16.932\nHands fold a small flap down behind the head.\n\ng196932\n00:03:16.932 --> 00:03:24.903\nHands fold and crease a small tip on the paper mouse.\n\ng204903\n00:03:24.903 --> 00:03:32.874\nHands fold the small tip outward at the mouse's head.\n\ng212874\n00:03:32.874 --> 00:03:39.490\nHands hold the long pointed mouse and fold it over.\n\ng219490\n00:03:39.490 --> 00:03:44.490\nFingers fold the small tip inward.\n\ng224490\n00:03:44.490 --> 00:03:52.336\nHands turn the paper mouse over and pinch its head.\n\ng232336\n00:03:52.336 --> 00:04:00.182\nHands lift the mouse, displaying its head, ears, and tail.\n\ng240182\n00:04:00.182 --> 00:04:08.027\nHands fold the small tip down at the head.\n\ng248027\n00:04:08.027 --> 00:04:15.872\nHands fold the paper mouse over at the middle.\n\ng255872\n00:04:15.872 --> 00:04:22.490\nHands hold the mouse upright with its tail hanging down.\n\ng265990\n00:04:25.990 --> 00:04:33.741\nHands fold the long tail over the mouse.\n\ng273741\n00:04:33.741 --> 00:04:41.492\nHands fold the tail back against the mouse's body.\n\ng281492\n00:04:41.492 --> 00:04:49.243\nHands pull the long tail out from the mouse's body.\n\ng289243\n00:04:49.243 --> 00:04:56.994\nHands fold the tail down, then pull it out again.\n\ng296994\n00:04:56.994 --> 00:05:04.745\nHands hold the mouse upright, its long tail pointing up.\n\ng310490\n00:05:10.490 --> 00:05:18.352\nHands fold the tip of the tail down and crease it.\n\ng318352\n00:05:18.352 --> 00:05:24.490\nHands fold the tail over the mouse, creasing it.\n\ng324490\n00:05:24.490 --> 00:05:32.460\nHands fold and curl the tip of the mouse's tail.\n\ng332460\n00:05:32.460 --> 00:05:40.430\nHands fold the tail, then pull it straight out.\n\ng340430\n00:05:40.430 --> 00:05:47.490\nHands fold the tail down over the mouse.\n\ng347490\n00:05:47.490 --> 00:05:54.956\nHands pull the tail out straight.\n\ng354956\n00:05:54.956 --> 00:06:02.422\nHands lift the tail upright, then fold it down.\n\ng362422\n00:06:02.422 --> 00:06:09.888\nHands fold the tip of the tail.\n\ng369888\n00:06:09.888 --> 00:06:17.354\nHands fold the tail tip, forming a long pointed tail.\n\ng377354\n00:06:17.354 --> 00:06:24.820\nHands turn the mouse and fold its tail flat.\n\ng384820\n00:06:24.820 --> 00:06:32.286\nHands fold the tail tip, curling the tail.\n\ng392286\n00:06:32.286 --> 00:06:39.752\nHands pull the tail straight, unfolding it to full length.\n\ng399752\n00:06:39.752 --> 00:06:47.217\nHands turn the mouse to show its side profile.\n\ng407217\n00:06:47.217 --> 00:06:54.683\nHands fold the tail tip down.\n\ng414683\n00:06:54.683 --> 00:07:02.148\nHands pull the tail up, then press its tip down.\n\ng422148\n00:07:02.148 --> 00:07:09.614\nHands curl the tail upward and pinch its tip again.\n\ng429614\n00:07:09.614 --> 00:07:17.079\nHands release the mouse, its tail curled upright in an S shape.\n\ng437079\n00:07:17.079 --> 00:07:24.545\nYellow and beige mice sit side by side, tails curled.\n\ng444545\n00:07:24.545 --> 00:07:32.010\nText: THANK FOR WATCHING. And don't forget to subscrible!\n"
+}

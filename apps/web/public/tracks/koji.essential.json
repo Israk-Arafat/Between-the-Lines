@@ -1,0 +1,284 @@
+{
+  "videoId": "koji",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.029,
+      "text": "Text: Restore the balance, this task I leave to you...",
+      "priority": "essential"
+    },
+    {
+      "id": "g8029",
+      "start": 8.029,
+      "end": 14.49,
+      "text": "Title: KOJI.",
+      "priority": "essential"
+    },
+    {
+      "id": "g14490",
+      "start": 14.49,
+      "end": 20.49,
+      "text": "A lone figure in red stands among tall pines.",
+      "priority": "essential"
+    },
+    {
+      "id": "g20490",
+      "start": 20.49,
+      "end": 28.414,
+      "text": "A spiked-helmeted armored figure kneels on steps, gripping a staff.",
+      "priority": "essential"
+    },
+    {
+      "id": "g36338",
+      "start": 36.338,
+      "end": 44.262,
+      "text": "The red gem glows, then a bearded man holds a glowing sword.",
+      "priority": "essential"
+    },
+    {
+      "id": "g44262",
+      "start": 44.262,
+      "end": 51.49,
+      "text": "The armored figure swings a huge blade. A silhouette falls below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g51490",
+      "start": 51.49,
+      "end": 57.49,
+      "text": "The armored figure raises a glowing red spear.",
+      "priority": "essential"
+    },
+    {
+      "id": "g57490",
+      "start": 57.49,
+      "end": 64.99,
+      "text": "The figure in red leaps between rocks, sword in hand.",
+      "priority": "essential"
+    },
+    {
+      "id": "g64990",
+      "start": 64.99,
+      "end": 68.99,
+      "text": "Armored figure faces figure in red.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68990",
+      "start": 68.99,
+      "end": 74.99,
+      "text": "The armored figure flies through glowing red arrows.",
+      "priority": "essential"
+    },
+    {
+      "id": "g74990",
+      "start": 74.99,
+      "end": 80.49,
+      "text": "The figure in red charges up cracked steps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g80490",
+      "start": 80.49,
+      "end": 86.49,
+      "text": "The armored figure's spear is blocked by his opponent.",
+      "priority": "essential"
+    },
+    {
+      "id": "g86490",
+      "start": 86.49,
+      "end": 92.49,
+      "text": "The armored figure grapples her, then she leaps away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g98490",
+      "start": 98.49,
+      "end": 104.49,
+      "text": "The figure in red lunges at the armored figure.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104490",
+      "start": 104.49,
+      "end": 111.99,
+      "text": "The figure in red strikes; the armored figure thrusts back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g111990",
+      "start": 111.99,
+      "end": 116.99,
+      "text": "The armored figure steps in, spear ready.",
+      "priority": "essential"
+    },
+    {
+      "id": "g116990",
+      "start": 116.99,
+      "end": 122.49,
+      "text": "The armored figure strikes her down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g122490",
+      "start": 122.49,
+      "end": 127.99,
+      "text": "The figure in red flies back, lands crouched.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127990",
+      "start": 127.99,
+      "end": 134.49,
+      "text": "The figure in red rises, facing the armored figure.",
+      "priority": "essential"
+    },
+    {
+      "id": "g134490",
+      "start": 134.49,
+      "end": 140.49,
+      "text": "The armored figure raises a glowing red spear.",
+      "priority": "essential"
+    },
+    {
+      "id": "g140490",
+      "start": 140.49,
+      "end": 146.99,
+      "text": "The armored figure spreads his arms, his chest glowing red.",
+      "priority": "essential"
+    },
+    {
+      "id": "g146990",
+      "start": 146.99,
+      "end": 154.929,
+      "text": "The figure in red flies back and lands on cracked steps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g158490",
+      "start": 158.49,
+      "end": 164.99,
+      "text": "The bearded man rises and raises his glowing sword.",
+      "priority": "essential"
+    },
+    {
+      "id": "g164990",
+      "start": 164.99,
+      "end": 171.49,
+      "text": "The armored figure raises his spear, his chest glowing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g171490",
+      "start": 171.49,
+      "end": 178.99,
+      "text": "The armored figure throws his red spear toward the figure in red.",
+      "priority": "essential"
+    },
+    {
+      "id": "g178990",
+      "start": 178.99,
+      "end": 184.99,
+      "text": "The bearded man flies at armored figure, thrusting spear.",
+      "priority": "essential"
+    },
+    {
+      "id": "g184990",
+      "start": 184.99,
+      "end": 190.99,
+      "text": "The spear pins the armored figure to the doors.",
+      "priority": "essential"
+    },
+    {
+      "id": "g190990",
+      "start": 190.99,
+      "end": 197.49,
+      "text": "The armored figure's hand clenches as his chest glows red.",
+      "priority": "essential"
+    },
+    {
+      "id": "g197490",
+      "start": 197.49,
+      "end": 202.49,
+      "text": "The spear impales the armored figure.",
+      "priority": "essential"
+    },
+    {
+      "id": "g202490",
+      "start": 202.49,
+      "end": 205.99,
+      "text": "The armored figure falls dead.",
+      "priority": "essential"
+    },
+    {
+      "id": "g205990",
+      "start": 205.99,
+      "end": 213.617,
+      "text": "The bearded man walks away down the hall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g219490",
+      "start": 219.49,
+      "end": 227.49,
+      "text": "The bearded man raises his hands as red crystals glow, then blue.",
+      "priority": "essential"
+    },
+    {
+      "id": "g227490",
+      "start": 227.49,
+      "end": 235.29,
+      "text": "A man stands before a glowing circular door as the room darkens.",
+      "priority": "essential"
+    },
+    {
+      "id": "g243090",
+      "start": 243.09,
+      "end": 250.89,
+      "text": "Credits roll over the armored figure, spear through his chest.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g250890",
+      "start": 250.89,
+      "end": 257.49,
+      "text": "Written & Directed by Robbie McFadzean Glen Johnston.",
+      "priority": "essential"
+    },
+    {
+      "id": "g263490",
+      "start": 263.49,
+      "end": 269.99,
+      "text": "Credits: Character Animation Esteban Lenquette, 2D Effects Ioana Tibuleac.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g269990",
+      "start": 269.99,
+      "end": 275.99,
+      "text": "Credits: Music & Sound Design James Simcox.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g275990",
+      "start": 275.99,
+      "end": 282.49,
+      "text": "Credits: Action Design Robbie McFadzean, Action Performance David McCallum.",
+      "priority": "essential"
+    },
+    {
+      "id": "g282490",
+      "start": 282.49,
+      "end": 289.89,
+      "text": "Text: AMMONiTE x ZEAN.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.021136771999999998,
+  "updatedAt": "2026-12-02T20:39:29.681Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.029\nText: Restore the balance, this task I leave to you...\n\ng8029\n00:00:08.029 --> 00:00:14.490\nTitle: KOJI.\n\ng14490\n00:00:14.490 --> 00:00:20.490\nA lone figure in red stands among tall pines.\n\ng20490\n00:00:20.490 --> 00:00:28.414\nA spiked-helmeted armored figure kneels on steps, gripping a staff.\n\ng36338\n00:00:36.338 --> 00:00:44.262\nThe red gem glows, then a bearded man holds a glowing sword.\n\ng44262\n00:00:44.262 --> 00:00:51.490\nThe armored figure swings a huge blade. A silhouette falls below.\n\ng51490\n00:00:51.490 --> 00:00:57.490\nThe armored figure raises a glowing red spear.\n\ng57490\n00:00:57.490 --> 00:01:04.990\nThe figure in red leaps between rocks, sword in hand.\n\ng64990\n00:01:04.990 --> 00:01:08.990\nArmored figure faces figure in red.\n\ng68990\n00:01:08.990 --> 00:01:14.990\nThe armored figure flies through glowing red arrows.\n\ng74990\n00:01:14.990 --> 00:01:20.490\nThe figure in red charges up cracked steps.\n\ng80490\n00:01:20.490 --> 00:01:26.490\nThe armored figure's spear is blocked by his opponent.\n\ng86490\n00:01:26.490 --> 00:01:32.490\nThe armored figure grapples her, then she leaps away.\n\ng98490\n00:01:38.490 --> 00:01:44.490\nThe figure in red lunges at the armored figure.\n\ng104490\n00:01:44.490 --> 00:01:51.990\nThe figure in red strikes; the armored figure thrusts back.\n\ng111990\n00:01:51.990 --> 00:01:56.990\nThe armored figure steps in, spear ready.\n\ng116990\n00:01:56.990 --> 00:02:02.490\nThe armored figure strikes her down.\n\ng122490\n00:02:02.490 --> 00:02:07.990\nThe figure in red flies back, lands crouched.\n\ng127990\n00:02:07.990 --> 00:02:14.490\nThe figure in red rises, facing the armored figure.\n\ng134490\n00:02:14.490 --> 00:02:20.490\nThe armored figure raises a glowing red spear.\n\ng140490\n00:02:20.490 --> 00:02:26.990\nThe armored figure spreads his arms, his chest glowing red.\n\ng146990\n00:02:26.990 --> 00:02:34.929\nThe figure in red flies back and lands on cracked steps.\n\ng158490\n00:02:38.490 --> 00:02:44.990\nThe bearded man rises and raises his glowing sword.\n\ng164990\n00:02:44.990 --> 00:02:51.490\nThe armored figure raises his spear, his chest glowing.\n\ng171490\n00:02:51.490 --> 00:02:58.990\nThe armored figure throws his red spear toward the figure in red.\n\ng178990\n00:02:58.990 --> 00:03:04.990\nThe bearded man flies at armored figure, thrusting spear.\n\ng184990\n00:03:04.990 --> 00:03:10.990\nThe spear pins the armored figure to the doors.\n\ng190990\n00:03:10.990 --> 00:03:17.490\nThe armored figure's hand clenches as his chest glows red.\n\ng197490\n00:03:17.490 --> 00:03:22.490\nThe spear impales the armored figure.\n\ng202490\n00:03:22.490 --> 00:03:25.990\nThe armored figure falls dead.\n\ng205990\n00:03:25.990 --> 00:03:33.617\nThe bearded man walks away down the hall.\n\ng219490\n00:03:39.490 --> 00:03:47.490\nThe bearded man raises his hands as red crystals glow, then blue.\n\ng227490\n00:03:47.490 --> 00:03:55.290\nA man stands before a glowing circular door as the room darkens.\n\ng243090\n00:04:03.090 --> 00:04:10.890\nCredits roll over the armored figure, spear through his chest.\n\ng250890\n00:04:10.890 --> 00:04:17.490\nWritten &amp; Directed by Robbie McFadzean Glen Johnston.\n\ng263490\n00:04:23.490 --> 00:04:29.990\nCredits: Character Animation Esteban Lenquette, 2D Effects Ioana Tibuleac.\n\ng269990\n00:04:29.990 --> 00:04:35.990\nCredits: Music &amp; Sound Design James Simcox.\n\ng275990\n00:04:35.990 --> 00:04:42.490\nCredits: Action Design Robbie McFadzean, Action Performance David McCallum.\n\ng282490\n00:04:42.490 --> 00:04:49.890\nText: AMMONiTE x ZEAN.\n"
+}

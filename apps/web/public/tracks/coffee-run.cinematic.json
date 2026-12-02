@@ -1,0 +1,221 @@
+{
+  "videoId": "coffee-run",
+  "mode": "cinematic",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 6.49,
+      "text": "Text reads: Blender Animation Studio Presents, then coffee RUN.",
+      "priority": "essential"
+    },
+    {
+      "id": "g6490",
+      "start": 6.49,
+      "end": 12.49,
+      "text": "A teal-haired woman slides down an orange rooftop.",
+      "priority": "essential"
+    },
+    {
+      "id": "g12490",
+      "start": 12.49,
+      "end": 18.49,
+      "text": "The teal-haired woman dashes through rooms, leaping rooftops.",
+      "priority": "essential"
+    },
+    {
+      "id": "g18490",
+      "start": 18.49,
+      "end": 23.49,
+      "text": "She sneaks, crashes outside, leaps between buildings.",
+      "priority": "essential"
+    },
+    {
+      "id": "g23490",
+      "start": 23.49,
+      "end": 29.49,
+      "text": "The teal-haired woman dashes, swings from a Ferris wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g29490",
+      "start": 29.49,
+      "end": 35.49,
+      "text": "She swings through a wedding, then leaps rainy tombstones.",
+      "priority": "essential"
+    },
+    {
+      "id": "g35490",
+      "start": 35.49,
+      "end": 41.49,
+      "text": "The teal-haired woman leaps, then rides a pram downhill.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41490",
+      "start": 41.49,
+      "end": 45.49,
+      "text": "Pram splits; she soars over skyline.",
+      "priority": "essential"
+    },
+    {
+      "id": "g45490",
+      "start": 45.49,
+      "end": 53.211,
+      "text": "Inside a café, a man kneels proposing; teal-haired woman watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53211",
+      "start": 53.211,
+      "end": 59.49,
+      "text": "After their kiss, she drinks coffee and launches outward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g59490",
+      "start": 59.49,
+      "end": 65.49,
+      "text": "The teal-haired woman crashes in, meets another, climbs out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g65490",
+      "start": 65.49,
+      "end": 71.49,
+      "text": "The teal-haired woman dashes through a hospital, sliding downstairs.",
+      "priority": "essential"
+    },
+    {
+      "id": "g71490",
+      "start": 71.49,
+      "end": 77.49,
+      "text": "The teal-haired woman smashes through glass, kicks diner.",
+      "priority": "essential"
+    },
+    {
+      "id": "g77490",
+      "start": 77.49,
+      "end": 83.49,
+      "text": "The teal-haired woman hangs off the Ferris wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g83490",
+      "start": 83.49,
+      "end": 89.49,
+      "text": "The teal-haired woman leaps tombstones, then rides a pram.",
+      "priority": "essential"
+    },
+    {
+      "id": "g89490",
+      "start": 89.49,
+      "end": 95.49,
+      "text": "The teal-haired woman leaps off as pram tumbles airborne.",
+      "priority": "essential"
+    },
+    {
+      "id": "g95490",
+      "start": 95.49,
+      "end": 102.905,
+      "text": "In a café, the teal-haired woman watches a man kneel, proposing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g102905",
+      "start": 102.905,
+      "end": 108.49,
+      "text": "The couple embraces; the teal-haired woman drinks coffee.",
+      "priority": "essential"
+    },
+    {
+      "id": "g108490",
+      "start": 108.49,
+      "end": 114.49,
+      "text": "Teal-haired woman slides, crashes inside, embraces the other woman.",
+      "priority": "essential"
+    },
+    {
+      "id": "g114490",
+      "start": 114.49,
+      "end": 120.49,
+      "text": "The woman in purple leaps buildings, dashes through hospital.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120490",
+      "start": 120.49,
+      "end": 126.49,
+      "text": "She flies out, lands running through rooftop restaurant.",
+      "priority": "essential"
+    },
+    {
+      "id": "g126490",
+      "start": 126.49,
+      "end": 132.49,
+      "text": "The woman in purple leaps past the Ferris wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g132490",
+      "start": 132.49,
+      "end": 138.49,
+      "text": "She leaps over rainy cemetery tombstones toward a park.",
+      "priority": "essential"
+    },
+    {
+      "id": "g138490",
+      "start": 138.49,
+      "end": 144.49,
+      "text": "She rides the pram downhill, then launches airborne.",
+      "priority": "essential"
+    },
+    {
+      "id": "g144490",
+      "start": 144.49,
+      "end": 152.486,
+      "text": "The woman in purple dives over a car into the café.",
+      "priority": "essential"
+    },
+    {
+      "id": "g152486",
+      "start": 152.486,
+      "end": 160.482,
+      "text": "She watches the café proposal, then sits alone in a cluttered room.",
+      "priority": "essential"
+    },
+    {
+      "id": "g160482",
+      "start": 160.482,
+      "end": 166.99,
+      "text": "Credits roll, beginning with: Directed by Hjalti Hjálmarsson.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g166990",
+      "start": 166.99,
+      "end": 172.99,
+      "text": "Credits continue: Shading and Lighting Andy Gorolczyk.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g172990",
+      "start": 172.99,
+      "end": 176.99,
+      "text": "Special Thanks to Blender Cloud Subscribers.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g176990",
+      "start": 176.99,
+      "end": 184.47,
+      "text": "Credits: cloud.blender.org/coffee-run Licensed as Creative Commons Attribution 4.0",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.019540115999999996,
+  "updatedAt": "2026-12-02T20:51:52.586Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.490\nText reads: Blender Animation Studio Presents, then coffee RUN.\n\ng6490\n00:00:06.490 --> 00:00:12.490\nA teal-haired woman slides down an orange rooftop.\n\ng12490\n00:00:12.490 --> 00:00:18.490\nThe teal-haired woman dashes through rooms, leaping rooftops.\n\ng18490\n00:00:18.490 --> 00:00:23.490\nShe sneaks, crashes outside, leaps between buildings.\n\ng23490\n00:00:23.490 --> 00:00:29.490\nThe teal-haired woman dashes, swings from a Ferris wheel.\n\ng29490\n00:00:29.490 --> 00:00:35.490\nShe swings through a wedding, then leaps rainy tombstones.\n\ng35490\n00:00:35.490 --> 00:00:41.490\nThe teal-haired woman leaps, then rides a pram downhill.\n\ng41490\n00:00:41.490 --> 00:00:45.490\nPram splits; she soars over skyline.\n\ng45490\n00:00:45.490 --> 00:00:53.211\nInside a café, a man kneels proposing; teal-haired woman watches.\n\ng53211\n00:00:53.211 --> 00:00:59.490\nAfter their kiss, she drinks coffee and launches outward.\n\ng59490\n00:00:59.490 --> 00:01:05.490\nThe teal-haired woman crashes in, meets another, climbs out.\n\ng65490\n00:01:05.490 --> 00:01:11.490\nThe teal-haired woman dashes through a hospital, sliding downstairs.\n\ng71490\n00:01:11.490 --> 00:01:17.490\nThe teal-haired woman smashes through glass, kicks diner.\n\ng77490\n00:01:17.490 --> 00:01:23.490\nThe teal-haired woman hangs off the Ferris wheel.\n\ng83490\n00:01:23.490 --> 00:01:29.490\nThe teal-haired woman leaps tombstones, then rides a pram.\n\ng89490\n00:01:29.490 --> 00:01:35.490\nThe teal-haired woman leaps off as pram tumbles airborne.\n\ng95490\n00:01:35.490 --> 00:01:42.905\nIn a café, the teal-haired woman watches a man kneel, proposing.\n\ng102905\n00:01:42.905 --> 00:01:48.490\nThe couple embraces; the teal-haired woman drinks coffee.\n\ng108490\n00:01:48.490 --> 00:01:54.490\nTeal-haired woman slides, crashes inside, embraces the other woman.\n\ng114490\n00:01:54.490 --> 00:02:00.490\nThe woman in purple leaps buildings, dashes through hospital.\n\ng120490\n00:02:00.490 --> 00:02:06.490\nShe flies out, lands running through rooftop restaurant.\n\ng126490\n00:02:06.490 --> 00:02:12.490\nThe woman in purple leaps past the Ferris wheel.\n\ng132490\n00:02:12.490 --> 00:02:18.490\nShe leaps over rainy cemetery tombstones toward a park.\n\ng138490\n00:02:18.490 --> 00:02:24.490\nShe rides the pram downhill, then launches airborne.\n\ng144490\n00:02:24.490 --> 00:02:32.486\nThe woman in purple dives over a car into the café.\n\ng152486\n00:02:32.486 --> 00:02:40.482\nShe watches the café proposal, then sits alone in a cluttered room.\n\ng160482\n00:02:40.482 --> 00:02:46.990\nCredits roll, beginning with: Directed by Hjalti Hjálmarsson.\n\ng166990\n00:02:46.990 --> 00:02:52.990\nCredits continue: Shading and Lighting Andy Gorolczyk.\n\ng172990\n00:02:52.990 --> 00:02:56.990\nSpecial Thanks to Blender Cloud Subscribers.\n\ng176990\n00:02:56.990 --> 00:03:04.470\nCredits: cloud.blender.org/coffee-run Licensed as Creative Commons Attribution 4.0\n"
+}

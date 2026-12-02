@@ -20,7 +20,14 @@ const force = process.argv.includes("--force");
 /** Hand-checked captions that the official (sometimes blocked) SRT should not overwrite. */
 const KEEP_CAPTIONS = new Set(["tears-of-steel"]);
 /** Poster frame time as a share of the running time, where 25% would be a title card or black. */
-const POSTER_AT: Record<string, number> = { sintel: 0.08, spring: 0.62 };
+const POSTER_AT: Record<string, number> = {
+  sintel: 0.08,
+  spring: 0.62,
+  "steamboat-willie": 0.055,
+  "one-week": 0.86,
+  "felix-feline-follies": 0.45,
+  immigrant: 0.972,
+};
 
 const library = parseLibrary(JSON.parse(readFileSync(join(publicDir, "library.json"), "utf8")));
 

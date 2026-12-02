@@ -1,0 +1,207 @@
+{
+  "videoId": "felix-feline-follies",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 6.99,
+      "text": "Text: FELINE FOLLIES by Pat Sullivan.",
+      "priority": "essential"
+    },
+    {
+      "id": "g6990",
+      "start": 6.99,
+      "end": 14.784,
+      "text": "Text: Pussyville has its \"Follies\" as well as Broadway.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22490",
+      "start": 22.49,
+      "end": 30.287,
+      "text": "The black cat walks down a village road, meows, then looks puzzled.",
+      "priority": "essential"
+    },
+    {
+      "id": "g30287",
+      "start": 30.287,
+      "end": 38.085,
+      "text": "Text: Master Tom, who scalps unwary mice and breaks feline hearts.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41990",
+      "start": 41.99,
+      "end": 49.943,
+      "text": "The black cat meets a white cat by a fence.",
+      "priority": "essential"
+    },
+    {
+      "id": "g49943",
+      "start": 49.943,
+      "end": 57.896,
+      "text": "The black cat bows toward the white cat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g57896",
+      "start": 57.896,
+      "end": 64.49,
+      "text": "Text: Master Tom performs his \"toilette\"",
+      "priority": "essential"
+    },
+    {
+      "id": "g64490",
+      "start": 64.49,
+      "end": 72.157,
+      "text": "The black cat grooms itself on a box before a mirror.",
+      "priority": "essential"
+    },
+    {
+      "id": "g77990",
+      "start": 77.99,
+      "end": 82.49,
+      "text": "Text: And while the cat's away!",
+      "priority": "essential"
+    },
+    {
+      "id": "g82490",
+      "start": 82.49,
+      "end": 90.407,
+      "text": "Mice enter the empty kitchen.",
+      "priority": "essential"
+    },
+    {
+      "id": "g94990",
+      "start": 94.99,
+      "end": 102.665,
+      "text": "Text: They select as a rendezvous that hallowed spot of feline lovers:",
+      "priority": "essential"
+    },
+    {
+      "id": "g102665",
+      "start": 102.665,
+      "end": 110.34,
+      "text": "The black cat and white cat sit on a fence.",
+      "priority": "essential"
+    },
+    {
+      "id": "g110340",
+      "start": 110.34,
+      "end": 118.015,
+      "text": "Neighbors lean from windows shouting: Scat! Beat it! Vamoose!",
+      "priority": "essential"
+    },
+    {
+      "id": "g118015",
+      "start": 118.015,
+      "end": 125.69,
+      "text": "Cats flee the fence. Sign: Tomorrow night at the ash can.",
+      "priority": "essential"
+    },
+    {
+      "id": "g125690",
+      "start": 125.69,
+      "end": 129.99,
+      "text": "Text: The trysting place.",
+      "priority": "essential"
+    },
+    {
+      "id": "g129990",
+      "start": 129.99,
+      "end": 137.906,
+      "text": "The black cat waits by a garbage can. The white cat arrives.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145822",
+      "start": 145.822,
+      "end": 153.739,
+      "text": "White cat dances for black cat. Cut to mice in kitchen.",
+      "priority": "essential"
+    },
+    {
+      "id": "g153739",
+      "start": 153.739,
+      "end": 161.655,
+      "text": "Mice climb the shelf and drag a roast chicken down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g161655",
+      "start": 161.655,
+      "end": 169.572,
+      "text": "The mice celebrate in the kitchen. Cut to cats by garbage can.",
+      "priority": "essential"
+    },
+    {
+      "id": "g174990",
+      "start": 174.99,
+      "end": 179.49,
+      "text": "The mice eat amid spilled food.",
+      "priority": "essential"
+    },
+    {
+      "id": "g179490",
+      "start": 179.49,
+      "end": 187.156,
+      "text": "The black cat lifts two objects overhead.",
+      "priority": "essential"
+    },
+    {
+      "id": "g187156",
+      "start": 187.156,
+      "end": 192.99,
+      "text": "The white cat sits on a wheeled platform.",
+      "priority": "essential"
+    },
+    {
+      "id": "g192990",
+      "start": 192.99,
+      "end": 200.962,
+      "text": "Both cats ride wheeled platforms past a tree and across open ground.",
+      "priority": "essential"
+    },
+    {
+      "id": "g200962",
+      "start": 200.962,
+      "end": 207.99,
+      "text": "The black cat enters the kitchen and jumps onto a box.",
+      "priority": "essential"
+    },
+    {
+      "id": "g207990",
+      "start": 207.99,
+      "end": 214.556,
+      "text": "The woman enters and stares at the black cat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g218990",
+      "start": 218.99,
+      "end": 226.267,
+      "text": "The black cat dashes outside across a yard toward a well.",
+      "priority": "essential"
+    },
+    {
+      "id": "g226267",
+      "start": 226.267,
+      "end": 233.544,
+      "text": "The black cat reaches the white cat under a tree.",
+      "priority": "essential"
+    },
+    {
+      "id": "g233544",
+      "start": 233.544,
+      "end": 240.82,
+      "text": "Many black cats crowd in, shouting: Meow! Meow!!",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.010918284,
+  "updatedAt": "2026-12-02T20:37:52.907Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nText: FELINE FOLLIES by Pat Sullivan.\n\ng6990\n00:00:06.990 --> 00:00:14.784\nText: Pussyville has its \"Follies\" as well as Broadway.\n\ng22490\n00:00:22.490 --> 00:00:30.287\nThe black cat walks down a village road, meows, then looks puzzled.\n\ng30287\n00:00:30.287 --> 00:00:38.085\nText: Master Tom, who scalps unwary mice and breaks feline hearts.\n\ng41990\n00:00:41.990 --> 00:00:49.943\nThe black cat meets a white cat by a fence.\n\ng49943\n00:00:49.943 --> 00:00:57.896\nThe black cat bows toward the white cat.\n\ng57896\n00:00:57.896 --> 00:01:04.490\nText: Master Tom performs his \"toilette\"\n\ng64490\n00:01:04.490 --> 00:01:12.157\nThe black cat grooms itself on a box before a mirror.\n\ng77990\n00:01:17.990 --> 00:01:22.490\nText: And while the cat's away!\n\ng82490\n00:01:22.490 --> 00:01:30.407\nMice enter the empty kitchen.\n\ng94990\n00:01:34.990 --> 00:01:42.665\nText: They select as a rendezvous that hallowed spot of feline lovers:\n\ng102665\n00:01:42.665 --> 00:01:50.340\nThe black cat and white cat sit on a fence.\n\ng110340\n00:01:50.340 --> 00:01:58.015\nNeighbors lean from windows shouting: Scat! Beat it! Vamoose!\n\ng118015\n00:01:58.015 --> 00:02:05.690\nCats flee the fence. Sign: Tomorrow night at the ash can.\n\ng125690\n00:02:05.690 --> 00:02:09.990\nText: The trysting place.\n\ng129990\n00:02:09.990 --> 00:02:17.906\nThe black cat waits by a garbage can. The white cat arrives.\n\ng145822\n00:02:25.822 --> 00:02:33.739\nWhite cat dances for black cat. Cut to mice in kitchen.\n\ng153739\n00:02:33.739 --> 00:02:41.655\nMice climb the shelf and drag a roast chicken down.\n\ng161655\n00:02:41.655 --> 00:02:49.572\nThe mice celebrate in the kitchen. Cut to cats by garbage can.\n\ng174990\n00:02:54.990 --> 00:02:59.490\nThe mice eat amid spilled food.\n\ng179490\n00:02:59.490 --> 00:03:07.156\nThe black cat lifts two objects overhead.\n\ng187156\n00:03:07.156 --> 00:03:12.990\nThe white cat sits on a wheeled platform.\n\ng192990\n00:03:12.990 --> 00:03:20.962\nBoth cats ride wheeled platforms past a tree and across open ground.\n\ng200962\n00:03:20.962 --> 00:03:27.990\nThe black cat enters the kitchen and jumps onto a box.\n\ng207990\n00:03:27.990 --> 00:03:34.556\nThe woman enters and stares at the black cat.\n\ng218990\n00:03:38.990 --> 00:03:46.267\nThe black cat dashes outside across a yard toward a well.\n\ng226267\n00:03:46.267 --> 00:03:53.544\nThe black cat reaches the white cat under a tree.\n\ng233544\n00:03:53.544 --> 00:04:00.820\nMany black cats crowd in, shouting: Meow! Meow!!\n"
+}

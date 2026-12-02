@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-02T20:15:36.197Z",
+  "generatedAt": "2026-12-02T21:00:23.953Z",
   "api": "https://between-the-lines-api.nhnihal100200.workers.dev",
   "pipelineVersion": "v9",
   "totals": {
-    "videos": 13,
-    "tracks": 18,
-    "minutes": 88.6,
-    "cues": 740,
-    "costUsd": 0.43583
+    "videos": 26,
+    "tracks": 38,
+    "minutes": 164.6,
+    "cues": 1549,
+    "costUsd": 0.86773
   },
   "videos": [
     {
@@ -402,6 +402,423 @@
           "generatedAt": "2026-12-02T20:12:00.780Z",
           "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential&version=v9&format=vtt",
           "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mobile-launcher?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "steamboat-willie",
+      "title": "Steamboat Willie",
+      "category": "Animated cartoon (1928), no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/steamboat-willie.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (US)",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "attribution": "Steamboat Willie (1928), Walt Disney & Ub Iwerks. Public domain in the US. Source: archive.org (re-encoded to 720p)",
+      "sourcePage": "https://archive.org/details/steamboat-willie-1928_202406",
+      "durationSeconds": 466.68,
+      "featured": 1,
+      "defaultMode": "cinematic",
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 51,
+          "costUsd": 0.02713,
+          "generatedAt": "2026-12-02T20:55:59.639Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/steamboat-willie?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/steamboat-willie?mode=essential&version=v9"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 52,
+          "costUsd": 0.02719,
+          "generatedAt": "2026-12-02T20:56:03.062Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/steamboat-willie?mode=cinematic&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/steamboat-willie?mode=cinematic&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "coffee-run",
+      "title": "Coffee Run",
+      "category": "Animated short, no dialogue",
+      "videoUrl": "https://archive.org/download/coffee-run/Coffee%20Run.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Coffee Run © Blender Foundation | studio.blender.org (CC BY 4.0)",
+      "sourcePage": "https://studio.blender.org/projects/coffee-run/",
+      "durationSeconds": 184.67,
+      "featured": 2,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 28,
+          "costUsd": 0.01625,
+          "generatedAt": "2026-12-02T20:33:52.225Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/coffee-run?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/coffee-run?mode=essential&version=v9"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 30,
+          "costUsd": 0.01954,
+          "generatedAt": "2026-12-02T20:51:52.705Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/coffee-run?mode=cinematic&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/coffee-run?mode=cinematic&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "one-week",
+      "title": "One Week: The Storm and the Train",
+      "category": "Silent comedy (1920), no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/one-week.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (US)",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "attribution": "One Week (1920), Buster Keaton & Eddie Cline. Public domain. Source: archive.org; excerpt 15:00–22:16",
+      "sourcePage": "https://archive.org/details/OneWeek512kb",
+      "durationSeconds": 436.8,
+      "featured": 3,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 61,
+          "costUsd": 0.0264,
+          "generatedAt": "2026-12-02T20:35:36.519Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/one-week?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/one-week?mode=essential&version=v9"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 64,
+          "costUsd": 0.02589,
+          "generatedAt": "2026-12-02T20:52:47.055Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/one-week?mode=cinematic&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/one-week?mode=cinematic&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "blender-interface-overview",
+      "title": "Interface Overview: Blender 2.80 Fundamentals",
+      "category": "Software tutorial",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/blender-interface-overview.mp4",
+      "subtitleUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/blender-interface-overview.en.srt",
+      "hasDialogue": true,
+      "license": {
+        "name": "CC BY 3.0 (YouTube)",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "“Interface Overview – Blender 2.80 Fundamentals” © Blender Foundation, CC BY, youtube.com/watch?v=8XyIYRW_2xk",
+      "sourcePage": "https://www.youtube.com/watch?v=8XyIYRW_2xk",
+      "durationSeconds": 672.59,
+      "featured": 4,
+      "defaultMode": "learning",
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 21,
+          "costUsd": 0.00884,
+          "generatedAt": "2026-12-02T20:39:33.691Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/blender-interface-overview?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/blender-interface-overview?mode=essential&version=v9"
+        },
+        {
+          "mode": "learning",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 25,
+          "costUsd": 0.00908,
+          "generatedAt": "2026-12-02T20:38:15.915Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/blender-interface-overview?mode=learning&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/blender-interface-overview?mode=learning&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "afternoon-class",
+      "title": "Afternoon Class",
+      "category": "Animated short, no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/afternoon-class.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0 (YouTube)",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "“Afternoon Class” by Seoro Oh (Osro), 2015, CC BY, youtube.com/watch?v=CAYDRIbXFAc",
+      "sourcePage": "https://www.youtube.com/watch?v=CAYDRIbXFAc",
+      "durationSeconds": 230.02,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 34,
+          "costUsd": 0.0178,
+          "generatedAt": "2026-12-02T20:34:00.600Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/afternoon-class?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/afternoon-class?mode=essential&version=v9"
+        },
+        {
+          "mode": "cinematic",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 36,
+          "costUsd": 0.01673,
+          "generatedAt": "2026-12-02T20:51:39.572Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/afternoon-class?mode=cinematic&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/afternoon-class?mode=cinematic&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "skeleton-dance",
+      "title": "The Skeleton Dance",
+      "category": "Animated cartoon (1929), no dialogue",
+      "videoUrl": "https://archive.org/download/the-skeleton-dance-1929/The%20Skeleton%20Dance%20%281929%29.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (US)",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "attribution": "The Skeleton Dance (1929), Walt Disney & Ub Iwerks. Public domain in the US. Source: archive.org",
+      "sourcePage": "https://archive.org/details/the-skeleton-dance-1929",
+      "durationSeconds": 331.06,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 39,
+          "costUsd": 0.02439,
+          "generatedAt": "2026-12-02T20:37:47.710Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/skeleton-dance?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/skeleton-dance?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "wing-it",
+      "title": "Wing It!",
+      "category": "Animated comedy, no dialogue",
+      "videoUrl": "https://archive.org/download/wing_it/wing_it.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Wing It! © Blender Foundation | studio.blender.org (CC BY 4.0)",
+      "sourcePage": "https://studio.blender.org/projects/wing-it/",
+      "durationSeconds": 237.94,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 32,
+          "costUsd": 0.02173,
+          "generatedAt": "2026-12-02T20:38:54.980Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/wing-it?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/wing-it?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "koji",
+      "title": "Koji",
+      "category": "Animated action, no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/koji.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0 (YouTube)",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "“Koji” by Ammonite & Zean (dir. Robbie McFadzean, Glen Johnston), CC BY, youtube.com/watch?v=61zI4eE92xM",
+      "sourcePage": "https://www.youtube.com/watch?v=61zI4eE92xM",
+      "durationSeconds": 290.09,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 39,
+          "costUsd": 0.02253,
+          "generatedAt": "2026-12-02T20:39:30.179Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/koji?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/koji?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "felix-feline-follies",
+      "title": "Felix the Cat: Feline Follies",
+      "category": "Silent cartoon (1919), no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/felix-feline-follies.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (US)",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "attribution": "Feline Follies (1919), Pat Sullivan / Otto Messmer. Public domain. Source: archive.org; excerpt 0:00–4:01",
+      "sourcePage": "https://archive.org/details/FelixTheCat-FelineFollies1919",
+      "durationSeconds": 241.02,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 28,
+          "costUsd": 0.01092,
+          "generatedAt": "2026-12-02T20:37:52.969Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/felix-feline-follies?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/felix-feline-follies?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "immigrant",
+      "title": "The Immigrant: The Crossing",
+      "category": "Silent comedy (1917), no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/immigrant.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (US)",
+        "url": "https://creativecommons.org/publicdomain/mark/1.0/"
+      },
+      "attribution": "The Immigrant (1917), Charlie Chaplin. Public domain. Source: archive.org; excerpt 0:00–8:25",
+      "sourcePage": "https://archive.org/details/CC_1917_06_17_TheImmigrant",
+      "durationSeconds": 505.01,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 68,
+          "costUsd": 0.03987,
+          "generatedAt": "2026-12-02T20:47:14.479Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/immigrant?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/immigrant?mode=essential&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "no-talk-marinara",
+      "title": "Best Marinara Sauce Ever! No-Talk Recipe",
+      "category": "Cooking how-to, no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/no-talk-marinara.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0 (YouTube)",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "“Best Marinara Sauce Ever! – No Talk Recipe” by Connie's RAWsome Kitchen, CC BY, youtube.com/watch?v=sK3nnQLWwiA",
+      "sourcePage": "https://www.youtube.com/watch?v=sK3nnQLWwiA",
+      "durationSeconds": 319.93,
+      "defaultMode": "learning",
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 30,
+          "costUsd": 0.02256,
+          "generatedAt": "2026-12-02T21:00:14.225Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/no-talk-marinara?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/no-talk-marinara?mode=essential&version=v9"
+        },
+        {
+          "mode": "learning",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 42,
+          "costUsd": 0.02264,
+          "generatedAt": "2026-12-02T20:52:19.006Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/no-talk-marinara?mode=learning&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/no-talk-marinara?mode=learning&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "origami-mouse",
+      "title": "How To Make an Origami Mouse",
+      "category": "Craft how-to, no dialogue",
+      "videoUrl": "https://pub-657f13b23c994683b3b4365a2c62c72f.r2.dev/origami-mouse.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "CC BY 3.0 (YouTube)",
+        "url": "https://creativecommons.org/licenses/by/3.0/"
+      },
+      "attribution": "“How To Make an Origami Mouse” by Simple Folding, CC BY, youtube.com/watch?v=O1sJDMwjvpg",
+      "sourcePage": "https://www.youtube.com/watch?v=O1sJDMwjvpg",
+      "durationSeconds": 452.21,
+      "defaultMode": "learning",
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 53,
+          "costUsd": 0.02948,
+          "generatedAt": "2026-12-02T20:46:46.562Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/origami-mouse?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/origami-mouse?mode=essential&version=v9"
+        },
+        {
+          "mode": "learning",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 59,
+          "costUsd": 0.0297,
+          "generatedAt": "2026-12-02T20:53:00.510Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/origami-mouse?mode=learning&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/origami-mouse?mode=learning&version=v9"
+        }
+      ]
+    },
+    {
+      "id": "nasa-mars2020-edl",
+      "title": "Perseverance Rover's Descent and Touchdown on Mars (Animation)",
+      "category": "Space animation (NASA/JPL), no dialogue",
+      "videoUrl": "https://images-assets.nasa.gov/video/JPL-20201221-M2020f-0002-EDL%20Full%20Version%20w%20SFX/JPL-20201221-M2020f-0002-EDL%20Full%20Version%20w%20SFX~medium.mp4",
+      "hasDialogue": false,
+      "license": {
+        "name": "Public domain (NASA)",
+        "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+      },
+      "attribution": "Mars 2020 Perseverance entry, descent and landing animation. Credit: NASA/JPL-Caltech",
+      "sourcePage": "https://images.nasa.gov/details/JPL-20201221-M2020f-0002-EDL%20Full%20Version%20w%20SFX",
+      "durationSeconds": 190.33,
+      "tracks": [
+        {
+          "mode": "essential",
+          "status": "complete",
+          "pipelineVersion": "v9",
+          "cueCount": 17,
+          "costUsd": 0.01323,
+          "generatedAt": "2026-12-02T20:42:46.779Z",
+          "trackUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mars2020-edl?mode=essential&version=v9&format=vtt",
+          "trackJsonUrl": "https://between-the-lines-api.nhnihal100200.workers.dev/v1/tracks/nasa-mars2020-edl?mode=essential&version=v9"
         }
       ]
     }

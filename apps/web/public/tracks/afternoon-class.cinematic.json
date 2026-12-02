@@ -1,0 +1,263 @@
+{
+  "videoId": "afternoon-class",
+  "mode": "cinematic",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.118,
+      "text": "A clock ticks. In a blue-lit classroom, tired students slump at desks.",
+      "priority": "essential"
+    },
+    {
+      "id": "g8118",
+      "start": 8.118,
+      "end": 15.99,
+      "text": "Teacher writes on the board. The black-haired boy's eyes droop, close up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g15990",
+      "start": 15.99,
+      "end": 20.99,
+      "text": "Text reads: AFTERNOON CLASS over the classroom.",
+      "priority": "essential"
+    },
+    {
+      "id": "g20990",
+      "start": 20.99,
+      "end": 28.724,
+      "text": "The black-haired boy drops his head; a girl throws hers back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g28724",
+      "start": 28.724,
+      "end": 35.99,
+      "text": "The black-haired boy writes, then jerks his head up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g35990",
+      "start": 35.99,
+      "end": 40.99,
+      "text": "The black-haired boy's arm stretches unnaturally long.",
+      "priority": "essential"
+    },
+    {
+      "id": "g40990",
+      "start": 40.99,
+      "end": 46.99,
+      "text": "The black-haired boy's face warps, stretching and twisting downward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g46990",
+      "start": 46.99,
+      "end": 52.99,
+      "text": "His head becomes a book, his face grinning wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g52990",
+      "start": 52.99,
+      "end": 58.99,
+      "text": "The black-haired boy's book head becomes his own head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g58990",
+      "start": 58.99,
+      "end": 62.99,
+      "text": "Colors swirl as his face distorts.",
+      "priority": "essential"
+    },
+    {
+      "id": "g62990",
+      "start": 62.99,
+      "end": 68.99,
+      "text": "Classroom returns; the black-haired boy droops, mouth open.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68990",
+      "start": 68.99,
+      "end": 75.99,
+      "text": "The black-haired boy reaches for his notebook, then sits upright, frowning.",
+      "priority": "essential"
+    },
+    {
+      "id": "g75990",
+      "start": 75.99,
+      "end": 83.99,
+      "text": "The teacher turns toward the black-haired boy, who grimaces, then grins.",
+      "priority": "essential"
+    },
+    {
+      "id": "g83990",
+      "start": 83.99,
+      "end": 89.99,
+      "text": "The teacher stops writing and faces the class.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g89990",
+      "start": 89.99,
+      "end": 97.758,
+      "text": "Red light washes the teacher near. The black-haired boy stares wide-eyed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g97758",
+      "start": 97.758,
+      "end": 104.99,
+      "text": "Tears fall as he wails; red hands press the desk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104990",
+      "start": 104.99,
+      "end": 110.99,
+      "text": "His eyes shut as a glowing tree rises nearby.",
+      "priority": "essential"
+    },
+    {
+      "id": "g110990",
+      "start": 110.99,
+      "end": 115.49,
+      "text": "Eyes shut; hands rest on notebook.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g115490",
+      "start": 115.49,
+      "end": 120.49,
+      "text": "Students slump at desks under blue light.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120490",
+      "start": 120.49,
+      "end": 125.99,
+      "text": "The black-haired boy grimaces red-faced; classroom glows brightly.",
+      "priority": "essential"
+    },
+    {
+      "id": "g125990",
+      "start": 125.99,
+      "end": 131.99,
+      "text": "His eyes glow blue; neon classroom swirls around him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g131990",
+      "start": 131.99,
+      "end": 136.99,
+      "text": "The black-haired boy grabs his classmate.",
+      "priority": "essential"
+    },
+    {
+      "id": "g136990",
+      "start": 136.99,
+      "end": 142.99,
+      "text": "Neon-lit, the black-haired boy leans over his classmate.",
+      "priority": "essential"
+    },
+    {
+      "id": "g142990",
+      "start": 142.99,
+      "end": 148.99,
+      "text": "The black-haired boy lifts his head, baring his teeth.",
+      "priority": "essential"
+    },
+    {
+      "id": "g148990",
+      "start": 148.99,
+      "end": 154.99,
+      "text": "The black-haired boy hunches, then grabs his classmate's face.",
+      "priority": "essential"
+    },
+    {
+      "id": "g154990",
+      "start": 154.99,
+      "end": 161.99,
+      "text": "The black-haired boy holds his classmate as neon swirls into darkness.",
+      "priority": "essential"
+    },
+    {
+      "id": "g161990",
+      "start": 161.99,
+      "end": 167.99,
+      "text": "A blue-outlined boy enters, staring down at them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g167990",
+      "start": 167.99,
+      "end": 175.719,
+      "text": "The blue-outlined boy steps to a bed and stands over its occupant.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175719",
+      "start": 175.719,
+      "end": 181.99,
+      "text": "Green neon outlines the blue-outlined boy's half-closed eyes.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g181990",
+      "start": 181.99,
+      "end": 188.49,
+      "text": "The black-haired boy collapses face-down onto his desk, eyes closed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g188490",
+      "start": 188.49,
+      "end": 195.378,
+      "text": "The teacher's glasses reflect slumped students as the classroom sleeps.",
+      "priority": "essential"
+    },
+    {
+      "id": "g199990",
+      "start": 199.99,
+      "end": 203.49,
+      "text": "The teacher reclines, leaning back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g203490",
+      "start": 203.49,
+      "end": 209.49,
+      "text": "The teacher removes his glasses; his eyelids droop closed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g209490",
+      "start": 209.49,
+      "end": 216.267,
+      "text": "All students sleep at desks. Credits: by 오서로 SEORO OH",
+      "priority": "essential"
+    },
+    {
+      "id": "g216267",
+      "start": 216.267,
+      "end": 223.044,
+      "text": "Credits roll: sound, music, voice, special thanks, animation.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g223044",
+      "start": 223.044,
+      "end": 229.82,
+      "text": "The classroom fades to black.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.016732884000000003,
+  "updatedAt": "2026-12-02T20:51:39.465Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.118\nA clock ticks. In a blue-lit classroom, tired students slump at desks.\n\ng8118\n00:00:08.118 --> 00:00:15.990\nTeacher writes on the board. The black-haired boy's eyes droop, close up.\n\ng15990\n00:00:15.990 --> 00:00:20.990\nText reads: AFTERNOON CLASS over the classroom.\n\ng20990\n00:00:20.990 --> 00:00:28.724\nThe black-haired boy drops his head; a girl throws hers back.\n\ng28724\n00:00:28.724 --> 00:00:35.990\nThe black-haired boy writes, then jerks his head up.\n\ng35990\n00:00:35.990 --> 00:00:40.990\nThe black-haired boy's arm stretches unnaturally long.\n\ng40990\n00:00:40.990 --> 00:00:46.990\nThe black-haired boy's face warps, stretching and twisting downward.\n\ng46990\n00:00:46.990 --> 00:00:52.990\nHis head becomes a book, his face grinning wide.\n\ng52990\n00:00:52.990 --> 00:00:58.990\nThe black-haired boy's book head becomes his own head.\n\ng58990\n00:00:58.990 --> 00:01:02.990\nColors swirl as his face distorts.\n\ng62990\n00:01:02.990 --> 00:01:08.990\nClassroom returns; the black-haired boy droops, mouth open.\n\ng68990\n00:01:08.990 --> 00:01:15.990\nThe black-haired boy reaches for his notebook, then sits upright, frowning.\n\ng75990\n00:01:15.990 --> 00:01:23.990\nThe teacher turns toward the black-haired boy, who grimaces, then grins.\n\ng83990\n00:01:23.990 --> 00:01:29.990\nThe teacher stops writing and faces the class.\n\ng89990\n00:01:29.990 --> 00:01:37.758\nRed light washes the teacher near. The black-haired boy stares wide-eyed.\n\ng97758\n00:01:37.758 --> 00:01:44.990\nTears fall as he wails; red hands press the desk.\n\ng104990\n00:01:44.990 --> 00:01:50.990\nHis eyes shut as a glowing tree rises nearby.\n\ng110990\n00:01:50.990 --> 00:01:55.490\nEyes shut; hands rest on notebook.\n\ng115490\n00:01:55.490 --> 00:02:00.490\nStudents slump at desks under blue light.\n\ng120490\n00:02:00.490 --> 00:02:05.990\nThe black-haired boy grimaces red-faced; classroom glows brightly.\n\ng125990\n00:02:05.990 --> 00:02:11.990\nHis eyes glow blue; neon classroom swirls around him.\n\ng131990\n00:02:11.990 --> 00:02:16.990\nThe black-haired boy grabs his classmate.\n\ng136990\n00:02:16.990 --> 00:02:22.990\nNeon-lit, the black-haired boy leans over his classmate.\n\ng142990\n00:02:22.990 --> 00:02:28.990\nThe black-haired boy lifts his head, baring his teeth.\n\ng148990\n00:02:28.990 --> 00:02:34.990\nThe black-haired boy hunches, then grabs his classmate's face.\n\ng154990\n00:02:34.990 --> 00:02:41.990\nThe black-haired boy holds his classmate as neon swirls into darkness.\n\ng161990\n00:02:41.990 --> 00:02:47.990\nA blue-outlined boy enters, staring down at them.\n\ng167990\n00:02:47.990 --> 00:02:55.719\nThe blue-outlined boy steps to a bed and stands over its occupant.\n\ng175719\n00:02:55.719 --> 00:03:01.990\nGreen neon outlines the blue-outlined boy's half-closed eyes.\n\ng181990\n00:03:01.990 --> 00:03:08.490\nThe black-haired boy collapses face-down onto his desk, eyes closed.\n\ng188490\n00:03:08.490 --> 00:03:15.378\nThe teacher's glasses reflect slumped students as the classroom sleeps.\n\ng199990\n00:03:19.990 --> 00:03:23.490\nThe teacher reclines, leaning back.\n\ng203490\n00:03:23.490 --> 00:03:29.490\nThe teacher removes his glasses; his eyelids droop closed.\n\ng209490\n00:03:29.490 --> 00:03:36.267\nAll students sleep at desks. Credits: by 오서로 SEORO OH\n\ng216267\n00:03:36.267 --> 00:03:43.044\nCredits roll: sound, music, voice, special thanks, animation.\n\ng223044\n00:03:43.044 --> 00:03:49.820\nThe classroom fades to black.\n"
+}

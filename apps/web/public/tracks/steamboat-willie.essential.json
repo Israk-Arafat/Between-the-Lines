@@ -1,0 +1,368 @@
+{
+  "videoId": "steamboat-willie",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.103,
+      "text": "Title card: Mickey Mouse Sound Cartoon, Steamboat Willie.",
+      "priority": "essential"
+    },
+    {
+      "id": "g15990",
+      "start": 15.99,
+      "end": 23.893,
+      "text": "A steamboat chugs along a river, puffing smoke.",
+      "priority": "essential"
+    },
+    {
+      "id": "g23893",
+      "start": 23.893,
+      "end": 31.796,
+      "text": "Mickey steers the boat, swaying as he turns the wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g39699",
+      "start": 39.699,
+      "end": 47.602,
+      "text": "Mickey dances by the wheel as steam whistles puff and tilt.",
+      "priority": "essential"
+    },
+    {
+      "id": "g47602",
+      "start": 47.602,
+      "end": 55.505,
+      "text": "A whistle pops in smoke as Pete kicks Mickey at the wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g55505",
+      "start": 55.505,
+      "end": 63.408,
+      "text": "Pete stretches Mickey's arms, then releases him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g63408",
+      "start": 63.408,
+      "end": 71.311,
+      "text": "Pete goes to the wheel and steers; Mickey steps back and watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g71311",
+      "start": 71.311,
+      "end": 79.214,
+      "text": "Mickey slips, soaks himself in a bucket; a parrot watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g79214",
+      "start": 79.214,
+      "end": 87.117,
+      "text": "The parrot laughs as Mickey grabs the bucket.",
+      "priority": "essential"
+    },
+    {
+      "id": "g87117",
+      "start": 87.117,
+      "end": 95.02,
+      "text": "Mickey puts the bucket on the parrot; Pete dances at the wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g95020",
+      "start": 95.02,
+      "end": 102.923,
+      "text": "Pete opens his mouth wide and bites the starred object.",
+      "priority": "essential"
+    },
+    {
+      "id": "g102923",
+      "start": 102.923,
+      "end": 106.49,
+      "text": "Pete bares his teeth, yelling.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g106490",
+      "start": 106.49,
+      "end": 114.49,
+      "text": "Pete steers, then lets go and laughs with hands on hips.",
+      "priority": "essential"
+    },
+    {
+      "id": "g114490",
+      "start": 114.49,
+      "end": 121.49,
+      "text": "Pete turns from the wheel; water splashes around him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g121490",
+      "start": 121.49,
+      "end": 129.331,
+      "text": "Sign: PODUNK LANDING. A cow and crated birds wait on a dock.",
+      "priority": "essential"
+    },
+    {
+      "id": "g129331",
+      "start": 129.331,
+      "end": 137.172,
+      "text": "The cow stretches its neck long and moos on the dock.",
+      "priority": "essential"
+    },
+    {
+      "id": "g137172",
+      "start": 137.172,
+      "end": 145.013,
+      "text": "The steamboat arrives and turns toward the dock.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145013",
+      "start": 145.013,
+      "end": 152.854,
+      "text": "Mickey lowers from the boat's crane onto the dock by the cow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g152854",
+      "start": 152.854,
+      "end": 160.695,
+      "text": "Cow hangs upside down; Mickey grabs its tail, gets yanked.",
+      "priority": "essential"
+    },
+    {
+      "id": "g160695",
+      "start": 160.695,
+      "end": 168.536,
+      "text": "The cow lowers; Mickey is squashed beneath it, then pops up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g168536",
+      "start": 168.536,
+      "end": 176.377,
+      "text": "Mickey carries hay with a pitchfork. The cow opens its mouth wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g176377",
+      "start": 176.377,
+      "end": 184.218,
+      "text": "A mouse in a hat runs in, holding a flower aloft.",
+      "priority": "essential"
+    },
+    {
+      "id": "g184218",
+      "start": 184.218,
+      "end": 192.059,
+      "text": "The steamboat departs the dock, leaving the mouse in a hat behind.",
+      "priority": "essential"
+    },
+    {
+      "id": "g192059",
+      "start": 192.059,
+      "end": 199.9,
+      "text": "The mouse in a hat runs off the dock toward Mickey.",
+      "priority": "essential"
+    },
+    {
+      "id": "g199900",
+      "start": 199.9,
+      "end": 207.741,
+      "text": "The mouse in a hat reaches Mickey. They dance by the water.",
+      "priority": "essential"
+    },
+    {
+      "id": "g207741",
+      "start": 207.741,
+      "end": 215.582,
+      "text": "Mickey and the mouse in a hat hang upside-down in the kitchen.",
+      "priority": "essential"
+    },
+    {
+      "id": "g221990",
+      "start": 221.99,
+      "end": 229.877,
+      "text": "Mickey and the mouse in a hat drop and untangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g229877",
+      "start": 229.877,
+      "end": 237.764,
+      "text": "Mouse in hat points. The goat grabs a guitar.",
+      "priority": "essential"
+    },
+    {
+      "id": "g237764",
+      "start": 237.764,
+      "end": 245.651,
+      "text": "Mickey pulls the guitar from the goat's mouth and falls back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g245651",
+      "start": 245.651,
+      "end": 253.538,
+      "text": "Mickey and the goat face each other, mouths wide, singing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g253538",
+      "start": 253.538,
+      "end": 261.425,
+      "text": "The goat holds the mouse in a hat's hand, mouth wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g269312",
+      "start": 269.312,
+      "end": 277.199,
+      "text": "In the kitchen, Mickey lifts a washboard bucket while an animal watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g277199",
+      "start": 277.199,
+      "end": 285.086,
+      "text": "Mickey dances, playing the bucket on a stand with spoons.",
+      "priority": "essential"
+    },
+    {
+      "id": "g292973",
+      "start": 292.973,
+      "end": 300.86,
+      "text": "Mickey plays the hanging pots and pans with spoons.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g300860",
+      "start": 300.86,
+      "end": 308.747,
+      "text": "Mickey picks up a washboard and plays it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g308747",
+      "start": 308.747,
+      "end": 316.634,
+      "text": "The mouse in a hat enters and falls down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g316634",
+      "start": 316.634,
+      "end": 324.521,
+      "text": "Mickey stretches the mouse in a hat and lifts it up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g324521",
+      "start": 324.521,
+      "end": 332.408,
+      "text": "Mickey stretches the mouse in a hat's head long.",
+      "priority": "essential"
+    },
+    {
+      "id": "g332408",
+      "start": 332.408,
+      "end": 340.295,
+      "text": "Mickey stretches the mouse's head wider, filling the frame.",
+      "priority": "essential"
+    },
+    {
+      "id": "g340295",
+      "start": 340.295,
+      "end": 348.182,
+      "text": "Mickey pulls the mouse in a hat from a pile of animals.",
+      "priority": "essential"
+    },
+    {
+      "id": "g348182",
+      "start": 348.182,
+      "end": 356.069,
+      "text": "The mouse in a hat pops free, upside down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g356069",
+      "start": 356.069,
+      "end": 363.956,
+      "text": "Mickey lifts the pig upside down and carries it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g371842",
+      "start": 371.842,
+      "end": 379.729,
+      "text": "A parrot laughs on a perch.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g379729",
+      "start": 379.729,
+      "end": 387.615,
+      "text": "Mickey pulls the cow's mouth wide open.",
+      "priority": "essential"
+    },
+    {
+      "id": "g411275",
+      "start": 411.275,
+      "end": 419.161,
+      "text": "Cow closes mouth. A large black cat shouts at Mickey.",
+      "priority": "essential"
+    },
+    {
+      "id": "g419161",
+      "start": 419.161,
+      "end": 427.048,
+      "text": "The cat glares at Mickey, then watches him sit on the floor.",
+      "priority": "essential"
+    },
+    {
+      "id": "g427048",
+      "start": 427.048,
+      "end": 434.934,
+      "text": "Mickey sits by the potato bin and picks up a potato.",
+      "priority": "essential"
+    },
+    {
+      "id": "g434934",
+      "start": 434.934,
+      "end": 442.821,
+      "text": "Mickey slices the potato, then the parrot leans from a wall opening.",
+      "priority": "essential"
+    },
+    {
+      "id": "g442821",
+      "start": 442.821,
+      "end": 450.707,
+      "text": "Mickey hides behind the potato, drops the knife, and the parrot vanishes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g450707",
+      "start": 450.707,
+      "end": 455.99,
+      "text": "Mickey sits laughing, the knife beside him.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g455990",
+      "start": 455.99,
+      "end": 461.235,
+      "text": "Text: The End.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.026768332,
+  "updatedAt": "2026-12-02T20:55:59.542Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.103\nTitle card: Mickey Mouse Sound Cartoon, Steamboat Willie.\n\ng15990\n00:00:15.990 --> 00:00:23.893\nA steamboat chugs along a river, puffing smoke.\n\ng23893\n00:00:23.893 --> 00:00:31.796\nMickey steers the boat, swaying as he turns the wheel.\n\ng39699\n00:00:39.699 --> 00:00:47.602\nMickey dances by the wheel as steam whistles puff and tilt.\n\ng47602\n00:00:47.602 --> 00:00:55.505\nA whistle pops in smoke as Pete kicks Mickey at the wheel.\n\ng55505\n00:00:55.505 --> 00:01:03.408\nPete stretches Mickey's arms, then releases him.\n\ng63408\n00:01:03.408 --> 00:01:11.311\nPete goes to the wheel and steers; Mickey steps back and watches.\n\ng71311\n00:01:11.311 --> 00:01:19.214\nMickey slips, soaks himself in a bucket; a parrot watches.\n\ng79214\n00:01:19.214 --> 00:01:27.117\nThe parrot laughs as Mickey grabs the bucket.\n\ng87117\n00:01:27.117 --> 00:01:35.020\nMickey puts the bucket on the parrot; Pete dances at the wheel.\n\ng95020\n00:01:35.020 --> 00:01:42.923\nPete opens his mouth wide and bites the starred object.\n\ng102923\n00:01:42.923 --> 00:01:46.490\nPete bares his teeth, yelling.\n\ng106490\n00:01:46.490 --> 00:01:54.490\nPete steers, then lets go and laughs with hands on hips.\n\ng114490\n00:01:54.490 --> 00:02:01.490\nPete turns from the wheel; water splashes around him.\n\ng121490\n00:02:01.490 --> 00:02:09.331\nSign: PODUNK LANDING. A cow and crated birds wait on a dock.\n\ng129331\n00:02:09.331 --> 00:02:17.172\nThe cow stretches its neck long and moos on the dock.\n\ng137172\n00:02:17.172 --> 00:02:25.013\nThe steamboat arrives and turns toward the dock.\n\ng145013\n00:02:25.013 --> 00:02:32.854\nMickey lowers from the boat's crane onto the dock by the cow.\n\ng152854\n00:02:32.854 --> 00:02:40.695\nCow hangs upside down; Mickey grabs its tail, gets yanked.\n\ng160695\n00:02:40.695 --> 00:02:48.536\nThe cow lowers; Mickey is squashed beneath it, then pops up.\n\ng168536\n00:02:48.536 --> 00:02:56.377\nMickey carries hay with a pitchfork. The cow opens its mouth wide.\n\ng176377\n00:02:56.377 --> 00:03:04.218\nA mouse in a hat runs in, holding a flower aloft.\n\ng184218\n00:03:04.218 --> 00:03:12.059\nThe steamboat departs the dock, leaving the mouse in a hat behind.\n\ng192059\n00:03:12.059 --> 00:03:19.900\nThe mouse in a hat runs off the dock toward Mickey.\n\ng199900\n00:03:19.900 --> 00:03:27.741\nThe mouse in a hat reaches Mickey. They dance by the water.\n\ng207741\n00:03:27.741 --> 00:03:35.582\nMickey and the mouse in a hat hang upside-down in the kitchen.\n\ng221990\n00:03:41.990 --> 00:03:49.877\nMickey and the mouse in a hat drop and untangle.\n\ng229877\n00:03:49.877 --> 00:03:57.764\nMouse in hat points. The goat grabs a guitar.\n\ng237764\n00:03:57.764 --> 00:04:05.651\nMickey pulls the guitar from the goat's mouth and falls back.\n\ng245651\n00:04:05.651 --> 00:04:13.538\nMickey and the goat face each other, mouths wide, singing.\n\ng253538\n00:04:13.538 --> 00:04:21.425\nThe goat holds the mouse in a hat's hand, mouth wide.\n\ng269312\n00:04:29.312 --> 00:04:37.199\nIn the kitchen, Mickey lifts a washboard bucket while an animal watches.\n\ng277199\n00:04:37.199 --> 00:04:45.086\nMickey dances, playing the bucket on a stand with spoons.\n\ng292973\n00:04:52.973 --> 00:05:00.860\nMickey plays the hanging pots and pans with spoons.\n\ng300860\n00:05:00.860 --> 00:05:08.747\nMickey picks up a washboard and plays it.\n\ng308747\n00:05:08.747 --> 00:05:16.634\nThe mouse in a hat enters and falls down.\n\ng316634\n00:05:16.634 --> 00:05:24.521\nMickey stretches the mouse in a hat and lifts it up.\n\ng324521\n00:05:24.521 --> 00:05:32.408\nMickey stretches the mouse in a hat's head long.\n\ng332408\n00:05:32.408 --> 00:05:40.295\nMickey stretches the mouse's head wider, filling the frame.\n\ng340295\n00:05:40.295 --> 00:05:48.182\nMickey pulls the mouse in a hat from a pile of animals.\n\ng348182\n00:05:48.182 --> 00:05:56.069\nThe mouse in a hat pops free, upside down.\n\ng356069\n00:05:56.069 --> 00:06:03.956\nMickey lifts the pig upside down and carries it.\n\ng371842\n00:06:11.842 --> 00:06:19.729\nA parrot laughs on a perch.\n\ng379729\n00:06:19.729 --> 00:06:27.615\nMickey pulls the cow's mouth wide open.\n\ng411275\n00:06:51.275 --> 00:06:59.161\nCow closes mouth. A large black cat shouts at Mickey.\n\ng419161\n00:06:59.161 --> 00:07:07.048\nThe cat glares at Mickey, then watches him sit on the floor.\n\ng427048\n00:07:07.048 --> 00:07:14.934\nMickey sits by the potato bin and picks up a potato.\n\ng434934\n00:07:14.934 --> 00:07:22.821\nMickey slices the potato, then the parrot leans from a wall opening.\n\ng442821\n00:07:22.821 --> 00:07:30.707\nMickey hides behind the potato, drops the knife, and the parrot vanishes.\n\ng450707\n00:07:30.707 --> 00:07:35.990\nMickey sits laughing, the knife beside him.\n\ng455990\n00:07:35.990 --> 00:07:41.235\nText: The End.\n"
+}

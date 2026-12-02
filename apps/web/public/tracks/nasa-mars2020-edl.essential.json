@@ -1,0 +1,130 @@
+{
+  "videoId": "nasa-mars2020-edl",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g23942",
+      "start": 23.942,
+      "end": 31.856,
+      "text": "Mars grows larger ahead. A spacecraft moves toward its surface.",
+      "priority": "essential"
+    },
+    {
+      "id": "g31856",
+      "start": 31.856,
+      "end": 39.77,
+      "text": "The spacecraft deploys a large reddish parachute.",
+      "priority": "essential"
+    },
+    {
+      "id": "g39770",
+      "start": 39.77,
+      "end": 43.49,
+      "text": "The capsule's heat shield glows.",
+      "priority": "essential"
+    },
+    {
+      "id": "g43490",
+      "start": 43.49,
+      "end": 50.99,
+      "text": "Over Mars's dusty plains, the capsule streaks across the sky.",
+      "priority": "essential"
+    },
+    {
+      "id": "g50990",
+      "start": 50.99,
+      "end": 56.99,
+      "text": "Inside the dark capsule, foil-wrapped equipment sits below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56990",
+      "start": 56.99,
+      "end": 64.822,
+      "text": "The capsule descends toward Mars's dusty plains.",
+      "priority": "essential"
+    },
+    {
+      "id": "g82990",
+      "start": 82.99,
+      "end": 89.49,
+      "text": "Beneath the spacecraft, rover wheels hang above Mars.",
+      "priority": "essential"
+    },
+    {
+      "id": "g89490",
+      "start": 89.49,
+      "end": 94.49,
+      "text": "The heat shield falls away; rover lowers.",
+      "priority": "essential"
+    },
+    {
+      "id": "g94490",
+      "start": 94.49,
+      "end": 99.49,
+      "text": "A jet-powered sky crane lowers the rover.",
+      "priority": "essential"
+    },
+    {
+      "id": "g105490",
+      "start": 105.49,
+      "end": 111.49,
+      "text": "From above, the spacecraft descends over Mars's plains.",
+      "priority": "essential"
+    },
+    {
+      "id": "g111490",
+      "start": 111.49,
+      "end": 117.49,
+      "text": "The sky crane descends; the rover's wheels hang below.",
+      "priority": "essential"
+    },
+    {
+      "id": "g117490",
+      "start": 117.49,
+      "end": 123.99,
+      "text": "Below, Mars plains and a crater pass underneath.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g123990",
+      "start": 123.99,
+      "end": 128.99,
+      "text": "Rover lowers on cables toward Mars surface.",
+      "priority": "essential"
+    },
+    {
+      "id": "g128990",
+      "start": 128.99,
+      "end": 133.99,
+      "text": "The rover lands; the sky crane departs.",
+      "priority": "essential"
+    },
+    {
+      "id": "g137990",
+      "start": 137.99,
+      "end": 145.439,
+      "text": "From above, the rover rests on the Mars surface.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145439",
+      "start": 145.439,
+      "end": 152.888,
+      "text": "The view pulls back. The rover sits alone in vast plains.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g175233",
+      "start": 175.233,
+      "end": 182.682,
+      "text": "The plains fade to black. Text: Perseverance.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.009467772000000001,
+  "updatedAt": "2026-12-02T20:42:46.422Z",
+  "vtt": "WEBVTT\n\ng23942\n00:00:23.942 --> 00:00:31.856\nMars grows larger ahead. A spacecraft moves toward its surface.\n\ng31856\n00:00:31.856 --> 00:00:39.770\nThe spacecraft deploys a large reddish parachute.\n\ng39770\n00:00:39.770 --> 00:00:43.490\nThe capsule's heat shield glows.\n\ng43490\n00:00:43.490 --> 00:00:50.990\nOver Mars's dusty plains, the capsule streaks across the sky.\n\ng50990\n00:00:50.990 --> 00:00:56.990\nInside the dark capsule, foil-wrapped equipment sits below.\n\ng56990\n00:00:56.990 --> 00:01:04.822\nThe capsule descends toward Mars's dusty plains.\n\ng82990\n00:01:22.990 --> 00:01:29.490\nBeneath the spacecraft, rover wheels hang above Mars.\n\ng89490\n00:01:29.490 --> 00:01:34.490\nThe heat shield falls away; rover lowers.\n\ng94490\n00:01:34.490 --> 00:01:39.490\nA jet-powered sky crane lowers the rover.\n\ng105490\n00:01:45.490 --> 00:01:51.490\nFrom above, the spacecraft descends over Mars's plains.\n\ng111490\n00:01:51.490 --> 00:01:57.490\nThe sky crane descends; the rover's wheels hang below.\n\ng117490\n00:01:57.490 --> 00:02:03.990\nBelow, Mars plains and a crater pass underneath.\n\ng123990\n00:02:03.990 --> 00:02:08.990\nRover lowers on cables toward Mars surface.\n\ng128990\n00:02:08.990 --> 00:02:13.990\nThe rover lands; the sky crane departs.\n\ng137990\n00:02:17.990 --> 00:02:25.439\nFrom above, the rover rests on the Mars surface.\n\ng145439\n00:02:25.439 --> 00:02:32.888\nThe view pulls back. The rover sits alone in vast plains.\n\ng175233\n00:02:55.233 --> 00:03:02.682\nThe plains fade to black. Text: Perseverance.\n"
+}

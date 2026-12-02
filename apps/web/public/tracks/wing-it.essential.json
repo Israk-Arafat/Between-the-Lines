@@ -1,0 +1,235 @@
+{
+  "videoId": "wing-it",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 6.99,
+      "text": "Title: WING IT! a PetProject.",
+      "priority": "essential"
+    },
+    {
+      "id": "g6990",
+      "start": 6.99,
+      "end": 11.99,
+      "text": "Gloved hands hammer nails, weld, pull lever.",
+      "priority": "essential"
+    },
+    {
+      "id": "g11990",
+      "start": 11.99,
+      "end": 18.49,
+      "text": "A grey cat pilot lifts goggles and stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g18490",
+      "start": 18.49,
+      "end": 22.99,
+      "text": "Patched plane waits in a barn.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 29.49,
+      "text": "Barn doors burst; the brown dog tumbles out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g29490",
+      "start": 29.49,
+      "end": 35.49,
+      "text": "The grey cat checks a clipboard; her eyes widen.",
+      "priority": "essential"
+    },
+    {
+      "id": "g35490",
+      "start": 35.49,
+      "end": 41.49,
+      "text": "The dog grins through the porthole; the cat recoils.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41490",
+      "start": 41.49,
+      "end": 46.49,
+      "text": "The brown dog leaps through the door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g46490",
+      "start": 46.49,
+      "end": 51.99,
+      "text": "The brown dog shouts, arms raised.",
+      "priority": "essential"
+    },
+    {
+      "id": "g51990",
+      "start": 51.99,
+      "end": 56.99,
+      "text": "An inflatable slide deploys from the plane.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56990",
+      "start": 56.99,
+      "end": 61.99,
+      "text": "A red boxing glove punches out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g61990",
+      "start": 61.99,
+      "end": 69.49,
+      "text": "The brown dog flies across the cockpit, cheering at a red button.",
+      "priority": "essential"
+    },
+    {
+      "id": "g69490",
+      "start": 69.49,
+      "end": 74.49,
+      "text": "The cat panics; the dog is trapped.",
+      "priority": "essential"
+    },
+    {
+      "id": "g74490",
+      "start": 74.49,
+      "end": 81.99,
+      "text": "The brown dog stands up. The grey cat smiles, holding a clipboard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g81990",
+      "start": 81.99,
+      "end": 88.49,
+      "text": "The grey cat flips upside down screaming.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88490",
+      "start": 88.49,
+      "end": 93.99,
+      "text": "The patched plane rockets skyward toward the moon.",
+      "priority": "essential"
+    },
+    {
+      "id": "g93990",
+      "start": 93.99,
+      "end": 99.49,
+      "text": "The plane tumbles. The dog grips sparking controls.",
+      "priority": "essential"
+    },
+    {
+      "id": "g99490",
+      "start": 99.49,
+      "end": 104.49,
+      "text": "The grey cat presses parachute. Umbrella deploys.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104490",
+      "start": 104.49,
+      "end": 110.49,
+      "text": "The grey cat screams, the brown dog beside him.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g110490",
+      "start": 110.49,
+      "end": 116.99,
+      "text": "A chicken flies out, then falls in a rocket suit.",
+      "priority": "essential"
+    },
+    {
+      "id": "g116990",
+      "start": 116.99,
+      "end": 122.49,
+      "text": "The brown dog frowns, reaches for a lever.",
+      "priority": "essential"
+    },
+    {
+      "id": "g122490",
+      "start": 122.49,
+      "end": 129.49,
+      "text": "The plane plummets toward fields below. The brown dog shouts.",
+      "priority": "essential"
+    },
+    {
+      "id": "g129490",
+      "start": 129.49,
+      "end": 135.49,
+      "text": "The brown dog grips controls, grimacing. Grey cat screams.",
+      "priority": "essential"
+    },
+    {
+      "id": "g135490",
+      "start": 135.49,
+      "end": 141.49,
+      "text": "The plane flies through the clouds with orange wings.",
+      "priority": "essential"
+    },
+    {
+      "id": "g141490",
+      "start": 141.49,
+      "end": 148.99,
+      "text": "The grey cat stops screaming and stares wide-eyed.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g148990",
+      "start": 148.99,
+      "end": 156.386,
+      "text": "Brown dog grins, pulling ropes. Grey cat holds clipboard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g156386",
+      "start": 156.386,
+      "end": 162.49,
+      "text": "The brown dog hugs the grey cat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g162490",
+      "start": 162.49,
+      "end": 166.49,
+      "text": "The plane plummets toward a barn.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166490",
+      "start": 166.49,
+      "end": 172.99,
+      "text": "Brown dog sits in hay, grins, ticking clipboard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g172990",
+      "start": 172.99,
+      "end": 180.184,
+      "text": "The grey cat screams at the dog beside the crashed plane.",
+      "priority": "essential"
+    },
+    {
+      "id": "g180184",
+      "start": 180.184,
+      "end": 185.49,
+      "text": "The dog and cat run. Text: The End.",
+      "priority": "essential"
+    },
+    {
+      "id": "g198490",
+      "start": 198.49,
+      "end": 206.34,
+      "text": "Credits roll over animation software showing the cat and dog.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.018355696,
+  "updatedAt": "2026-12-02T20:38:54.407Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.990\nTitle: WING IT! a PetProject.\n\ng6990\n00:00:06.990 --> 00:00:11.990\nGloved hands hammer nails, weld, pull lever.\n\ng11990\n00:00:11.990 --> 00:00:18.490\nA grey cat pilot lifts goggles and stands.\n\ng18490\n00:00:18.490 --> 00:00:22.990\nPatched plane waits in a barn.\n\ng22990\n00:00:22.990 --> 00:00:29.490\nBarn doors burst; the brown dog tumbles out.\n\ng29490\n00:00:29.490 --> 00:00:35.490\nThe grey cat checks a clipboard; her eyes widen.\n\ng35490\n00:00:35.490 --> 00:00:41.490\nThe dog grins through the porthole; the cat recoils.\n\ng41490\n00:00:41.490 --> 00:00:46.490\nThe brown dog leaps through the door.\n\ng46490\n00:00:46.490 --> 00:00:51.990\nThe brown dog shouts, arms raised.\n\ng51990\n00:00:51.990 --> 00:00:56.990\nAn inflatable slide deploys from the plane.\n\ng56990\n00:00:56.990 --> 00:01:01.990\nA red boxing glove punches out.\n\ng61990\n00:01:01.990 --> 00:01:09.490\nThe brown dog flies across the cockpit, cheering at a red button.\n\ng69490\n00:01:09.490 --> 00:01:14.490\nThe cat panics; the dog is trapped.\n\ng74490\n00:01:14.490 --> 00:01:21.990\nThe brown dog stands up. The grey cat smiles, holding a clipboard.\n\ng81990\n00:01:21.990 --> 00:01:28.490\nThe grey cat flips upside down screaming.\n\ng88490\n00:01:28.490 --> 00:01:33.990\nThe patched plane rockets skyward toward the moon.\n\ng93990\n00:01:33.990 --> 00:01:39.490\nThe plane tumbles. The dog grips sparking controls.\n\ng99490\n00:01:39.490 --> 00:01:44.490\nThe grey cat presses parachute. Umbrella deploys.\n\ng104490\n00:01:44.490 --> 00:01:50.490\nThe grey cat screams, the brown dog beside him.\n\ng110490\n00:01:50.490 --> 00:01:56.990\nA chicken flies out, then falls in a rocket suit.\n\ng116990\n00:01:56.990 --> 00:02:02.490\nThe brown dog frowns, reaches for a lever.\n\ng122490\n00:02:02.490 --> 00:02:09.490\nThe plane plummets toward fields below. The brown dog shouts.\n\ng129490\n00:02:09.490 --> 00:02:15.490\nThe brown dog grips controls, grimacing. Grey cat screams.\n\ng135490\n00:02:15.490 --> 00:02:21.490\nThe plane flies through the clouds with orange wings.\n\ng141490\n00:02:21.490 --> 00:02:28.990\nThe grey cat stops screaming and stares wide-eyed.\n\ng148990\n00:02:28.990 --> 00:02:36.386\nBrown dog grins, pulling ropes. Grey cat holds clipboard.\n\ng156386\n00:02:36.386 --> 00:02:42.490\nThe brown dog hugs the grey cat.\n\ng162490\n00:02:42.490 --> 00:02:46.490\nThe plane plummets toward a barn.\n\ng166490\n00:02:46.490 --> 00:02:52.990\nBrown dog sits in hay, grins, ticking clipboard.\n\ng172990\n00:02:52.990 --> 00:03:00.184\nThe grey cat screams at the dog beside the crashed plane.\n\ng180184\n00:03:00.184 --> 00:03:05.490\nThe dog and cat run. Text: The End.\n\ng198490\n00:03:18.490 --> 00:03:26.340\nCredits roll over animation software showing the cat and dog.\n"
+}

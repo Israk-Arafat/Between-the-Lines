@@ -1,0 +1,487 @@
+{
+  "videoId": "immigrant",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 5.99,
+      "text": "Text: CHAPTER ONE. Charlie as The IMMIGRANT.",
+      "priority": "essential"
+    },
+    {
+      "id": "g5990",
+      "start": 5.99,
+      "end": 11.99,
+      "text": "People crowd together. Text: A widow and her daughter.",
+      "priority": "essential"
+    },
+    {
+      "id": "g11990",
+      "start": 11.99,
+      "end": 19.939,
+      "text": "The widow and daughter embrace. A figure leans on the rail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g19939",
+      "start": 19.939,
+      "end": 26.49,
+      "text": "The figure climbs over the rail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g26490",
+      "start": 26.49,
+      "end": 31.99,
+      "text": "The man catches his flying hat and grins.",
+      "priority": "essential"
+    },
+    {
+      "id": "g31990",
+      "start": 31.99,
+      "end": 37.99,
+      "text": "Passengers lie among sacks below deck, sleeping.",
+      "priority": "essential"
+    },
+    {
+      "id": "g37990",
+      "start": 37.99,
+      "end": 45.902,
+      "text": "The man in a bowler hat sits on the rail, leaning back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g45902",
+      "start": 45.902,
+      "end": 53.814,
+      "text": "The man in a bowler hat stands on the deck.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53814",
+      "start": 53.814,
+      "end": 57.99,
+      "text": "A large man enters the foreground.",
+      "priority": "essential"
+    },
+    {
+      "id": "g57990",
+      "start": 57.99,
+      "end": 63.99,
+      "text": "The large man leans on the rail beside him.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g63990",
+      "start": 63.99,
+      "end": 70.49,
+      "text": "The bowler-hatted man steps back from the large man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g78387",
+      "start": 78.387,
+      "end": 86.284,
+      "text": "The bowler-hatted man sits beside the large man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g86284",
+      "start": 86.284,
+      "end": 94.181,
+      "text": "The bowler-hatted man turns to glance at the large man.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g102078",
+      "start": 102.078,
+      "end": 108.49,
+      "text": "The bowler-hatted man gestures while talking to the large man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g108490",
+      "start": 108.49,
+      "end": 112.49,
+      "text": "Bowler-hatted man leans alone on rail.",
+      "priority": "essential"
+    },
+    {
+      "id": "g112490",
+      "start": 112.49,
+      "end": 118.49,
+      "text": "Two figures struggle beside a cabin door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g118490",
+      "start": 118.49,
+      "end": 124.49,
+      "text": "A passenger falls to the floor beside the tables.",
+      "priority": "essential"
+    },
+    {
+      "id": "g124490",
+      "start": 124.49,
+      "end": 130.49,
+      "text": "Passengers lurch and slide around the tables.",
+      "priority": "essential"
+    },
+    {
+      "id": "g136490",
+      "start": 136.49,
+      "end": 142.49,
+      "text": "Two men talk among seated passengers in the cabin.",
+      "priority": "essential"
+    },
+    {
+      "id": "g142490",
+      "start": 142.49,
+      "end": 148.49,
+      "text": "Passengers sit around a table eating.",
+      "priority": "essential"
+    },
+    {
+      "id": "g154490",
+      "start": 154.49,
+      "end": 160.49,
+      "text": "The woman in a headscarf kneels beside someone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g160490",
+      "start": 160.49,
+      "end": 166.49,
+      "text": "The woman in a headscarf leaves the fallen passenger.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166490",
+      "start": 166.49,
+      "end": 171.99,
+      "text": "The man in a bowler hat smiles, listening.",
+      "priority": "essential"
+    },
+    {
+      "id": "g171990",
+      "start": 171.99,
+      "end": 177.99,
+      "text": "A woman approaches the man in a bowler hat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g177990",
+      "start": 177.99,
+      "end": 184.49,
+      "text": "The man in a bowler hat moves to the door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g184490",
+      "start": 184.49,
+      "end": 190.49,
+      "text": "The woman in a headscarf leans back, eyes closed.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g190490",
+      "start": 190.49,
+      "end": 195.49,
+      "text": "Text: More Rolling.",
+      "priority": "essential"
+    },
+    {
+      "id": "g195490",
+      "start": 195.49,
+      "end": 201.49,
+      "text": "The man in a bowler hat plays cards.",
+      "priority": "essential"
+    },
+    {
+      "id": "g206490",
+      "start": 206.49,
+      "end": 213.49,
+      "text": "A man stands, raises a tool overhead; others duck and fall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g213490",
+      "start": 213.49,
+      "end": 218.49,
+      "text": "The woman in a headscarf pleads.",
+      "priority": "essential"
+    },
+    {
+      "id": "g218490",
+      "start": 218.49,
+      "end": 226.443,
+      "text": "He joins the card players as the axe sticks in the wall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g226443",
+      "start": 226.443,
+      "end": 234.396,
+      "text": "The bowler-hatted man flinches beside the stuck axe.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g234396",
+      "start": 234.396,
+      "end": 237.99,
+      "text": "A woman lies eyes closed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g237990",
+      "start": 237.99,
+      "end": 244.99,
+      "text": "The bowler-hatted man counts money, then looks up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g244990",
+      "start": 244.99,
+      "end": 252.863,
+      "text": "The bowler-hatted man bends down, then stands talking to him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g252863",
+      "start": 252.863,
+      "end": 256.49,
+      "text": "He stands, grabs the axe.",
+      "priority": "essential"
+    },
+    {
+      "id": "g256490",
+      "start": 256.49,
+      "end": 264.49,
+      "text": "The bowler-hatted man pulls the axe back. He sits.",
+      "priority": "essential"
+    },
+    {
+      "id": "g268490",
+      "start": 268.49,
+      "end": 274.99,
+      "text": "She holds her hand, then covers her mouth.",
+      "priority": "essential"
+    },
+    {
+      "id": "g274990",
+      "start": 274.99,
+      "end": 282.915,
+      "text": "At the card table, the man in dark suit looks up.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g282915",
+      "start": 282.915,
+      "end": 290.84,
+      "text": "The man in dark suit looks down and clasps his hands.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g290840",
+      "start": 290.84,
+      "end": 298.765,
+      "text": "The man with a moustache turns to speak, then picks up cards.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g298765",
+      "start": 298.765,
+      "end": 306.69,
+      "text": "The man with a moustache looks at his cards and plays one.",
+      "priority": "essential"
+    },
+    {
+      "id": "g306690",
+      "start": 306.69,
+      "end": 314.49,
+      "text": "The man in dark suit looks down, counting his cards.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g314490",
+      "start": 314.49,
+      "end": 322.42,
+      "text": "A man sits alone at a table, then rejoins the players.",
+      "priority": "essential"
+    },
+    {
+      "id": "g322420",
+      "start": 322.42,
+      "end": 330.35,
+      "text": "The man with a moustache gapes and clutches his chest.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g330350",
+      "start": 330.35,
+      "end": 337.49,
+      "text": "The man with a moustache gathers cards. The bowler-hatted man stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g337490",
+      "start": 337.49,
+      "end": 345.458,
+      "text": "The man with a moustache points a gun at the bowler-hatted man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g345458",
+      "start": 345.458,
+      "end": 353.426,
+      "text": "A small man with a cane enters, talks to the bowler-hatted man.",
+      "priority": "essential"
+    },
+    {
+      "id": "g353426",
+      "start": 353.426,
+      "end": 359.49,
+      "text": "The bowler-hatted man spreads his arms. The men stand.",
+      "priority": "essential"
+    },
+    {
+      "id": "g359490",
+      "start": 359.49,
+      "end": 367.138,
+      "text": "Two men in dark clothes sit on steps, looking forward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g367138",
+      "start": 367.138,
+      "end": 374.786,
+      "text": "One man slumps forward on the steps; the other stays seated.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g374786",
+      "start": 374.786,
+      "end": 381.49,
+      "text": "One man falls from the steps, leaving the other seated.",
+      "priority": "essential"
+    },
+    {
+      "id": "g381490",
+      "start": 381.49,
+      "end": 389.198,
+      "text": "The woman in headscarf wipes her face, then clutches her chest.",
+      "priority": "essential"
+    },
+    {
+      "id": "g389198",
+      "start": 389.198,
+      "end": 395.49,
+      "text": "The bowler-hatted man dons his hat, takes his cane.",
+      "priority": "essential"
+    },
+    {
+      "id": "g395490",
+      "start": 395.49,
+      "end": 403.299,
+      "text": "Text: Mother lost her money.",
+      "priority": "essential"
+    },
+    {
+      "id": "g403299",
+      "start": 403.299,
+      "end": 411.108,
+      "text": "The small man with a cane gasps and looks at her.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g411108",
+      "start": 411.108,
+      "end": 418.917,
+      "text": "The small man looks at money in his hands, then at her.",
+      "priority": "essential"
+    },
+    {
+      "id": "g418917",
+      "start": 418.917,
+      "end": 423.49,
+      "text": "A uniformed man peers around a wall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g427990",
+      "start": 427.99,
+      "end": 435.672,
+      "text": "The small man leaves her and leans against a wall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g435672",
+      "start": 435.672,
+      "end": 442.49,
+      "text": "The small man grapples with another man. Text: You pickpocket.",
+      "priority": "essential"
+    },
+    {
+      "id": "g442490",
+      "start": 442.49,
+      "end": 450.28,
+      "text": "The uniformed man grips the small man as the woman joins them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g450280",
+      "start": 450.28,
+      "end": 458.07,
+      "text": "The woman smiles, then turns to the small man, mouth open.",
+      "priority": "essential"
+    },
+    {
+      "id": "g458070",
+      "start": 458.07,
+      "end": 465.86,
+      "text": "The uniformed man walks away, leaving the small man with the woman.",
+      "priority": "essential"
+    },
+    {
+      "id": "g465860",
+      "start": 465.86,
+      "end": 472.99,
+      "text": "The small man with a cane embraces the woman in headscarf.",
+      "priority": "essential"
+    },
+    {
+      "id": "g472990",
+      "start": 472.99,
+      "end": 477.99,
+      "text": "The arrival in the Land of Liberty.",
+      "priority": "essential"
+    },
+    {
+      "id": "g477990",
+      "start": 477.99,
+      "end": 484.695,
+      "text": "A crowd of immigrants sits against a wall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g484695",
+      "start": 484.695,
+      "end": 491.49,
+      "text": "The Statue of Liberty appears against the sky.",
+      "priority": "essential"
+    },
+    {
+      "id": "g496990",
+      "start": 496.99,
+      "end": 504.81,
+      "text": "Immigrants crowd behind a rope, carrying their belongings.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.03699713599999999,
+  "updatedAt": "2026-12-02T20:47:14.417Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:05.990\nText: CHAPTER ONE. Charlie as The IMMIGRANT.\n\ng5990\n00:00:05.990 --> 00:00:11.990\nPeople crowd together. Text: A widow and her daughter.\n\ng11990\n00:00:11.990 --> 00:00:19.939\nThe widow and daughter embrace. A figure leans on the rail.\n\ng19939\n00:00:19.939 --> 00:00:26.490\nThe figure climbs over the rail.\n\ng26490\n00:00:26.490 --> 00:00:31.990\nThe man catches his flying hat and grins.\n\ng31990\n00:00:31.990 --> 00:00:37.990\nPassengers lie among sacks below deck, sleeping.\n\ng37990\n00:00:37.990 --> 00:00:45.902\nThe man in a bowler hat sits on the rail, leaning back.\n\ng45902\n00:00:45.902 --> 00:00:53.814\nThe man in a bowler hat stands on the deck.\n\ng53814\n00:00:53.814 --> 00:00:57.990\nA large man enters the foreground.\n\ng57990\n00:00:57.990 --> 00:01:03.990\nThe large man leans on the rail beside him.\n\ng63990\n00:01:03.990 --> 00:01:10.490\nThe bowler-hatted man steps back from the large man.\n\ng78387\n00:01:18.387 --> 00:01:26.284\nThe bowler-hatted man sits beside the large man.\n\ng86284\n00:01:26.284 --> 00:01:34.181\nThe bowler-hatted man turns to glance at the large man.\n\ng102078\n00:01:42.078 --> 00:01:48.490\nThe bowler-hatted man gestures while talking to the large man.\n\ng108490\n00:01:48.490 --> 00:01:52.490\nBowler-hatted man leans alone on rail.\n\ng112490\n00:01:52.490 --> 00:01:58.490\nTwo figures struggle beside a cabin door.\n\ng118490\n00:01:58.490 --> 00:02:04.490\nA passenger falls to the floor beside the tables.\n\ng124490\n00:02:04.490 --> 00:02:10.490\nPassengers lurch and slide around the tables.\n\ng136490\n00:02:16.490 --> 00:02:22.490\nTwo men talk among seated passengers in the cabin.\n\ng142490\n00:02:22.490 --> 00:02:28.490\nPassengers sit around a table eating.\n\ng154490\n00:02:34.490 --> 00:02:40.490\nThe woman in a headscarf kneels beside someone.\n\ng160490\n00:02:40.490 --> 00:02:46.490\nThe woman in a headscarf leaves the fallen passenger.\n\ng166490\n00:02:46.490 --> 00:02:51.990\nThe man in a bowler hat smiles, listening.\n\ng171990\n00:02:51.990 --> 00:02:57.990\nA woman approaches the man in a bowler hat.\n\ng177990\n00:02:57.990 --> 00:03:04.490\nThe man in a bowler hat moves to the door.\n\ng184490\n00:03:04.490 --> 00:03:10.490\nThe woman in a headscarf leans back, eyes closed.\n\ng190490\n00:03:10.490 --> 00:03:15.490\nText: More Rolling.\n\ng195490\n00:03:15.490 --> 00:03:21.490\nThe man in a bowler hat plays cards.\n\ng206490\n00:03:26.490 --> 00:03:33.490\nA man stands, raises a tool overhead; others duck and fall.\n\ng213490\n00:03:33.490 --> 00:03:38.490\nThe woman in a headscarf pleads.\n\ng218490\n00:03:38.490 --> 00:03:46.443\nHe joins the card players as the axe sticks in the wall.\n\ng226443\n00:03:46.443 --> 00:03:54.396\nThe bowler-hatted man flinches beside the stuck axe.\n\ng234396\n00:03:54.396 --> 00:03:57.990\nA woman lies eyes closed.\n\ng237990\n00:03:57.990 --> 00:04:04.990\nThe bowler-hatted man counts money, then looks up.\n\ng244990\n00:04:04.990 --> 00:04:12.863\nThe bowler-hatted man bends down, then stands talking to him.\n\ng252863\n00:04:12.863 --> 00:04:16.490\nHe stands, grabs the axe.\n\ng256490\n00:04:16.490 --> 00:04:24.490\nThe bowler-hatted man pulls the axe back. He sits.\n\ng268490\n00:04:28.490 --> 00:04:34.990\nShe holds her hand, then covers her mouth.\n\ng274990\n00:04:34.990 --> 00:04:42.915\nAt the card table, the man in dark suit looks up.\n\ng282915\n00:04:42.915 --> 00:04:50.840\nThe man in dark suit looks down and clasps his hands.\n\ng290840\n00:04:50.840 --> 00:04:58.765\nThe man with a moustache turns to speak, then picks up cards.\n\ng298765\n00:04:58.765 --> 00:05:06.690\nThe man with a moustache looks at his cards and plays one.\n\ng306690\n00:05:06.690 --> 00:05:14.490\nThe man in dark suit looks down, counting his cards.\n\ng314490\n00:05:14.490 --> 00:05:22.420\nA man sits alone at a table, then rejoins the players.\n\ng322420\n00:05:22.420 --> 00:05:30.350\nThe man with a moustache gapes and clutches his chest.\n\ng330350\n00:05:30.350 --> 00:05:37.490\nThe man with a moustache gathers cards. The bowler-hatted man stands.\n\ng337490\n00:05:37.490 --> 00:05:45.458\nThe man with a moustache points a gun at the bowler-hatted man.\n\ng345458\n00:05:45.458 --> 00:05:53.426\nA small man with a cane enters, talks to the bowler-hatted man.\n\ng353426\n00:05:53.426 --> 00:05:59.490\nThe bowler-hatted man spreads his arms. The men stand.\n\ng359490\n00:05:59.490 --> 00:06:07.138\nTwo men in dark clothes sit on steps, looking forward.\n\ng367138\n00:06:07.138 --> 00:06:14.786\nOne man slumps forward on the steps; the other stays seated.\n\ng374786\n00:06:14.786 --> 00:06:21.490\nOne man falls from the steps, leaving the other seated.\n\ng381490\n00:06:21.490 --> 00:06:29.198\nThe woman in headscarf wipes her face, then clutches her chest.\n\ng389198\n00:06:29.198 --> 00:06:35.490\nThe bowler-hatted man dons his hat, takes his cane.\n\ng395490\n00:06:35.490 --> 00:06:43.299\nText: Mother lost her money.\n\ng403299\n00:06:43.299 --> 00:06:51.108\nThe small man with a cane gasps and looks at her.\n\ng411108\n00:06:51.108 --> 00:06:58.917\nThe small man looks at money in his hands, then at her.\n\ng418917\n00:06:58.917 --> 00:07:03.490\nA uniformed man peers around a wall.\n\ng427990\n00:07:07.990 --> 00:07:15.672\nThe small man leaves her and leans against a wall.\n\ng435672\n00:07:15.672 --> 00:07:22.490\nThe small man grapples with another man. Text: You pickpocket.\n\ng442490\n00:07:22.490 --> 00:07:30.280\nThe uniformed man grips the small man as the woman joins them.\n\ng450280\n00:07:30.280 --> 00:07:38.070\nThe woman smiles, then turns to the small man, mouth open.\n\ng458070\n00:07:38.070 --> 00:07:45.860\nThe uniformed man walks away, leaving the small man with the woman.\n\ng465860\n00:07:45.860 --> 00:07:52.990\nThe small man with a cane embraces the woman in headscarf.\n\ng472990\n00:07:52.990 --> 00:07:57.990\nThe arrival in the Land of Liberty.\n\ng477990\n00:07:57.990 --> 00:08:04.695\nA crowd of immigrants sits against a wall.\n\ng484695\n00:08:04.695 --> 00:08:11.490\nThe Statue of Liberty appears against the sky.\n\ng496990\n00:08:16.990 --> 00:08:24.810\nImmigrants crowd behind a rope, carrying their belongings.\n"
+}

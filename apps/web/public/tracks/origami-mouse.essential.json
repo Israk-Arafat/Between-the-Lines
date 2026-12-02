@@ -1,0 +1,382 @@
+{
+  "videoId": "origami-mouse",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.126,
+      "text": "A yellow origami mouse sits on a white background. Text: Origami Mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g8126",
+      "start": 8.126,
+      "end": 16.052,
+      "text": "Hands fold the paper's top corner down diagonally and press the crease.",
+      "priority": "essential"
+    },
+    {
+      "id": "g16052",
+      "start": 16.052,
+      "end": 22.99,
+      "text": "Hands fold the paper into a long triangle and crease it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g22990",
+      "start": 22.99,
+      "end": 30.935,
+      "text": "Hands turn the paper sideways and fold the bottom corner up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g30935",
+      "start": 30.935,
+      "end": 37.49,
+      "text": "Hands fold the side edge up to the middle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g37490",
+      "start": 37.49,
+      "end": 42.99,
+      "text": "Hands fold the other edge to the middle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g42990",
+      "start": 42.99,
+      "end": 48.99,
+      "text": "Hands pinch the tip, forming a long pointed shape.",
+      "priority": "essential"
+    },
+    {
+      "id": "g48990",
+      "start": 48.99,
+      "end": 56.49,
+      "text": "Hands fold the long point in half lengthwise.",
+      "priority": "essential"
+    },
+    {
+      "id": "g56490",
+      "start": 56.49,
+      "end": 64.4,
+      "text": "Hands stretch and smooth the folded tip into a longer point.",
+      "priority": "essential"
+    },
+    {
+      "id": "g64400",
+      "start": 64.4,
+      "end": 72.31,
+      "text": "Hands fold the tip down over the strip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g72310",
+      "start": 72.31,
+      "end": 80.22,
+      "text": "Hands pinch and flatten the folded tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g80220",
+      "start": 80.22,
+      "end": 88.13,
+      "text": "Hands lift a pointed flap upright, forming a triangle at one end.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88130",
+      "start": 88.13,
+      "end": 96.04,
+      "text": "Hands turn the paper over and fold the flap flat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g96040",
+      "start": 96.04,
+      "end": 103.95,
+      "text": "Hands lift and open the triangular flap wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g103950",
+      "start": 103.95,
+      "end": 111.86,
+      "text": "Hands fold the wide triangular flap down over the point.",
+      "priority": "essential"
+    },
+    {
+      "id": "g111860",
+      "start": 111.86,
+      "end": 119.77,
+      "text": "Hands fold the triangular flap over the strip and crease it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g119770",
+      "start": 119.77,
+      "end": 127.68,
+      "text": "Hands pinch and fold the tip of the point down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127680",
+      "start": 127.68,
+      "end": 135.59,
+      "text": "Hands unfold a small flap at the tip into a triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g135590",
+      "start": 135.59,
+      "end": 143.501,
+      "text": "Hands fold that triangle flat against the strip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g143501",
+      "start": 143.501,
+      "end": 151.411,
+      "text": "Hands fold the end of the strip up into a triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g151411",
+      "start": 151.411,
+      "end": 159.322,
+      "text": "Hands fold the small flap at the end down over the tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g159322",
+      "start": 159.322,
+      "end": 167.232,
+      "text": "Hands unfold the folded tip into a small triangle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g167232",
+      "start": 167.232,
+      "end": 175.143,
+      "text": "Hands fold the pointed tip down over the strip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175143",
+      "start": 175.143,
+      "end": 180.99,
+      "text": "Hands open the tip, revealing a small triangular flap.",
+      "priority": "essential"
+    },
+    {
+      "id": "g180990",
+      "start": 180.99,
+      "end": 188.961,
+      "text": "Hands fold the triangular flap down and pinch the tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g188961",
+      "start": 188.961,
+      "end": 196.932,
+      "text": "Hands fold the small tip flap down again.",
+      "priority": "essential"
+    },
+    {
+      "id": "g196932",
+      "start": 196.932,
+      "end": 204.903,
+      "text": "Hands unfold the tip flap, then pinch and fold it down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g212874",
+      "start": 212.874,
+      "end": 219.49,
+      "text": "Hands unfold the flap, then fold it flat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g219490",
+      "start": 219.49,
+      "end": 224.49,
+      "text": "Hands pinch the tip, folding it down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g224490",
+      "start": 224.49,
+      "end": 232.336,
+      "text": "Hands turn the mouse and fold its front tip down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g232336",
+      "start": 232.336,
+      "end": 240.182,
+      "text": "Hands hold up the finished origami mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g248027",
+      "start": 248.027,
+      "end": 255.872,
+      "text": "Hands unfold the tip and fold a flap down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g265990",
+      "start": 265.99,
+      "end": 273.741,
+      "text": "Hands fold the long strip over the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g281492",
+      "start": 281.492,
+      "end": 289.243,
+      "text": "Hands pull the long point back upright.",
+      "priority": "essential"
+    },
+    {
+      "id": "g289243",
+      "start": 289.243,
+      "end": 296.994,
+      "text": "Hands fold the long point down, then pull it back out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g310490",
+      "start": 310.49,
+      "end": 318.352,
+      "text": "Hands fold the long point down and crease it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g318352",
+      "start": 318.352,
+      "end": 324.49,
+      "text": "Hands fold the long point sideways and crease it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g324490",
+      "start": 324.49,
+      "end": 332.46,
+      "text": "Hands fold the end of the origami mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g340430",
+      "start": 340.43,
+      "end": 347.49,
+      "text": "Hands pull the strip out, then fold it over the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g347490",
+      "start": 347.49,
+      "end": 354.956,
+      "text": "Hands pull the long strip out horizontally from the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g354956",
+      "start": 354.956,
+      "end": 362.422,
+      "text": "Hands lift the long strip upward and fold it back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g362422",
+      "start": 362.422,
+      "end": 369.888,
+      "text": "Hands pinch the tip of the long point.",
+      "priority": "essential"
+    },
+    {
+      "id": "g369888",
+      "start": 369.888,
+      "end": 377.354,
+      "text": "Hands pull the long point into a sharp tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g377354",
+      "start": 377.354,
+      "end": 384.82,
+      "text": "Hands fold the long point down over the mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g384820",
+      "start": 384.82,
+      "end": 392.286,
+      "text": "Hands pinch the strip's tip and fold it down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g392286",
+      "start": 392.286,
+      "end": 399.752,
+      "text": "Hands fold the tip down, then pull the long strip out.",
+      "priority": "essential"
+    },
+    {
+      "id": "g399752",
+      "start": 399.752,
+      "end": 407.217,
+      "text": "Hands turn the mouse sideways, its long strip upright.",
+      "priority": "essential"
+    },
+    {
+      "id": "g407217",
+      "start": 407.217,
+      "end": 414.683,
+      "text": "Hands fold the long strip down behind the mouse and pinch it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g414683",
+      "start": 414.683,
+      "end": 422.148,
+      "text": "Hands pull the mouse's long strip upright, then fold it down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g422148",
+      "start": 422.148,
+      "end": 429.614,
+      "text": "Hands pull the long strip upright and curl its tip.",
+      "priority": "essential"
+    },
+    {
+      "id": "g429614",
+      "start": 429.614,
+      "end": 437.079,
+      "text": "Hands curl the strip into a tail and hold the mouse up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g437079",
+      "start": 437.079,
+      "end": 444.545,
+      "text": "Two finished origami mice, yellow and beige, sit side by side.",
+      "priority": "essential"
+    },
+    {
+      "id": "g444545",
+      "start": 444.545,
+      "end": 452.01,
+      "text": "Text: THANK FOR WATCHING.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.025430484,
+  "updatedAt": "2026-12-02T20:46:46.504Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.126\nA yellow origami mouse sits on a white background. Text: Origami Mouse.\n\ng8126\n00:00:08.126 --> 00:00:16.052\nHands fold the paper's top corner down diagonally and press the crease.\n\ng16052\n00:00:16.052 --> 00:00:22.990\nHands fold the paper into a long triangle and crease it.\n\ng22990\n00:00:22.990 --> 00:00:30.935\nHands turn the paper sideways and fold the bottom corner up.\n\ng30935\n00:00:30.935 --> 00:00:37.490\nHands fold the side edge up to the middle.\n\ng37490\n00:00:37.490 --> 00:00:42.990\nHands fold the other edge to the middle.\n\ng42990\n00:00:42.990 --> 00:00:48.990\nHands pinch the tip, forming a long pointed shape.\n\ng48990\n00:00:48.990 --> 00:00:56.490\nHands fold the long point in half lengthwise.\n\ng56490\n00:00:56.490 --> 00:01:04.400\nHands stretch and smooth the folded tip into a longer point.\n\ng64400\n00:01:04.400 --> 00:01:12.310\nHands fold the tip down over the strip.\n\ng72310\n00:01:12.310 --> 00:01:20.220\nHands pinch and flatten the folded tip.\n\ng80220\n00:01:20.220 --> 00:01:28.130\nHands lift a pointed flap upright, forming a triangle at one end.\n\ng88130\n00:01:28.130 --> 00:01:36.040\nHands turn the paper over and fold the flap flat.\n\ng96040\n00:01:36.040 --> 00:01:43.950\nHands lift and open the triangular flap wide.\n\ng103950\n00:01:43.950 --> 00:01:51.860\nHands fold the wide triangular flap down over the point.\n\ng111860\n00:01:51.860 --> 00:01:59.770\nHands fold the triangular flap over the strip and crease it.\n\ng119770\n00:01:59.770 --> 00:02:07.680\nHands pinch and fold the tip of the point down.\n\ng127680\n00:02:07.680 --> 00:02:15.590\nHands unfold a small flap at the tip into a triangle.\n\ng135590\n00:02:15.590 --> 00:02:23.501\nHands fold that triangle flat against the strip.\n\ng143501\n00:02:23.501 --> 00:02:31.411\nHands fold the end of the strip up into a triangle.\n\ng151411\n00:02:31.411 --> 00:02:39.322\nHands fold the small flap at the end down over the tip.\n\ng159322\n00:02:39.322 --> 00:02:47.232\nHands unfold the folded tip into a small triangle.\n\ng167232\n00:02:47.232 --> 00:02:55.143\nHands fold the pointed tip down over the strip.\n\ng175143\n00:02:55.143 --> 00:03:00.990\nHands open the tip, revealing a small triangular flap.\n\ng180990\n00:03:00.990 --> 00:03:08.961\nHands fold the triangular flap down and pinch the tip.\n\ng188961\n00:03:08.961 --> 00:03:16.932\nHands fold the small tip flap down again.\n\ng196932\n00:03:16.932 --> 00:03:24.903\nHands unfold the tip flap, then pinch and fold it down.\n\ng212874\n00:03:32.874 --> 00:03:39.490\nHands unfold the flap, then fold it flat.\n\ng219490\n00:03:39.490 --> 00:03:44.490\nHands pinch the tip, folding it down.\n\ng224490\n00:03:44.490 --> 00:03:52.336\nHands turn the mouse and fold its front tip down.\n\ng232336\n00:03:52.336 --> 00:04:00.182\nHands hold up the finished origami mouse.\n\ng248027\n00:04:08.027 --> 00:04:15.872\nHands unfold the tip and fold a flap down.\n\ng265990\n00:04:25.990 --> 00:04:33.741\nHands fold the long strip over the mouse.\n\ng281492\n00:04:41.492 --> 00:04:49.243\nHands pull the long point back upright.\n\ng289243\n00:04:49.243 --> 00:04:56.994\nHands fold the long point down, then pull it back out.\n\ng310490\n00:05:10.490 --> 00:05:18.352\nHands fold the long point down and crease it.\n\ng318352\n00:05:18.352 --> 00:05:24.490\nHands fold the long point sideways and crease it.\n\ng324490\n00:05:24.490 --> 00:05:32.460\nHands fold the end of the origami mouse.\n\ng340430\n00:05:40.430 --> 00:05:47.490\nHands pull the strip out, then fold it over the mouse.\n\ng347490\n00:05:47.490 --> 00:05:54.956\nHands pull the long strip out horizontally from the mouse.\n\ng354956\n00:05:54.956 --> 00:06:02.422\nHands lift the long strip upward and fold it back.\n\ng362422\n00:06:02.422 --> 00:06:09.888\nHands pinch the tip of the long point.\n\ng369888\n00:06:09.888 --> 00:06:17.354\nHands pull the long point into a sharp tip.\n\ng377354\n00:06:17.354 --> 00:06:24.820\nHands fold the long point down over the mouse.\n\ng384820\n00:06:24.820 --> 00:06:32.286\nHands pinch the strip's tip and fold it down.\n\ng392286\n00:06:32.286 --> 00:06:39.752\nHands fold the tip down, then pull the long strip out.\n\ng399752\n00:06:39.752 --> 00:06:47.217\nHands turn the mouse sideways, its long strip upright.\n\ng407217\n00:06:47.217 --> 00:06:54.683\nHands fold the long strip down behind the mouse and pinch it.\n\ng414683\n00:06:54.683 --> 00:07:02.148\nHands pull the mouse's long strip upright, then fold it down.\n\ng422148\n00:07:02.148 --> 00:07:09.614\nHands pull the long strip upright and curl its tip.\n\ng429614\n00:07:09.614 --> 00:07:17.079\nHands curl the strip into a tail and hold the mouse up.\n\ng437079\n00:07:17.079 --> 00:07:24.545\nTwo finished origami mice, yellow and beige, sit side by side.\n\ng444545\n00:07:24.545 --> 00:07:32.010\nText: THANK FOR WATCHING.\n"
+}

@@ -1,0 +1,284 @@
+{
+  "videoId": "skeleton-dance",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.073,
+      "text": "Title: Silly Symphony, \"The Skeleton Dance.\"",
+      "priority": "essential"
+    },
+    {
+      "id": "g19990",
+      "start": 19.99,
+      "end": 27.961,
+      "text": "An owl blinks, then perches before the full moon.",
+      "priority": "essential"
+    },
+    {
+      "id": "g43903",
+      "start": 43.903,
+      "end": 48.49,
+      "text": "The owl hoots, head thrown back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g48490",
+      "start": 48.49,
+      "end": 55.99,
+      "text": "A church stands in a moonlit graveyard. Bats fly past.",
+      "priority": "essential"
+    },
+    {
+      "id": "g55990",
+      "start": 55.99,
+      "end": 59.99,
+      "text": "The owl swoops past. Bats follow.",
+      "priority": "essential"
+    },
+    {
+      "id": "g59990",
+      "start": 59.99,
+      "end": 66.99,
+      "text": "A silhouetted dog crouches before the moon, then stands and howls.",
+      "priority": "essential"
+    },
+    {
+      "id": "g66990",
+      "start": 66.99,
+      "end": 74.986,
+      "text": "Two black cats on gravestones arch, hiss and face each other.",
+      "priority": "essential"
+    },
+    {
+      "id": "g74986",
+      "start": 74.986,
+      "end": 82.982,
+      "text": "The black cats stretch each other's noses, tug and release them.",
+      "priority": "essential"
+    },
+    {
+      "id": "g82982",
+      "start": 82.982,
+      "end": 88.49,
+      "text": "The black cats sit grinning; one leaps up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88490",
+      "start": 88.49,
+      "end": 96.308,
+      "text": "A skeleton rises from the middle gravestone between the black cats.",
+      "priority": "essential"
+    },
+    {
+      "id": "g96308",
+      "start": 96.308,
+      "end": 104.126,
+      "text": "The black cats vanish. The skeleton turns and crosses its bones.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104126",
+      "start": 104.126,
+      "end": 109.99,
+      "text": "The skeleton crouches, collapses into bones, then stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g109990",
+      "start": 109.99,
+      "end": 115.99,
+      "text": "The skeleton dances across the graveyard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127990",
+      "start": 127.99,
+      "end": 135.99,
+      "text": "The skeleton bends over and shrinks behind a gravestone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g135990",
+      "start": 135.99,
+      "end": 141.99,
+      "text": "Skull flies past owl; owl left as a skeleton.",
+      "priority": "essential"
+    },
+    {
+      "id": "g141990",
+      "start": 141.99,
+      "end": 146.99,
+      "text": "Skull bounces; skeleton lands on gravestone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g146990",
+      "start": 146.99,
+      "end": 152.49,
+      "text": "Four skulls peek around the gravestone.",
+      "priority": "essential"
+    },
+    {
+      "id": "g152490",
+      "start": 152.49,
+      "end": 160.49,
+      "text": "Four skeletons emerge from behind gravestones and line up facing forward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g160490",
+      "start": 160.49,
+      "end": 165.49,
+      "text": "Four skeletons dance in unison across graveyard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g165490",
+      "start": 165.49,
+      "end": 171.49,
+      "text": "Three skeletons sit cross-legged while one stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g171490",
+      "start": 171.49,
+      "end": 175.49,
+      "text": "All four skeletons stand and dance.",
+      "priority": "essential"
+    },
+    {
+      "id": "g180990",
+      "start": 180.99,
+      "end": 187.49,
+      "text": "They pair off, holding hands and dancing together.",
+      "priority": "essential"
+    },
+    {
+      "id": "g187490",
+      "start": 187.49,
+      "end": 191.49,
+      "text": "Four skeletons join hands in circle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g191490",
+      "start": 191.49,
+      "end": 199.233,
+      "text": "Two skeletons remain, one stretching tall, one shrinking short.",
+      "priority": "essential"
+    },
+    {
+      "id": "g199233",
+      "start": 199.233,
+      "end": 204.99,
+      "text": "They resume normal size and dance together.",
+      "priority": "essential"
+    },
+    {
+      "id": "g204990",
+      "start": 204.99,
+      "end": 210.99,
+      "text": "One skeleton balances another upside down on its skull.",
+      "priority": "essential"
+    },
+    {
+      "id": "g210990",
+      "start": 210.99,
+      "end": 216.99,
+      "text": "They tumble in a circle, then resume balancing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g216990",
+      "start": 216.99,
+      "end": 222.99,
+      "text": "The two skeletons keep balancing, then form a circle.",
+      "priority": "essential"
+    },
+    {
+      "id": "g222990",
+      "start": 222.99,
+      "end": 230.695,
+      "text": "They break apart. One crawls while the other plays its spine.",
+      "priority": "essential"
+    },
+    {
+      "id": "g245990",
+      "start": 245.99,
+      "end": 251.99,
+      "text": "The skeleton grins, then dances in the graveyard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g251990",
+      "start": 251.99,
+      "end": 259.877,
+      "text": "The skeleton grins wide, then its bones fall apart and reassemble.",
+      "priority": "essential"
+    },
+    {
+      "id": "g259877",
+      "start": 259.877,
+      "end": 267.764,
+      "text": "The skeleton falls apart, then plays the black cat.",
+      "priority": "essential"
+    },
+    {
+      "id": "g271990",
+      "start": 271.99,
+      "end": 279.49,
+      "text": "The skeleton crosses its arms and legs, then spreads them wide.",
+      "priority": "essential"
+    },
+    {
+      "id": "g286829",
+      "start": 286.829,
+      "end": 294.168,
+      "text": "One skeleton uses its own bone to play the other's spine.",
+      "priority": "essential"
+    },
+    {
+      "id": "g294168",
+      "start": 294.168,
+      "end": 301.99,
+      "text": "One skeleton dances as the other collapses into a pile of bones.",
+      "priority": "essential"
+    },
+    {
+      "id": "g301990",
+      "start": 301.99,
+      "end": 309.208,
+      "text": "The four skeletons line up, salute, then dance away.",
+      "priority": "essential"
+    },
+    {
+      "id": "g309208",
+      "start": 309.208,
+      "end": 315.49,
+      "text": "Their bones form one long, four-headed skeleton creature.",
+      "priority": "essential"
+    },
+    {
+      "id": "g315490",
+      "start": 315.49,
+      "end": 323.175,
+      "text": "The long creature dances away. A skeleton climbs into its coffin.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323175",
+      "start": 323.175,
+      "end": 330.86,
+      "text": "The skeleton vanishes inside. The iris closes. Text: THE END.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.020748996000000002,
+  "updatedAt": "2026-12-02T20:37:47.664Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.073\nTitle: Silly Symphony, \"The Skeleton Dance.\"\n\ng19990\n00:00:19.990 --> 00:00:27.961\nAn owl blinks, then perches before the full moon.\n\ng43903\n00:00:43.903 --> 00:00:48.490\nThe owl hoots, head thrown back.\n\ng48490\n00:00:48.490 --> 00:00:55.990\nA church stands in a moonlit graveyard. Bats fly past.\n\ng55990\n00:00:55.990 --> 00:00:59.990\nThe owl swoops past. Bats follow.\n\ng59990\n00:00:59.990 --> 00:01:06.990\nA silhouetted dog crouches before the moon, then stands and howls.\n\ng66990\n00:01:06.990 --> 00:01:14.986\nTwo black cats on gravestones arch, hiss and face each other.\n\ng74986\n00:01:14.986 --> 00:01:22.982\nThe black cats stretch each other's noses, tug and release them.\n\ng82982\n00:01:22.982 --> 00:01:28.490\nThe black cats sit grinning; one leaps up.\n\ng88490\n00:01:28.490 --> 00:01:36.308\nA skeleton rises from the middle gravestone between the black cats.\n\ng96308\n00:01:36.308 --> 00:01:44.126\nThe black cats vanish. The skeleton turns and crosses its bones.\n\ng104126\n00:01:44.126 --> 00:01:49.990\nThe skeleton crouches, collapses into bones, then stands.\n\ng109990\n00:01:49.990 --> 00:01:55.990\nThe skeleton dances across the graveyard.\n\ng127990\n00:02:07.990 --> 00:02:15.990\nThe skeleton bends over and shrinks behind a gravestone.\n\ng135990\n00:02:15.990 --> 00:02:21.990\nSkull flies past owl; owl left as a skeleton.\n\ng141990\n00:02:21.990 --> 00:02:26.990\nSkull bounces; skeleton lands on gravestone.\n\ng146990\n00:02:26.990 --> 00:02:32.490\nFour skulls peek around the gravestone.\n\ng152490\n00:02:32.490 --> 00:02:40.490\nFour skeletons emerge from behind gravestones and line up facing forward.\n\ng160490\n00:02:40.490 --> 00:02:45.490\nFour skeletons dance in unison across graveyard.\n\ng165490\n00:02:45.490 --> 00:02:51.490\nThree skeletons sit cross-legged while one stands.\n\ng171490\n00:02:51.490 --> 00:02:55.490\nAll four skeletons stand and dance.\n\ng180990\n00:03:00.990 --> 00:03:07.490\nThey pair off, holding hands and dancing together.\n\ng187490\n00:03:07.490 --> 00:03:11.490\nFour skeletons join hands in circle.\n\ng191490\n00:03:11.490 --> 00:03:19.233\nTwo skeletons remain, one stretching tall, one shrinking short.\n\ng199233\n00:03:19.233 --> 00:03:24.990\nThey resume normal size and dance together.\n\ng204990\n00:03:24.990 --> 00:03:30.990\nOne skeleton balances another upside down on its skull.\n\ng210990\n00:03:30.990 --> 00:03:36.990\nThey tumble in a circle, then resume balancing.\n\ng216990\n00:03:36.990 --> 00:03:42.990\nThe two skeletons keep balancing, then form a circle.\n\ng222990\n00:03:42.990 --> 00:03:50.695\nThey break apart. One crawls while the other plays its spine.\n\ng245990\n00:04:05.990 --> 00:04:11.990\nThe skeleton grins, then dances in the graveyard.\n\ng251990\n00:04:11.990 --> 00:04:19.877\nThe skeleton grins wide, then its bones fall apart and reassemble.\n\ng259877\n00:04:19.877 --> 00:04:27.764\nThe skeleton falls apart, then plays the black cat.\n\ng271990\n00:04:31.990 --> 00:04:39.490\nThe skeleton crosses its arms and legs, then spreads them wide.\n\ng286829\n00:04:46.829 --> 00:04:54.168\nOne skeleton uses its own bone to play the other's spine.\n\ng294168\n00:04:54.168 --> 00:05:01.990\nOne skeleton dances as the other collapses into a pile of bones.\n\ng301990\n00:05:01.990 --> 00:05:09.208\nThe four skeletons line up, salute, then dance away.\n\ng309208\n00:05:09.208 --> 00:05:15.490\nTheir bones form one long, four-headed skeleton creature.\n\ng315490\n00:05:15.490 --> 00:05:23.175\nThe long creature dances away. A skeleton climbs into its coffin.\n\ng323175\n00:05:23.175 --> 00:05:30.860\nThe skeleton vanishes inside. The iris closes. Text: THE END.\n"
+}

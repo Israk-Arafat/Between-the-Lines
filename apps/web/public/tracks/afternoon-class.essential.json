@@ -1,0 +1,249 @@
+{
+  "videoId": "afternoon-class",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 8.118,
+      "text": "A clock ticks. The boy in blue sits in a classroom.",
+      "priority": "essential"
+    },
+    {
+      "id": "g8118",
+      "start": 8.118,
+      "end": 15.99,
+      "text": "A teacher writes on the whiteboard. The boy in blue's eyes droop.",
+      "priority": "essential"
+    },
+    {
+      "id": "g15990",
+      "start": 15.99,
+      "end": 20.99,
+      "text": "Students sit at desks. Text: Afternoon Class.",
+      "priority": "essential"
+    },
+    {
+      "id": "g20990",
+      "start": 20.99,
+      "end": 28.724,
+      "text": "The boy in blue lays his head down. A girl leans back.",
+      "priority": "essential"
+    },
+    {
+      "id": "g28724",
+      "start": 28.724,
+      "end": 35.99,
+      "text": "The boy in blue sits up and writes, then looks up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g35990",
+      "start": 35.99,
+      "end": 40.99,
+      "text": "He stretches. His hands swell huge.",
+      "priority": "essential"
+    },
+    {
+      "id": "g40990",
+      "start": 40.99,
+      "end": 46.99,
+      "text": "The boy in blue's face warps into strange shapes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g46990",
+      "start": 46.99,
+      "end": 52.99,
+      "text": "His head warps, then his mouth stretches huge.",
+      "priority": "essential"
+    },
+    {
+      "id": "g52990",
+      "start": 52.99,
+      "end": 58.99,
+      "text": "His warped head snaps back to normal.",
+      "priority": "essential"
+    },
+    {
+      "id": "g58990",
+      "start": 58.99,
+      "end": 62.99,
+      "text": "The boy's face warps again.",
+      "priority": "essential"
+    },
+    {
+      "id": "g62990",
+      "start": 62.99,
+      "end": 68.99,
+      "text": "Back in class, the boy slumps at his desk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68990",
+      "start": 68.99,
+      "end": 75.99,
+      "text": "His neck stretches long, then he sits at his desk, staring.",
+      "priority": "essential"
+    },
+    {
+      "id": "g75990",
+      "start": 75.99,
+      "end": 83.99,
+      "text": "The boy in blue grimaces, then smiles as the teacher watches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g89990",
+      "start": 89.99,
+      "end": 97.758,
+      "text": "The boy in blue stares wide-eyed as a classmate beside him yawns.",
+      "priority": "essential"
+    },
+    {
+      "id": "g97758",
+      "start": 97.758,
+      "end": 104.99,
+      "text": "The boy in blue cries, then slumps over his desk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104990",
+      "start": 104.99,
+      "end": 110.99,
+      "text": "Trees grow from desks as classmates sleep.",
+      "priority": "essential"
+    },
+    {
+      "id": "g110990",
+      "start": 110.99,
+      "end": 115.49,
+      "text": "His hands rest beside his notebook.",
+      "priority": "essential"
+    },
+    {
+      "id": "g115490",
+      "start": 115.49,
+      "end": 120.49,
+      "text": "Classmates slump asleep at their desks.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120490",
+      "start": 120.49,
+      "end": 125.99,
+      "text": "The boy in blue grimaces, classroom glowing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g125990",
+      "start": 125.99,
+      "end": 131.99,
+      "text": "The boy in blue's eyes glow blue.",
+      "priority": "essential"
+    },
+    {
+      "id": "g131990",
+      "start": 131.99,
+      "end": 136.99,
+      "text": "Boy in blue shakes sleeping classmate awake.",
+      "priority": "essential"
+    },
+    {
+      "id": "g136990",
+      "start": 136.99,
+      "end": 142.99,
+      "text": "The boy in blue confronts classmates, then rides car.",
+      "priority": "essential"
+    },
+    {
+      "id": "g142990",
+      "start": 142.99,
+      "end": 148.99,
+      "text": "The boy in blue slumps, lifts head, grimaces.",
+      "priority": "essential"
+    },
+    {
+      "id": "g148990",
+      "start": 148.99,
+      "end": 154.99,
+      "text": "The boy in blue confronts another boy, then crouches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g154990",
+      "start": 154.99,
+      "end": 161.99,
+      "text": "The two boys face each other, one covering the other's eyes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g161990",
+      "start": 161.99,
+      "end": 167.99,
+      "text": "The boy in blue leans over three sleeping figures.",
+      "priority": "essential"
+    },
+    {
+      "id": "g167990",
+      "start": 167.99,
+      "end": 175.719,
+      "text": "The boy in blue stands beside a bed, watching a sleeping figure.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175719",
+      "start": 175.719,
+      "end": 181.99,
+      "text": "Close-up: the boy in blue stares blankly ahead.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g181990",
+      "start": 181.99,
+      "end": 188.49,
+      "text": "The boy in blue slumps, head on his desk, asleep.",
+      "priority": "essential"
+    },
+    {
+      "id": "g188490",
+      "start": 188.49,
+      "end": 195.378,
+      "text": "The teacher stands before the sleeping class.",
+      "priority": "essential"
+    },
+    {
+      "id": "g199990",
+      "start": 199.99,
+      "end": 203.49,
+      "text": "Teacher sits at his desk.",
+      "priority": "essential"
+    },
+    {
+      "id": "g203490",
+      "start": 203.49,
+      "end": 209.49,
+      "text": "The teacher removes his glasses and closes his eyes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g209490",
+      "start": 209.49,
+      "end": 216.267,
+      "text": "The teacher leans back, asleep. Text: by 오시로 SEORO OH",
+      "priority": "essential"
+    },
+    {
+      "id": "g223044",
+      "start": 223.044,
+      "end": 229.82,
+      "text": "The classroom fades to black.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.017371987999999998,
+  "updatedAt": "2026-12-02T20:34:00.540Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:08.118\nA clock ticks. The boy in blue sits in a classroom.\n\ng8118\n00:00:08.118 --> 00:00:15.990\nA teacher writes on the whiteboard. The boy in blue's eyes droop.\n\ng15990\n00:00:15.990 --> 00:00:20.990\nStudents sit at desks. Text: Afternoon Class.\n\ng20990\n00:00:20.990 --> 00:00:28.724\nThe boy in blue lays his head down. A girl leans back.\n\ng28724\n00:00:28.724 --> 00:00:35.990\nThe boy in blue sits up and writes, then looks up.\n\ng35990\n00:00:35.990 --> 00:00:40.990\nHe stretches. His hands swell huge.\n\ng40990\n00:00:40.990 --> 00:00:46.990\nThe boy in blue's face warps into strange shapes.\n\ng46990\n00:00:46.990 --> 00:00:52.990\nHis head warps, then his mouth stretches huge.\n\ng52990\n00:00:52.990 --> 00:00:58.990\nHis warped head snaps back to normal.\n\ng58990\n00:00:58.990 --> 00:01:02.990\nThe boy's face warps again.\n\ng62990\n00:01:02.990 --> 00:01:08.990\nBack in class, the boy slumps at his desk.\n\ng68990\n00:01:08.990 --> 00:01:15.990\nHis neck stretches long, then he sits at his desk, staring.\n\ng75990\n00:01:15.990 --> 00:01:23.990\nThe boy in blue grimaces, then smiles as the teacher watches.\n\ng89990\n00:01:29.990 --> 00:01:37.758\nThe boy in blue stares wide-eyed as a classmate beside him yawns.\n\ng97758\n00:01:37.758 --> 00:01:44.990\nThe boy in blue cries, then slumps over his desk.\n\ng104990\n00:01:44.990 --> 00:01:50.990\nTrees grow from desks as classmates sleep.\n\ng110990\n00:01:50.990 --> 00:01:55.490\nHis hands rest beside his notebook.\n\ng115490\n00:01:55.490 --> 00:02:00.490\nClassmates slump asleep at their desks.\n\ng120490\n00:02:00.490 --> 00:02:05.990\nThe boy in blue grimaces, classroom glowing.\n\ng125990\n00:02:05.990 --> 00:02:11.990\nThe boy in blue's eyes glow blue.\n\ng131990\n00:02:11.990 --> 00:02:16.990\nBoy in blue shakes sleeping classmate awake.\n\ng136990\n00:02:16.990 --> 00:02:22.990\nThe boy in blue confronts classmates, then rides car.\n\ng142990\n00:02:22.990 --> 00:02:28.990\nThe boy in blue slumps, lifts head, grimaces.\n\ng148990\n00:02:28.990 --> 00:02:34.990\nThe boy in blue confronts another boy, then crouches.\n\ng154990\n00:02:34.990 --> 00:02:41.990\nThe two boys face each other, one covering the other's eyes.\n\ng161990\n00:02:41.990 --> 00:02:47.990\nThe boy in blue leans over three sleeping figures.\n\ng167990\n00:02:47.990 --> 00:02:55.719\nThe boy in blue stands beside a bed, watching a sleeping figure.\n\ng175719\n00:02:55.719 --> 00:03:01.990\nClose-up: the boy in blue stares blankly ahead.\n\ng181990\n00:03:01.990 --> 00:03:08.490\nThe boy in blue slumps, head on his desk, asleep.\n\ng188490\n00:03:08.490 --> 00:03:15.378\nThe teacher stands before the sleeping class.\n\ng199990\n00:03:19.990 --> 00:03:23.490\nTeacher sits at his desk.\n\ng203490\n00:03:23.490 --> 00:03:29.490\nThe teacher removes his glasses and closes his eyes.\n\ng209490\n00:03:29.490 --> 00:03:36.267\nThe teacher leans back, asleep. Text: by 오시로 SEORO OH\n\ng223044\n00:03:43.044 --> 00:03:49.820\nThe classroom fades to black.\n"
+}

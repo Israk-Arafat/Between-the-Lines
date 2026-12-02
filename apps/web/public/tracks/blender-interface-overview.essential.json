@@ -1,0 +1,158 @@
+{
+  "videoId": "blender-interface-overview",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g44750",
+      "start": 44.75,
+      "end": 45.05,
+      "text": "Text: Shift + Middle Mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g85380",
+      "start": 85.38,
+      "end": 86.17,
+      "text": "The viewport splits into two panels, each showing the cube.",
+      "priority": "essential"
+    },
+    {
+      "id": "g104120",
+      "start": 104.12,
+      "end": 104.8,
+      "text": "The view returns from maximized. Text: Ctrl + Spacebar x4.",
+      "priority": "essential"
+    },
+    {
+      "id": "g123960",
+      "start": 123.96,
+      "end": 124.26,
+      "text": "Text: Ctrl + Page Up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g148200",
+      "start": 148.2,
+      "end": 148.62,
+      "text": "Text: Left Mouse x4.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166600",
+      "start": 166.6,
+      "end": 166.9,
+      "text": "A tooltip highlights the Scale tool.",
+      "priority": "essential"
+    },
+    {
+      "id": "g199660",
+      "start": 199.66,
+      "end": 200.1,
+      "text": "Text: Left Mouse x2.",
+      "priority": "essential"
+    },
+    {
+      "id": "g215900",
+      "start": 215.9,
+      "end": 216.2,
+      "text": "Shift + A adds a second cube.",
+      "priority": "essential"
+    },
+    {
+      "id": "g258940",
+      "start": 258.94,
+      "end": 259.24,
+      "text": "The cube switches to wireframe shading.",
+      "priority": "essential"
+    },
+    {
+      "id": "g279340",
+      "start": 279.34,
+      "end": 280.2,
+      "text": "Text: Z Shift + S.",
+      "priority": "essential"
+    },
+    {
+      "id": "g297640",
+      "start": 297.64,
+      "end": 299,
+      "text": "Text: Left Mouse.",
+      "priority": "essential"
+    },
+    {
+      "id": "g336760",
+      "start": 336.76,
+      "end": 338.06,
+      "text": "The viewport empties, then the selected cube returns.",
+      "priority": "essential"
+    },
+    {
+      "id": "g395059",
+      "start": 395.059,
+      "end": 395.76,
+      "text": "The View Layer menu opens at the top right.",
+      "priority": "essential"
+    },
+    {
+      "id": "g415820",
+      "start": 415.82,
+      "end": 416.61,
+      "text": "The collection is now named Character.",
+      "priority": "essential"
+    },
+    {
+      "id": "g511500",
+      "start": 511.5,
+      "end": 511.8,
+      "text": "The Physics panel opens on the right.",
+      "priority": "essential"
+    },
+    {
+      "id": "g550620",
+      "start": 550.62,
+      "end": 551.42,
+      "text": "The Constraints panel clears.",
+      "priority": "essential"
+    },
+    {
+      "id": "g571220",
+      "start": 571.22,
+      "end": 571.52,
+      "text": "The Scene panel opens on the right.",
+      "priority": "essential"
+    },
+    {
+      "id": "g612400",
+      "start": 612.4,
+      "end": 612.7,
+      "text": "The panel switches to the Texture tab, showing a new texture.",
+      "priority": "essential"
+    },
+    {
+      "id": "g630040",
+      "start": 630.04,
+      "end": 630.34,
+      "text": "The Light object is selected, replacing the cube.",
+      "priority": "essential"
+    },
+    {
+      "id": "g646420",
+      "start": 646.42,
+      "end": 646.72,
+      "text": "The Light properties panel opens on the right.",
+      "priority": "essential"
+    },
+    {
+      "id": "g664060",
+      "start": 664.06,
+      "end": 664.36,
+      "text": "The Camera object is selected, with Camera properties on the right.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.008844676,
+  "updatedAt": "2026-12-02T20:39:33.641Z",
+  "vtt": "WEBVTT\n\ng44750\n00:00:44.750 --> 00:00:45.050\nText: Shift + Middle Mouse.\n\ng85380\n00:01:25.380 --> 00:01:26.170\nThe viewport splits into two panels, each showing the cube.\n\ng104120\n00:01:44.120 --> 00:01:44.800\nThe view returns from maximized. Text: Ctrl + Spacebar x4.\n\ng123960\n00:02:03.960 --> 00:02:04.260\nText: Ctrl + Page Up.\n\ng148200\n00:02:28.200 --> 00:02:28.620\nText: Left Mouse x4.\n\ng166600\n00:02:46.600 --> 00:02:46.900\nA tooltip highlights the Scale tool.\n\ng199660\n00:03:19.660 --> 00:03:20.100\nText: Left Mouse x2.\n\ng215900\n00:03:35.900 --> 00:03:36.200\nShift + A adds a second cube.\n\ng258940\n00:04:18.940 --> 00:04:19.240\nThe cube switches to wireframe shading.\n\ng279340\n00:04:39.340 --> 00:04:40.200\nText: Z Shift + S.\n\ng297640\n00:04:57.640 --> 00:04:59.000\nText: Left Mouse.\n\ng336760\n00:05:36.760 --> 00:05:38.060\nThe viewport empties, then the selected cube returns.\n\ng395059\n00:06:35.059 --> 00:06:35.760\nThe View Layer menu opens at the top right.\n\ng415820\n00:06:55.820 --> 00:06:56.610\nThe collection is now named Character.\n\ng511500\n00:08:31.500 --> 00:08:31.800\nThe Physics panel opens on the right.\n\ng550620\n00:09:10.620 --> 00:09:11.420\nThe Constraints panel clears.\n\ng571220\n00:09:31.220 --> 00:09:31.520\nThe Scene panel opens on the right.\n\ng612400\n00:10:12.400 --> 00:10:12.700\nThe panel switches to the Texture tab, showing a new texture.\n\ng630040\n00:10:30.040 --> 00:10:30.340\nThe Light object is selected, replacing the cube.\n\ng646420\n00:10:46.420 --> 00:10:46.720\nThe Light properties panel opens on the right.\n\ng664060\n00:11:04.060 --> 00:11:04.360\nThe Camera object is selected, with Camera properties on the right.\n"
+}

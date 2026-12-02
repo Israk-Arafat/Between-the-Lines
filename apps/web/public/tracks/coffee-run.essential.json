@@ -1,0 +1,207 @@
+{
+  "videoId": "coffee-run",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 6.49,
+      "text": "Blender Animation Studio Presents. Text: coffee RUN.",
+      "priority": "essential"
+    },
+    {
+      "id": "g6490",
+      "start": 6.49,
+      "end": 12.49,
+      "text": "A teal-haired woman slides down a rooftop, then runs.",
+      "priority": "essential"
+    },
+    {
+      "id": "g12490",
+      "start": 12.49,
+      "end": 18.49,
+      "text": "She races through rooms, onto rooftops, leaping over lockers.",
+      "priority": "essential"
+    },
+    {
+      "id": "g18490",
+      "start": 18.49,
+      "end": 23.49,
+      "text": "She bursts through glass, leaping between rooftops.",
+      "priority": "essential"
+    },
+    {
+      "id": "g23490",
+      "start": 23.49,
+      "end": 29.49,
+      "text": "She races through rooftop cafe, leaps past Ferris wheel.",
+      "priority": "essential"
+    },
+    {
+      "id": "g29490",
+      "start": 29.49,
+      "end": 35.49,
+      "text": "She swings through a wedding into a rainy graveyard.",
+      "priority": "essential"
+    },
+    {
+      "id": "g35490",
+      "start": 35.49,
+      "end": 41.49,
+      "text": "She leaps into a sunny park, surfing a stroller.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41490",
+      "start": 41.49,
+      "end": 45.49,
+      "text": "She leaps off stroller into cafe.",
+      "priority": "essential"
+    },
+    {
+      "id": "g45490",
+      "start": 45.49,
+      "end": 53.211,
+      "text": "In a cafe, the teal-haired woman takes her coffee at the counter.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53211",
+      "start": 53.211,
+      "end": 59.49,
+      "text": "She leaps from the building, holding her coffee.",
+      "priority": "essential"
+    },
+    {
+      "id": "g59490",
+      "start": 59.49,
+      "end": 65.49,
+      "text": "She lands on the roof, then crashes inside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g65490",
+      "start": 65.49,
+      "end": 71.49,
+      "text": "She races through hospital rooms, leaps, then slides down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g71490",
+      "start": 71.49,
+      "end": 77.49,
+      "text": "She crashes through glass into a rooftop restaurant.",
+      "priority": "essential"
+    },
+    {
+      "id": "g77490",
+      "start": 77.49,
+      "end": 83.49,
+      "text": "Past Ferris wheel, she leaps over wedding, onto rooftops.",
+      "priority": "essential"
+    },
+    {
+      "id": "g83490",
+      "start": 83.49,
+      "end": 89.49,
+      "text": "She races through graveyard, then surfs a stroller.",
+      "priority": "essential"
+    },
+    {
+      "id": "g89490",
+      "start": 89.49,
+      "end": 95.49,
+      "text": "She leaps off the stroller, diving between buildings.",
+      "priority": "essential"
+    },
+    {
+      "id": "g95490",
+      "start": 95.49,
+      "end": 102.905,
+      "text": "She lands in a cafe as a man kneels, proposing.",
+      "priority": "essential"
+    },
+    {
+      "id": "g102905",
+      "start": 102.905,
+      "end": 108.49,
+      "text": "The couple embraces as she drinks her coffee.",
+      "priority": "essential"
+    },
+    {
+      "id": "g108490",
+      "start": 108.49,
+      "end": 114.49,
+      "text": "She slides down roof, bursts inside, hands over coffee.",
+      "priority": "essential"
+    },
+    {
+      "id": "g114490",
+      "start": 114.49,
+      "end": 120.49,
+      "text": "She leaps between buildings, races through a hospital.",
+      "priority": "essential"
+    },
+    {
+      "id": "g120490",
+      "start": 120.49,
+      "end": 126.49,
+      "text": "She leaps out, races to a table, delivers coffee.",
+      "priority": "essential"
+    },
+    {
+      "id": "g126490",
+      "start": 126.49,
+      "end": 132.49,
+      "text": "She parachutes from the cafe into a wedding church.",
+      "priority": "essential"
+    },
+    {
+      "id": "g132490",
+      "start": 132.49,
+      "end": 138.49,
+      "text": "She leaps through a rainy graveyard toward a park.",
+      "priority": "essential"
+    },
+    {
+      "id": "g138490",
+      "start": 138.49,
+      "end": 144.49,
+      "text": "She grabs a stroller, surfs downhill, then leaps off.",
+      "priority": "essential"
+    },
+    {
+      "id": "g144490",
+      "start": 144.49,
+      "end": 152.486,
+      "text": "She dives over a car into a cafe, landing behind the counter.",
+      "priority": "essential"
+    },
+    {
+      "id": "g152486",
+      "start": 152.486,
+      "end": 160.482,
+      "text": "The blue-haired woman sits alone in a dark room.",
+      "priority": "essential"
+    },
+    {
+      "id": "g172990",
+      "start": 172.99,
+      "end": 176.99,
+      "text": "Special Thanks to Blender Cloud Subscribers.",
+      "priority": "essential"
+    },
+    {
+      "id": "g176990",
+      "start": 176.99,
+      "end": 184.47,
+      "text": "Text: cloud.blender.org/coffee-run Licensed as Creative Commons Attribution 4.0.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.015289944,
+  "updatedAt": "2026-12-02T20:33:52.164Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:06.490\nBlender Animation Studio Presents. Text: coffee RUN.\n\ng6490\n00:00:06.490 --> 00:00:12.490\nA teal-haired woman slides down a rooftop, then runs.\n\ng12490\n00:00:12.490 --> 00:00:18.490\nShe races through rooms, onto rooftops, leaping over lockers.\n\ng18490\n00:00:18.490 --> 00:00:23.490\nShe bursts through glass, leaping between rooftops.\n\ng23490\n00:00:23.490 --> 00:00:29.490\nShe races through rooftop cafe, leaps past Ferris wheel.\n\ng29490\n00:00:29.490 --> 00:00:35.490\nShe swings through a wedding into a rainy graveyard.\n\ng35490\n00:00:35.490 --> 00:00:41.490\nShe leaps into a sunny park, surfing a stroller.\n\ng41490\n00:00:41.490 --> 00:00:45.490\nShe leaps off stroller into cafe.\n\ng45490\n00:00:45.490 --> 00:00:53.211\nIn a cafe, the teal-haired woman takes her coffee at the counter.\n\ng53211\n00:00:53.211 --> 00:00:59.490\nShe leaps from the building, holding her coffee.\n\ng59490\n00:00:59.490 --> 00:01:05.490\nShe lands on the roof, then crashes inside.\n\ng65490\n00:01:05.490 --> 00:01:11.490\nShe races through hospital rooms, leaps, then slides down.\n\ng71490\n00:01:11.490 --> 00:01:17.490\nShe crashes through glass into a rooftop restaurant.\n\ng77490\n00:01:17.490 --> 00:01:23.490\nPast Ferris wheel, she leaps over wedding, onto rooftops.\n\ng83490\n00:01:23.490 --> 00:01:29.490\nShe races through graveyard, then surfs a stroller.\n\ng89490\n00:01:29.490 --> 00:01:35.490\nShe leaps off the stroller, diving between buildings.\n\ng95490\n00:01:35.490 --> 00:01:42.905\nShe lands in a cafe as a man kneels, proposing.\n\ng102905\n00:01:42.905 --> 00:01:48.490\nThe couple embraces as she drinks her coffee.\n\ng108490\n00:01:48.490 --> 00:01:54.490\nShe slides down roof, bursts inside, hands over coffee.\n\ng114490\n00:01:54.490 --> 00:02:00.490\nShe leaps between buildings, races through a hospital.\n\ng120490\n00:02:00.490 --> 00:02:06.490\nShe leaps out, races to a table, delivers coffee.\n\ng126490\n00:02:06.490 --> 00:02:12.490\nShe parachutes from the cafe into a wedding church.\n\ng132490\n00:02:12.490 --> 00:02:18.490\nShe leaps through a rainy graveyard toward a park.\n\ng138490\n00:02:18.490 --> 00:02:24.490\nShe grabs a stroller, surfs downhill, then leaps off.\n\ng144490\n00:02:24.490 --> 00:02:32.486\nShe dives over a car into a cafe, landing behind the counter.\n\ng152486\n00:02:32.486 --> 00:02:40.482\nThe blue-haired woman sits alone in a dark room.\n\ng172990\n00:02:52.990 --> 00:02:56.990\nSpecial Thanks to Blender Cloud Subscribers.\n\ng176990\n00:02:56.990 --> 00:03:04.470\nText: cloud.blender.org/coffee-run Licensed as Creative Commons Attribution 4.0.\n"
+}

@@ -1,0 +1,305 @@
+{
+  "videoId": "no-talk-marinara",
+  "mode": "learning",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 4.99,
+      "text": "Text: HOW I MAKE MY SIMPLE",
+      "priority": "essential"
+    },
+    {
+      "id": "g4990",
+      "start": 4.99,
+      "end": 9.49,
+      "text": "White pot sits on induction cooktop.",
+      "priority": "essential"
+    },
+    {
+      "id": "g9490",
+      "start": 9.49,
+      "end": 17.445,
+      "text": "Text: 4 TBSP. OLIVE OIL ( PLUS ). Oil pours in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g17445",
+      "start": 17.445,
+      "end": 25.4,
+      "text": "Text: 2 PINCHES BAKING SODA. A hand sprinkles it in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g25400",
+      "start": 25.4,
+      "end": 33.355,
+      "text": "Text: 1/2 TEASP. BLACK PEPPER ( PLUS ). Maple syrup pours in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g33355",
+      "start": 33.355,
+      "end": 41.31,
+      "text": "Text: 1/8 TEASP. GROUND CLOVES. A hand sprinkles it in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41310",
+      "start": 41.31,
+      "end": 47.99,
+      "text": "Text: 1 1/2 TEASP. SHIITAKE POWDER. White powder pours in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g47990",
+      "start": 47.99,
+      "end": 53.99,
+      "text": "Text: 1 LARGE ONION CHOPPED. Chopped onion scrapes in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53990",
+      "start": 53.99,
+      "end": 61.806,
+      "text": "Text: BRING YOUR HEAT TO A MED. TO HIGH.",
+      "priority": "essential"
+    },
+    {
+      "id": "g61806",
+      "start": 61.806,
+      "end": 68.49,
+      "text": "Text: 1/2 TBSP. SALT ( PLUS OR TO TASTE.)",
+      "priority": "essential"
+    },
+    {
+      "id": "g68490",
+      "start": 68.49,
+      "end": 76.341,
+      "text": "A wooden spoon stirs the onions in the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g84192",
+      "start": 84.192,
+      "end": 88.99,
+      "text": "Text: 5 LARGE CLOVES GARLIC CRUSHED.",
+      "priority": "essential"
+    },
+    {
+      "id": "g88990",
+      "start": 88.99,
+      "end": 93.99,
+      "text": "Garlic is pressed into the onions.",
+      "priority": "essential"
+    },
+    {
+      "id": "g93990",
+      "start": 93.99,
+      "end": 98.99,
+      "text": "Garlic is scraped from the press.",
+      "priority": "essential"
+    },
+    {
+      "id": "g106990",
+      "start": 106.99,
+      "end": 111.99,
+      "text": "More garlic is pressed into the onions.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g111990",
+      "start": 111.99,
+      "end": 119.98,
+      "text": "The press is removed, leaving garlic with the onions in the pot.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g119980",
+      "start": 119.98,
+      "end": 127.97,
+      "text": "The wooden spoon stirs the onions and garlic together in the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127970",
+      "start": 127.97,
+      "end": 135.96,
+      "text": "The onions and garlic turn golden as they stir.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g135960",
+      "start": 135.96,
+      "end": 143.95,
+      "text": "Carrot, celery and bay leaves added, then tomato purée poured in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g151940",
+      "start": 151.94,
+      "end": 159.93,
+      "text": "Text: Fill one empty jar with water,",
+      "priority": "essential"
+    },
+    {
+      "id": "g159930",
+      "start": 159.93,
+      "end": 166.99,
+      "text": "A glass jar with red liquid is held over the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166990",
+      "start": 166.99,
+      "end": 174.99,
+      "text": "Water from the jar is poured into the pot and stirred.",
+      "priority": "essential"
+    },
+    {
+      "id": "g174990",
+      "start": 174.99,
+      "end": 179.99,
+      "text": "Tomato purée from second jar pours in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g187753",
+      "start": 187.753,
+      "end": 195.516,
+      "text": "A wooden spoon stirs the tomato purée in the pot.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g195516",
+      "start": 195.516,
+      "end": 201.49,
+      "text": "Text: 15 to 20 halves sundried tomatoes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g201490",
+      "start": 201.49,
+      "end": 206.99,
+      "text": "Text: I took those halves of sundried tomatoes",
+      "priority": "essential"
+    },
+    {
+      "id": "g206990",
+      "start": 206.99,
+      "end": 213.49,
+      "text": "Sundried tomato purée pours from jar into pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g213490",
+      "start": 213.49,
+      "end": 217.49,
+      "text": "Spoon stirs sundried tomato purée in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g217490",
+      "start": 217.49,
+      "end": 225.355,
+      "text": "Text: add about extra 1/2 cup water to that container",
+      "priority": "essential"
+    },
+    {
+      "id": "g225355",
+      "start": 225.355,
+      "end": 233.22,
+      "text": "Text: I am using only 1 tbsp. pesto now, spooned in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g233220",
+      "start": 233.22,
+      "end": 239.99,
+      "text": "A green dollop of pesto rests on the sauce.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g239990",
+      "start": 239.99,
+      "end": 245.99,
+      "text": "Text: bring sauce to a boil. Reduce",
+      "priority": "essential"
+    },
+    {
+      "id": "g245990",
+      "start": 245.99,
+      "end": 249.99,
+      "text": "Text: Reduce to the lowest setting.",
+      "priority": "essential"
+    },
+    {
+      "id": "g249990",
+      "start": 249.99,
+      "end": 255.49,
+      "text": "Wooden spoon keeps the lid open a bit.",
+      "priority": "essential"
+    },
+    {
+      "id": "g255490",
+      "start": 255.49,
+      "end": 262.628,
+      "text": "Pesto swirls in simmering sauce. A special thanks to Sonia P.",
+      "priority": "essential"
+    },
+    {
+      "id": "g269766",
+      "start": 269.766,
+      "end": 276.904,
+      "text": "Text: all donations go towards helping this channel.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g276904",
+      "start": 276.904,
+      "end": 284.042,
+      "text": "Text: Lets not forget to mention all my followers",
+      "priority": "helpful"
+    },
+    {
+      "id": "g284042",
+      "start": 284.042,
+      "end": 291.18,
+      "text": "Simmering sauce fills a pot, spoon resting across top.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g291180",
+      "start": 291.18,
+      "end": 294.99,
+      "text": "End card asks to subscribe.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g294990",
+      "start": 294.99,
+      "end": 299.49,
+      "text": "Text: If you like this video",
+      "priority": "helpful"
+    },
+    {
+      "id": "g299490",
+      "start": 299.49,
+      "end": 304.49,
+      "text": "Text: connie's RAWsome kitchen.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g304490",
+      "start": 304.49,
+      "end": 312.11,
+      "text": "Speech bubbles reading Comment, follow and Like bounce across a patterned background.",
+      "priority": "helpful"
+    }
+  ],
+  "costUsd": 0.020869824000000002,
+  "updatedAt": "2026-12-02T20:52:18.894Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:04.990\nText: HOW I MAKE MY SIMPLE\n\ng4990\n00:00:04.990 --> 00:00:09.490\nWhite pot sits on induction cooktop.\n\ng9490\n00:00:09.490 --> 00:00:17.445\nText: 4 TBSP. OLIVE OIL ( PLUS ). Oil pours in.\n\ng17445\n00:00:17.445 --> 00:00:25.400\nText: 2 PINCHES BAKING SODA. A hand sprinkles it in.\n\ng25400\n00:00:25.400 --> 00:00:33.355\nText: 1/2 TEASP. BLACK PEPPER ( PLUS ). Maple syrup pours in.\n\ng33355\n00:00:33.355 --> 00:00:41.310\nText: 1/8 TEASP. GROUND CLOVES. A hand sprinkles it in.\n\ng41310\n00:00:41.310 --> 00:00:47.990\nText: 1 1/2 TEASP. SHIITAKE POWDER. White powder pours in.\n\ng47990\n00:00:47.990 --> 00:00:53.990\nText: 1 LARGE ONION CHOPPED. Chopped onion scrapes in.\n\ng53990\n00:00:53.990 --> 00:01:01.806\nText: BRING YOUR HEAT TO A MED. TO HIGH.\n\ng61806\n00:01:01.806 --> 00:01:08.490\nText: 1/2 TBSP. SALT ( PLUS OR TO TASTE.)\n\ng68490\n00:01:08.490 --> 00:01:16.341\nA wooden spoon stirs the onions in the pot.\n\ng84192\n00:01:24.192 --> 00:01:28.990\nText: 5 LARGE CLOVES GARLIC CRUSHED.\n\ng88990\n00:01:28.990 --> 00:01:33.990\nGarlic is pressed into the onions.\n\ng93990\n00:01:33.990 --> 00:01:38.990\nGarlic is scraped from the press.\n\ng106990\n00:01:46.990 --> 00:01:51.990\nMore garlic is pressed into the onions.\n\ng111990\n00:01:51.990 --> 00:01:59.980\nThe press is removed, leaving garlic with the onions in the pot.\n\ng119980\n00:01:59.980 --> 00:02:07.970\nThe wooden spoon stirs the onions and garlic together in the pot.\n\ng127970\n00:02:07.970 --> 00:02:15.960\nThe onions and garlic turn golden as they stir.\n\ng135960\n00:02:15.960 --> 00:02:23.950\nCarrot, celery and bay leaves added, then tomato purée poured in.\n\ng151940\n00:02:31.940 --> 00:02:39.930\nText: Fill one empty jar with water,\n\ng159930\n00:02:39.930 --> 00:02:46.990\nA glass jar with red liquid is held over the pot.\n\ng166990\n00:02:46.990 --> 00:02:54.990\nWater from the jar is poured into the pot and stirred.\n\ng174990\n00:02:54.990 --> 00:02:59.990\nTomato purée from second jar pours in.\n\ng187753\n00:03:07.753 --> 00:03:15.516\nA wooden spoon stirs the tomato purée in the pot.\n\ng195516\n00:03:15.516 --> 00:03:21.490\nText: 15 to 20 halves sundried tomatoes.\n\ng201490\n00:03:21.490 --> 00:03:26.990\nText: I took those halves of sundried tomatoes\n\ng206990\n00:03:26.990 --> 00:03:33.490\nSundried tomato purée pours from jar into pot.\n\ng213490\n00:03:33.490 --> 00:03:37.490\nSpoon stirs sundried tomato purée in.\n\ng217490\n00:03:37.490 --> 00:03:45.355\nText: add about extra 1/2 cup water to that container\n\ng225355\n00:03:45.355 --> 00:03:53.220\nText: I am using only 1 tbsp. pesto now, spooned in.\n\ng233220\n00:03:53.220 --> 00:03:59.990\nA green dollop of pesto rests on the sauce.\n\ng239990\n00:03:59.990 --> 00:04:05.990\nText: bring sauce to a boil. Reduce\n\ng245990\n00:04:05.990 --> 00:04:09.990\nText: Reduce to the lowest setting.\n\ng249990\n00:04:09.990 --> 00:04:15.490\nWooden spoon keeps the lid open a bit.\n\ng255490\n00:04:15.490 --> 00:04:22.628\nPesto swirls in simmering sauce. A special thanks to Sonia P.\n\ng269766\n00:04:29.766 --> 00:04:36.904\nText: all donations go towards helping this channel.\n\ng276904\n00:04:36.904 --> 00:04:44.042\nText: Lets not forget to mention all my followers\n\ng284042\n00:04:44.042 --> 00:04:51.180\nSimmering sauce fills a pot, spoon resting across top.\n\ng291180\n00:04:51.180 --> 00:04:54.990\nEnd card asks to subscribe.\n\ng294990\n00:04:54.990 --> 00:04:59.490\nText: If you like this video\n\ng299490\n00:04:59.490 --> 00:05:04.490\nText: connie's RAWsome kitchen.\n\ng304490\n00:05:04.490 --> 00:05:12.110\nSpeech bubbles reading Comment, follow and Like bounce across a patterned background.\n"
+}

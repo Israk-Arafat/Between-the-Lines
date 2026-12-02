@@ -1,0 +1,221 @@
+{
+  "videoId": "no-talk-marinara",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 4.99,
+      "text": "Text: How I make my simple",
+      "priority": "essential"
+    },
+    {
+      "id": "g4990",
+      "start": 4.99,
+      "end": 9.49,
+      "text": "A pot rests on a cooktop.",
+      "priority": "essential"
+    },
+    {
+      "id": "g9490",
+      "start": 9.49,
+      "end": 17.445,
+      "text": "Oil pours in. Text: 4 TBSP. OLIVE OIL ( PLUS )",
+      "priority": "essential"
+    },
+    {
+      "id": "g17445",
+      "start": 17.445,
+      "end": 25.4,
+      "text": "Baking soda is added. Text: 2 pinches baking soda.",
+      "priority": "essential"
+    },
+    {
+      "id": "g25400",
+      "start": 25.4,
+      "end": 33.355,
+      "text": "Black pepper is sprinkled, then maple syrup pours in.",
+      "priority": "essential"
+    },
+    {
+      "id": "g33355",
+      "start": 33.355,
+      "end": 41.31,
+      "text": "Ground cloves sprinkle in. Text: 1/8 TEASP. GROUND CLOVES",
+      "priority": "essential"
+    },
+    {
+      "id": "g41310",
+      "start": 41.31,
+      "end": 47.99,
+      "text": "Shiitake powder pours in. Text: 1 1/2 TEASP. SHIITAKE POWDER",
+      "priority": "essential"
+    },
+    {
+      "id": "g47990",
+      "start": 47.99,
+      "end": 53.99,
+      "text": "Onion is added. Text: 1 LARGE ONION CHOPPED.",
+      "priority": "essential"
+    },
+    {
+      "id": "g53990",
+      "start": 53.99,
+      "end": 61.806,
+      "text": "Text: Bring your heat to a med. to high.",
+      "priority": "essential"
+    },
+    {
+      "id": "g61806",
+      "start": 61.806,
+      "end": 68.49,
+      "text": "Salt is added. Text: Cook until nice and golden.",
+      "priority": "essential"
+    },
+    {
+      "id": "g68490",
+      "start": 68.49,
+      "end": 76.341,
+      "text": "A wooden spoon stirs chopped onions as they brown.",
+      "priority": "essential"
+    },
+    {
+      "id": "g84192",
+      "start": 84.192,
+      "end": 88.99,
+      "text": "Text: 5 LARGE CLOVES GARLIC CRUSHED",
+      "priority": "essential"
+    },
+    {
+      "id": "g88990",
+      "start": 88.99,
+      "end": 93.99,
+      "text": "Garlic is pressed into the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g119980",
+      "start": 119.98,
+      "end": 127.97,
+      "text": "A wooden spoon stirs the garlic and onions together in the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127970",
+      "start": 127.97,
+      "end": 135.96,
+      "text": "Text: 4 TBSP. OLIVE OIL (PLUS) 2 PINCHES BAKING SODA",
+      "priority": "essential"
+    },
+    {
+      "id": "g135960",
+      "start": 135.96,
+      "end": 143.95,
+      "text": "Carrot, celery, bay leaves and tomato purée are added.",
+      "priority": "essential"
+    },
+    {
+      "id": "g151940",
+      "start": 151.94,
+      "end": 159.93,
+      "text": "Text: Fill one empty jar with water,",
+      "priority": "essential"
+    },
+    {
+      "id": "g159930",
+      "start": 159.93,
+      "end": 166.99,
+      "text": "A hand holds a jar of red liquid over the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g166990",
+      "start": 166.99,
+      "end": 174.99,
+      "text": "Water is poured into the tomato sauce and stirred.",
+      "priority": "essential"
+    },
+    {
+      "id": "g174990",
+      "start": 174.99,
+      "end": 179.99,
+      "text": "The jar is lifted away.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g195516",
+      "start": 195.516,
+      "end": 201.49,
+      "text": "Text: 15 to 20 halves sundried tomatoes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g201490",
+      "start": 201.49,
+      "end": 206.99,
+      "text": "Text: I took those halves of sundried tomatoes.",
+      "priority": "essential"
+    },
+    {
+      "id": "g206990",
+      "start": 206.99,
+      "end": 213.49,
+      "text": "Sundried tomato purée is poured into the pot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g213490",
+      "start": 213.49,
+      "end": 217.49,
+      "text": "Purée is stirred into sauce.",
+      "priority": "essential"
+    },
+    {
+      "id": "g217490",
+      "start": 217.49,
+      "end": 225.355,
+      "text": "Text: add about extra 1/2 cup water.",
+      "priority": "essential"
+    },
+    {
+      "id": "g225355",
+      "start": 225.355,
+      "end": 233.22,
+      "text": "Green pesto is spooned into the sauce.",
+      "priority": "essential"
+    },
+    {
+      "id": "g233220",
+      "start": 233.22,
+      "end": 239.99,
+      "text": "Text: I am using only 1 tbsp. pesto now,",
+      "priority": "essential"
+    },
+    {
+      "id": "g239990",
+      "start": 239.99,
+      "end": 245.99,
+      "text": "Text: bring sauce to a boil.",
+      "priority": "essential"
+    },
+    {
+      "id": "g245990",
+      "start": 245.99,
+      "end": 249.99,
+      "text": "Text: bring sauce to a boil.",
+      "priority": "essential"
+    },
+    {
+      "id": "g249990",
+      "start": 249.99,
+      "end": 255.49,
+      "text": "Text: A special thanks to Sonia P.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.016242284000000003,
+  "updatedAt": "2026-12-02T21:00:14.100Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:04.990\nText: How I make my simple\n\ng4990\n00:00:04.990 --> 00:00:09.490\nA pot rests on a cooktop.\n\ng9490\n00:00:09.490 --> 00:00:17.445\nOil pours in. Text: 4 TBSP. OLIVE OIL ( PLUS )\n\ng17445\n00:00:17.445 --> 00:00:25.400\nBaking soda is added. Text: 2 pinches baking soda.\n\ng25400\n00:00:25.400 --> 00:00:33.355\nBlack pepper is sprinkled, then maple syrup pours in.\n\ng33355\n00:00:33.355 --> 00:00:41.310\nGround cloves sprinkle in. Text: 1/8 TEASP. GROUND CLOVES\n\ng41310\n00:00:41.310 --> 00:00:47.990\nShiitake powder pours in. Text: 1 1/2 TEASP. SHIITAKE POWDER\n\ng47990\n00:00:47.990 --> 00:00:53.990\nOnion is added. Text: 1 LARGE ONION CHOPPED.\n\ng53990\n00:00:53.990 --> 00:01:01.806\nText: Bring your heat to a med. to high.\n\ng61806\n00:01:01.806 --> 00:01:08.490\nSalt is added. Text: Cook until nice and golden.\n\ng68490\n00:01:08.490 --> 00:01:16.341\nA wooden spoon stirs chopped onions as they brown.\n\ng84192\n00:01:24.192 --> 00:01:28.990\nText: 5 LARGE CLOVES GARLIC CRUSHED\n\ng88990\n00:01:28.990 --> 00:01:33.990\nGarlic is pressed into the pot.\n\ng119980\n00:01:59.980 --> 00:02:07.970\nA wooden spoon stirs the garlic and onions together in the pot.\n\ng127970\n00:02:07.970 --> 00:02:15.960\nText: 4 TBSP. OLIVE OIL (PLUS) 2 PINCHES BAKING SODA\n\ng135960\n00:02:15.960 --> 00:02:23.950\nCarrot, celery, bay leaves and tomato purée are added.\n\ng151940\n00:02:31.940 --> 00:02:39.930\nText: Fill one empty jar with water,\n\ng159930\n00:02:39.930 --> 00:02:46.990\nA hand holds a jar of red liquid over the pot.\n\ng166990\n00:02:46.990 --> 00:02:54.990\nWater is poured into the tomato sauce and stirred.\n\ng174990\n00:02:54.990 --> 00:02:59.990\nThe jar is lifted away.\n\ng195516\n00:03:15.516 --> 00:03:21.490\nText: 15 to 20 halves sundried tomatoes.\n\ng201490\n00:03:21.490 --> 00:03:26.990\nText: I took those halves of sundried tomatoes.\n\ng206990\n00:03:26.990 --> 00:03:33.490\nSundried tomato purée is poured into the pot.\n\ng213490\n00:03:33.490 --> 00:03:37.490\nPurée is stirred into sauce.\n\ng217490\n00:03:37.490 --> 00:03:45.355\nText: add about extra 1/2 cup water.\n\ng225355\n00:03:45.355 --> 00:03:53.220\nGreen pesto is spooned into the sauce.\n\ng233220\n00:03:53.220 --> 00:03:59.990\nText: I am using only 1 tbsp. pesto now,\n\ng239990\n00:03:59.990 --> 00:04:05.990\nText: bring sauce to a boil.\n\ng245990\n00:04:05.990 --> 00:04:09.990\nText: bring sauce to a boil.\n\ng249990\n00:04:09.990 --> 00:04:15.490\nText: A special thanks to Sonia P.\n"
+}

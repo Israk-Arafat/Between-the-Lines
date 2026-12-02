@@ -1,0 +1,438 @@
+{
+  "videoId": "one-week",
+  "mode": "essential",
+  "pipelineVersion": "v9",
+  "status": "complete",
+  "cues": [
+    {
+      "id": "g200",
+      "start": 0.2,
+      "end": 4.49,
+      "text": "The umbrella man opens an umbrella.",
+      "priority": "essential"
+    },
+    {
+      "id": "g4490",
+      "start": 4.49,
+      "end": 11.99,
+      "text": "The umbrella man enters, crosses past three women at table, exits.",
+      "priority": "essential"
+    },
+    {
+      "id": "g11990",
+      "start": 11.99,
+      "end": 19.853,
+      "text": "Outside, the umbrella man leaves the house and closes his umbrella.",
+      "priority": "essential"
+    },
+    {
+      "id": "g19853",
+      "start": 19.853,
+      "end": 26.49,
+      "text": "He peeks in the window, then walks to the door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g26490",
+      "start": 26.49,
+      "end": 33.49,
+      "text": "He braces against the house as white objects fall.",
+      "priority": "essential"
+    },
+    {
+      "id": "g33490",
+      "start": 33.49,
+      "end": 41.394,
+      "text": "The storm tears off the house roof and tilts it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g41394",
+      "start": 41.394,
+      "end": 47.49,
+      "text": "The house twists; the umbrella man clings to it.",
+      "priority": "essential"
+    },
+    {
+      "id": "g47490",
+      "start": 47.49,
+      "end": 52.99,
+      "text": "Four people cling together inside the shaking house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g52990",
+      "start": 52.99,
+      "end": 58.99,
+      "text": "People are thrown around inside the shaking house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g58990",
+      "start": 58.99,
+      "end": 62.99,
+      "text": "He crouches in flying debris.",
+      "priority": "essential"
+    },
+    {
+      "id": "g62990",
+      "start": 62.99,
+      "end": 68.99,
+      "text": "He runs around the house to the door.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g81490",
+      "start": 81.49,
+      "end": 87.49,
+      "text": "The umbrella man enters and knocks over furniture.",
+      "priority": "essential"
+    },
+    {
+      "id": "g87490",
+      "start": 87.49,
+      "end": 93.49,
+      "text": "He crashes into the wall, then steadies himself.",
+      "priority": "essential"
+    },
+    {
+      "id": "g93490",
+      "start": 93.49,
+      "end": 99.49,
+      "text": "The umbrella man lands outside and struggles up.",
+      "priority": "essential"
+    },
+    {
+      "id": "g99490",
+      "start": 99.49,
+      "end": 105.99,
+      "text": "Inside, a woman clings to a piano as debris flies.",
+      "priority": "essential"
+    },
+    {
+      "id": "g105990",
+      "start": 105.99,
+      "end": 109.99,
+      "text": "People emerge and struggle in storm.",
+      "priority": "essential"
+    },
+    {
+      "id": "g109990",
+      "start": 109.99,
+      "end": 115.99,
+      "text": "People fall and crawl against wind.",
+      "priority": "essential"
+    },
+    {
+      "id": "g115990",
+      "start": 115.99,
+      "end": 121.49,
+      "text": "The woman reaches others crouched at the door.",
+      "priority": "essential"
+    },
+    {
+      "id": "g121490",
+      "start": 121.49,
+      "end": 127.49,
+      "text": "Two people cling together against the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g127490",
+      "start": 127.49,
+      "end": 130.99,
+      "text": "Two men shake hands outside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g130990",
+      "start": 130.99,
+      "end": 138.826,
+      "text": "Text: I've had a lovely afternoon on your merry-go-round.",
+      "priority": "essential"
+    },
+    {
+      "id": "g138826",
+      "start": 138.826,
+      "end": 145.49,
+      "text": "The white-haired man and the dark-haired man part.",
+      "priority": "essential"
+    },
+    {
+      "id": "g145490",
+      "start": 145.49,
+      "end": 153.358,
+      "text": "The young man and woman in plaid sit facing each other outside.",
+      "priority": "essential"
+    },
+    {
+      "id": "g153358",
+      "start": 153.358,
+      "end": 160.99,
+      "text": "The young man and woman sit side by side, heads bowed.",
+      "priority": "essential"
+    },
+    {
+      "id": "g160990",
+      "start": 160.99,
+      "end": 168.865,
+      "text": "A calendar reads: To-day is Friday 13, then Saturday 14.",
+      "priority": "essential"
+    },
+    {
+      "id": "g168865",
+      "start": 168.865,
+      "end": 175.49,
+      "text": "Text: And after the storm.",
+      "priority": "essential"
+    },
+    {
+      "id": "g175490",
+      "start": 175.49,
+      "end": 183.402,
+      "text": "The young man and woman in plaid sit before the twisted house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g196990",
+      "start": 196.99,
+      "end": 202.99,
+      "text": "Text: Now look at the darned thing!",
+      "priority": "essential"
+    },
+    {
+      "id": "g202990",
+      "start": 202.99,
+      "end": 210.49,
+      "text": "Text: I guess it's not used to the climate.",
+      "priority": "essential"
+    },
+    {
+      "id": "g210490",
+      "start": 210.49,
+      "end": 217.99,
+      "text": "A capped man flips a sign: 99 to 66. The couple stands.",
+      "priority": "essential"
+    },
+    {
+      "id": "g217990",
+      "start": 217.99,
+      "end": 222.99,
+      "text": "Text: You're on the wrong lot.",
+      "priority": "essential"
+    },
+    {
+      "id": "g222990",
+      "start": 222.99,
+      "end": 230.901,
+      "text": "The capped man leaves. The woman sits down, hands to her head.",
+      "priority": "essential"
+    },
+    {
+      "id": "g230901",
+      "start": 230.901,
+      "end": 238.49,
+      "text": "The young man helps her up. They face the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g238490",
+      "start": 238.49,
+      "end": 241.99,
+      "text": "She leans into the car.",
+      "priority": "essential"
+    },
+    {
+      "id": "g241990",
+      "start": 241.99,
+      "end": 249.49,
+      "text": "The dark-haired man crouches by the house and pries at its base.",
+      "priority": "essential"
+    },
+    {
+      "id": "g249490",
+      "start": 249.49,
+      "end": 257.286,
+      "text": "The woman in plaid gets into the car, then crouches by him.",
+      "priority": "essential"
+    },
+    {
+      "id": "g257286",
+      "start": 257.286,
+      "end": 263.49,
+      "text": "The woman in plaid works at the house's base.",
+      "priority": "essential"
+    },
+    {
+      "id": "g263490",
+      "start": 263.49,
+      "end": 271.359,
+      "text": "A barrel rolls in. The dark-haired man pushes it toward the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g271359",
+      "start": 271.359,
+      "end": 275.99,
+      "text": "The woman in plaid slumps down.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g275990",
+      "start": 275.99,
+      "end": 280.99,
+      "text": "Calendar flips to Sunday 15.",
+      "priority": "essential"
+    },
+    {
+      "id": "g280990",
+      "start": 280.99,
+      "end": 288.771,
+      "text": "A car pulls the twisted house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g292990",
+      "start": 292.99,
+      "end": 300.968,
+      "text": "The car pulls the twisted house past a lumber company building.",
+      "priority": "essential"
+    },
+    {
+      "id": "g300968",
+      "start": 300.968,
+      "end": 304.99,
+      "text": "Woman in plaid pushes the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g304990",
+      "start": 304.99,
+      "end": 310.49,
+      "text": "A car stops; its driver reads a paper.",
+      "priority": "essential"
+    },
+    {
+      "id": "g310490",
+      "start": 310.49,
+      "end": 315.49,
+      "text": "The driver stands up in the car.",
+      "priority": "essential"
+    },
+    {
+      "id": "g315490",
+      "start": 315.49,
+      "end": 323.059,
+      "text": "The young man sits on an outside couch, searching its cushions.",
+      "priority": "essential"
+    },
+    {
+      "id": "g323059",
+      "start": 323.059,
+      "end": 328.49,
+      "text": "He hammers and tears at the couch upholstery.",
+      "priority": "essential"
+    },
+    {
+      "id": "g332490",
+      "start": 332.49,
+      "end": 339.926,
+      "text": "The car sits beside the house; its driver looks around.",
+      "priority": "essential"
+    },
+    {
+      "id": "g339926",
+      "start": 339.926,
+      "end": 347.362,
+      "text": "The car moves off, and the driver stands beside the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g352490",
+      "start": 352.49,
+      "end": 360.136,
+      "text": "The woman pushes the tilted house; the young man gestures.",
+      "priority": "essential"
+    },
+    {
+      "id": "g360136",
+      "start": 360.136,
+      "end": 366.99,
+      "text": "The young man points at the house; a train approaches.",
+      "priority": "essential"
+    },
+    {
+      "id": "g366990",
+      "start": 366.99,
+      "end": 374.724,
+      "text": "A train passes; the man braces as the house slides forward.",
+      "priority": "essential"
+    },
+    {
+      "id": "g374724",
+      "start": 374.724,
+      "end": 382.459,
+      "text": "The young man and woman move aside as the tilted house settles.",
+      "priority": "essential"
+    },
+    {
+      "id": "g390193",
+      "start": 390.193,
+      "end": 393.99,
+      "text": "Train approaches behind the house.",
+      "priority": "essential"
+    },
+    {
+      "id": "g393990",
+      "start": 393.99,
+      "end": 401.092,
+      "text": "The train passes behind the tilted house, kicking up dust.",
+      "priority": "essential"
+    },
+    {
+      "id": "g401092",
+      "start": 401.092,
+      "end": 408.49,
+      "text": "The couple stare upward as the woman points at the house.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g408490",
+      "start": 408.49,
+      "end": 414.99,
+      "text": "The train smashes into the house, knocking the couple down.",
+      "priority": "essential"
+    },
+    {
+      "id": "g414990",
+      "start": 414.99,
+      "end": 419.99,
+      "text": "The couple rise and approach the wreckage.",
+      "priority": "essential"
+    },
+    {
+      "id": "g419990",
+      "start": 419.99,
+      "end": 423.49,
+      "text": "He takes the woman's hand.",
+      "priority": "helpful"
+    },
+    {
+      "id": "g423490",
+      "start": 423.49,
+      "end": 428.99,
+      "text": "A sign reads: For Sale. They leave.",
+      "priority": "essential"
+    },
+    {
+      "id": "g428990",
+      "start": 428.99,
+      "end": 436.6,
+      "text": "A hand holds a sign reading: DIRECTIONS.",
+      "priority": "essential"
+    }
+  ],
+  "costUsd": 0.024966211999999998,
+  "updatedAt": "2026-12-02T20:35:35.305Z",
+  "vtt": "WEBVTT\n\ng200\n00:00:00.200 --> 00:00:04.490\nThe umbrella man opens an umbrella.\n\ng4490\n00:00:04.490 --> 00:00:11.990\nThe umbrella man enters, crosses past three women at table, exits.\n\ng11990\n00:00:11.990 --> 00:00:19.853\nOutside, the umbrella man leaves the house and closes his umbrella.\n\ng19853\n00:00:19.853 --> 00:00:26.490\nHe peeks in the window, then walks to the door.\n\ng26490\n00:00:26.490 --> 00:00:33.490\nHe braces against the house as white objects fall.\n\ng33490\n00:00:33.490 --> 00:00:41.394\nThe storm tears off the house roof and tilts it.\n\ng41394\n00:00:41.394 --> 00:00:47.490\nThe house twists; the umbrella man clings to it.\n\ng47490\n00:00:47.490 --> 00:00:52.990\nFour people cling together inside the shaking house.\n\ng52990\n00:00:52.990 --> 00:00:58.990\nPeople are thrown around inside the shaking house.\n\ng58990\n00:00:58.990 --> 00:01:02.990\nHe crouches in flying debris.\n\ng62990\n00:01:02.990 --> 00:01:08.990\nHe runs around the house to the door.\n\ng81490\n00:01:21.490 --> 00:01:27.490\nThe umbrella man enters and knocks over furniture.\n\ng87490\n00:01:27.490 --> 00:01:33.490\nHe crashes into the wall, then steadies himself.\n\ng93490\n00:01:33.490 --> 00:01:39.490\nThe umbrella man lands outside and struggles up.\n\ng99490\n00:01:39.490 --> 00:01:45.990\nInside, a woman clings to a piano as debris flies.\n\ng105990\n00:01:45.990 --> 00:01:49.990\nPeople emerge and struggle in storm.\n\ng109990\n00:01:49.990 --> 00:01:55.990\nPeople fall and crawl against wind.\n\ng115990\n00:01:55.990 --> 00:02:01.490\nThe woman reaches others crouched at the door.\n\ng121490\n00:02:01.490 --> 00:02:07.490\nTwo people cling together against the house.\n\ng127490\n00:02:07.490 --> 00:02:10.990\nTwo men shake hands outside.\n\ng130990\n00:02:10.990 --> 00:02:18.826\nText: I've had a lovely afternoon on your merry-go-round.\n\ng138826\n00:02:18.826 --> 00:02:25.490\nThe white-haired man and the dark-haired man part.\n\ng145490\n00:02:25.490 --> 00:02:33.358\nThe young man and woman in plaid sit facing each other outside.\n\ng153358\n00:02:33.358 --> 00:02:40.990\nThe young man and woman sit side by side, heads bowed.\n\ng160990\n00:02:40.990 --> 00:02:48.865\nA calendar reads: To-day is Friday 13, then Saturday 14.\n\ng168865\n00:02:48.865 --> 00:02:55.490\nText: And after the storm.\n\ng175490\n00:02:55.490 --> 00:03:03.402\nThe young man and woman in plaid sit before the twisted house.\n\ng196990\n00:03:16.990 --> 00:03:22.990\nText: Now look at the darned thing!\n\ng202990\n00:03:22.990 --> 00:03:30.490\nText: I guess it's not used to the climate.\n\ng210490\n00:03:30.490 --> 00:03:37.990\nA capped man flips a sign: 99 to 66. The couple stands.\n\ng217990\n00:03:37.990 --> 00:03:42.990\nText: You're on the wrong lot.\n\ng222990\n00:03:42.990 --> 00:03:50.901\nThe capped man leaves. The woman sits down, hands to her head.\n\ng230901\n00:03:50.901 --> 00:03:58.490\nThe young man helps her up. They face the house.\n\ng238490\n00:03:58.490 --> 00:04:01.990\nShe leans into the car.\n\ng241990\n00:04:01.990 --> 00:04:09.490\nThe dark-haired man crouches by the house and pries at its base.\n\ng249490\n00:04:09.490 --> 00:04:17.286\nThe woman in plaid gets into the car, then crouches by him.\n\ng257286\n00:04:17.286 --> 00:04:23.490\nThe woman in plaid works at the house's base.\n\ng263490\n00:04:23.490 --> 00:04:31.359\nA barrel rolls in. The dark-haired man pushes it toward the house.\n\ng271359\n00:04:31.359 --> 00:04:35.990\nThe woman in plaid slumps down.\n\ng275990\n00:04:35.990 --> 00:04:40.990\nCalendar flips to Sunday 15.\n\ng280990\n00:04:40.990 --> 00:04:48.771\nA car pulls the twisted house.\n\ng292990\n00:04:52.990 --> 00:05:00.968\nThe car pulls the twisted house past a lumber company building.\n\ng300968\n00:05:00.968 --> 00:05:04.990\nWoman in plaid pushes the house.\n\ng304990\n00:05:04.990 --> 00:05:10.490\nA car stops; its driver reads a paper.\n\ng310490\n00:05:10.490 --> 00:05:15.490\nThe driver stands up in the car.\n\ng315490\n00:05:15.490 --> 00:05:23.059\nThe young man sits on an outside couch, searching its cushions.\n\ng323059\n00:05:23.059 --> 00:05:28.490\nHe hammers and tears at the couch upholstery.\n\ng332490\n00:05:32.490 --> 00:05:39.926\nThe car sits beside the house; its driver looks around.\n\ng339926\n00:05:39.926 --> 00:05:47.362\nThe car moves off, and the driver stands beside the house.\n\ng352490\n00:05:52.490 --> 00:06:00.136\nThe woman pushes the tilted house; the young man gestures.\n\ng360136\n00:06:00.136 --> 00:06:06.990\nThe young man points at the house; a train approaches.\n\ng366990\n00:06:06.990 --> 00:06:14.724\nA train passes; the man braces as the house slides forward.\n\ng374724\n00:06:14.724 --> 00:06:22.459\nThe young man and woman move aside as the tilted house settles.\n\ng390193\n00:06:30.193 --> 00:06:33.990\nTrain approaches behind the house.\n\ng393990\n00:06:33.990 --> 00:06:41.092\nThe train passes behind the tilted house, kicking up dust.\n\ng401092\n00:06:41.092 --> 00:06:48.490\nThe couple stare upward as the woman points at the house.\n\ng408490\n00:06:48.490 --> 00:06:54.990\nThe train smashes into the house, knocking the couple down.\n\ng414990\n00:06:54.990 --> 00:06:59.990\nThe couple rise and approach the wreckage.\n\ng419990\n00:06:59.990 --> 00:07:03.490\nHe takes the woman's hand.\n\ng423490\n00:07:03.490 --> 00:07:08.990\nA sign reads: For Sale. They leave.\n\ng428990\n00:07:08.990 --> 00:07:16.600\nA hand holds a sign reading: DIRECTIONS.\n"
+}
