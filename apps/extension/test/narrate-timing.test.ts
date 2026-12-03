@@ -172,11 +172,16 @@ describe("NarrationPlanner", () => {
     expect(summary(p.tick(at(5.2)))).toEqual(["speak:g5000"]);
   });
 
-  it("reports the time to the next pending cue", () => {
+  it("provides the next saved cue again after rewinding", () => {
     const p = new NarrationPlanner();
-    p.setCues([cue(1, 4), cue(6, 9)], 0);
-    expect(p.nextStartIn(0.5)).toBe(0.5);
+    const cached = cue(1, 4, 5, { source: "cache" });
+    p.setCues([cached, cue(6, 9)], 0);
+    expect(p.nextCue(0.5)).toBe(cached);
     play(p, 0, 2);
-    expect(p.nextStartIn(2)).toBe(4);
+    expect(p.nextCue(2)?.start).toBe(6);
+    p.seek(0.5);
+    expect(p.nextCue(0.5)).toBe(cached);
+    expect(p.tick(at(0.99))).toEqual([]);
+    expect(p.tick(at(cached.start))).toEqual([{ action: "speak", cue: cached }]);
   });
 });

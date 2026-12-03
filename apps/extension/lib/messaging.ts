@@ -108,6 +108,8 @@ export interface ProtocolMap {
   narrationStateChanged(state: NarrationState | null): void;
   /** Returns false if `chrome.tts` is unavailable. */
   speak(request: SpeakRequest): boolean;
+  /** Prepare an idle local voice ahead of a known cue. */
+  prepareSpeech(data: { voiceName: string }): void;
   /** Stops speech if `id` is still the current utterance. */
   stopSpeaking(data: { id: string }): void;
   speechEvent(event: SpeechEvent & { id: string }): void;

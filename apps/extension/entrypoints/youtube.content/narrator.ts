@@ -26,6 +26,9 @@ export interface NarratorDeps {
 const TICK_MS = 100;
 /** Within this many wall seconds of a cue, a timer starts it on the dot. */
 const PRECISE_WINDOW_S = 0.25;
+/** Known cues can prepare the local voice well before its normal start time. */
+const PREPARE_WINDOW_S = 6;
+const MIN_PREPARE_LEAD_S = 0.35;
 
 /** `chrome.tts` through the background; events come back as `speechEvent`. */
 function createTtsPort(voiceName: () => string): SpeechPort {
@@ -213,13 +216,16 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
   };
 
   let preciseTimer: ReturnType<typeof setTimeout> | undefined;
+  let preparedCue: string | undefined;
   function tick() {
+    clearTimeout(preciseTimer);
     if (!videoId || !settings.enabled) return;
     const v = video();
     if (!v) return;
     if (deps.adShowing()) {
       if (!inAd) {
         inAd = true;
+        preparedCue = undefined;
         interrupt("ad");
       }
       return;
@@ -249,12 +255,24 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
       }
     }
     const speaking = narrator.speaking;
+    const nextCue = planner.nextCue(time);
+    const untilCue = nextCue ? nextCue.start - time : Infinity;
+    if (
+      settings.output === "tts" &&
+      !speaking &&
+      nextCue &&
+      preparedCue !== nextCue.gapId &&
+      untilCue / playbackRate >= MIN_PREPARE_LEAD_S &&
+      untilCue / playbackRate <= PREPARE_WINDOW_S
+    ) {
+      preparedCue = nextCue.gapId;
+      void sendMessage("prepareSpeech", { voiceName: settings.voiceName }).catch(() => {});
+    }
     const deadline =
-      speaking && !speaking.repeat
+      settings.output === "tts" && speaking && !speaking.repeat && !speaking.pause
         ? speaking.cue.end + GAP_PADDING_SECONDS - CUT_LEAD_SECONDS - time
         : null;
-    const next = Math.min(planner.nextStartIn(time) ?? Infinity, deadline ?? Infinity);
-    clearTimeout(preciseTimer);
+    const next = Math.min(untilCue, deadline ?? Infinity);
     if (next / playbackRate < PRECISE_WINDOW_S) {
       preciseTimer = setTimeout(tick, (Math.max(0, next) / playbackRate) * 1000 + 5);
     }
@@ -267,9 +285,11 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
     if (voiceChanged) {
       interrupt("output-change");
       narrator.resetSpeechCalibration();
+      preparedCue = undefined;
     }
     settings = next;
     if (!previous.enabled && next.enabled) {
+      preparedCue = undefined;
       const v = video();
       if (v && !deps.adShowing()) planner.seek(v.currentTime);
     }
@@ -283,6 +303,7 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
   ctx.onInvalidated(() => {
     unwatch();
     narrator.interrupt("disabled");
+    clearTimeout(preciseTimer);
     ttsPort.cancel();
     region.dispose();
     ducker?.restore();
@@ -312,14 +333,20 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
   /** Smart pause's own `video.pause()`: returns true for it, so narration isn't cancelled. */
   let ownPause: (() => boolean) | null = null;
   on("pause", () => {
+    clearTimeout(preciseTimer);
     if (ownPause?.()) return;
     interrupt("pause");
   });
   on("seeking", () => {
+    clearTimeout(preciseTimer);
+    preparedCue = undefined;
     interrupt("seek");
     const v = video();
     if (v) planner.seek(v.currentTime);
   });
+  on("seeked", tick);
+  on("playing", tick);
+  on("ratechange", tick);
   on("timeupdate", tick);
   ctx.addEventListener(
     document,
@@ -339,6 +366,7 @@ export function startNarrator(ctx: ContentScriptContext, deps: NarratorDeps) {
         if (narrator.speaking) log("interrupted: video-change");
         narrator.reset();
         planner.reset();
+        preparedCue = undefined;
         ducker?.restore();
         videoId = id;
         inAd = false;

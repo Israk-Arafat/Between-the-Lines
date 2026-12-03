@@ -47,6 +47,8 @@ export interface NarrationLogEntry {
   availableSeconds?: number;
   /** Measured speech time (TTS start → end or interruption), wall seconds. */
   durationSeconds?: number;
+  /** Media position when Chrome reports that speech actually began. */
+  speechStartMediaTime?: number;
   endMediaTime?: number;
   /** `endMediaTime − gapEnd`; past the gap's 0.2 s padding it is talk-over. */
   overrunSeconds?: number;
@@ -145,9 +147,9 @@ interface Current {
   /** A smart pause utterance: the video is paused, so no ducking and no gap to fit. */
   pause: boolean;
   onDone?: (entry: NarrationLogEntry) => void;
-  /** When the port was asked to speak (wall ms): calibration includes start-up latency. */
+  /** When the port was asked to speak, used if the voice omits its start event. */
   requestedAt: number;
-  startedAt: number;
+  startedAt: number | null;
   ducker: Ducker | null;
   watchdog: ReturnType<typeof setTimeout>;
 }
@@ -241,7 +243,7 @@ export class Narrator {
       pause,
       ...(options.onDone ? { onDone: options.onDone } : {}),
       requestedAt: this.now(),
-      startedAt: this.now(),
+      startedAt: null,
       ducker,
       watchdog: arm(),
     };
@@ -254,6 +256,9 @@ export class Narrator {
       switch (event.type) {
         case "start":
           current.startedAt = this.now();
+          if (current.entry.output === "tts") {
+            current.entry.speechStartMediaTime = round3(this.deps.playback().time);
+          }
           // A cold voice can take seconds to start: time the watchdog from the real start.
           clearTimeout(current.watchdog);
           current.watchdog = arm();
@@ -335,7 +340,7 @@ export class Narrator {
     current.ducker?.restore();
     const { entry } = current;
     const { time } = this.deps.playback();
-    const durationMs = detail.durationMs ?? this.now() - current.startedAt;
+    const durationMs = detail.durationMs ?? this.now() - (current.startedAt ?? current.requestedAt);
     entry.outcome = current.pause ? "paused-description" : outcome;
     entry.durationSeconds = round3(durationMs / 1000);
     entry.endMediaTime = round3(time);
@@ -347,7 +352,9 @@ export class Narrator {
     }
     if (detail.reason) entry.reason = detail.reason;
     if (detail.error) entry.error = detail.error;
-    this.calibrate(entry, (this.now() - current.requestedAt) / 1000, outcome);
+    if (current.startedAt !== null || outcome === "spoken") {
+      this.calibrate(entry, durationMs / 1000, outcome);
+    }
     this.push(entry);
     current.onDone?.(entry);
     this.deps.onChange?.();

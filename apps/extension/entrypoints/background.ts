@@ -2,7 +2,8 @@ import { createApiClient } from "@/lib/describe/api";
 import { encodeKeyframe } from "@/lib/describe/frames";
 import { type CaptureOutcome, onMessage, sendMessage } from "@/lib/messaging";
 import type { SpeechEvent } from "@/lib/narrate/narrator";
-import { extensionDefaultVoice, extensionNarrationVoices } from "@/lib/narrate/voices";
+import { createVoicePreparation } from "@/lib/narrate/voice-preparation";
+import { extensionDefaultVoice } from "@/lib/narrate/voices";
 import { apiBaseUrlItem, installIdItem, updateNarrationSettings } from "@/lib/settings";
 
 /** Chrome allows about 2 `captureVisibleTab` calls a second. */
@@ -25,15 +26,16 @@ export default defineBackground(() => {
   // Narration speech: one utterance at a time for the whole browser; events go back to the tab.
   let currentUtterance: { id: string; tabId: number } | null = null;
   const failedVoices = new Set<string>();
-  const readVoices = async () =>
-    extensionNarrationVoices(
-      (await browser.tts.getVoices()).map((v) => ({
-        voiceName: v.voiceName ?? "",
-        lang: v.lang,
-        remote: v.remote,
-      })),
-    );
-  onMessage("getVoices", readVoices);
+  const voicePreparation = createVoicePreparation(browser.tts, () => currentUtterance !== null);
+  browser.tts?.onVoicesChanged?.addListener(() => {
+    voicePreparation.invalidateVoices();
+    failedVoices.clear();
+  });
+  onMessage("getVoices", voicePreparation.readVoices);
+  onMessage("prepareSpeech", async ({ data, sender }) => {
+    if (!browser.tts || !sender.tab?.active) return;
+    await voicePreparation.prepare(data.voiceName, failedVoices).catch(() => {});
+  });
   onMessage("speak", async ({ data, sender }) => {
     const tabId = sender.tab?.id;
     if (tabId === undefined || !browser.tts) return false;
@@ -49,7 +51,7 @@ export default defineBackground(() => {
         previous.tabId,
       ).catch(() => {});
     }
-    const voices = (await readVoices().catch(() => [])).filter(
+    const voices = (await voicePreparation.readVoices().catch(() => [])).filter(
       (voice) => !failedVoices.has(voice.voiceName),
     );
     if (currentUtterance !== request) return true;
@@ -98,6 +100,7 @@ export default defineBackground(() => {
                 forward({ id, type: "start" });
                 break;
               case "end":
+                voicePreparation.noteVoiceUsed(voiceName);
                 finish({
                   type: "end",
                   durationMs: startedAt === null ? undefined : Date.now() - startedAt,

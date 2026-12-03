@@ -140,12 +140,9 @@ export class NarrationPlanner<C extends NarrationCue = NarrationCue> {
     return this.handled.has(gapId);
   }
 
-  /** Media seconds until the next unhandled cue starts, or null. */
-  nextStartIn(time: number): number | null {
-    for (const cue of this.cues) {
-      if (!this.handled.has(cue.gapId) && cue.start > time) return cue.start - time;
-    }
-    return null;
+  /** The next unhandled cue whose saved start is still ahead of playback. */
+  nextCue(time: number): C | undefined {
+    return this.cues.find((cue) => !this.handled.has(cue.gapId) && cue.start > time);
   }
 
   /** Returns what to do now: at most one `speak`, plus any skips to log. */

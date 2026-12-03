@@ -210,6 +210,23 @@ describe("Narrator", () => {
     expect(narrator.log[0]).toMatchObject({ outcome: "spoken" });
   });
 
+  it("records actual speech onset and separates startup from speaking speed", () => {
+    const { playback, spoken, narrator } = setup();
+    playback.time = 10;
+    narrator.speak(cue(10, 20));
+    vi.advanceTimersByTime(2500);
+    playback.time = 12.5;
+    spoken[0]?.emit({ type: "start" });
+    vi.advanceTimersByTime(2000);
+    spoken[0]?.emit({ type: "end", durationMs: 2000 });
+    expect(narrator.log[0]).toMatchObject({
+      mediaTime: 10,
+      speechStartMediaTime: 12.5,
+      durationSeconds: 2,
+    });
+    expect(narrator.speechFactor).toBe(1);
+  });
+
   it("cuts in-gap TTS when dialogue resumes, but not a repeat", () => {
     const { media, playback, spoken, narrator } = setup();
     playback.time = 10;
